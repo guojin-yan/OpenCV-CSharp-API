@@ -22,6 +22,10 @@ function Keep-Evidence([string]$Path, [string]$Relative) {
     $destination = Join-Path $repo "$retainedRoot/$Relative"
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination)) | Out-Null
     Copy-Item -LiteralPath $Path -Destination $destination -Force
+    if ($Relative.StartsWith('runs/', [StringComparison]::Ordinal)) {
+        $text = (([IO.File]::ReadAllText($destination) -replace "`r`n", "`n") -replace "`r", "`n").TrimEnd() + "`n"
+        [IO.File]::WriteAllText($destination, $text, [Text.UTF8Encoding]::new($false))
+    }
     Get-FileRecord $destination
 }
 function Read-Run([string]$Directory, [long]$Id, [string]$Workflow) {
@@ -64,10 +68,12 @@ foreach ($profile in @('full', 'mini')) {
     $producerRoot = Join-Path $root "$profile/producer"
     $producer = Read-Run $producerRoot $id '.github/workflows/runtime-input.yml'
     $producerLog = [IO.File]::ReadAllText((Join-Path $producerRoot 'complete-job-logs.txt'))
-    if (-not $producerLog.Contains('Project invariant guard suite passed. Guards run: 118.') -or
+    $contribCommit = if ($profile -ceq 'full') { 'b67a855188a3d683813731010f6d39ac614733a4' } else { 'not-used' }
+    if (-not $producerLog.Contains('Project invariant guard suite passed. Guards run: 119.') -or
         -not $producerLog.Contains("UBUNTU_22_04_ARM64_LINKED_CTEST_EVIDENCE profile=$profile passed=3 total=3") -or
-        -not $producerLog.Contains("UBUNTU_22_04_ARM64_PRODUCER_NEON_EVIDENCE profile=$profile machine=AArch64 neon_compile=success")) { throw 'ARM64 producer lacks complete invariant, CTest or native architecture execution evidence.' }
-    $producer.invariantGuards = 118; $producer.ctestPassed = 3
+        -not $producerLog.Contains("UBUNTU_22_04_ARM64_PRODUCER_NEON_EVIDENCE profile=$profile machine=AArch64 neon_compile=success") -or
+        -not $producerLog.Contains("OPENCV_UPSTREAM_SOURCE_EVIDENCE profile=$profile tag=5.1.0 opencv_commit=e4f78fbcf1a773fbed69e14500e8b734963eb585 contrib_commit=$contribCommit")) { throw 'ARM64 producer lacks complete source, invariant, CTest or native architecture execution evidence.' }
+    $producer.invariantGuards = 119; $producer.ctestPassed = 3
     $inputRoot = Join-Path $producerRoot "artifacts/generic-linux-arm64-preview-runtime-input-ubuntu.22.04-arm64-$profile"
     $managed = @(Get-ChildItem -LiteralPath (Join-Path $packageRoot "artifacts/generic-linux-arm64-preview-managed-$profile") -Filter '*.nupkg' -File -Recurse)
     $runtime = @(Get-ChildItem -LiteralPath (Join-Path $packageRoot "artifacts/generic-linux-arm64-preview-runtime-$profile") -Filter '*.nupkg' -File -Recurse)
@@ -114,5 +120,6 @@ $record = [ordered]@{
     coverage = [ordered]@{ profiles = 2; consumers = 3; nativeExecutions = 12; ctestPassed = 6; fullModules = 17; miniModules = 6; fullAbi = 2669; miniAbi = 527;
         architecture = 'AArch64'; glibcCeiling = '2.35'; formalPromotionComplete = $false; completeThirdPartyReview = $false; finalReleaseSetComplete = $false }
 }
-[IO.File]::WriteAllText((Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json'), (($record | ConvertTo-Json -Depth 20) + "`n"), [Text.UTF8Encoding]::new($false))
+$json = ($record | ConvertTo-Json -Depth 20) -replace "`r`n", "`n"
+[IO.File]::WriteAllText((Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json'), ($json + "`n"), [Text.UTF8Encoding]::new($false))
 Write-Host 'GENERIC_LINUX_ARM64_HOSTED_51_MEASURED profiles=2 consumers=3 executions=12 publication=false'

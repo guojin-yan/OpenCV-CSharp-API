@@ -36,7 +36,7 @@ The same contract is the prerequisite for domestic Linux certification. openEule
 ## Non-goals
 
 - This ADR does not implement a generic package or alter active package selection.
-- This ADR does not claim musl, ARM64, headless, macOS, or domestic-platform support.
+- The linux-x64 decision does not claim musl, headless, macOS or domestic-platform support. ARM64 has its own preview execution scope below.
 - This ADR does not treat CPU feature enumeration, a build flag, or a DNN backend name as GPU/OpenCL or runtime portability evidence.
 - This ADR does not adopt a manylinux/PEP 600 promise; the provisional glibc floor is measured from shipped ELF symbols and remains tied to the evidence images.
 
@@ -45,6 +45,25 @@ The same contract is the prerequisite for domestic Linux certification. openEule
 The machine-readable contract is [`runtime-generic-linux-feasibility.json`](../../packaging/runtime/runtime-generic-linux-feasibility.json), validated by [`runtime-generic-linux-feasibility.schema.json`](../../packaging/runtime/runtime-generic-linux-feasibility.schema.json) and [`Test-GenericLinuxFeasibilityContract.ps1`](../../scripts/Test-GenericLinuxFeasibilityContract.ps1). The RT-005 preview matrix is [`runtime-generic-linux-preview-matrix.json`](../../packaging/runtime/runtime-generic-linux-preview-matrix.json), with its own schema and [`Test-GenericLinuxPreviewMatrix.ps1`](../../scripts/Test-GenericLinuxPreviewMatrix.ps1) guard. [`New-GenericLinuxPreviewPackage.ps1`](../../scripts/New-GenericLinuxPreviewPackage.ps1) repackages only a real Ubuntu 22.04 baseline runtime-input into the isolated preview identities; it does not publish or alter the active matrix.
 
 RT-006 uses the same explicit boundary for `linux-arm64`: [`runtime-generic-linux-arm64-preview-matrix.json`](../../packaging/runtime/runtime-generic-linux-arm64-preview-matrix.json) requires a native AArch64 `ubuntu-24.04-arm` host, an Ubuntu 22.04 ARM64 glibc producer container, and independent Ubuntu 22.04, Ubuntu 24.04, and Debian 12 ARM64 consumers. The package identities are `JYPPX.OpenCV.runtime.linux-arm64.preview` and `.preview.mini`; they are candidate artifacts only and never enter the active matrix or publication path.
+
+## OpenCV 5.1 ARM64 hosted preview
+
+Full producer [46390292543](https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46390292543) and Mini producer [46390300257](https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46390300257) compile the official OpenCV 5.1.0 source on native AArch64 runners in the digest-pinned Ubuntu 22.04 container. Both pass all 119 project guards and 3/3 native CTest checks. Full uses 17 modules, 49 wrapper sources and 2,669 ABI exports; Mini uses 6 modules, 9 sources and 527 exports. The build verifies OpenCV commit `e4f78fbcf1a773fbed69e14500e8b734963eb585`; Full also verifies contrib commit `b67a855188a3d683813731010f6d39ac614733a4`.
+
+Package run [46397002603](https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46397002603) creates both preview packages at version `5.1.0` and passes all twelve independent native package consumers: Full/Mini on net8.0/net10.0 across Ubuntu 22.04, Ubuntu 24.04 and Debian 12 ARM64. Consumers select the matching installed SDK, restore from the isolated package feed, build and execute Mat, imgproc, PNG, VideoCapture, Full DNN blob/ML KNN and Mini NOT_LINKED smoke. This does not establish video-file playback, arbitrary model inference, camera/network or optional backend support.
+
+Every consumer checks the actual AArch64 package ELF files, the complete 52/19-file native closure, `.so.501`, exact `$ORIGIN`, direct OpenCV dependencies and zero missing dependencies. Required symbol versions stay at or below GLIBC 2.35, GLIBCXX 3.4.30 and CXXABI 1.3.13. Independent binary parsing verifies all 18/7 canonical ELF files and all 2,669/527 wrapper exports. Runtime package bytes match the original producer file by file.
+
+The [hosted evidence record](../../packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json) preserves the producer commit `5e7a923212c6371a88394dbd8121c73cec995c9e` and package/consumer commit `b623dd4` separately. Their only source change fixes literal log appending in the ARM64 consumer; native build inputs stay identical. The first package run `46395963569` failed in that logging code and is retained as a failed attempt. GitHub artifact digests, original run metadata, package/native hashes and twelve actual consumer logs bind the final result.
+
+```powershell
+./scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1
+./scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1 -RequireArtifacts
+```
+
+RT-006's hosted preview execution gate is complete. `linux-arm64` remains preview-only; active identity/support promotion, complete third-party review, final release SBOM and publication are separate gates. These Ubuntu/Debian results do not certify other distributions or domestic platforms.
+
+ARM64 的 Full/Mini 源码构建、打包与 Ubuntu 22.04、Ubuntu 24.04、Debian 12 的 net8/net10 共 12 组真实消费已经通过；版本统一为 5.1.0。RT-006 的 hosted 预览验收完成，仍保持 preview-only，不晋升 active 包或正式发布。
 
 ## RT-005 Preview Dispatch
 

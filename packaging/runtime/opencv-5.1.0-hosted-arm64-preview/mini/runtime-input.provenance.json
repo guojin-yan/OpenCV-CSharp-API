@@ -1,0 +1,203 @@
+{
+  "SchemaVersion": 1,
+  "Rid": "ubuntu.22.04-arm64",
+  "OpenCvRid": "ubuntu.22.04-arm64",
+  "PlatformFamily": "linux",
+  "Distro": "ubuntu",
+  "DistroVersion": "22.04",
+  "MatrixRunner": "ubuntu-24.04-arm",
+  "HostedRunner": "ubuntu-24.04-arm",
+  "RunnerImage": "ubuntu24-arm64",
+  "RunnerImageVersion": "20261122.193.1",
+  "HostedDistro": "ubuntu",
+  "HostedDistroVersion": "24.04",
+  "HostedArchitecture": "aarch64",
+  "HostedPackageArchitecture": "arm64",
+  "HostedLibc": "glibc 2.39",
+  "HostedCpuModel": "Neoverse-N2",
+  "HostedMemoryBytes": "16715898880",
+  "HostedDiskAvailableBytes": "110249836544",
+  "HostedOsCaption": "",
+  "HostedOsVersion": "",
+  "HostedOsBuildNumber": "",
+  "HostedProcessArchitecture": "Arm64",
+  "VisualStudioVersion": "",
+  "MsvcVersion": "",
+  "WindowsSdkVersion": "",
+  "CMakeVersion": "cmake version 3.22.1",
+  "CMakeGenerator": "Ninja",
+  "CMakePlatform": "",
+  "BuildConfiguration": "Release",
+  "CompilerPath": "/usr/bin/g++",
+  "LinkerPath": "",
+  "LibrarianPath": "",
+  "DumpbinPath": "",
+  "CompilerVersion": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 target=aarch64-linux-gnu",
+  "AssemblerVersion": "GNU assembler (GNU Binutils for Ubuntu) 2.38 target=aarch64-linux-gnu.",
+  "NinjaVersion": "1.10.1",
+  "DotNetVersion": "10.0.404",
+  "OpenCvCMakeArguments": "[\"-S\",\"/home/runner/work/OpenCV-CSharp-API/opencv-source/opencv-5.1.0\",\"-B\",\"/home/runner/work/OpenCV-CSharp-API/artifacts/opencv-build/opencv-5.1.0-ubuntu.22.04-arm64\",\"-G\",\"Ninja\",\"-DCMAKE_INSTALL_PREFIX=/home/runner/work/OpenCV-CSharp-API/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64\",\"-DBUILD_SHARED_LIBS=ON\",\"-DBUILD_TESTS=OFF\",\"-DBUILD_PERF_TESTS=OFF\",\"-DBUILD_EXAMPLES=OFF\",\"-DBUILD_DOCS=OFF\",\"-DBUILD_opencv_apps=OFF\",\"-DBUILD_JAVA=OFF\",\"-DBUILD_opencv_python_bindings_generator=OFF\",\"-DBUILD_opencv_python_tests=OFF\",\"-DWITH_IPP=OFF\",\"-DWITH_OPENCL=OFF\",\"-DWITH_FFMPEG=OFF\",\"-DCMAKE_INSTALL_RPATH=$ORIGIN\",\"-DCMAKE_BUILD_TYPE=Release\",\"-DBUILD_LIST=core,imgproc,imgcodecs,videoio,geometry,flann\"]",
+  "PeAuditEvidence": "",
+  "WindowsTargetExecutionEvidence": "",
+  "ElfAuditEvidence": "GENERIC_LINUX_ARM64_PREVIEW_ELF_EVIDENCE profile=mini files=7 runtime_files=19 machine=AArch64 origin=7 producer_paths=0 direct_opencv=6 missing_dependencies=0 external_distro_dependencies=0 policy=bundled-codecs-bundled-protobuf-glibc-cxx-system-only-v2",
+  "OpenCvCpuConfiguration": "CPU_BASELINE:STRING=DETECT;CPU_DISPATCH:STRING=NEON_FP16;NEON_BF16;NEON_DOTPROD;CV_DISABLE_OPTIMIZATION:BOOL=OFF;#define CV_CPU_COMPILE_NEON 1;#define CV_CPU_BASELINE_COMPILE_NEON 1;#define CV_CPU_COMPILE_FP16 1;#define CV_CPU_BASELINE_COMPILE_FP16 1;#define CV_CPU_BASELINE_FEATURES 0 \\;#define CV_CPU_DISPATCH_COMPILE_NEON_DOTPROD 1;#define CV_CPU_DISPATCH_COMPILE_NEON_FP16 1;#define CV_CPU_DISPATCH_COMPILE_NEON_BF16 1;#define CV_CPU_DISPATCH_FEATURES 0 \\;",
+  "ExcludedForeignToolDirectories": "",
+  "OpenCvAsmConfiguration": "",
+  "NativeWrapperSources": "[\"src/error_state.cpp\",\"src/version.cpp\",\"src/core/mat.cpp\",\"src/core/decomp.cpp\",\"src/core/operations.cpp\",\"src/core/persistence.cpp\",\"src/videoio/videoio.cpp\",\"src/imgcodecs.cpp\",\"src/imgproc.cpp\"]",
+  "NativeWrapperSourceCount": "9",
+  "NativeAbiFunctionCount": "527",
+  "ContainerImage": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+  "ContainerImageId": "sha256:f4849cfc95b06132c3f9d2ae5f3fe08a41143cb8da1ef5e2e4e5f5ebf3adea28",
+  "ContainerImageDigest": "ubuntu@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+  "ContainerDistro": "ubuntu",
+  "ContainerDistroVersion": "22.04",
+  "ContainerArchitecture": "aarch64",
+  "ContainerPackageArchitecture": "arm64",
+  "ContainerLibc": "glibc 2.35",
+  "PowerShellVersion": "7.4.17",
+  "PowerShellArchiveSha256": "68f3874cdb6cd564acf404103dfc410ee85435b02f0ad648e73a958853175d6c",
+  "OpenCvExtraCMakeArgs": "",
+  "OpenCvSourcePatchEvidence": "",
+  "OpenCvSourcePatches": [
+    {
+      "Path": "packaging/runtime/patches/opencv-5.1.0-photo-ccm-instance-color-space.patch",
+      "Sha256": "F0512BDB79E16E49595362E702159B5E3CA7445BAA157BB19E6974B6B2928BA1",
+      "Target": "modules/photo/src/ccm/ccm.cpp",
+      "Reason": "keep ColorCorrectionModel color-space state per instance"
+    }
+  ],
+  "RuntimeProfile": "mini",
+  "RuntimeProfilePackageIdSuffix": ".mini",
+  "BuildList": "core,imgproc,imgcodecs,videoio,geometry,flann",
+  "OpenCvVersion": "5.1.0",
+  "GenericLinuxPreview": true,
+  "GenericLinuxDependencyPolicy": "bundled-codecs-bundled-protobuf-glibc-cxx-system-only-v2",
+  "SyntheticRuntimeInputs": false,
+  "ArtifactLayout": {
+    "NativeWrapper": "native-wrapper",
+    "OpenCvRuntime": "opencv-runtime",
+    "OpenCvSource": "opencv-source",
+    "OpenCvInstall": "opencv-install"
+  },
+  "RequiredModules": [
+    "core",
+    "imgproc",
+    "imgcodecs",
+    "videoio",
+    "geometry",
+    "flann"
+  ],
+  "InputRoots": {
+    "NativeRuntimeDir": "/workspace/OpenCV-CSharp-API/build/native-linked",
+    "OpenCvRuntimeDir": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib",
+    "OpenCvSourceDir": "/workspace/opencv-source/opencv-5.1.0",
+    "OpenCvContribSourceDir": "",
+    "OpenCvInstallDir": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64"
+  },
+  "NativeLoaderFiles": [
+    {
+      "FileName": "libJYPPX.OpenCV.Native.so",
+      "SourcePath": "/workspace/OpenCV-CSharp-API/build/native-linked/libJYPPX.OpenCV.Native.so",
+      "ArtifactPath": "native-wrapper/libJYPPX.OpenCV.Native.so"
+    }
+  ],
+  "RuntimeFiles": [
+    {
+      "FileName": "libopencv_core.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_core.so",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so"
+    },
+    {
+      "FileName": "libopencv_imgproc.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgproc.so",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgcodecs.so",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so"
+    },
+    {
+      "FileName": "libopencv_videoio.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_videoio.so",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so"
+    },
+    {
+      "FileName": "libopencv_geometry.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_geometry.so",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so"
+    },
+    {
+      "FileName": "libopencv_flann.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_flann.so",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so"
+    },
+    {
+      "FileName": "libopencv_core.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_core.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_core.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_core.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so.501"
+    },
+    {
+      "FileName": "libopencv_flann.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_flann.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_flann.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_flann.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so.501"
+    },
+    {
+      "FileName": "libopencv_geometry.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_geometry.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_geometry.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_geometry.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so.501"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgcodecs.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgcodecs.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so.501"
+    },
+    {
+      "FileName": "libopencv_imgproc.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgproc.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_imgproc.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_imgproc.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so.501"
+    },
+    {
+      "FileName": "libopencv_videoio.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_videoio.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_videoio.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-ubuntu.22.04-arm64/lib/libopencv_videoio.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so.501"
+    }
+  ],
+  "LicenseFiles": [
+    {
+      "FileName": "LICENSE",
+      "SourcePath": "/workspace/opencv-source/opencv-5.1.0/LICENSE",
+      "ArtifactPath": "opencv-source/LICENSE"
+    }
+  ]
+}

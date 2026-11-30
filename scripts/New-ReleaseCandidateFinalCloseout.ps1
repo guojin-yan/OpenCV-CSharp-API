@@ -1244,6 +1244,10 @@ function Get-Record {
         "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
         "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json",
         "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json",
+        "scripts/Measure-GenericLinuxArm64Hosted51Evidence.ps1",
+        "scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1925,6 +1929,9 @@ function Get-Record {
             CurrentHostedLifecycle51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json"
             CurrentHostedLifecycle51ProducerPackageConsumersValidated = $true
             CurrentLifecycle51ActiveIdentitiesPromoted = $false
+            CurrentHostedArm64Preview51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json"
+            CurrentHostedArm64Preview51ProducerPackageConsumersValidated = $true
+            CurrentArm64Preview51ActiveIdentityPromoted = $false
             CurrentFedora44ActiveIdentityPromoted = $false
             CurrentCompleteSourceLicenseReviewClaimed = $false
             CurrentHeadlessActiveIdentityPromoted = $false

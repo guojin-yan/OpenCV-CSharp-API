@@ -1114,6 +1114,10 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
         "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json",
         "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json",
+        "scripts/Measure-GenericLinuxArm64Hosted51Evidence.ps1",
+        "scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1981,6 +1985,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentHostedLifecycle51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json' -and
         $revision.CurrentHostedLifecycle51Evidence.Sha256 -ceq $currentHostedLifecycleHash -and $revision.CurrentHostedLifecycle51ProducerPackageConsumersValidated -and
         -not $revision.CurrentLifecycle51ActiveIdentitiesPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted lifecycle candidates must retain promotion and final release gates'
+    $currentHostedArm64Hash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedArm64Preview51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json' -and
+        $revision.CurrentHostedArm64Preview51Evidence.Sha256 -ceq $currentHostedArm64Hash -and $revision.CurrentHostedArm64Preview51ProducerPackageConsumersValidated -and
+        -not $revision.CurrentArm64Preview51ActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted ARM64 preview must retain promotion and final release gates'
     Assert-True -List $List -Condition ($revision.CurrentPerformance51Baseline.Path -ceq 'packaging/performance/perf-001-5.1.0-baseline.json' -and
         $revision.CurrentPerformance51Baseline.Sha256 -ceq $currentPerformanceHash -and $revision.HistoricalPerformanceRevision -ceq '5.0.0' -and
         -not $revision.CurrentPerformanceHistoricalComparisonClaimed) -Issue 'Final closeout 5.1 performance measurement boundary drifted'
@@ -2131,6 +2139,13 @@ Assert-FixtureRejected -Name "premature Fedora active identity promotion" -Expec
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentFedora44ActiveIdentityPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature ARM64 preview promotion" -ExpectedIssue "hosted ARM64 preview" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentArm64Preview51ActiveIdentityPromoted = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

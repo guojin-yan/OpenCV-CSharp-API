@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evidenceKind",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "publicationAllowed",
+    "activeIdentityPromoted",
+    "producerSourceCommit",
+    "packageSourceCommit",
+    "sourceChangesSinceProducer",
+    "artifactDirectory",
+    "sourceInputs",
+    "packageRun",
+    "profiles",
+    "coverage"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "evidenceKind": {
+      "const": "hosted-linux-arm64-5.1-preview-source-package-consumer"
+    },
+    "status": {
+      "const": "verified-hosted-preview-only"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "publicationAllowed": {
+      "const": false
+    },
+    "activeIdentityPromoted": {
+      "const": false
+    },
+    "producerSourceCommit": {
+      "$ref": "#/$defs/commit"
+    },
+    "packageSourceCommit": {
+      "$ref": "#/$defs/commit"
+    },
+    "sourceChangesSinceProducer": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifactDirectory": {
+      "type": "string",
+      "pattern": "^artifacts/opencv-5\\.1\\.0-hosted-arm64-preview/[0-9a-f]{40}$"
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "packageRun": {
+      "$ref": "#/$defs/run"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/profile"
+      }
+    },
+    "coverage": {
+      "const": {
+        "profiles": 2,
+        "consumers": 3,
+        "nativeExecutions": 12,
+        "ctestPassed": 6,
+        "fullModules": 17,
+        "miniModules": 6,
+        "fullAbi": 2669,
+        "miniAbi": 527,
+        "architecture": "AArch64",
+        "glibcCeiling": "2.35",
+        "formalPromotionComplete": false,
+        "completeThirdPartyReview": false,
+        "finalReleaseSetComplete": false
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "nativeFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "archiveBytes",
+        "githubDigest",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "archiveBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "githubDigest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceCommit",
+        "url",
+        "workflow",
+        "conclusion",
+        "startedAt",
+        "completedAt",
+        "artifacts",
+        "logs",
+        "metadata"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceCommit": {
+          "$ref": "#/$defs/commit"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/guojin-yan/OpenCV-CSharp-API/actions/runs/[0-9]+$"
+        },
+        "workflow": {
+          "enum": [
+            ".github/workflows/runtime-input.yml",
+            ".github/workflows/generic-linux-arm64-preview.yml"
+          ]
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "completedAt": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "logs": {
+          "$ref": "#/$defs/file"
+        },
+        "metadata": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceCommit",
+        "url",
+        "workflow",
+        "conclusion",
+        "startedAt",
+        "completedAt",
+        "artifacts",
+        "logs",
+        "metadata",
+        "invariantGuards",
+        "ctestPassed"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceCommit": {
+          "$ref": "#/$defs/commit"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/guojin-yan/OpenCV-CSharp-API/actions/runs/[0-9]+$"
+        },
+        "workflow": {
+          "enum": [
+            ".github/workflows/runtime-input.yml",
+            ".github/workflows/generic-linux-arm64-preview.yml"
+          ]
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "completedAt": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "logs": {
+          "$ref": "#/$defs/file"
+        },
+        "metadata": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "invariantGuards": {
+          "const": 119
+        },
+        "ctestPassed": {
+          "const": 3
+        }
+      }
+    },
+    "consumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rid",
+        "targetFramework",
+        "evidence",
+        "log"
+      ],
+      "properties": {
+        "rid": {
+          "enum": [
+            "ubuntu.22.04-arm64",
+            "ubuntu.24.04-arm64",
+            "debian.12-arm64"
+          ]
+        },
+        "targetFramework": {
+          "enum": [
+            "net8.0",
+            "net10.0"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/file"
+        },
+        "log": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "producer",
+        "provenance",
+        "managedPackage",
+        "runtimePackage",
+        "packageEvidence",
+        "consumers"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "full",
+            "mini"
+          ]
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "provenance": {
+          "$ref": "#/$defs/file"
+        },
+        "managedPackage": {
+          "$ref": "#/$defs/file"
+        },
+        "runtimePackage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "entries",
+            "nativeFiles"
+          ],
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/file"
+            },
+            "entries": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "nativeFiles": {
+              "type": "array",
+              "minItems": 19,
+              "maxItems": 52,
+              "items": {
+                "$ref": "#/$defs/nativeFile"
+              }
+            }
+          }
+        },
+        "packageEvidence": {
+          "$ref": "#/$defs/file"
+        },
+        "consumers": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/consumer"
+          }
+        }
+      }
+    }
+  }
+}
