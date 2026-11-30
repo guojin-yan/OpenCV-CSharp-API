@@ -20,7 +20,7 @@ $expectedWorkflowSetupCounts = [ordered]@{
     ".github/workflows/pack.yml" = 20
     ".github/workflows/publish-nuget.yml" = 5
     ".github/workflows/runtime-input.yml" = 5
-    ".github/workflows/generic-linux-arm64-preview.yml" = 3
+    ".github/workflows/generic-linux-arm64-preview.yml" = 4
 }
 
 function Get-RelativePath {
@@ -354,7 +354,7 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
     }
 }
 
-if ($totalSetupCount -ne 36 -or $totalDotnetVersionDeclarationCount -ne 36) {
+if ($totalSetupCount -ne 37 -or $totalDotnetVersionDeclarationCount -ne 37) {
     Add-Violation `
         -Violations $violations `
         -Path ".github/workflows" `
