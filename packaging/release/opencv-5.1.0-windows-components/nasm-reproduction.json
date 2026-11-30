@@ -1,0 +1,2275 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-51-nasm-input-reproduction",
+  "upstreamCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+  "tool": {
+    "version": "NASM version 2.16.01 compiled on Nov 30 2026",
+    "bytes": 3598928,
+    "sha256": "8ef6c5d6fe77166ad0326084a2146d58200e0c8db7e4e1782be6e702185e370e",
+    "source": {
+      "repository": "netwide-assembler/nasm",
+      "tag": "nasm-2.16.01",
+      "tagObject": "225b591f56ab213f9eb8a40e819d18abb47c45c6",
+      "commit": "d41598b3359d39c14e80f56bd8c3749f1d097932",
+      "bytes": 1249847,
+      "sha256": "f49d357e02f66832744dc75dcc84788d686e3250e158aa9f8ff1cc519ace1273",
+      "localBuild": {
+        "execution": "local-docker-linux-x64",
+        "gcc": "11.4.0",
+        "tool": {
+          "path": "artifacts/opencv-5.1.0-windows-component-graph/1c01b9835044ab463c0c32a8e7a27bba8bea9864/nasm/nasm-linux-x64",
+          "bytes": 3598928,
+          "sha256": "8ef6c5d6fe77166ad0326084a2146d58200e0c8db7e4e1782be6e702185e370e"
+        },
+        "logs": [
+          {
+            "path": "artifacts/opencv-5.1.0-windows-component-graph/1c01b9835044ab463c0c32a8e7a27bba8bea9864/nasm/nasm-autogen-final.log",
+            "bytes": 2362,
+            "sha256": "a753db3fd443ec5e1d36def2b119f8fb7bbd3b16da5cd08516177d637a90af7b"
+          },
+          {
+            "path": "artifacts/opencv-5.1.0-windows-component-graph/1c01b9835044ab463c0c32a8e7a27bba8bea9864/nasm/nasm-configure-final.log",
+            "bytes": 8798,
+            "sha256": "86f267ccbc92f8682534ba5cd656f32cec9126e52843ba79033500d9e23baf89"
+          },
+          {
+            "path": "artifacts/opencv-5.1.0-windows-component-graph/1c01b9835044ab463c0c32a8e7a27bba8bea9864/nasm/nasm-build.log",
+            "bytes": 56587,
+            "sha256": "550589192cce5bf227504c5b29298682777ed81d7a33ba204217df678e35f25f"
+          }
+        ]
+      }
+    }
+  },
+  "execution": "local-nasm-win64-coff-reproduction",
+  "timestampNormalization": {
+    "offset": 4,
+    "bytes": 4,
+    "replacement": "00000000"
+  },
+  "sourceFiles": [
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+      "bytes": 2628,
+      "sha256": "5939bc9d2a738c16fa80970fde1c1c6d8bb74fc8a2fdc9598233e750b4f9994d",
+      "gitBlob": "6f6d7f29d1d95976683e1ecb94449bd8ae179d82"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+      "bytes": 1273,
+      "sha256": "d6bd3bb171f6e9c8c105b8f6d1cf55ae08b867df269cad46ec7e1085f1f3db77",
+      "gitBlob": "9192f66f0cefa099b6843259eed5fd84e15106bc"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+      "bytes": 2922,
+      "sha256": "4864ef84394d2d49a02645083d2a727b23a0d3c806192f7833ea5df76a234179",
+      "gitBlob": "667024a5f9dd8256a89f975b8f4e75638bc11214"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+      "bytes": 15399,
+      "sha256": "000b2df5469d2f94ea20a1b3d638b94031dad296f006600e1dbff79eded5facb",
+      "gitBlob": "b5341ed27586e16503acfabf34d0ab6f8b798e06"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm",
+      "bytes": 24151,
+      "sha256": "a37b1b1bea9844cd0400f7d2731869cc586e9aea2d3435f41b69a5da13fda8d8",
+      "gitBlob": "eecd76f231dd8abfe35c42fc5559c56ea265b51b"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm",
+      "bytes": 17791,
+      "sha256": "b99356d8dfe1e0f26edbcc1dbc69a09c82f7d7bd9b8a54c2b3a5768690b73b58",
+      "gitBlob": "c3a4052fa4f9faea1bbae6223fb6715558f8e1bd"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm",
+      "bytes": 3504,
+      "sha256": "ff56e3deb0d87c96302e95bca607a8b599d501b5e99f69c7d99cf070b2497ae7",
+      "gitBlob": "003a4df1b53472cddab5993fd4419d01e3c652fc"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm",
+      "bytes": 3463,
+      "sha256": "9c19739cd7c7f4aa7147ede4eadb1aea2a93b69a5572ef2d5ba24caf7d26a58a",
+      "gitBlob": "ced172ff4acec6036e435ac815e9f86cb211a263"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+      "bytes": 3120,
+      "sha256": "fc6de20485af8f7681951da78d698ca13140f967ec3dfb9aceec2a572af356e7",
+      "gitBlob": "2e45b64e9e4ce950df7d0c734dd99512fbf38dac"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+      "bytes": 3079,
+      "sha256": "e7fc5377972afe8006d1ded99ad7e2ff12b4cbd26326b99ece6bd7b16d31b72a",
+      "gitBlob": "c9bcf913487e9ffd2e72180a3765ebb16c590c7c"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm",
+      "bytes": 19037,
+      "sha256": "01eaa872c568db17406bf00238bbd1b9eafaf12d2c45b6ab60642aa5c1afa865",
+      "gitBlob": "83fcd1bd63a0284171e887d96ea4b31054d144b5"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm",
+      "bytes": 12872,
+      "sha256": "a7a3e212a2872a701a50966cde25489f0215f5a363e8353ccf4028ad3598e2d1",
+      "gitBlob": "407b5084abe486ef02df52df0acd7ac0ee951859"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm",
+      "bytes": 31490,
+      "sha256": "44b0116a64af136c0de4757e8d5c33478e4cb2374f2e2403e652dbb975469b1a",
+      "gitBlob": "7e32ea3fb423ccabcb896bff60d1ae1e98c94030"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm",
+      "bytes": 17131,
+      "sha256": "b4ca1dfd671e26a89bcb9ad5c0b5d4573ebbbb7965d1e72f5eabb44f0579e1b9",
+      "gitBlob": "49d5414e2e294466f18fbc88a6463ee6fde56216"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm",
+      "bytes": 10299,
+      "sha256": "e8b02cc9991286890bd43e66af03dc035b5a0ba4ef678590a7adffcb4f3256c0",
+      "gitBlob": "38c662f920c4a3c2a0707d658825d32df759274f"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm",
+      "bytes": 8833,
+      "sha256": "b10522036660ff03a475b2237399aa678ec5babc25e5311f84b42ffe4a8e20f3",
+      "gitBlob": "739f0c3675f34a5f8c4286c38538989cefef452d"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm",
+      "bytes": 23532,
+      "sha256": "2cfdd05a105b4022c3c0c9c839dc6557fce2bf98ee10085c2cd02a9b4b9f4781",
+      "gitBlob": "50990f5f996a020f476cc75485228b9774626fb2"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm",
+      "bytes": 17337,
+      "sha256": "c4218d23e36385addd88169e803e8889b817727a035f3d638731e506af49d6db",
+      "gitBlob": "9ab3652cb07a158d6365054f65590d3aca686a72"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm",
+      "bytes": 3327,
+      "sha256": "39d7896098f76b1bcd79c3d9a526a955d8a059fd2535a5cb48399bb97fbf0fa7",
+      "gitBlob": "5e7ba872c87571f91f66eb9a887fa6226f12beae"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm",
+      "bytes": 3281,
+      "sha256": "71d624fd55d42ebf41e77726da6590340ed5f13b90c43917a0d284db7bb01340",
+      "gitBlob": "858cf346b1b705117b40c805bdcacef684805284"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+      "bytes": 3944,
+      "sha256": "c48ed70c587b9e77561a134a9cd7eed5477954ad5dc4741be531c636ee7880f8",
+      "gitBlob": "e7550a75d18e4eeb1c37a833177c3cd05b323eaa"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+      "bytes": 3898,
+      "sha256": "688755420a8267440303d8bfd92bd0febf804ceba570ade3bf2d35fcfa314236",
+      "gitBlob": "42d1f6c775d0dc1ac6e79657afdb9cb8121f3635"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm",
+      "bytes": 26591,
+      "sha256": "9afd133f2898f56c8930d97324502a75f22bf30e8c49c859c450740d61ac66c5",
+      "gitBlob": "00fc1226de20d1d61fba3d98f785aa7173afe124"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm",
+      "bytes": 20393,
+      "sha256": "8825ecdf7f291bee86209a91e5fe9ab2e35fa714d8d2044245ae45e4d28cc448",
+      "gitBlob": "59c9100ae06bd60d51a7fa2050bcfcd1001424dd"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm",
+      "bytes": 27470,
+      "sha256": "6f344bc59b06dc4d59c95cd96276fe93de72dda8c8fc08bba018d0fa50f14178",
+      "gitBlob": "b0179a372b38cdc731a6817a7a3723e59ab11f60"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm",
+      "bytes": 23181,
+      "sha256": "1524d5f1d8019acc8ef3df0e856224758d4face587c946b616c19d5e8785e284",
+      "gitBlob": "224b1d55653d2e433884e8b419840ce8264a23c3"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm",
+      "bytes": 14111,
+      "sha256": "824f3880811e47a74bef77b43eb437915e20653b5f8aa4bd6afafa5976674dcf",
+      "gitBlob": "4954c8ae8e26e49bc06c75d9916e493b347ec44e"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm",
+      "bytes": 16878,
+      "sha256": "655c8e9f82a408adf88bf75747a3e8517c96ee07e13f3e5ba8f6995ba682640a",
+      "gitBlob": "60f972858f16f251c8dd069efb6bfba1412c765d"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm",
+      "bytes": 12080,
+      "sha256": "d77d0ef1c5d59efd4378e31be4976f20b674c741e89325cd722c740257a55d30",
+      "gitBlob": "22611fc0b534bf4d58576575e1818bd4068ad2b3"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm",
+      "bytes": 25683,
+      "sha256": "14e9a47e66a85b9f101654c5834d3617b768af62a0b338b44d59ed0d06aa9584",
+      "gitBlob": "adc6b40a68c6f04a5ef78b31dd175b7c846dbd69"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm",
+      "bytes": 20561,
+      "sha256": "2a133edd4d5b60e2706f3a6d702ed260b5a2ebe3ba6ce21ae6517a8671aa3d16",
+      "gitBlob": "54aaf1162b56f2437f4e989e0488216ad98ecdba"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm",
+      "bytes": 20605,
+      "sha256": "54eb2b9282b4297093655e00b6a83547ce3455355f139af0ed274bce2dfbeaf4",
+      "gitBlob": "c4e8005457ed873c417fccd6ac2be294d5197253"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm",
+      "bytes": 17122,
+      "sha256": "c5ae577b1ac4269384760b5fc328f6828e3851d1516389d9cf8968662a4d7aa4",
+      "gitBlob": "24b59584450a7272508f08f396b66e4d8d772ac6"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm",
+      "bytes": 34562,
+      "sha256": "2d70817fa4e98a3c4083708485a8a8eefa5f84f403534e2914411082565c304c",
+      "gitBlob": "5e1a5ac3b4f82d59efcb4f412541acf7e216ae96"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm",
+      "bytes": 21798,
+      "sha256": "21505620747ceef30810abc1dc7e8b9662e07f227a41f066433d1199546cb7de",
+      "gitBlob": "9560e33e252b108f8aa48e9e9fb63f91158d1c85"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm",
+      "bytes": 4994,
+      "sha256": "7182dfa40d3f31c7ae06c65d5b81f09eab964e72d6affad5bf8e973350f6b7b1",
+      "gitBlob": "9a12419e751e3d26ddb9f55dc3237a29895054e3"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm",
+      "bytes": 5666,
+      "sha256": "c85958def77dbc250b0fb026338701cd084b4ef5bf40180dd697132e13859e61",
+      "gitBlob": "46bdb83f4865acd8770182136fda0f694787b884"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm",
+      "bytes": 6269,
+      "sha256": "e583f44f16e90e72f63162d57adbbaecb4b5ba773e3e167109ea133f4589530f",
+      "gitBlob": "797fb878bdcf8df314dc72f8108033b1d504d623"
+    },
+    {
+      "path": "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm",
+      "bytes": 2311,
+      "sha256": "0d8aff0609ffaf21f18007c67f35eab752cb3f96ec925c62a02fa4cd02165005",
+      "gitBlob": "187498d5438bb7f330671caba2aad6aff57a321f"
+    }
+  ],
+  "variants": [
+    {
+      "profile": "full",
+      "manifestSha256": "a4aa53d81a4714990e4eac829a413824278ac15839d0681a59284060592ac02b",
+      "project": {
+        "path": "roots/build/3rdparty/libjpeg-turbo/simd/simd-objs.vcxproj",
+        "bytes": 71468,
+        "sha256": "b88d94b76d105aac761889500a16318cd35bd2933f8448897d646b7bc37c693f"
+      },
+      "objects": [
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCCOLOR-AVX2.ASM.OBJ",
+          "bytes": 15579,
+          "sha256": "b81e3e6660646fc9ca6a1eb370d0f0bbfe4215bcd9f2aa83e345a0d4000c837c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073310,
+          "reproducedSha256": "712bb1663a03cb68c14c1f999a9b3a4d8440c3c925bc84dae26007c4dd655f07",
+          "normalizedSha256": "9a90e8efbe2036fd204da0194b014d9989cbf72de8428e8b9f91cd313b2185a8",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jccolor-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCCOLOR-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCCOLOR-SSE2.ASM.OBJ",
+          "bytes": 14486,
+          "sha256": "273c42667957a99a34f65fbaacf61f791876717c9edd3ae61e73e45d55a3344c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073310,
+          "reproducedSha256": "6213ac0c73a98cec375e68ff1e60c10e4f7dcf3acc174deaa74368061d530346",
+          "normalizedSha256": "22bc5a5116496689472c8f51b5ee74b94476e3eb3ba44d15d6b171457a54c37c",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jccolor-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCCOLOR-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCGRAY-AVX2.ASM.OBJ",
+          "bytes": 11067,
+          "sha256": "505c46249ecdf4dda6a73ed0020da3eb03631402200b48b2013ba54b71ffc6a1",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073310,
+          "reproducedSha256": "84dcb05c4415d7c2b0a6eb74fde6fca0748379d0a54eae0ffbbf1e9266a6edf3",
+          "normalizedSha256": "e630cb7eb4e455b6d4fe61e2a5ba2d81f0e5b6984589b7edddca9b9ba3ebf256",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcgray-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCGRAY-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCGRAY-SSE2.ASM.OBJ",
+          "bytes": 10159,
+          "sha256": "956cfbee7c43a1a989b7440bb565f1e7ff0ac0686b322a1829dd3db6a726ff08",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073310,
+          "reproducedSha256": "25e4309e7cea35957e1867332b4a4e1b21f50f79c59871d21979c400aa0074df",
+          "normalizedSha256": "a4d43727dba93e0eda85df0b2357648293eff0637d9f6c0e91a8326d5d4c7c4a",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcgray-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCGRAY-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCHUFF-SSE2.ASM.OBJ",
+          "bytes": 101400,
+          "sha256": "ca56fc6ada486ab688dce0e463f2bf588e2081e91ce442c18d7b21cccaab9f6a",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073310,
+          "reproducedSha256": "570db9090423b69cee58413560ea8e101a37bf76de900c1755285333a8d705ea",
+          "normalizedSha256": "0a7338a856ac6e4339d2f0a5c3fcfd2c0744b0ad58496871fcaf21bf514e4ffb",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jchuff-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCHUFF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCPHUFF-SSE2.ASM.OBJ",
+          "bytes": 4184,
+          "sha256": "535f154c70a82f7816d8f58df20724b696a129b9d05b2f2f43f92a84762f4384",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "abf445b447dd1484e04103f862c8b8d34caf740a38ebef2800f50083ec408807",
+          "normalizedSha256": "30e34c3c2ab8ce591c114cab90303f5d73fb2d366de597a8762ac5109856434a",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcphuff-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCPHUFF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCSAMPLE-AVX2.ASM.OBJ",
+          "bytes": 2124,
+          "sha256": "2a7325c8ce43a655fbdcecae6896f924b1b851f22776423d1df5c3c98f97ab2e",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "79e7b9e1bdb3cd19107e94f1baf0d747be2753dd375d2a2c1b1910be2352d850",
+          "normalizedSha256": "d7b55403abbb5fe83953ce015b23a17912c0307e0a7eee9733b7e58c66359a09",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcsample-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCSAMPLE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCSAMPLE-SSE2.ASM.OBJ",
+          "bytes": 1788,
+          "sha256": "d7de2b36a3d530aa4c38b253cdae6572bbd5803c1e15991f78a4d17009258e84",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "230b06309bfe52da06d516b877002fa22ad65592a904bab4609ac58797fe769b",
+          "normalizedSha256": "ba8b1ad487fefd315aa15e9cb2550a2b47e2e0edd4ed6e10c4d4e3fe52ccb081",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcsample-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JCSAMPLE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDCOLOR-AVX2.ASM.OBJ",
+          "bytes": 13386,
+          "sha256": "4cfc045afa3282b7c7b819515e00cc7d12337b382ddba8731ceb114954e433ab",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "7c966726b1e9014a9ae9647f0fc8fea4578595271cdccd9bdb660d1eae73c944",
+          "normalizedSha256": "4b7b2485ba27b9ae8d0f7a0f2d5265587dd95393e110805bb7e7367d6f11bfe4",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdcolor-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDCOLOR-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDCOLOR-SSE2.ASM.OBJ",
+          "bytes": 12773,
+          "sha256": "d5dabfc137283a2f35c6f96fcbc0b0974cc89233f714386b90a3d0ea9bc40e60",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "32a45f885f7af8d9cd81e15b41b0e9278e3bfd0fd81bb1fde4ba77ab61c7a9f0",
+          "normalizedSha256": "b988c5feaac38d0fb0694fa709871725f884a5c11002cfb2bad5b4f69cc61da5",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdcolor-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDCOLOR-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDMERGE-AVX2.ASM.OBJ",
+          "bytes": 16374,
+          "sha256": "164443c250327a500e7e5ea62f7f371cb84c8147353156ea1cc1a04a4cfbbcc3",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm"
+          ],
+          "originalTimestamp": 1796069583,
+          "reproducedTimestamp": 1796073311,
+          "reproducedSha256": "fa0b4f17db74f842960a2afcf8365c51350877c2dc0c6e513470d20070780391",
+          "normalizedSha256": "62051f62b8bdb4cdaa6ba6a37d39cfebe7f4c60319162879fe527c166a0f60ed",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdmerge-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDMERGE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDMERGE-SSE2.ASM.OBJ",
+          "bytes": 15830,
+          "sha256": "7b889742bf682752b8af3c27f4218025897562f698a132b52a66e2272f4cc6f7",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "c7855bc7245d91245905ade96d977039fc0478477934d777224641b8e8588163",
+          "normalizedSha256": "dd132dfaf92774a377009d7d2ade00ef80e101fff15585aa5404c890606ec532",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdmerge-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDMERGE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDSAMPLE-AVX2.ASM.OBJ",
+          "bytes": 4289,
+          "sha256": "24381bacb3d6911bf3be8947e1ab53c6c7318374888f86752674a8eb567596f4",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "d756b92f769ea9858fa653bddbab22e412692d70c9b210db97ca232a27ddfe84",
+          "normalizedSha256": "7e3d1cbd9bc5e27e900dce9342fd22cc6375e6fe218a6c9ea1e55ef18ff63d3d",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdsample-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDSAMPLE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDSAMPLE-SSE2.ASM.OBJ",
+          "bytes": 3865,
+          "sha256": "0ab099a27dc065dbd2b568dd9840eeb9d4790a697ec0dab3d805be1a7563ca22",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "0e8a7a7a94e9fdc2921f52e5af4bd0faf095d8bf660326c4cc52040674a58a93",
+          "normalizedSha256": "714be34d0822af6b2f202d40ebc45cbb2947f31a28915d4b47d082d7344afb44",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdsample-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JDSAMPLE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTFLT-SSE.ASM.OBJ",
+          "bytes": 1474,
+          "sha256": "49f1a6ef241978e7478c77751870daccdcd7513c095f63c32bac71c32f665de1",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "2de979a03229806eb6a54e200b6b784d664883ce5cb231cf1c7190ae97404ed9",
+          "normalizedSha256": "0f9945b2947cd11d182bac5245e02b2e7592c1de48315503ab4c1cf10a6e9425",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctflt-sse.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JFDCTFLT-SSE.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTFST-SSE2.ASM.OBJ",
+          "bytes": 1675,
+          "sha256": "2535b8153b52c7ab52f7c33e92831884e78973cd7d88c15b993dadb49b833267",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "339916a61b50ca59bc74b0123adcd11b11524ea2b57bc6f79abf68eb5b09e971",
+          "normalizedSha256": "5c3a51e0227dcf95cf29ab2b72477a7e1f5d56cbd7329f72fb4034adb5b30231",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctfst-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JFDCTFST-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTINT-AVX2.ASM.OBJ",
+          "bytes": 2254,
+          "sha256": "2942771bd894b3b192ea2c24397e69f50d134ad9c7db2e1c904c9f9310e7e4e7",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "a90a8583c6ef85c2703035de0a086940a8c8b78dfb5bacf40c0135be2278a61c",
+          "normalizedSha256": "d00e1f0583ce9511ce130f53c807b8ee394a6d691a225329ee1a9af4d33494cf",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctint-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JFDCTINT-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTINT-SSE2.ASM.OBJ",
+          "bytes": 3444,
+          "sha256": "e422097030ee5c36197e31bf30bf39d8a6a802adac3af414c67b5f4d1d6e1956",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "fd5d0665f63ec97f9971add4de576aca5a286c940ef40db8d96642e99e32c295",
+          "normalizedSha256": "da96bd177bf637c573e84cafa7d82481641a43834f6cb3e483c3f51850701d1b",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctint-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JFDCTINT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTFLT-SSE2.ASM.OBJ",
+          "bytes": 2166,
+          "sha256": "bc427218a4021233a679d1aa07d339591accdbc8cc4e2d4c72221987437a291c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073312,
+          "reproducedSha256": "e60d2e884597702e7396f0c7e321c466c119a20c612d428a34c71c589d213a7f",
+          "normalizedSha256": "770773d35dcfb2870047b6ec9ce3c5435cde695a5c9381890e9b0a6f56ed224e",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctflt-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JIDCTFLT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTFST-SSE2.ASM.OBJ",
+          "bytes": 2167,
+          "sha256": "9c91e22f6ee0fb07c0eed8dbafd367d565c69a39f93967833c77e77d35f4db20",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "1a78235a2932a420f492c6c3ba801575afe1502afe3d1ffdf14e9c96927a4ae5",
+          "normalizedSha256": "b449f9a54d9277d424d9c758269c6d99ffdb1d496c26947b2d4d09c0b8e1f3f3",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctfst-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JIDCTFST-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTINT-AVX2.ASM.OBJ",
+          "bytes": 2917,
+          "sha256": "e6254713de5cfd480d4f578078d340ca5845807026350f023bf49932bdec5dd3",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "249c7239bb1e6f91398fe4cbe1e40bf26e06bd759bc4c0471f1e5995eceec84d",
+          "normalizedSha256": "3d9469bbbdfd13780671fa651455509fb6fb55274ea61df1184761e97feaa27e",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctint-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JIDCTINT-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTINT-SSE2.ASM.OBJ",
+          "bytes": 4239,
+          "sha256": "a4a6f49dac31fc47cafac4428d5d6118e5e371f6d3d0fbcf7fc717fe4976ec43",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "6d71acb293da53615fa25794dc638bb96b3fcac8496a3a5d6ec2fac5c9eb490f",
+          "normalizedSha256": "cbe08f40a8e9e81a4ff03feb552e5af6544bd7b55d5905435e813d8db570896b",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctint-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JIDCTINT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTRED-SSE2.ASM.OBJ",
+          "bytes": 2999,
+          "sha256": "06851189cc6fb7b6f0294e7bba14842eb209358d5b4411e4cd3c40042946bd30",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "2db69c579ebb52cb030f476e265beb36ffdad80757dda52ab6cfd57138f7481a",
+          "normalizedSha256": "c8e82edb8c26954e2d19e53bedf4882c8352b7e4c8acd5065a735489661ab1e9",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctred-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JIDCTRED-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTF-SSE2.ASM.OBJ",
+          "bytes": 733,
+          "sha256": "d70156a6dddfdf04ba4671cc0d620afa8934fa7b06ad403aaf6a785704d15532",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "c397f912acd6283940cd7da92e8d9e8c5f79a5013c6b7e3f0c5651a357d0e83b",
+          "normalizedSha256": "2d9d237a0e888a03b25c483e06f91c1a1725fa5e4d7f91c65543e2cd7e4e6c76",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquantf-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JQUANTF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTI-AVX2.ASM.OBJ",
+          "bytes": 710,
+          "sha256": "501eb71ce1854806840766b88e4fbdd103f0b074797f6a5dd577e03b1eb1ce2c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "893ced0cabcc9ba0f3306331e40c9805e160152c228cbb8a05947ccebb98a23f",
+          "normalizedSha256": "83a184d8ee96dad3dedc537db5a59166716aa9b39a1dc1298c9696ddcf677541",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquanti-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JQUANTI-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTI-SSE2.ASM.OBJ",
+          "bytes": 837,
+          "sha256": "335d5ab77295eb7789c97262cc054530339394a435515d37c2236bd2cc753127",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "4de0324714e377960b5a049f07d9c69bfdf4a7c176736367a1e4589bc31e3c85",
+          "normalizedSha256": "677e6d1684f0ac4f4ead6f84247bbae5dc7816c2a37a83d3f2aee46ab3bf5dc4",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquanti-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JQUANTI-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JSIMDCPU.ASM.OBJ",
+          "bytes": 369,
+          "sha256": "71e8d3d2918248fc9b5e4b3681c1ba4bdb68e563ca4b792e25ff94ae226dec42",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm"
+          ],
+          "originalTimestamp": 1796069584,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "84dc8f7678010e606fd11da39d2da23f6fc86ec0a74796544867275c5452e86b",
+          "normalizedSha256": "37994a43027a6e248d7c35934546d40882b17e86ae6a3799ac633a39ae48782f",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jsimdcpu.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/full/JSIMDCPU.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        }
+      ]
+    },
+    {
+      "profile": "mini",
+      "manifestSha256": "30eb88964a17e2675b288101bb252d5b176420e98600648fe665c0fbc24848cb",
+      "project": {
+        "path": "roots/build/3rdparty/libjpeg-turbo/simd/simd-objs.vcxproj",
+        "bytes": 71468,
+        "sha256": "b88d94b76d105aac761889500a16318cd35bd2933f8448897d646b7bc37c693f"
+      },
+      "objects": [
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCCOLOR-AVX2.ASM.OBJ",
+          "bytes": 15579,
+          "sha256": "23630a3b3421721e21db8ae42e10748d3d7dd9597ada90f3d0f83b5da74409b0",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm"
+          ],
+          "originalTimestamp": 1796069685,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "6d356a864c3a87d413f9b49e1b03c7ffd7873ea73af8d7c18fbd05e9e1321eac",
+          "normalizedSha256": "9a90e8efbe2036fd204da0194b014d9989cbf72de8428e8b9f91cd313b2185a8",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jccolor-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCCOLOR-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCCOLOR-SSE2.ASM.OBJ",
+          "bytes": 14486,
+          "sha256": "2543d59c2dc665ab4ee34fa3cfa129da217a779c38ad03de08867cf5acb3dae4",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm"
+          ],
+          "originalTimestamp": 1796069687,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "087188ed2688fd3dccddd5461edd967ba204781dbc98da5dac69d7b6f1e9fa54",
+          "normalizedSha256": "22bc5a5116496689472c8f51b5ee74b94476e3eb3ba44d15d6b171457a54c37c",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jccolor-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCCOLOR-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolor-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jccolext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCGRAY-AVX2.ASM.OBJ",
+          "bytes": 11067,
+          "sha256": "e6651cd7dd3a4acd5fcd6e107131cd6e71428dc7911d9590c2ef6b988bbed851",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm"
+          ],
+          "originalTimestamp": 1796069688,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "6bc6e6a84beb78145b14b5961e4835cfce0bd349a0300daa7b336b51a4ad0cd3",
+          "normalizedSha256": "e630cb7eb4e455b6d4fe61e2a5ba2d81f0e5b6984589b7edddca9b9ba3ebf256",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcgray-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCGRAY-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCGRAY-SSE2.ASM.OBJ",
+          "bytes": 10159,
+          "sha256": "23a37642981258dda169ae44e84229b618b689d4b5475dfd945fde11692fad26",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm"
+          ],
+          "originalTimestamp": 1796069689,
+          "reproducedTimestamp": 1796073313,
+          "reproducedSha256": "6c044d412a7efb9e5320a2740dcf2d4a0cbfa3f5a44b603e833c703915e7403a",
+          "normalizedSha256": "a4d43727dba93e0eda85df0b2357648293eff0637d9f6c0e91a8326d5d4c7c4a",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcgray-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCGRAY-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgray-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcgryext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCHUFF-SSE2.ASM.OBJ",
+          "bytes": 101400,
+          "sha256": "d8cb024dc730749ead10f6be9f9a3bca70a377c324cc07b7fea4e9838a7544d9",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm"
+          ],
+          "originalTimestamp": 1796069690,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "908463bd74c5566657e1b619f7229aa120624cde0e84e0bb628b5a569194ab75",
+          "normalizedSha256": "0a7338a856ac6e4339d2f0a5c3fcfd2c0744b0ad58496871fcaf21bf514e4ffb",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jchuff-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCHUFF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jchuff-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCPHUFF-SSE2.ASM.OBJ",
+          "bytes": 4184,
+          "sha256": "ea8b508c2d1ff4a0dd8a85ff95b9ef5c67545ccf1e009ab86f2d1f7ab8e31548",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm"
+          ],
+          "originalTimestamp": 1796069691,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "fb17dd76d2d32b3abd708b11f38114df8e267565c6ef7764f2ed119e9ed04495",
+          "normalizedSha256": "30e34c3c2ab8ce591c114cab90303f5d73fb2d366de597a8762ac5109856434a",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcphuff-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCPHUFF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcphuff-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCSAMPLE-AVX2.ASM.OBJ",
+          "bytes": 2124,
+          "sha256": "7a1964ed0d4c68660eba840a773148a12dbacaa38040d28ccf4ef4a009794a3a",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm"
+          ],
+          "originalTimestamp": 1796069691,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "c1655040cddd6b305cc5cf05da320475487fc928c55dedb386d0a4527af38f09",
+          "normalizedSha256": "d7b55403abbb5fe83953ce015b23a17912c0307e0a7eee9733b7e58c66359a09",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcsample-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCSAMPLE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JCSAMPLE-SSE2.ASM.OBJ",
+          "bytes": 1788,
+          "sha256": "bd42336176e71873191602534e0237c6c059caa8fbb4cdcf9977ebc004e6f0c2",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm"
+          ],
+          "originalTimestamp": 1796069691,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "670b2bb982ac5ac8aef98ad7e7ec0d9e713583c5d3d117ec09156654db413094",
+          "normalizedSha256": "ba8b1ad487fefd315aa15e9cb2550a2b47e2e0edd4ed6e10c4d4e3fe52ccb081",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jcsample-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JCSAMPLE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jcsample-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDCOLOR-AVX2.ASM.OBJ",
+          "bytes": 13386,
+          "sha256": "040bde6afa42a4b5787c73764e450fd3ac342d88d2797285db507a65bd48d79a",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm"
+          ],
+          "originalTimestamp": 1796069692,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "0c10222519883aaa27aae96225d944cd41065d05f8523e2489bcf123549cb627",
+          "normalizedSha256": "4b7b2485ba27b9ae8d0f7a0f2d5265587dd95393e110805bb7e7367d6f11bfe4",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdcolor-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDCOLOR-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDCOLOR-SSE2.ASM.OBJ",
+          "bytes": 12773,
+          "sha256": "8d5dedf0f787c9da3f3e45cd06c7c51e70708ab616aa55c26be79fb068147b39",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm"
+          ],
+          "originalTimestamp": 1796069692,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "bdee26c5f121a52e05b538f08ba335bf2ae985af21ddb3e6940e4ca093e0b79a",
+          "normalizedSha256": "b988c5feaac38d0fb0694fa709871725f884a5c11002cfb2bad5b4f69cc61da5",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdcolor-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDCOLOR-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolor-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdcolext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDMERGE-AVX2.ASM.OBJ",
+          "bytes": 16374,
+          "sha256": "7667208a3e3a40e91f4d4e3050923e1790d4f15fe9b957b46d185158ae0ed4ac",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm"
+          ],
+          "originalTimestamp": 1796069692,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "bb8aafc5880c53dae0688c9f3b4a4ceca24b18d002aa89f45055149faf7f7476",
+          "normalizedSha256": "62051f62b8bdb4cdaa6ba6a37d39cfebe7f4c60319162879fe527c166a0f60ed",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdmerge-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDMERGE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDMERGE-SSE2.ASM.OBJ",
+          "bytes": 15830,
+          "sha256": "d46e08e38d98fc0711944de2ed11865573d2885a2c324dc8c76b3f2aeb294ab2",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "7ded83a3ea438e6bb6b43645ccf9f4ebe48d09fb3e3ac5b488b43ccef3b0b3fa",
+          "normalizedSha256": "dd132dfaf92774a377009d7d2ade00ef80e101fff15585aa5404c890606ec532",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdmerge-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDMERGE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmerge-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdmrgext-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDSAMPLE-AVX2.ASM.OBJ",
+          "bytes": 4289,
+          "sha256": "4e3500318bb9a50ca97e357d5ba9f067a82f786adc732f497cfede223ed4ee37",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "f7fc1305f5796b444bb190630d95b2a91f4712c4fe990ce83d0e8ca2ffbba05b",
+          "normalizedSha256": "7e3d1cbd9bc5e27e900dce9342fd22cc6375e6fe218a6c9ea1e55ef18ff63d3d",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdsample-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDSAMPLE-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JDSAMPLE-SSE2.ASM.OBJ",
+          "bytes": 3865,
+          "sha256": "10eceb4982ecbb12cf3d8a5fc84a6793a3593f519c7abd4abad2b2c945b9fc1c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "1e1cd60a8c3047466bb0206608e04e7fa5ecc7de0f2d50fa324c951198ecaf79",
+          "normalizedSha256": "714be34d0822af6b2f202d40ebc45cbb2947f31a28915d4b47d082d7344afb44",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jdsample-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JDSAMPLE-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jdsample-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTFLT-SSE.ASM.OBJ",
+          "bytes": 1474,
+          "sha256": "299c72c34a6abd613e9bd6f8139246e66fffe37314612b69a05dd854f36fe048",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "d67322fba185e66b96d7f2727075fb58f9014f8a7db424b833953e70d38a2907",
+          "normalizedSha256": "0f9945b2947cd11d182bac5245e02b2e7592c1de48315503ab4c1cf10a6e9425",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctflt-sse.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JFDCTFLT-SSE.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctflt-sse.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTFST-SSE2.ASM.OBJ",
+          "bytes": 1675,
+          "sha256": "eb044f58742e6da9130570111c81cbf8f514afadb40169377df1f9ae0c03cab7",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "ffc6a507c0eab440f8de5cda83617f7e5fdf6ac359f97e9e8ed74ba18dd9f461",
+          "normalizedSha256": "5c3a51e0227dcf95cf29ab2b72477a7e1f5d56cbd7329f72fb4034adb5b30231",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctfst-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JFDCTFST-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctfst-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTINT-AVX2.ASM.OBJ",
+          "bytes": 2254,
+          "sha256": "6f07c516c0f9c81c84299dc6c5b2036061019a612914e7d42a42104cdf7662ca",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "b43fffa2067b1b63c7d32c130c6bf6c51291c91556c1f8778da08481f1fe8a2f",
+          "normalizedSha256": "d00e1f0583ce9511ce130f53c807b8ee394a6d691a225329ee1a9af4d33494cf",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctint-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JFDCTINT-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JFDCTINT-SSE2.ASM.OBJ",
+          "bytes": 3444,
+          "sha256": "44564126255786092cd0fc76431cc22202c1934b7ba43797173c29cc66aba0e8",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "cae60c25c87806b2ad43cc2fb58dfdf2372ef35d4d255c27e5e5a73161bcdf5e",
+          "normalizedSha256": "da96bd177bf637c573e84cafa7d82481641a43834f6cb3e483c3f51850701d1b",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jfdctint-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JFDCTINT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jfdctint-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTFLT-SSE2.ASM.OBJ",
+          "bytes": 2166,
+          "sha256": "5ee85049acb3b46da406cc6ddd6ba03973e8a1f3ae5564dd8a57d9843c6d9e94",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "5d31d38fee0a3940558332beae4dc895d425d82ad2cc77339a43b73434bc5441",
+          "normalizedSha256": "770773d35dcfb2870047b6ec9ce3c5435cde695a5c9381890e9b0a6f56ed224e",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctflt-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JIDCTFLT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctflt-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTFST-SSE2.ASM.OBJ",
+          "bytes": 2167,
+          "sha256": "87262f051e84f9ddbddd6b496236ad82837c6786401b89c2d1cb9d37eccb668c",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "bb16f08a8518ebddbef53a09b271b0f061a354302aad400d6146259b48640d23",
+          "normalizedSha256": "b449f9a54d9277d424d9c758269c6d99ffdb1d496c26947b2d4d09c0b8e1f3f3",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctfst-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JIDCTFST-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctfst-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTINT-AVX2.ASM.OBJ",
+          "bytes": 2917,
+          "sha256": "066a5c72e37f5abba0dc31d47b6a6fa1f09f0e324bbbcee8f646af7fd7280ec5",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "de3e317f4c6fca03794fcc6ac239bb9a3a6d04882b4fae49b040bafa522cb4f6",
+          "normalizedSha256": "3d9469bbbdfd13780671fa651455509fb6fb55274ea61df1184761e97feaa27e",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctint-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JIDCTINT-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTINT-SSE2.ASM.OBJ",
+          "bytes": 4239,
+          "sha256": "766afb0c871ccc144713c41ab0602cffd11753deceb1097c4a649e0228c9e723",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "c00e7ef97a2db403d788150eaec0d7edb99f09386ef2c6c69a17d1dd2b980cfa",
+          "normalizedSha256": "cbe08f40a8e9e81a4ff03feb552e5af6544bd7b55d5905435e813d8db570896b",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctint-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JIDCTINT-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctint-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JIDCTRED-SSE2.ASM.OBJ",
+          "bytes": 2999,
+          "sha256": "8421b82699fda750537967835e1b4c93cd1af2ce699e7b91d3e60ce5fb6d11fc",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "91c43d1765959e13e19647d0ba63e1927be527568649fb204f1e281d667a9539",
+          "normalizedSha256": "c8e82edb8c26954e2d19e53bedf4882c8352b7e4c8acd5065a735489661ab1e9",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jidctred-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JIDCTRED-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jidctred-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTF-SSE2.ASM.OBJ",
+          "bytes": 733,
+          "sha256": "5f3f0cff538b58d3477d23e34ef8cc965c535b5ab09ec3d1cea00a76cb0b227b",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "8649cfb28e014d5a6d7c9801f06565c2ba80e58b57c24060c7cf81f72bee6fc5",
+          "normalizedSha256": "2d9d237a0e888a03b25c483e06f91c1a1725fa5e4d7f91c65543e2cd7e4e6c76",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquantf-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JQUANTF-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquantf-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTI-AVX2.ASM.OBJ",
+          "bytes": 710,
+          "sha256": "b86f14c6ba3fb2380013a0d75504625f2217645d8572ff8a2418f9478461946f",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "322a1db0c53191211cb5b95f0b63650a31621868d9b956b5fac925a0b6285215",
+          "normalizedSha256": "83a184d8ee96dad3dedc537db5a59166716aa9b39a1dc1298c9696ddcf677541",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquanti-avx2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JQUANTI-AVX2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-avx2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JQUANTI-SSE2.ASM.OBJ",
+          "bytes": 837,
+          "sha256": "4399c6dbb0a3d9acab263a68a6d02a0325e4c17a6c8cf49239ac39778d1efd9f",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "c56277bfd6cf39d0c39c9e62aebebaa55e0aed85881cee9133c3fa6a51bee217",
+          "normalizedSha256": "677e6d1684f0ac4f4ead6f84247bbae5dc7816c2a37a83d3f2aee46ab3bf5dc4",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jquanti-sse2.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JQUANTI-SSE2.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jquanti-sse2.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jdct.inc\n\n"
+        },
+        {
+          "object": "roots/build/3RDPARTY/LIBJPEG-TURBO/SIMD/RELEASE/JSIMDCPU.ASM.OBJ",
+          "bytes": 369,
+          "sha256": "c17c9235cd12212a62db4d88b785e15ec3cabf5f1f8b8c55b7803af965818f4d",
+          "source": "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm",
+          "declaredInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jcolsamp.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jdct.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm"
+          ],
+          "observedInputs": [
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc",
+            "3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc",
+            "3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm"
+          ],
+          "originalTimestamp": 1796069693,
+          "reproducedTimestamp": 1796073314,
+          "reproducedSha256": "f0c91b06f9b6f51b4b1a1be08a8dd40f30db8ad9c25e7236627a69aaee7112a7",
+          "normalizedSha256": "37994a43027a6e248d7c35934546d40882b17e86ae6a3799ac633a39ae48782f",
+          "timestampOnlyDifferenceVerified": true,
+          "command": "C:\\Strawberry\\c\\bin\\nasm.exe -fwin64 -DWIN64 -D__x86_64__ -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/\" -I\"D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/\" D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm -oD:/a/_temp/windows-x64-input-producer-work/artifacts/opencv-build/opencv-5.1.0-windows-x64/3rdparty/libjpeg-turbo/simd/$(Configuration)/jsimdcpu.asm.obj",
+          "reproductionArguments": [
+            "/workspace/windows51-components-1c01b98/nasm-src/nasm",
+            "-fwin64",
+            "-DWIN64",
+            "-D__x86_64__",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/",
+            "-ID:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/",
+            "D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm",
+            "-o/workspace/windows51-components-1c01b98/reproduction-checked/mini/JSIMDCPU.ASM.OBJ"
+          ],
+          "dependencyOutput": "probe : \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/x86_64/jsimdcpu.asm \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdext.inc \\\n  D:/a/_temp/windows-x64-input-producer-work/source/opencv-5.1.0/3rdparty/libjpeg-turbo/simd/nasm/jsimdcfg.inc\n\n"
+        }
+      ]
+    }
+  ],
+  "originalObjectsModified": false,
+  "originalPackagesModified": false,
+  "publicationAllowed": false
+}

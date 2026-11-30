@@ -65,6 +65,14 @@ Run `pwsh -NoProfile -File scripts/Test-Windows51BuildInputEvidence.ps1` to veri
 
 本项保存实际 Windows x64 Full/Mini 编译、链接和静态库输入，并绑定同一 run 的包与消费者。原始跟踪日志字节保留，绝对路径中的父目录段仅在清单比对时归一化。输入采集不等同于第三方组件、许可证、漏洞或正式发布审核完成。
 
+## OpenCV 5.1.0 Windows component input provenance
+
+`packaging/release/opencv-5.1.0-windows-components-evidence.json` binds the actual x64 MSVC inputs to Full/Mini component graphs, official source blobs and original notices. The graphs retain every compiler read/write pairing, original archive-member/object hash and both COFF symbol indexes, linker input and transitive import-library relationship. They cover 2,044 objects, 1,110 static-library members and all 25 packaged DLLs. Full/Mini reach 14/10 component families; 2,076 official source blobs and 1,919 leading source notices are recorded.
+
+Custom NASM rules lack CL tracking logs. The separate local reproduction builds NASM 2.16.01 from commit `d41598b3359d39c14e80f56bd8c3749f1d097932` and verifies all 54 JPEG assembly objects against hosted originals. Only the four-byte COFF timestamp differs. The original source argument is preserved, including its COFF auxiliary symbol; source, include and reproduced object bytes are retained. This supplement does not rewrite hosted packages or claim a new hosted build.
+
+Run `pwsh -NoProfile -File scripts/Test-Windows51ComponentEvidence.ps1` for retained graphs, source/notice bindings and rejection fixtures. Add `-RequireArtifacts` to independently parse the original static libraries and rederive both graphs from original snapshots. Archive membership and linker inputs do not prove final member/section selection; complete attribution, license/vulnerability review, final SBOM approval and publication remain pending. See [runtime licenses](runtime-licenses.md#opencv-51-hosted-windows-inventories) for scope and component declarations.
+
 ## Current Stable Package Contract
 
 The current release channel uses strict pack input `5.0.0.0` and normalized NuGet identity `5.0.0`. `5.0.0-preview.1` is already published and immutable, so its package identities, hashes, tag, and Release cannot be reused for the corrected ML runtime. The pack scripts accept exactly four numeric source components plus an optional lowercase SemVer prerelease suffix. Missing revision components, uppercase or malformed labels, numeric prerelease identifiers with leading zeroes, build metadata, OpenCV version drift, and package revision drift fail before `dotnet pack` runs.

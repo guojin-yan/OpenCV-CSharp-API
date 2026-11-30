@@ -1740,6 +1740,19 @@ function Get-Record {
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
         "scripts/Test-WindowsBuildInputRetention.ps1",
+        "scripts/Collect-Windows51ComponentGraph.py",
+        "scripts/Reproduce-Windows51NasmInputs.py",
+        "scripts/Measure-Windows51ComponentEvidence.py",
+        "scripts/Test-Windows51ComponentEvidence.py",
+        "scripts/Test-Windows51ComponentEvidence.ps1",
+        "packaging/release/opencv-5.1.0-windows-components-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-windows-components-evidence.json",
+        "packaging/release/opencv-5.1.0-windows-components/full-graph.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/mini-graph.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/official-sources.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/source-notices.zip",
+        "packaging/release/opencv-5.1.0-windows-components/nasm-reproduction.json",
+        "packaging/release/opencv-5.1.0-windows-components/nasm-reproduction-files.zip",
         "scripts/Measure-Windows51BuildInputEvidence.py",
         "scripts/Test-Windows51BuildInputEvidence.ps1",
         "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.schema.json",
@@ -2332,6 +2345,9 @@ function Get-Record {
             CurrentHostedWindows51BuildInputEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json"
             CurrentHostedWindows51BuildInputsValidated = $true
             CurrentHostedWindows51ComponentAttributionComplete = $false
+            CurrentWindows51ComponentInputEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-components-evidence.json"
+            CurrentWindows51ComponentInputsValidated = $true
+            CurrentWindows51FinalComponentAttributionComplete = $false
             CurrentLocalLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json"
             CurrentLocalLinux51HeadlessCandidatesValidated = $true
             CurrentLocalLinux51ThirdPartyEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json"

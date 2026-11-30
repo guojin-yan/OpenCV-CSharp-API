@@ -1611,6 +1611,19 @@ function Get-ExpectedEvidencePaths {
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
         "scripts/Test-WindowsBuildInputRetention.ps1",
+        "scripts/Collect-Windows51ComponentGraph.py",
+        "scripts/Reproduce-Windows51NasmInputs.py",
+        "scripts/Measure-Windows51ComponentEvidence.py",
+        "scripts/Test-Windows51ComponentEvidence.py",
+        "scripts/Test-Windows51ComponentEvidence.ps1",
+        "packaging/release/opencv-5.1.0-windows-components-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-windows-components-evidence.json",
+        "packaging/release/opencv-5.1.0-windows-components/full-graph.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/mini-graph.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/official-sources.json.gz",
+        "packaging/release/opencv-5.1.0-windows-components/source-notices.zip",
+        "packaging/release/opencv-5.1.0-windows-components/nasm-reproduction.json",
+        "packaging/release/opencv-5.1.0-windows-components/nasm-reproduction-files.zip",
         "scripts/Measure-Windows51BuildInputEvidence.py",
         "scripts/Test-Windows51BuildInputEvidence.ps1",
         "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.schema.json",
@@ -2387,6 +2400,10 @@ function Test-Record {
         $revision.CurrentHostedWindows51BuildInputEvidence.Sha256 -ceq $hostedWindowsBuildInputHash -and $revision.CurrentHostedWindows51BuildInputsValidated -and
         -not $revision.CurrentHostedWindows51ComponentAttributionComplete) -Issue 'Final closeout MSVC input retention cannot imply complete component attribution'
     $currentHeadlessHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $windowsComponentInputHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-windows-components-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentWindows51ComponentInputEvidence.Path -ceq 'packaging/release/opencv-5.1.0-windows-components-evidence.json' -and
+        $revision.CurrentWindows51ComponentInputEvidence.Sha256 -ceq $windowsComponentInputHash -and $revision.CurrentWindows51ComponentInputsValidated -and
+        -not $revision.CurrentWindows51FinalComponentAttributionComplete) -Issue 'Final closeout component input graph cannot imply selected member attribution'
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json' -and
         $revision.CurrentLocalLinux51HeadlessEvidence.Sha256 -ceq $currentHeadlessHash -and $revision.CurrentLocalLinux51HeadlessCandidatesValidated -and
         -not $revision.CurrentHeadlessActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout headless candidates must retain the pending active-identity/hosted/release gates'
@@ -2610,6 +2627,13 @@ Assert-FixtureRejected -Name "premature hosted MSVC component attribution" -Expe
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedWindows51ComponentAttributionComplete = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature Windows selected member attribution" -ExpectedIssue "selected member attribution" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentWindows51FinalComponentAttributionComplete = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
