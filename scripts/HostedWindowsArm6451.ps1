@@ -66,6 +66,7 @@ function Pe-Machine([string]$Path) {
 }
 function Native-CMake([string]$BuildDirectory, [string]$Name) {
     $cache = [IO.File]::ReadAllText((Join-Path $BuildDirectory 'CMakeCache.txt'))
+    Copy-Item -LiteralPath (Join-Path $BuildDirectory 'CMakeCache.txt') -Destination (Join-Path $root ($Name + '-CMakeCache.txt'))
     Require ($cache.Contains('CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64')) 'CMake did not retain its explicitly selected native ARM64 host toolset.'
     $proofs = @(Get-ChildItem -LiteralPath (Join-Path $BuildDirectory 'CMakeFiles') -Recurse -File -Filter 'CMakeCXXCompiler.cmake')
     Require ($proofs.Count -eq 1) 'Expected one actual CMake C++ compiler identity.'
@@ -74,7 +75,6 @@ function Native-CMake([string]$BuildDirectory, [string]$Name) {
     $actualCompiler = $Matches[1]
     Require ((Pe-Machine $actualCompiler) -eq 0xaa64) 'The actual CMake compiler executable is not ARM64.'
     Copy-Item -LiteralPath $proofs[0].FullName -Destination (Join-Path $root ($Name + '-CMakeCXXCompiler.cmake'))
-    Copy-Item -LiteralPath (Join-Path $BuildDirectory 'CMakeCache.txt') -Destination (Join-Path $root ($Name + '-CMakeCache.txt'))
 }
 function Native-Toolchain {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -94,6 +94,8 @@ function Native-Toolchain {
     $foreign = '(?i)(?:^|[\\/])(?:mingw(?:32|64)?|msys(?:2|64)?|cygwin(?:64)?)(?:[\\/]|$)'
     $env:PATH = @($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch $foreign }) -join ';'
     Remove-Item Env:ASM -ErrorAction SilentlyContinue
+    # Also set defaults for tools that configure without an explicit generator.
+    $env:CMAKE_GENERATOR = 'Visual Studio 18 2026'
     $env:CMAKE_GENERATOR_TOOLSET = 'host=ARM64'
     Require ((Get-Command cl.exe -CommandType Application).Source -ieq $cl.FullName) 'The active compiler is not the selected native ARM64 tool.'
     $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
@@ -138,6 +140,10 @@ if ($Phase -ceq 'Produce') {
         '-OpenCvInstallRoot', $installRoot, '-OpenCvVersion', '5.1.0', '-Rid', 'win-arm64', '-BuildList', $profileSpec.buildList, ('-ExtraCMakeArgs:' + $contract.extraCMakeArgs))
     $plan = Tool 'pwsh' ($buildArgs + '-DescribeOnly') (Join-Path $root 'build-plan') | ConvertFrom-Json
     Require ($plan.Generator -ceq 'Visual Studio 18 2026' -and $plan.Platform -ceq 'ARM64' -and $plan.BuildList -ceq $profileSpec.buildList) 'The native ARM64 build plan drifted.'
+    # -G suppresses CMake's generator environment defaults. Initialize both fresh
+    # build trees with an explicit -T, then reuse the existing build scripts.
+    [void](Tool 'cmake' ($plan.CMakeArgs + @('-T', 'host=ARM64')) (Join-Path $root 'opencv-toolset-configure') $repo 600)
+    Native-CMake $plan.BuildDir 'opencv'
     [void](Tool 'pwsh' ($buildArgs + '-Build') (Join-Path $root 'opencv-build') $repo 4200)
     Native-CMake $plan.BuildDir 'opencv'
     $configs = @($plan.ExpectedOpenCvConfigCMake | Where-Object { Test-Path -LiteralPath $_ })
@@ -146,6 +152,10 @@ if ($Phase -ceq 'Produce') {
     Require ($bins.Count -ge 1) 'OpenCV did not install native runtime DLLs.'
     $runtime = $bins[0]
     $wrapper = Join-Path $work 'native'
+    [void](Tool 'cmake' @('-S', (Join-Path $repo 'src/OpenCvSharp.Native'), '-B', $wrapper, '-G', 'Visual Studio 18 2026', '-A', 'ARM64', '-T', 'host=ARM64',
+        "-DOPENCV_CSHARP_RUNTIME_PROFILE=$Profile", "-DOPENCV_CSHARP_OPENCV_BUILD_LIST=$($profileSpec.buildList)",
+        "-DOPENCV_CSHARP_OPENCV_DIR=$([IO.Path]::GetDirectoryName($configs[0]))") (Join-Path $root 'wrapper-toolset-configure') $repo 180)
+    Native-CMake $wrapper 'wrapper'
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Build-Native.ps1'), '-OpenCvDir', ([IO.Path]::GetDirectoryName($configs[0])),
         '-BuildDir', $wrapper, '-Generator', 'Visual Studio 18 2026', '-Platform', 'ARM64', '-RuntimeProfile', $Profile) (Join-Path $root 'wrapper-build') $repo 1200)
     Require ([IO.File]::ReadAllText((Join-Path $root 'wrapper-build.stdout.log')).Contains('100% tests passed, 0 tests failed out of 3')) 'Three actual native CTest executions are required.'
