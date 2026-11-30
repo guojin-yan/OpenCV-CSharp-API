@@ -16,13 +16,13 @@ function Test-Boundary($Contract, [string]$Workflow) {
     $jobs = [regex]::Split($Workflow, '(?m)(?=^  (?:validate|produce|consume):$)')
     Require ($jobs.Count -eq 4) 'Expected exactly validation, producer and fresh consumer jobs.'
     Require ($jobs[1].Contains('runs-on: ubuntu-24.04') -and $jobs[1].Contains('Test-ProjectInvariants.ps1') -and
-        $jobs[1].IndexOf('Initialize-UpstreamMapSourceEvidence.ps1') -lt $jobs[1].IndexOf('Test-ProjectInvariants.ps1')) 'Complete source validation must precede both producers.'
+        $jobs[1].IndexOf('Initialize-UpstreamMapSourceEvidence.ps1') -lt $jobs[1].IndexOf('Test-ProjectInvariants.ps1')) 'Complete source validation is required alongside both producers.'
     foreach ($index in @(2, 3)) {
         Require ($jobs[$index].Contains('runs-on: windows-11-vs2026-arm') -and $jobs[$index].Contains('profile: [full, mini]') -and
             $jobs[$index].Contains('fail-fast: false') -and $jobs[$index].Contains('if: always()')) 'Both profiles require native ARM64 runners and retained failure evidence.'
     }
-    Require ($jobs[2].Contains('needs: validate') -and $jobs[2].Contains('-Phase Produce') -and
-        $jobs[3].Contains('needs: produce') -and $jobs[3].Contains('-Phase Consume') -and
+    Require ($jobs[2] -notmatch '(?m)^    needs:' -and $jobs[2].Contains("if: github.repository == 'guojin-yan/OpenCV-CSharp-API'") -and $jobs[2].Contains('-Phase Produce') -and
+        $jobs[3].Contains('needs: [validate, produce]') -and $jobs[3].Contains('-Phase Consume') -and
         $jobs[3].Contains('name: windows-arm64-51-producer-${{ matrix.profile }}') -and
         $jobs[3].Contains('path: ${{ runner.temp }}/windows-arm64-producer-input') -and
         $jobs[3] -notmatch '(?m)^\s+(?:run-id|github-token):') 'The fresh consumer must use its same-run profile artifact.'
@@ -32,6 +32,30 @@ function Test-Boundary($Contract, [string]$Workflow) {
     }
 }
 Test-Boundary $contract $workflow
+# CTest 4.3 omits the redundant "0 tests failed" phrase. Exercise the actual
+# producer parser against both summaries and require every named test to pass.
+$implementationAst = [Management.Automation.Language.Parser]::ParseInput($implementation, [ref]$null, [ref]$null)
+$ctestFunction = $implementationAst.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Native-Ctest' }, $true)
+Require ($null -ne $ctestFunction) 'The native CTest parser is missing.'
+. ([scriptblock]::Create($ctestFunction.Extent.Text))
+$ctestCases = @(
+    '1/3 Test #1: JYPPX.OpenCV.NativeSmoke ...............   Passed    0.46 sec',
+    '2/3 Test #2: JYPPX.OpenCV.NativeAbiGeneratedCheck ...   Passed    3.51 sec',
+    '3/3 Test #3: JYPPX.OpenCV.NativeAbiExportAudit ......   Passed    4.46 sec'
+) -join "`n"
+foreach ($summary in @('100% tests passed out of 3', '100% tests passed, 0 tests failed out of 3')) {
+    Require (Native-Ctest ($ctestCases + "`n`n" + $summary + "`n")) 'A successful native CTest format was rejected.'
+}
+$ctestSuccess = $ctestCases + "`n100% tests passed out of 3`n"
+$ctestFixtures = @(
+    $ctestSuccess.Replace('Passed', 'Failed'),
+    $ctestSuccess.Replace('2/3 Test #2: JYPPX.OpenCV.NativeAbiGeneratedCheck ...   Passed    3.51 sec', ''),
+    $ctestSuccess.Replace('NativeAbiExportAudit', 'NativeSmoke'),
+    $ctestSuccess.Replace('3/3 Test #3', '3/3 Test #2'),
+    ($ctestCases + "`n99% tests passed out of 3`n"),
+    ($ctestCases + "`n100% tests passed out of 4`n")
+)
+foreach ($fixture in $ctestFixtures) { Require (-not (Native-Ctest $fixture)) 'Incomplete or failed native CTest output was accepted.' }
 $matrix = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/runtime-package-matrix.json') -Raw | ConvertFrom-Json
 # Exercise the real pwsh -File argv parser: a separate value beginning with -D
 # is treated as a new parameter. The colon form must retain every CMake flag.
@@ -57,7 +81,7 @@ foreach ($profile in @('full', 'mini')) {
 foreach ($token in @('PROCESSOR_ARCHITEW6432', "OSArchitecture.ToString() -ceq 'Arm64'", "ProcessArchitecture.ToString() -ceq 'Arm64'",
     'Hostarm64', 'Pe-Machine $cl.FullName', '$cpu.Architecture -eq 12', '-host_arch=arm64 -arch=arm64', 'MSVC_CXX_ARCHITECTURE_ID',
     'CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64', "'-T', 'host=ARM64'", 'CMake selected a foreign host compiler.', 'Pe-Machine $actualCompiler', "'-ExtraCMakeArgs:' +",
-    'legacyMlasPatchApplied = $false', '100% tests passed, 0 tests failed out of 3', 'Test-WindowsRuntimePeClosure.ps1',
+    'legacyMlasPatchApplied = $false', 'Require (Native-Ctest ', 'Test-WindowsRuntimePeClosure.ps1',
     'producerInputs.sourceInputs', 'producer.runId -ceq $env:GITHUB_RUN_ID', 'Microsoft.DotNet.ILCompiler', 'runtime.win-arm64.Microsoft.DotNet.ILCompiler',
     'Microsoft.NET.ILLink.Tasks', 'The actual consumer executable is not ARM64.', 'The consumer restored different package bytes.', 'Unexpected native consumer stderr.')) {
     Require ($implementation.Contains($token)) "Windows ARM64 implementation lost an execution check: $token"
@@ -98,8 +122,8 @@ $fixtures = @(
     $workflow.Replace('windows-11-vs2026-arm', 'windows-latest'),
     $workflow.Replace('  workflow_dispatch:', "  push:`n  workflow_dispatch:"),
     $workflow.Replace('Test-ProjectInvariants.ps1', 'Test-SmallSubset.ps1'),
-    $workflow.Replace('needs: validate', 'needs: unrelated'),
-    $workflow.Replace('needs: produce', 'needs: validate'),
+    $workflow.Replace('needs: [validate, produce]', 'needs: produce'),
+    $workflow.Replace('needs: [validate, produce]', 'needs: validate'),
     $workflow.Replace('profile: [full, mini]', 'profile: [mini]'),
     $workflow.Replace('name: windows-arm64-51-producer-${{ matrix.profile }}', 'name: unrelated-artifact'),
     $workflow.Replace('path: ${{ runner.temp }}/windows-arm64-producer-input', "run-id: 123`n          path: `${{ runner.temp }}/windows-arm64-producer-input"),
@@ -110,4 +134,4 @@ foreach ($fixture in $fixtures) {
     try { Test-Boundary $contract $fixture } catch { $rejected = $true }
     Require $rejected 'An unvalidated or broadened Windows ARM64 workflow was accepted.'
 }
-Write-Host "WINDOWS_ARM64_51_WORKFLOW_OK profiles=2 managed=4 aot=2 negative_fixtures=$($mutations.Count + $fixtures.Count) publication=false"
+Write-Host "WINDOWS_ARM64_51_WORKFLOW_OK profiles=2 managed=4 aot=2 negative_fixtures=$($mutations.Count + $fixtures.Count + $ctestFixtures.Count) publication=false"

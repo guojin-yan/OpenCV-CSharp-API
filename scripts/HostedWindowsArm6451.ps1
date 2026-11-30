@@ -76,6 +76,14 @@ function Native-CMake([string]$BuildDirectory, [string]$Name) {
     Require ((Pe-Machine $actualCompiler) -eq 0xaa64) 'The actual CMake compiler executable is not ARM64.'
     Copy-Item -LiteralPath $proofs[0].FullName -Destination (Join-Path $root ($Name + '-CMakeCXXCompiler.cmake'))
 }
+function Native-Ctest([string]$Output) {
+    $passed = [regex]::Matches($Output, '(?m)^([1-3])/3 Test #\1: (JYPPX\.OpenCV\.\S+)[ \t]+\.+[ \t]+Passed[ \t]+[0-9.]+ sec[ \t]*\r?$')
+    $indices = @($passed | ForEach-Object { $_.Groups[1].Value }) -join '|'
+    $names = @($passed | ForEach-Object { $_.Groups[2].Value }) -join '|'
+    return ($indices -ceq '1|2|3' -and
+        $names -ceq 'JYPPX.OpenCV.NativeSmoke|JYPPX.OpenCV.NativeAbiGeneratedCheck|JYPPX.OpenCV.NativeAbiExportAudit' -and
+        $Output -cmatch '(?m)^100% tests passed(?:, 0 tests failed)? out of 3\r?$')
+}
 function Native-Toolchain {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
     $instances = @(Tool $vswhere @('-latest', '-products', '*', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.ARM64', '-format', 'json') (Join-Path $root 'vswhere') | ConvertFrom-Json)
@@ -158,7 +166,7 @@ if ($Phase -ceq 'Produce') {
     Native-CMake $wrapper 'wrapper'
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Build-Native.ps1'), '-OpenCvDir', ([IO.Path]::GetDirectoryName($configs[0])),
         '-BuildDir', $wrapper, '-Generator', 'Visual Studio 18 2026', '-Platform', 'ARM64', '-RuntimeProfile', $Profile) (Join-Path $root 'wrapper-build') $repo 1200)
-    Require ([IO.File]::ReadAllText((Join-Path $root 'wrapper-build.stdout.log')).Contains('100% tests passed, 0 tests failed out of 3')) 'Three actual native CTest executions are required.'
+    Require (Native-Ctest ([IO.File]::ReadAllText((Join-Path $root 'wrapper-build.stdout.log')))) 'Three actual native CTest executions are required.'
     Native-CMake $wrapper 'wrapper'
     $native = Join-Path $wrapper 'Release'
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Test-WindowsRuntimePeClosure.ps1'), '-NativeWrapperDirectory', $native,
