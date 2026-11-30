@@ -8,13 +8,15 @@ $rows = @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog $valid))
 if ($rows.Count -ne 2 -or $rows[0].primaries.Count -ne 2 -or $rows[0].files.Count -ne 2 -or $rows[1].files.Count -ne 1) { throw 'MSBuild grouped source/header tracking was not preserved.' }
 if (@(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog '^C:\build\a.obj')).Count -ne 1 -or
     @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog '')).Count -ne 0) { throw 'Empty dependency groups/BOM-only tracking records must retain their actual meaning.' }
+$relativeSegments = @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog "^C:\source\nested\..\a.cpp`nC:\source\nested\..\shared.h"))
+if ($relativeSegments[0].primaries[0] -cne 'C:\source\a.cpp' -or $relativeSegments[0].files[0] -cne 'C:\source\shared.h') { throw 'Absolute MSVC paths with parent segments must resolve to canonical input paths.' }
 $bad = @(
     [Text.Encoding]::UTF8.GetBytes($valid),
     [byte[]]@(255, 254, 1),
     (Encode-Tlog "C:\source\a.h`n^C:\source\a.cpp"),
     (Encode-Tlog '^C:\source\a.cpp|'),
     (Encode-Tlog '^relative.cpp'),
-    (Encode-Tlog "^C:\source\a.cpp`nC:\source\..\escape.h"),
+    (Encode-Tlog "^C:\source\a.cpp`nC:\..\escape.h"),
     (Encode-Tlog "^C:\source\a.cpp`nC:\source\bad|name.h"),
     (Encode-Tlog '^\\server\uncontrolled\a.cpp')
 )

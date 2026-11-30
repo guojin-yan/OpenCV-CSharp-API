@@ -1,5 +1,20 @@
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
+function ConvertTo-WindowsTrackingPath {
+    param([string]$Path)
+    if ($Path -notmatch '^[A-Za-z]:\\[^|\x00-\x1f]+$' -or $Path.Substring(3) -match '[:*?"<>]') { throw "Tracking log contains an ambiguous Windows path: $Path" }
+    $segments = [Collections.Generic.List[string]]::new()
+    foreach ($segment in $Path.Substring(3).Split('\')) {
+        if ($segment -eq '' -or $segment -eq '.') { continue }
+        if ($segment -eq '..') {
+            if ($segments.Count -eq 0) { throw 'Tracking path escapes the Windows drive root.' }
+            $segments.RemoveAt($segments.Count - 1)
+        } else { $segments.Add($segment) }
+    }
+    if ($segments.Count -eq 0) { throw 'Tracking path does not identify a file.' }
+    return $Path.Substring(0, 3) + ($segments -join '\')
+}
+
 function Read-WindowsBuildTrackingLog {
     param([byte[]]$Bytes)
     if ($Bytes.Length -lt 2 -or $Bytes[0] -ne 255 -or $Bytes[1] -ne 254 -or $Bytes.Length % 2) { throw 'Tracking logs must retain their original UTF-16LE BOM.' }
@@ -9,16 +24,13 @@ function Read-WindowsBuildTrackingLog {
     foreach ($line in ($text -split '\r?\n')) {
         if ($line -eq '') { continue }
         if ($line.StartsWith('^')) {
-            $keys = @($line.Substring(1).Split('|'))
+            $keys = @($line.Substring(1).Split('|') | ForEach-Object { ConvertTo-WindowsTrackingPath $_ })
             $current = [ordered]@{ primaries = $keys; files = [Collections.Generic.List[string]]::new() }
             $rows.Add($current)
         } else {
             if ($null -eq $current) { throw 'Tracking dependency precedes its source key.' }
-            $keys = @($line)
-            $current.files.Add($line)
-        }
-        foreach ($path in $keys) {
-            if ($path -notmatch '^[A-Za-z]:\\[^|\x00-\x1f]+$' -or $path -match '(?:^|\\)\.\.?($|\\)') { throw 'Tracking log contains an ambiguous or unsafe Windows path.' }
+            $path = ConvertTo-WindowsTrackingPath $line
+            $current.files.Add($path)
         }
     }
     return @($rows)
@@ -76,7 +88,14 @@ function New-WindowsBuildInputSnapshot {
             [void]$referenced.Add($file.FullName)
             [void]$mandatory.Add($file.FullName)
             if ($file.Name -notmatch '\.(?:read|write)\.\d+\.tlog$') { continue }
-            $records = @(Read-WindowsBuildTrackingLog -Bytes ([IO.File]::ReadAllBytes($file.FullName)))
+            try { $records = @(Read-WindowsBuildTrackingLog -Bytes ([IO.File]::ReadAllBytes($file.FullName))) }
+            catch {
+                # Preserve the original rejected input so a hosted failure can be
+                # diagnosed after its ephemeral producer workspace is discarded.
+                [IO.File]::WriteAllBytes((Join-Path $OutputRoot 'rejected-tracking-log.tlog'), [IO.File]::ReadAllBytes($file.FullName))
+                [IO.File]::WriteAllText((Join-Path $OutputRoot 'rejected-tracking-log-path.txt'), $file.FullName)
+                throw "Cannot parse original MSVC tracking log $($file.FullName): $($_.Exception.Message)"
+            }
             $dependencyCount = 0
             foreach ($record in $records) {
                 foreach ($path in @($record.primaries) + @($record.files)) {
