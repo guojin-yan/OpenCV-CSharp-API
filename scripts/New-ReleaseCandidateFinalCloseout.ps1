@@ -1733,6 +1733,19 @@ function Get-Record {
         "scripts/LocalPackageSbom51.Common.ps1",
         "scripts/Measure-LocalPackageSbom51Evidence.ps1",
         "scripts/Test-LocalPackageSbom51Evidence.ps1",
+        "scripts/HostedWindows51Sbom.Common.ps1",
+        "scripts/New-HostedWindows51PackageSbom.ps1",
+        "scripts/Test-HostedWindows51PackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.runtime.win-x86.5.1.0.spdx.json",
         "packaging/release/opencv-5.1.0-local-sbom-evidence.schema.json",
         "packaging/release/opencv-5.1.0-local-sbom-evidence.json",
         "packaging/release/opencv-5.1.0-local-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
@@ -2209,7 +2222,7 @@ function Get-Record {
         [ordered]@{ Id = "android-arm-device-evidence"; Status = "android-evidence-pending"; Evidence = "Android x64/x86 Full and Mini have authoritative single-loader emulator loading evidence. Android ARM/ARM64 NDK, ELF, same-run package, and APK evidence has passed; matching device loading evidence remains required before promotion." },
         [ordered]@{ Id = "api-gap-implementation"; Status = "open-local-follow-up"; Evidence = "The structured ImgProc, ImgCodecs, VideoIO, Calib3D, Core, DNN, Features, ObjDetect, main CPU Photo, and main Video slices are closed at zero missing callable declarations. Repository-wide upstream parity and prioritized ownership/marshalling work remain open." },
         [ordered]@{ Id = "macos-support-decision"; Status = "decision-deferred"; Evidence = "macOS is outside the declared matrix until an explicit decision and native/consumer evidence exist." },
-        [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64 local builds/packages, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
+        [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64/ARM64 Full/Mini and x86 Full hosted packages/consumers, eight original Windows package-bound SPDX inventories, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
         [ordered]@{ Id = "publication-authorization"; Status = "not-authorized"; Evidence = "No publish, tag, release, or mutable feed operation is authorized in the current quota state." },
         [ordered]@{ Id = "release-approval"; Status = "candidate-token-required"; Evidence = "OpenCV 5.1.0 requires new candidate review and authorization; the stable 5.0.0 exception does not apply to this version." },
         [ordered]@{ Id = "repository-signing-verification"; Status = "post-publication-required"; Evidence = "NuGet.org must add a Repository primary signature and pass exact payload comparison; GitHub Packages must be public, repository-linked, and byte-identical to the reviewed candidate." },
@@ -2251,6 +2264,9 @@ function Get-Record {
             CurrentHostedWindowsX6451Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-windows-x64-evidence.json"
             CurrentHostedWindowsX6451ConsumersValidated = $true
             CurrentHostedWindowsX6451ActiveIdentityPromoted = $false
+            CurrentHostedWindows51SbomEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json"
+            CurrentHostedWindows51PackageInventoryValidated = $true
+            CurrentHostedWindows51FinalSbomApproved = $false
             CurrentLocalLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json"
             CurrentLocalLinux51HeadlessCandidatesValidated = $true
             CurrentLocalLinux51ThirdPartyEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json"

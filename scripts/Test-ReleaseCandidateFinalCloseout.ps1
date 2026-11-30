@@ -1604,6 +1604,19 @@ function Get-ExpectedEvidencePaths {
         "scripts/LocalPackageSbom51.Common.ps1",
         "scripts/Measure-LocalPackageSbom51Evidence.ps1",
         "scripts/Test-LocalPackageSbom51Evidence.ps1",
+        "scripts/HostedWindows51Sbom.Common.ps1",
+        "scripts/New-HostedWindows51PackageSbom.ps1",
+        "scripts/Test-HostedWindows51PackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.runtime.win-x86.5.1.0.spdx.json",
         "packaging/release/opencv-5.1.0-local-sbom-evidence.schema.json",
         "packaging/release/opencv-5.1.0-local-sbom-evidence.json",
         "packaging/release/opencv-5.1.0-local-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
@@ -2303,6 +2316,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentHostedWindowsX6451Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-windows-x64-evidence.json' -and
         $revision.CurrentHostedWindowsX6451Evidence.Sha256 -ceq $currentHostedWindowsX64Hash -and $revision.CurrentHostedWindowsX6451ConsumersValidated -and
         -not $revision.CurrentHostedWindowsX6451ActiveIdentityPromoted) -Issue 'Final closeout hosted Windows x64 must retain preview-only promotion gates'
+    $hostedWindowsSbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedWindows51SbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json' -and
+        $revision.CurrentHostedWindows51SbomEvidence.Sha256 -ceq $hostedWindowsSbomHash -and $revision.CurrentHostedWindows51PackageInventoryValidated -and
+        -not $revision.CurrentHostedWindows51FinalSbomApproved) -Issue 'Final closeout hosted Windows SPDX inventory cannot imply final SBOM approval'
     $currentHeadlessHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json' -and
         $revision.CurrentLocalLinux51HeadlessEvidence.Sha256 -ceq $currentHeadlessHash -and $revision.CurrentLocalLinux51HeadlessCandidatesValidated -and
@@ -2513,6 +2530,13 @@ Assert-FixtureRejected -Name "premature hosted Windows x64 promotion" -ExpectedI
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedWindowsX6451ActiveIdentityPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature hosted Windows final SBOM approval" -ExpectedIssue "hosted Windows SPDX" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedWindows51FinalSbomApproved = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

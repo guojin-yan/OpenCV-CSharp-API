@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/888f3276d308aefb",
-  "SourceIdentity": "sha256:888f3276d308aefb07d08bd703510f083a680c7a088f6d5dae0239454ae7d0a9",
+  "CandidateId": "local-closeout/sha256/a9ed7d633e1bb70e",
+  "SourceIdentity": "sha256:a9ed7d633e1bb70e31e6bb890a804cca9ae487852b15c97f582f9ea2b9e2dbb6",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -85,6 +85,13 @@
     },
     "CurrentHostedWindowsX6451ConsumersValidated": true,
     "CurrentHostedWindowsX6451ActiveIdentityPromoted": false,
+    "CurrentHostedWindows51SbomEvidence": {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json",
+      "Sha256": "97dd4f5eb96a4b0ad80e99846de685ba33defd867573e4c6c8fc74aae6d66ac8",
+      "Length": 93779
+    },
+    "CurrentHostedWindows51PackageInventoryValidated": true,
+    "CurrentHostedWindows51FinalSbomApproved": false,
     "CurrentLocalLinux51HeadlessEvidence": {
       "Path": "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json",
       "Sha256": "8bb50d1a31c094e1a1ff1a313cce7a65a67f832de0fd7961dcdf88d4a7d4f4fc",
@@ -152,8 +159,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3564,
-    "Sha256": "888f3276d308aefb07d08bd703510f083a680c7a088f6d5dae0239454ae7d0a9",
+    "FileCount": 3577,
+    "Sha256": "a9ed7d633e1bb70e31e6bb890a804cca9ae487852b15c97f582f9ea2b9e2dbb6",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5335,8 +5342,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "d56cb410f20931eaa46115b7c171832b65353c6ffac68e335008b61efaf7e704",
-      "Length": 172644
+      "Sha256": "6493af2717262b38b86213a7d26016527cad63c21d3feaf51ed2436a44c06861",
+      "Length": 173426
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5975,8 +5982,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "dc25d3126fb45388af1cb614614bd82539dc6d737c59f3ed8ffc5d1f52c5fda1",
-      "Length": 14873
+      "Sha256": "1e13cb0c63e5b27f18199c4746c195f9ba3706e10b4a841ba4afd24d7a788ac2",
+      "Length": 16572
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6215,8 +6222,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "591a40c03f894c3512eeba24bab6f44b5b31a239df9d6ae02a881fecd88ddc08",
-      "Length": 15082
+      "Sha256": "6f2bc3037d3d8088fe1610ab7b87f90690e2a95843c7b9700a95a2b8b46a968e",
+      "Length": 15579
     },
     {
       "Path": "docs/releases/README.md",
@@ -6412,6 +6419,56 @@
       "Path": "packaging/platform/domestic-platform-certification-matrix.schema.json",
       "Sha256": "66f7fed8ba089841b389702193f071740fea8a0be1bfc8ba655405279a5f8d12",
       "Length": 4065
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json",
+      "Sha256": "97dd4f5eb96a4b0ad80e99846de685ba33defd867573e4c6c8fc74aae6d66ac8",
+      "Length": 93779
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.schema.json",
+      "Sha256": "ff3321a1fba0c29ac3572bbd7d38d9c23d7e5bc2819c5d00322f2eaf9d441f7a",
+      "Length": 3975
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+      "Sha256": "58c3be1a235de5790110b3ed91acdccf5d4522534ec05ea8e02ba732ee890556",
+      "Length": 29114
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.5.1.0.spdx.json",
+      "Sha256": "1193f51d7e9820c284a5a62897e7c747aadebfe337a1a6248c44e27ec7731703",
+      "Length": 38593
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.mini.5.1.0.spdx.json",
+      "Sha256": "f5518aed90249a992492faec6d794f21d71d4394f00819c678a73c993d6fea9b",
+      "Length": 28357
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+      "Sha256": "6c2c07e96703535b3c7a07ad371ba63b7d293518f26d77fb9ef695c199abdc00",
+      "Length": 29114
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.5.1.0.spdx.json",
+      "Sha256": "114f691f75dbea7ec08fbaf230fc9e562f66eb2bd90ba3828f2f7da5056f3d75",
+      "Length": 38441
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
+      "Sha256": "012a2f4012c296a49b92330f9cbd4dcf9e7eb2042fd15ebbef3f6f80d33b71a7",
+      "Length": 28255
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+      "Sha256": "2f03c0748ceb871aa1b2a84c7cb1147494d44a87911d6949a8918fc70c400ebf",
+      "Length": 29114
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x86/JYPPX.OpenCV.runtime.win-x86.5.1.0.spdx.json",
+      "Sha256": "033a65a68d6c111e50b5a0685e52b3ccebf6215d304de8c89ab57d2a877327c5",
+      "Length": 38441
     },
     {
       "Path": "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json",
@@ -8624,6 +8681,11 @@
       "Length": 29050
     },
     {
+      "Path": "scripts/HostedWindows51Sbom.Common.ps1",
+      "Sha256": "d023b95634be1819912f14396f641bc43b1f30021a21463a445a06374378cba4",
+      "Length": 8914
+    },
+    {
       "Path": "scripts/HostedWindowsArm6451.ps1",
       "Sha256": "f7a13a11b3f86a6e8149c044e4922b89f8396c64f37feaa29a0d7734f73eed01",
       "Length": 26796
@@ -8914,6 +8976,11 @@
       "Length": 10234
     },
     {
+      "Path": "scripts/New-HostedWindows51PackageSbom.ps1",
+      "Sha256": "bc31fae31d51d99d4e3700119c889d6b241f74d3811c8d37563f037f05942635",
+      "Length": 4014
+    },
+    {
       "Path": "scripts/New-Linux51ThirdPartyCandidates.py",
       "Sha256": "3f9a8d8d87b962df0f573a53778193d8114043cbeab47d1a94707d3c610af669",
       "Length": 11817
@@ -8935,8 +9002,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "75eda9cb77f9e1d208c6671dd6a9406dca6a6787f9e4879db2d1b902ab2b8ffd",
-      "Length": 266488
+      "Sha256": "164cacaf9aca84fcc27c8975ab35916f6a68db690d6f3f26ed362f26b19359fd",
+      "Length": 268095
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -9244,6 +9311,11 @@
       "Length": 6375
     },
     {
+      "Path": "scripts/Test-HostedWindows51PackageSbom.ps1",
+      "Sha256": "89fdf272db0cf6eb6b1e30378a7d271e573db4cbc11e2e994c0b6cdf28efa34b",
+      "Length": 5891
+    },
+    {
       "Path": "scripts/Test-ImageAdapterLicenseGate.ps1",
       "Sha256": "573c1693d52da812a8885ade1f1472da4ab648274b2c4780df1c88cefc1499d5",
       "Length": 2886
@@ -9525,8 +9597,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "fc8aa0306433375e6f7d3f5b71c3cfde5e087438852446671add7ab5f4675f4e",
-      "Length": 251708
+      "Sha256": "4a23dfdfbb81c22fa6920ad3a36c74ff48ce551d98cd606dfd6b9fe8421b9029",
+      "Length": 253955
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -11561,7 +11633,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 129,
+    "InvariantGuardCount": 130,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
@@ -11648,7 +11720,7 @@
     {
       "Id": "opencv-5.1-evidence-refresh",
       "Status": "cross-rid-and-promotion-evidence-pending",
-      "Evidence": "OpenCV 5.1.0 Windows x64 local builds/packages, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open."
+      "Evidence": "OpenCV 5.1.0 Windows x64/ARM64 Full/Mini and x86 Full hosted packages/consumers, eight original Windows package-bound SPDX inventories, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open."
     },
     {
       "Id": "publication-authorization",

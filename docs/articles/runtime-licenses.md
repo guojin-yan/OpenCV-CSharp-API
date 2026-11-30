@@ -68,6 +68,10 @@ The exact list is determined by the OpenCV build configuration. CI packaging sho
 
 具体列表由 OpenCV 构建配置决定。CI 打包时应始终从产出的 OpenCV install tree 暂存许可证，而不是依赖硬编码列表。
 
+## OpenCV 5.1 hosted Windows inventories
+
+The [hosted Windows SPDX inventory](release-candidate-closeout.md#opencv-510-hosted-windows-spdx-evidence) covers eight original unsigned archives from three successful build runs: x64/ARM64 managed, Full and Mini, plus x86 managed and Full. It inventories packaged license files and binds all 68 native DLLs to retained producer hashes. Different managed build commits remain separate candidates. Complete Windows component attribution needs actual compiler/link inputs; the Linux supplement below and the historical Windows 5.0 codec list do not establish that attribution. Transitive license/vulnerability review and final release approval remain pending.
+
 ## OpenCV 5.1 Linux candidate supplements
 
 The retained Ubuntu 22.04 build's Ninja graph, valid compiler dependency records and actual static archive members identify 15 third-party components across the 17 upstream modules. The new [local supplement evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json) records eight archives, 1,201 compiled objects, 3,079 observed input files and 2,054 checked official Git blobs. It also preserves 1,920 leading source notices. ADE is excluded because no linked archive or compiler input uses it in this build. System shared libraries remain distribution dependencies.

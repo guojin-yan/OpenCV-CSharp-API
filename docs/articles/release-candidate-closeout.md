@@ -2,6 +2,16 @@
 
 The current candidate is a local, deterministic preflight only. The generated record is `packaging/release/local-release-candidate-closeout.json`; `scripts/Test-ReleaseCandidateFinalCloseout.ps1` verifies its source-set digest, evidence hashes, API/ABI baselines, support contract, and fail-closed release states. Candidate identity is derived only from the normalized source-set SHA-256, so committing an already verified source set does not invalidate the record through a changing Git HEAD.
 
+## OpenCV 5.1.0 Hosted Windows SPDX Evidence
+
+The [hosted Windows package inventory](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json) binds eight original unsigned archives to their successful x64, ARM64 and x86 build runs. It contains three distinct 15-TFM managed archives, x64/ARM64 Full and Mini, and x86 Full. Managed archives from different source commits retain separate hashes and SPDX namespaces. Ten retained producer archive copies are checked; same-run Full/Mini copies of a managed archive are identical.
+
+Eight SPDX-2.3 documents under `packaging/release/opencv-5.1.0-hosted-windows-sbom/` record every archive entry, SHA1/SHA256, package verification code, source commit, packaged license and OpenCV dependency. Native file hashes match the 68 DLLs recorded by the five original producers. Run `scripts/Test-HostedWindows51PackageSbom.ps1 -RequirePackageArtifacts` to check all original archives and regenerate their documents in check mode. The guard also rejects 29 evidence/document tampering fixtures.
+
+This inventory preserves the scope of the existing hosted consumer evidence. It does not form one final release set or approve build-derived third-party attribution, transitive license/vulnerability review, signing, support promotion or publication.
+
+三种 Windows 架构的八份原始包已分别生成 SPDX 2.3 清单，绑定各自源码提交、成功运行和逐文件哈希。五份 runtime 包的 68 个 DLL 与原 producer 记录一致；不同构建提交的 managed 包分别保留。该项完成候选包清单核验，完整第三方审查与最终发布审批继续独立验收。
+
 ## OpenCV 5.1.0 Local SPDX Evidence
 
 The [5.1.0 local package evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-local-sbom-evidence.json) binds one managed package covering all 15 target frameworks and Windows x64 Full/Mini packages to a clean source commit. The three SPDX-2.3 documents are stored under `packaging/release/opencv-5.1.0-local-sbom/`. Each document records the exact unsigned archive SHA256, per-entry SHA1/SHA256, package verification code, source provenance, packaged license files and OpenCV 5.1.0 dependency. Generation is repeated and checked byte-for-byte. Full/Mini native DLL bytes are compared with the verified local 5.1.0 package-consumer payload, and both packages run independent net8.0/net10.0 consumer smoke tests.
