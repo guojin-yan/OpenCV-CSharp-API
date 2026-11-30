@@ -295,6 +295,15 @@ if ((Get-TextCount -Text $runtimeText -Needle $dynamicSourceNeedle) -ne 1) {
     Add-Violation -Violations $violations -Path $runtimeRelativePath -Issue "Container producer must bind CONTAINER_IMAGE exactly once to its audited matrix row" -Text $dynamicSourceNeedle
 }
 
+$candidateBinding = 'LIFECYCLE_REFRESH_CONTAINER_IMAGE: ${{ matrix.container_image }}'
+$candidateConsumer = [regex]::Match($packText, '(?ms)^  verify-lifecycle-refresh-candidate:.*?(?=^  [A-Za-z0-9_-]+:|\z)').Value
+if ((Get-TextCount -Text $packText -Needle $candidateBinding) -ne 1 -or
+    (Get-TextCount -Text $candidateConsumer -Needle $candidateBinding) -ne 1 -or
+    -not $candidateConsumer.Contains('fromJSON(needs.validate-lifecycle-refresh-candidate.outputs.target_matrix)', [StringComparison]::Ordinal) -or
+    -not $candidateConsumer.Contains('docker image inspect "$LIFECYCLE_REFRESH_CONTAINER_IMAGE"', [StringComparison]::Ordinal)) {
+    Add-Violation -Violations $violations -Path $packRelativePath -Issue 'Lifecycle candidate consumer must bind its image exactly once to the validated immutable candidate matrix and inspect its identity'
+}
+
 $pullLines = [System.Collections.Generic.List[object]]::new()
 $runLines = [System.Collections.Generic.List[object]]::new()
 foreach ($workflowFile in $workflowFiles) {
@@ -313,14 +322,15 @@ foreach ($workflowFile in $workflowFiles) {
     }
 }
 
-if ($pullLines.Count -ne 9) {
-    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflow image boundary requires exactly nine classified docker pull commands" -Text "actual=$($pullLines.Count)"
+if ($pullLines.Count -ne 10) {
+    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflow image boundary requires exactly ten classified docker pull commands" -Text "actual=$($pullLines.Count)"
 }
 $allowedPullLines = @(
     'docker pull "$CONTAINER_IMAGE"',
     'docker pull "$UBUNTU_2204_ARM64_IMAGE"',
     'docker pull "$DEBIAN_12_ARM64_IMAGE"',
-    'docker pull "$ALPINE_3_20_IMAGE"'
+    'docker pull "$ALPINE_3_20_IMAGE"',
+    'docker pull "$LIFECYCLE_REFRESH_CONTAINER_IMAGE"'
 )
 foreach ($pull in $pullLines) {
     if ($pull.Text -cnotin $allowedPullLines) {
@@ -336,14 +346,18 @@ foreach ($name in $expectedHostImages.Keys) {
     }
 }
 
-if ($runLines.Count -ne 4 -or @($runLines | Where-Object { $_.Text -ceq 'docker run --rm \' }).Count -ne 4) {
-    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflow image boundary requires exactly four disposable classified docker run commands" -Text "actual=$($runLines.Count)"
+if (@($pullLines | Where-Object { $_.Text -ceq 'docker pull "$LIFECYCLE_REFRESH_CONTAINER_IMAGE"' }).Count -ne 1) {
+    Add-Violation -Violations $violations -Path $packRelativePath -Issue 'Lifecycle candidate consumer must pull its classified image exactly once'
+}
+if ($runLines.Count -ne 5 -or @($runLines | Where-Object { $_.Text -ceq 'docker run --rm \' }).Count -ne 5) {
+    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflow image boundary requires exactly five disposable classified docker run commands" -Text "actual=$($runLines.Count)"
 }
 $runImageArguments = @(
     '"$CONTAINER_IMAGE" \',
     '"$UBUNTU_2204_ARM64_IMAGE" \',
     '"$DEBIAN_12_ARM64_IMAGE" \',
-    '"$ALPINE_3_20_IMAGE" \'
+    '"$ALPINE_3_20_IMAGE" \',
+    '"$LIFECYCLE_REFRESH_CONTAINER_IMAGE" \'
 )
 foreach ($argument in $runImageArguments) {
     $count = @($runtimeLines + $packLines | Where-Object { $_.Trim() -ceq $argument }).Count
