@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "preview-only",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "rid": "win-arm64",
+  "runner": "windows-11-vs2026-arm",
+  "nativeArchitecture": "Arm64",
+  "sdkVersion": "10.0.401",
+  "net8SdkVersion": "8.0.423",
+  "aotRuntimeVersion": "10.0.15",
+  "upstream": {
+    "opencvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+    "contribCommit": "b67a855188a3d683813731010f6d39ac614733a4"
+  },
+  "profiles": [
+    "full",
+    "mini"
+  ],
+  "fullModules": 17,
+  "miniModules": 6,
+  "fullAbi": 2669,
+  "miniAbi": 527,
+  "managedFrameworks": [
+    "net8.0",
+    "net10.0"
+  ],
+  "managedExecutions": 4,
+  "nativeAotPublishes": 2,
+  "nativeAotExecutions": 2,
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "crossCompilationAllowed": false,
+  "legacyMlasPatchApplied": false,
+  "completeThirdPartyReview": false,
+  "finalReleaseSetComplete": false,
+  "packageWideAotCompatibility": false,
+  "cameraNetworkValidated": false,
+  "extraCMakeArgs": "-DCMAKE_ASM_COMPILER:FILEPATH=NOTFOUND -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_MSMF=OFF -DWITH_DSHOW=OFF -DWITH_QT=OFF -DWITH_OPENCL=OFF -DWITH_CUDA=OFF -DWITH_LAPACK=OFF -DWITH_IPP=OFF -DBUILD_opencv_world=OFF"
+}

@@ -1,0 +1,90 @@
+param([string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+$schema = Join-Path $repo 'packaging/runtime/runtime-windows-arm64-51-preview.schema.json'
+$contract = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/runtime-windows-arm64-51-preview.json') -Raw | ConvertFrom-Json
+$workflow = [IO.File]::ReadAllText((Join-Path $repo '.github/workflows/windows-arm64-51-preview.yml')).Replace("`r`n", "`n")
+$implementation = [IO.File]::ReadAllText((Join-Path $repo 'scripts/HostedWindowsArm6451.ps1'))
+$program = [IO.File]::ReadAllText((Join-Path $repo 'tools/HostedWindowsArm64PackageSmoke/Program.cs'))
+$project = [IO.File]::ReadAllText((Join-Path $repo 'tools/HostedWindowsArm64PackageSmoke/consumer.csproj.in'))
+function Require([bool]$Condition, [string]$Issue) { if (-not $Condition) { throw $Issue } }
+function Test-Boundary($Contract, [string]$Workflow) {
+    Require (Test-Json -Json ($Contract | ConvertTo-Json -Depth 12 -Compress) -SchemaFile $schema -ErrorAction SilentlyContinue) 'Windows ARM64 preview contract/schema drifted.'
+    Require ($Workflow -match '(?m)^on:\n  workflow_dispatch:\n' -and $Workflow -notmatch '(?m)^  (?:push|pull_request|schedule|workflow_call|workflow_run):') 'Windows ARM64 preview requires manual dispatch.'
+    Require ($Workflow -notmatch '(?i)(?:contents|packages|id-token):\s*write|nuget\s+push|gh\s+release') 'Windows ARM64 preview gained a publishing path.'
+    $jobs = [regex]::Split($Workflow, '(?m)(?=^  (?:validate|produce|consume):$)')
+    Require ($jobs.Count -eq 4) 'Expected exactly validation, producer and fresh consumer jobs.'
+    Require ($jobs[1].Contains('runs-on: ubuntu-24.04') -and $jobs[1].Contains('Test-ProjectInvariants.ps1') -and
+        $jobs[1].IndexOf('Initialize-UpstreamMapSourceEvidence.ps1') -lt $jobs[1].IndexOf('Test-ProjectInvariants.ps1')) 'Complete source validation must precede both producers.'
+    foreach ($index in @(2, 3)) {
+        Require ($jobs[$index].Contains('runs-on: windows-11-vs2026-arm') -and $jobs[$index].Contains('profile: [full, mini]') -and
+            $jobs[$index].Contains('fail-fast: false') -and $jobs[$index].Contains('if: always()')) 'Both profiles require native ARM64 runners and retained failure evidence.'
+    }
+    Require ($jobs[2].Contains('needs: validate') -and $jobs[2].Contains('-Phase Produce') -and
+        $jobs[3].Contains('needs: produce') -and $jobs[3].Contains('-Phase Consume') -and
+        $jobs[3].Contains('name: windows-arm64-51-producer-${{ matrix.profile }}') -and
+        $jobs[3].Contains('path: ${{ runner.temp }}/windows-arm64-producer-input') -and
+        $jobs[3] -notmatch '(?m)^\s+(?:run-id|github-token):') 'The fresh consumer must use its same-run profile artifact.'
+    foreach ($token in @("github.repository == 'guojin-yan/OpenCV-CSharp-API'", 'contents: read', 'fetch-depth: 0', '10.0.401', '8.0.423',
+        'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c')) {
+        Require ($Workflow.Contains($token)) "Windows ARM64 workflow lost a required boundary: $token"
+    }
+}
+Test-Boundary $contract $workflow
+foreach ($token in @('PROCESSOR_ARCHITEW6432', "OSArchitecture.ToString() -ceq 'Arm64'", "ProcessArchitecture.ToString() -ceq 'Arm64'",
+    'Hostarm64', 'Pe-Machine $cl.FullName', '$cpu.Architecture -eq 12', '-host_arch=arm64 -arch=arm64', 'MSVC_CXX_ARCHITECTURE_ID',
+    'legacyMlasPatchApplied = $false', '100% tests passed, 0 tests failed out of 3', 'Test-WindowsRuntimePeClosure.ps1',
+    'producerInputs.sourceInputs', 'producer.runId -ceq $env:GITHUB_RUN_ID', 'Microsoft.DotNet.ILCompiler', 'runtime.win-arm64.Microsoft.DotNet.ILCompiler',
+    'Microsoft.NET.ILLink.Tasks', 'The actual consumer executable is not ARM64.', 'The consumer restored different package bytes.', 'Unexpected native consumer stderr.')) {
+    Require ($implementation.Contains($token)) "Windows ARM64 implementation lost an execution check: $token"
+}
+Require ($implementation -notmatch "(?m)^\s+[^#\r\n]*'-WithContrib'" -and $implementation -notmatch 'git.+apply.+windows-arm64-mlas') 'Do not expand the fixed Full profile or reapply the obsolete MLAS patch.'
+foreach ($token in @('OperatingSystem.IsWindows()', 'Architecture.Arm64', 'RuntimeFeature.IsDynamicCodeSupported == !aot',
+    'RuntimeFeature.IsDynamicCodeCompiled == !aot', 'pngPixelsExact=true', 'videoEof=true', 'dnnInferenceCount=2', 'entrypoint-absent',
+    'coreclr.dll', 'clrjit.dll', 'hostfxr.dll', 'Native library loaded outside application directory.', 'HOSTED_WINDOWS_ARM64_51_SMOKE_OK')) {
+    Require ($program.Contains($token)) "Windows ARM64 actual smoke check missing: $token"
+}
+foreach ($token in @('<RuntimeIdentifier>win-arm64</RuntimeIdentifier>', '<PublishAot>__AOT__</PublishAot>', '<SelfContained>__AOT__</SelfContained>',
+    '<PublishTrimmed>__AOT__</PublishTrimmed>', '<PublishSingleFile>__AOT__</PublishSingleFile>', '<NuGetAudit>true</NuGetAudit>', '10.0.15', 'NU1903;IL2026;IL3050')) {
+    Require ($project.Contains($token)) "Windows ARM64 package consumer property missing: $token"
+}
+$mutations = @(
+    { param($c) $c.publicationAllowed = $true },
+    { param($c) $c.activeIdentityPromoted = $true },
+    { param($c) $c.crossCompilationAllowed = $true },
+    { param($c) $c.runner = 'windows-latest' },
+    { param($c) $c.upstream.opencvCommit = '0' * 40 },
+    { param($c) $c.upstream.contribCommit = '0' * 40 },
+    { param($c) $c.legacyMlasPatchApplied = $true },
+    { param($c) $c.profiles = @('mini') },
+    { param($c) $c.managedExecutions = 3 },
+    { param($c) $c.nativeAotExecutions = 0 },
+    { param($c) $c.packageWideAotCompatibility = $true },
+    { param($c) $c.completeThirdPartyReview = $true }
+)
+foreach ($action in $mutations) {
+    $fixture = $contract | ConvertTo-Json -Depth 12 | ConvertFrom-Json
+    & $action $fixture
+    $rejected = $false
+    try { Test-Boundary $fixture $workflow } catch { $rejected = $true }
+    Require $rejected 'A broadened Windows ARM64 contract was accepted.'
+}
+$fixtures = @(
+    $workflow.Replace('contents: read', 'contents: write'),
+    $workflow.Replace('windows-11-vs2026-arm', 'windows-latest'),
+    $workflow.Replace('  workflow_dispatch:', "  push:`n  workflow_dispatch:"),
+    $workflow.Replace('Test-ProjectInvariants.ps1', 'Test-SmallSubset.ps1'),
+    $workflow.Replace('needs: validate', 'needs: unrelated'),
+    $workflow.Replace('needs: produce', 'needs: validate'),
+    $workflow.Replace('profile: [full, mini]', 'profile: [mini]'),
+    $workflow.Replace('name: windows-arm64-51-producer-${{ matrix.profile }}', 'name: unrelated-artifact'),
+    $workflow.Replace('path: ${{ runner.temp }}/windows-arm64-producer-input', "run-id: 123`n          path: `${{ runner.temp }}/windows-arm64-producer-input"),
+    ($workflow + "`n# dotnet nuget push package.nupkg`n")
+)
+foreach ($fixture in $fixtures) {
+    $rejected = $false
+    try { Test-Boundary $contract $fixture } catch { $rejected = $true }
+    Require $rejected 'An unvalidated or broadened Windows ARM64 workflow was accepted.'
+}
+Write-Host "WINDOWS_ARM64_51_WORKFLOW_OK profiles=2 managed=4 aot=2 negative_fixtures=$($mutations.Count + $fixtures.Count) publication=false"

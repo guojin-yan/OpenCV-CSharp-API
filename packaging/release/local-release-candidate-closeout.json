@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/78d79ebfbf371fa8",
-  "SourceIdentity": "sha256:78d79ebfbf371fa82cef789275731ec36ad9aa2b7a04d62b12637f8b17389257",
+  "CandidateId": "local-closeout/sha256/0d302258a04993cc",
+  "SourceIdentity": "sha256:0d302258a04993cc55f331dbc27e830914605ef0a24d7b3672f6d22119f9a04a",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -131,8 +131,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3262,
-    "Sha256": "78d79ebfbf371fa82cef789275731ec36ad9aa2b7a04d62b12637f8b17389257",
+    "FileCount": 3269,
+    "Sha256": "0d302258a04993cc55f331dbc27e830914605ef0a24d7b3672f6d22119f9a04a",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1556,6 +1556,11 @@
       "Path": ".github/workflows/runtime-input.yml",
       "Sha256": "1fcd168010a949a8a6b8166b95188d4837b10a779afff7d91d6b3fd545ee3657",
       "Length": 216591
+    },
+    {
+      "Path": ".github/workflows/windows-arm64-51-preview.yml",
+      "Sha256": "4bec33069c28230d47f90a8044973b50c5f0bf7f477812c88d13d930632bb0fc",
+      "Length": 3294
     },
     {
       "Path": "CHANGELOG.md",
@@ -5299,8 +5304,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "0b43fc2d456b2771cb26c964f407aafba3782dd61a116ec569180957f64af983",
-      "Length": 167746
+      "Sha256": "044b315b00d6db24dfa95a593913573e8f0edbff7fa9f1d622d08168aa2fdb59",
+      "Length": 168559
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6708,6 +6713,16 @@
       "Length": 9417
     },
     {
+      "Path": "packaging/runtime/runtime-windows-arm64-51-preview.json",
+      "Sha256": "a17568c85b55e30979375c2f106b1ce15b1cf4bcf01c2827ac5137f7b5c73c0e",
+      "Length": 1230
+    },
+    {
+      "Path": "packaging/runtime/runtime-windows-arm64-51-preview.schema.json",
+      "Sha256": "7cc72f168b50b8a42ff5bd5ff3ba3cacc745a0fbc8649c22b928a8d703609457",
+      "Length": 2811
+    },
+    {
       "Path": "packaging/video/runtime-async-video-contract.json",
       "Sha256": "2a951edb2b1e3376398e8dde086e6a382d2f58f97a3cbcdb04ad1695654b57ef",
       "Length": 1887
@@ -7183,6 +7198,11 @@
       "Length": 29050
     },
     {
+      "Path": "scripts/HostedWindowsArm6451.ps1",
+      "Sha256": "9052bc89f6c4a67a270fff9365dbabd3eeb1a2917a9b6c433f41ce837591558b",
+      "Length": 23698
+    },
+    {
       "Path": "scripts/Initialize-CudevSyntaxParser.ps1",
       "Sha256": "adf4ada0e6df06dd3614da1583e537c4d0cecd7783f43a4fa2e0447a8add5ba6",
       "Length": 1490
@@ -7464,8 +7484,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "930bb39cad6f06702b576e3697c0ee1360c12c9226b37b27f51886ef0b551e5a",
-      "Length": 237068
+      "Sha256": "afebe9b0af19f66ab74178b6312fe5c1dd1c87ddd23bb07f5630cb27f377e89f",
+      "Length": 237495
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -8054,8 +8074,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "38fdf554197908fb28968e01da153c132ed71aa6075f691bcf7383609ddd2408",
-      "Length": 220442
+      "Sha256": "da6d4862c83a36b8b7b24961fea1e92956f1fdbcd8c7e1254156aa9ea4b951ee",
+      "Length": 220869
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -8231,6 +8251,11 @@
       "Path": "scripts/Test-WechatQRCodeUpstreamMap.ps1",
       "Sha256": "c75b3fdb74b1b77afc243be960828fcba680b3862dcf261103d914407fe3a7a5",
       "Length": 3760
+    },
+    {
+      "Path": "scripts/Test-WindowsArm6451PreviewWorkflow.ps1",
+      "Sha256": "9fc2b1130586c452d6ba2bf7742ef4f6020d8a3f08d4766e6330c1ad822a349a",
+      "Length": 7294
     },
     {
       "Path": "scripts/Test-WorkflowInvariantCoverage.ps1",
@@ -9353,6 +9378,16 @@
       "Length": 1005
     },
     {
+      "Path": "tools/HostedWindowsArm64PackageSmoke/Program.cs",
+      "Sha256": "9fc39d128974db7b0fc921956e4049cef2c6be1ae002ca5fa211f8f7f0ecc64a",
+      "Length": 9470
+    },
+    {
+      "Path": "tools/HostedWindowsArm64PackageSmoke/consumer.csproj.in",
+      "Sha256": "4b8e801db8f3407f81e09f0bd573aa8148623a8f93288969aac1baa10b75cd95",
+      "Length": 1069
+    },
+    {
       "Path": "tools/ImgCodecsUpstreamMap/ImgCodecsUpstreamMap.csproj",
       "Sha256": "0005ec40db41e3c4ab60f933dd3c7ab18c83100795183649088f80be2bdc0c2d",
       "Length": 239
@@ -10030,7 +10065,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 123,
+    "InvariantGuardCount": 124,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

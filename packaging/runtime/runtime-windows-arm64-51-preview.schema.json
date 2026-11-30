@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "runner",
+    "nativeArchitecture",
+    "sdkVersion",
+    "net8SdkVersion",
+    "aotRuntimeVersion",
+    "upstream",
+    "profiles",
+    "fullModules",
+    "miniModules",
+    "fullAbi",
+    "miniAbi",
+    "managedFrameworks",
+    "managedExecutions",
+    "nativeAotPublishes",
+    "nativeAotExecutions",
+    "publicationAllowed",
+    "activeIdentityPromoted",
+    "crossCompilationAllowed",
+    "legacyMlasPatchApplied",
+    "completeThirdPartyReview",
+    "finalReleaseSetComplete",
+    "packageWideAotCompatibility",
+    "cameraNetworkValidated",
+    "extraCMakeArgs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "preview-only"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "win-arm64"
+    },
+    "runner": {
+      "const": "windows-11-vs2026-arm"
+    },
+    "nativeArchitecture": {
+      "const": "Arm64"
+    },
+    "sdkVersion": {
+      "const": "10.0.401"
+    },
+    "net8SdkVersion": {
+      "const": "8.0.423"
+    },
+    "aotRuntimeVersion": {
+      "const": "10.0.15"
+    },
+    "upstream": {
+      "const": {
+        "opencvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+        "contribCommit": "b67a855188a3d683813731010f6d39ac614733a4"
+      }
+    },
+    "profiles": {
+      "const": [
+        "full",
+        "mini"
+      ]
+    },
+    "fullModules": {
+      "const": 17
+    },
+    "miniModules": {
+      "const": 6
+    },
+    "fullAbi": {
+      "const": 2669
+    },
+    "miniAbi": {
+      "const": 527
+    },
+    "managedFrameworks": {
+      "const": [
+        "net8.0",
+        "net10.0"
+      ]
+    },
+    "managedExecutions": {
+      "const": 4
+    },
+    "nativeAotPublishes": {
+      "const": 2
+    },
+    "nativeAotExecutions": {
+      "const": 2
+    },
+    "publicationAllowed": {
+      "const": false
+    },
+    "activeIdentityPromoted": {
+      "const": false
+    },
+    "crossCompilationAllowed": {
+      "const": false
+    },
+    "legacyMlasPatchApplied": {
+      "const": false
+    },
+    "completeThirdPartyReview": {
+      "const": false
+    },
+    "finalReleaseSetComplete": {
+      "const": false
+    },
+    "packageWideAotCompatibility": {
+      "const": false
+    },
+    "cameraNetworkValidated": {
+      "const": false
+    },
+    "extraCMakeArgs": {
+      "const": "-DCMAKE_ASM_COMPILER:FILEPATH=NOTFOUND -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_MSMF=OFF -DWITH_DSHOW=OFF -DWITH_QT=OFF -DWITH_OPENCL=OFF -DWITH_CUDA=OFF -DWITH_LAPACK=OFF -DWITH_IPP=OFF -DBUILD_opencv_world=OFF"
+    }
+  }
+}
