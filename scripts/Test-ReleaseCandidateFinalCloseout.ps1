@@ -1118,6 +1118,10 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1",
         "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json",
         "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json",
+        "scripts/Measure-GenericLinuxHosted51Evidence.ps1",
+        "scripts/Test-GenericLinuxHosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1986,6 +1990,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentHostedLifecycle51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json' -and
         $revision.CurrentHostedLifecycle51Evidence.Sha256 -ceq $currentHostedLifecycleHash -and $revision.CurrentHostedLifecycle51ProducerPackageConsumersValidated -and
         -not $revision.CurrentLifecycle51ActiveIdentitiesPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted lifecycle candidates must retain promotion and final release gates'
+    $currentHostedX64Hash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedX64Preview51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json' -and
+        $revision.CurrentHostedX64Preview51Evidence.Sha256 -ceq $currentHostedX64Hash -and $revision.CurrentHostedX64Preview51ProducerPackageConsumersValidated -and
+        -not $revision.CurrentX64Preview51ActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted x64 preview must retain promotion and final release gates'
     $currentHostedArm64Hash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentHostedArm64Preview51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json' -and
         $revision.CurrentHostedArm64Preview51Evidence.Sha256 -ceq $currentHostedArm64Hash -and $revision.CurrentHostedArm64Preview51ProducerPackageConsumersValidated -and
@@ -2147,6 +2155,13 @@ Assert-FixtureRejected -Name "premature ARM64 preview promotion" -ExpectedIssue 
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentArm64Preview51ActiveIdentityPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature x64 preview promotion" -ExpectedIssue "hosted x64 preview" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentX64Preview51ActiveIdentityPromoted = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

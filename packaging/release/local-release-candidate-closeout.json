@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/68a9ac8f3c7e9cff",
-  "SourceIdentity": "sha256:68a9ac8f3c7e9cffd95d9fc751228d43e45d72a151c98461f28e263803842779",
+  "CandidateId": "local-closeout/sha256/946cf59138801d65",
+  "SourceIdentity": "sha256:946cf59138801d65c3732d66e2603c23cdda28f2ec5a4be210343667a34c870f",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -89,6 +89,13 @@
     },
     "CurrentHostedArm64Preview51ProducerPackageConsumersValidated": true,
     "CurrentArm64Preview51ActiveIdentityPromoted": false,
+    "CurrentHostedX64Preview51Evidence": {
+      "Path": "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json",
+      "Sha256": "7adf3a3c4bc33c1177d26ec3a430c65ffc86b03cda5dc6333dcc433c4d53f074",
+      "Length": 36640
+    },
+    "CurrentHostedX64Preview51ProducerPackageConsumersValidated": true,
+    "CurrentX64Preview51ActiveIdentityPromoted": false,
     "CurrentFedora44ActiveIdentityPromoted": false,
     "CurrentCompleteSourceLicenseReviewClaimed": false,
     "CurrentHeadlessActiveIdentityPromoted": false,
@@ -117,8 +124,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3145,
-    "Sha256": "68a9ac8f3c7e9cffd95d9fc751228d43e45d72a151c98461f28e263803842779",
+    "FileCount": 3183,
+    "Sha256": "946cf59138801d65c3732d66e2603c23cdda28f2ec5a4be210343667a34c870f",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5280,8 +5287,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "0589c185233a5974bb77d9c3d5fc1b658825f8eaea31256b2fb0ea76e33e3109",
-      "Length": 165146
+      "Sha256": "286bac81789d5ce4a70522112d04e3c2e9ea452146bf3fe7d79e4eee7758339e",
+      "Length": 166006
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5725,8 +5732,8 @@
     },
     {
       "Path": "docs/articles/generic-linux-rid-adr.md",
-      "Sha256": "a90b306cb7439f854091a8f76a66da26959eba8e9dc75d466e966123472b39c1",
-      "Length": 12583
+      "Sha256": "9804af0b09a7e119e15c2f2c70b54ba120eeaa372dde5cb7958bcb38c9d25ec6",
+      "Length": 15268
     },
     {
       "Path": "docs/articles/hdf-upstream-parity-guide.md",
@@ -6150,8 +6157,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "1d892def1ace656620dbdbf150d63e8a5d38eeb6a8b126f5846edf12cf1b7cd8",
-      "Length": 11852
+      "Sha256": "54ac52aa528e9143d8325ce9141905f1c7b7723c0b3da37a76d500ee8b3c55bd",
+      "Length": 12284
     },
     {
       "Path": "docs/releases/README.md",
@@ -6472,6 +6479,16 @@
       "Path": "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json",
       "Sha256": "08c7cad2d36fd5e7b7863235df7e24581baf75b5fa375e1ee99ff95a341179ca",
       "Length": 4601
+    },
+    {
+      "Path": "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json",
+      "Sha256": "7adf3a3c4bc33c1177d26ec3a430c65ffc86b03cda5dc6333dcc433c4d53f074",
+      "Length": 36640
+    },
+    {
+      "Path": "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.schema.json",
+      "Sha256": "34df37c566870362500834231599c301b957113509592c82f5a849ccc5c1c133",
+      "Length": 9164
     },
     {
       "Path": "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.json",
@@ -7274,6 +7291,11 @@
       "Length": 10639
     },
     {
+      "Path": "scripts/Measure-GenericLinuxHosted51Evidence.ps1",
+      "Sha256": "a71453cbfef11111defb9fbb150333755eefb7134a2581d0185d95a36b65a2cb",
+      "Length": 10465
+    },
+    {
       "Path": "scripts/Measure-HeadlessCandidateEvidence.ps1",
       "Sha256": "9e8af4b8a141efcaf07a68eae758e3960f83a09fbe29eff5a33aea86128d0c7b",
       "Length": 10094
@@ -7395,8 +7417,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "52f48d7461d56e9660dba4d9bd3088df43a740d4c03c619d44a8f27739c67245",
-      "Length": 235435
+      "Sha256": "72dca8e91ccf4232b39d2cb6de22d4e91d117bb0c6571e5fc4ba5e6aeffecb5a",
+      "Length": 236054
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -7632,6 +7654,11 @@
       "Path": "scripts/Test-GenericLinuxHosted51Consumer.ps1",
       "Sha256": "6d4db4e3616ea8630687a56bc6ec39925d00d199c382cfb66ea849edd17a3742",
       "Length": 11166
+    },
+    {
+      "Path": "scripts/Test-GenericLinuxHosted51Evidence.ps1",
+      "Sha256": "0ea23a8c9b1bd7a8f0793fd48abb39b33babd1b133f197f50a98f92d5ea82593",
+      "Length": 20657
     },
     {
       "Path": "scripts/Test-GenericLinuxMuslFeasibilityContract.ps1",
@@ -7970,8 +7997,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "9cbc76606378d3e382cec1454033bbfb6a5ef2fda64654a5f4d5fbddc1b0e83d",
-      "Length": 217334
+      "Sha256": "9b50dc4deb09852c6eb4e28993b0882506794cd7cee6866bb413317257516117",
+      "Length": 218667
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -9936,7 +9963,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 120,
+    "InvariantGuardCount": 121,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
@@ -10023,7 +10050,7 @@
     {
       "Id": "opencv-5.1-evidence-refresh",
       "Status": "cross-rid-and-promotion-evidence-pending",
-      "Evidence": "Windows x64 OpenCV 5.1.0 source, Full/Mini wrapper builds, local Full/Mini package restore/build/native smoke, local candidate package PE closure, and a local package-bound SPDX subset are verified. The inherited 5.0.0 maps and multi-RID/hosted support records remain historical; cross-RID hosted evidence, final SBOM promotion, signing and publication remain open."
+      "Evidence": "OpenCV 5.1.0 Windows x64 local builds/packages, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open."
     },
     {
       "Id": "publication-authorization",

@@ -1248,6 +1248,10 @@ function Get-Record {
         "scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1",
         "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json",
         "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json",
+        "scripts/Measure-GenericLinuxHosted51Evidence.ps1",
+        "scripts/Test-GenericLinuxHosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1891,7 +1895,7 @@ function Get-Record {
         [ordered]@{ Id = "android-arm-device-evidence"; Status = "android-evidence-pending"; Evidence = "Android x64/x86 Full and Mini have authoritative single-loader emulator loading evidence. Android ARM/ARM64 NDK, ELF, same-run package, and APK evidence has passed; matching device loading evidence remains required before promotion." },
         [ordered]@{ Id = "api-gap-implementation"; Status = "open-local-follow-up"; Evidence = "The structured ImgProc, ImgCodecs, VideoIO, Calib3D, Core, DNN, Features, ObjDetect, main CPU Photo, and main Video slices are closed at zero missing callable declarations. Repository-wide upstream parity and prioritized ownership/marshalling work remain open." },
         [ordered]@{ Id = "macos-support-decision"; Status = "decision-deferred"; Evidence = "macOS is outside the declared matrix until an explicit decision and native/consumer evidence exist." },
-        [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "Windows x64 OpenCV 5.1.0 source, Full/Mini wrapper builds, local Full/Mini package restore/build/native smoke, local candidate package PE closure, and a local package-bound SPDX subset are verified. The inherited 5.0.0 maps and multi-RID/hosted support records remain historical; cross-RID hosted evidence, final SBOM promotion, signing and publication remain open." },
+        [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64 local builds/packages, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
         [ordered]@{ Id = "publication-authorization"; Status = "not-authorized"; Evidence = "No publish, tag, release, or mutable feed operation is authorized in the current quota state." },
         [ordered]@{ Id = "release-approval"; Status = "candidate-token-required"; Evidence = "OpenCV 5.1.0 requires new candidate review and authorization; the stable 5.0.0 exception does not apply to this version." },
         [ordered]@{ Id = "repository-signing-verification"; Status = "post-publication-required"; Evidence = "NuGet.org must add a Repository primary signature and pass exact payload comparison; GitHub Packages must be public, repository-linked, and byte-identical to the reviewed candidate." },
@@ -1933,6 +1937,9 @@ function Get-Record {
             CurrentHostedArm64Preview51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json"
             CurrentHostedArm64Preview51ProducerPackageConsumersValidated = $true
             CurrentArm64Preview51ActiveIdentityPromoted = $false
+            CurrentHostedX64Preview51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json"
+            CurrentHostedX64Preview51ProducerPackageConsumersValidated = $true
+            CurrentX64Preview51ActiveIdentityPromoted = $false
             CurrentFedora44ActiveIdentityPromoted = $false
             CurrentCompleteSourceLicenseReviewClaimed = $false
             CurrentHeadlessActiveIdentityPromoted = $false
