@@ -21,7 +21,9 @@ $expectedWorkflowPaths = @(
     ".github/workflows/pack.yml",
     ".github/workflows/publish-nuget.yml",
     ".github/workflows/runtime-input.yml",
-    ".github/workflows/generic-linux-arm64-preview.yml"
+    ".github/workflows/generic-linux-arm64-preview.yml",
+    ".github/workflows/linux-native-aot-preview.yml",
+    ".github/workflows/windows-arm64-51-preview.yml"
 )
 
 function Get-RelativePath {

@@ -217,13 +217,15 @@ $expectedWorkflowNames = @(
     "pack.yml",
     "publish-nuget.yml",
     "runtime-input.yml",
-    "generic-linux-arm64-preview.yml"
+    "generic-linux-arm64-preview.yml",
+    "linux-native-aot-preview.yml",
+    "windows-arm64-51-preview.yml"
 )
 
 $workflowFiles = @(Get-ChildItem -LiteralPath $workflowRoot -File | Where-Object { $_.Extension -in @(".yml", ".yaml") } | Sort-Object Name)
 $workflowDifference = @(Compare-Object -ReferenceObject $expectedWorkflowNames -DifferenceObject @($workflowFiles.Name))
 if ($workflowDifference.Count -gt 0) {
-    Add-Violation -Violations $script:violations -Path ".github/workflows" -Issue "PowerShell toolchain guard requires the exact six-workflow set" -Text (($workflowDifference | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ", ")
+    Add-Violation -Violations $script:violations -Path ".github/workflows" -Issue "PowerShell toolchain guard requires the exact nine-workflow set" -Text (($workflowDifference | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ", ")
 }
 
 $workflowRecords = @(
