@@ -10,6 +10,8 @@ if (@(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog '^C:\build\a.obj')).Count
     @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog '')).Count -ne 0) { throw 'Empty dependency groups/BOM-only tracking records must retain their actual meaning.' }
 $relativeSegments = @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog "^C:\source\nested\..\a.cpp`nC:\source\nested\..\shared.h"))
 if ($relativeSegments[0].primaries[0] -cne 'C:\source\a.cpp' -or $relativeSegments[0].files[0] -cne 'C:\source\shared.h') { throw 'Absolute MSVC paths with parent segments must resolve to canonical input paths.' }
+$extended = @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog "^\\?\D:\A\_TEMP\LIBHARFBUZZ\HB-COMMON.OBJ`n\\?\D:\A\_TEMP\LIBHARFBUZZ\HB-COMMON.OBJ"))
+if ($extended[0].primaries[0] -cne 'D:\A\_TEMP\LIBHARFBUZZ\HB-COMMON.OBJ' -or $extended[0].files[0] -cne $extended[0].primaries[0]) { throw 'Original hosted MSVC extended-drive paths must resolve to the same local file.' }
 $bad = @(
     [Text.Encoding]::UTF8.GetBytes($valid),
     [byte[]]@(255, 254, 1),
@@ -18,7 +20,9 @@ $bad = @(
     (Encode-Tlog '^relative.cpp'),
     (Encode-Tlog "^C:\source\a.cpp`nC:\..\escape.h"),
     (Encode-Tlog "^C:\source\a.cpp`nC:\source\bad|name.h"),
-    (Encode-Tlog '^\\server\uncontrolled\a.cpp')
+    (Encode-Tlog '^\\server\uncontrolled\a.cpp'),
+    (Encode-Tlog '^\\?\UNC\server\uncontrolled\a.cpp'),
+    (Encode-Tlog '^\\.\C:\device\a.cpp')
 )
 foreach ($bytes in $bad) {
     $rejected = $false
@@ -91,7 +95,7 @@ try {
     if (-not $resolved.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolved) -notmatch '^opencv-build-input-fixtures-[0-9a-f]{32}$') { throw 'Fixture cleanup escaped its temporary directory.' }
     Remove-Item -LiteralPath $resolved -Recurse -Force
 }
-Write-Host 'WINDOWS_BUILD_INPUT_RETENTION_GUARD_OK parser_negative_fixtures=8 snapshot_negative_fixtures=15'
+Write-Host 'WINDOWS_BUILD_INPUT_RETENTION_GUARD_OK parser_negative_fixtures=10 snapshot_negative_fixtures=15'
 
 $workflow = [IO.File]::ReadAllText((Join-Path $RepositoryRoot '.github/workflows/windows-x64-51-build-inputs.yml')).Replace("`r`n", "`n")
 function Assert-InputRetentionWorkflow([string]$Text) {

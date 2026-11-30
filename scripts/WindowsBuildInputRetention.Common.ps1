@@ -2,6 +2,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 function ConvertTo-WindowsTrackingPath {
     param([string]$Path)
+    # MSVC uses the extended drive spelling once hosted build paths exceed
+    # MAX_PATH. It names the same local file; device/UNC namespaces stay invalid.
+    if ($Path.StartsWith('\\?\', [StringComparison]::Ordinal) -and $Path.Substring(4) -match '^[A-Za-z]:\\') { $Path = $Path.Substring(4) }
     if ($Path -notmatch '^[A-Za-z]:\\[^|\x00-\x1f]+$' -or $Path.Substring(3) -match '[:*?"<>]') { throw "Tracking log contains an ambiguous Windows path: $Path" }
     $segments = [Collections.Generic.List[string]]::new()
     foreach ($segment in $Path.Substring(3).Split('\')) {
