@@ -1110,6 +1110,10 @@ function Get-ExpectedEvidencePaths {
         "packaging/runtime/runtime-fedora-5.1-local-consumer-rid-graph.json",
         "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.json",
         "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.schema.json",
+        "scripts/Measure-LifecycleRefreshHosted51Evidence.ps1",
+        "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1972,6 +1976,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentLocalFedora51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-fedora44-evidence.json' -and
         $revision.CurrentLocalFedora51Evidence.Sha256 -ceq $currentFedoraHash -and $revision.CurrentLocalFedora51ProducerAndConsumersValidated -and
         -not $revision.CurrentFedora44ActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout Fedora local build evidence must retain hosted and active identity gates'
+    $currentHostedLifecycleHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedLifecycle51Evidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json' -and
+        $revision.CurrentHostedLifecycle51Evidence.Sha256 -ceq $currentHostedLifecycleHash -and $revision.CurrentHostedLifecycle51ProducerPackageConsumersValidated -and
+        -not $revision.CurrentLifecycle51ActiveIdentitiesPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted lifecycle candidates must retain promotion and final release gates'
     Assert-True -List $List -Condition ($revision.CurrentPerformance51Baseline.Path -ceq 'packaging/performance/perf-001-5.1.0-baseline.json' -and
         $revision.CurrentPerformance51Baseline.Sha256 -ceq $currentPerformanceHash -and $revision.HistoricalPerformanceRevision -ceq '5.0.0' -and
         -not $revision.CurrentPerformanceHistoricalComparisonClaimed) -Issue 'Final closeout 5.1 performance measurement boundary drifted'

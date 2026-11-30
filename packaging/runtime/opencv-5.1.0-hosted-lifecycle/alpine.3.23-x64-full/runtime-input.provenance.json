@@ -1,0 +1,384 @@
+{
+  "SchemaVersion": 1,
+  "Rid": "alpine.3.23-x64",
+  "OpenCvRid": "alpine.3.23-x64",
+  "PlatformFamily": "linux",
+  "Distro": "alpine",
+  "DistroVersion": "3.23",
+  "MatrixRunner": "ubuntu-24.04",
+  "HostedRunner": "GitHub Actions 1000021260",
+  "RunnerImage": "ubuntu24",
+  "RunnerImageVersion": "20261122.23.1",
+  "HostedDistro": "alpine",
+  "HostedDistroVersion": "3.23.5",
+  "HostedArchitecture": "x86_64",
+  "HostedPackageArchitecture": "x86_64",
+  "HostedLibc": "musl libc (x86_64)",
+  "HostedCpuModel": "Intel(R) Xeon(R) 6975P-C",
+  "HostedMemoryBytes": "16464277504",
+  "HostedDiskAvailableBytes": "90536693760",
+  "HostedOsCaption": "",
+  "HostedOsVersion": "",
+  "HostedOsBuildNumber": "",
+  "HostedProcessArchitecture": "X64",
+  "VisualStudioVersion": "",
+  "MsvcVersion": "",
+  "WindowsSdkVersion": "",
+  "CMakeVersion": "cmake version 4.1.3",
+  "CMakeGenerator": "Ninja",
+  "CMakePlatform": "",
+  "BuildConfiguration": "Release",
+  "CompilerPath": "/usr/bin/g++",
+  "LinkerPath": "",
+  "LibrarianPath": "",
+  "DumpbinPath": "",
+  "CompilerVersion": "g++ (Alpine 15.2.0) 15.2.0 target=x86_64-alpine-linux-musl",
+  "AssemblerVersion": "GNU assembler (GNU Binutils) 2.45.1 target=Thisassemblerwasconfiguredforatargetofx86_64-alpine-linux-musl.",
+  "NinjaVersion": "1.9",
+  "DotNetVersion": "10.0.404",
+  "OpenCvCMakeArguments": "-S /workspace/opencv-source/opencv-5.1.0 -B /workspace/artifacts/opencv-build/opencv-5.1.0-alpine.3.23-x64 -G Ninja -DCMAKE_INSTALL_PREFIX=/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64 -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_opencv_apps=OFF -DBUILD_JAVA=OFF -DBUILD_opencv_python_bindings_generator=OFF -DBUILD_opencv_python_tests=OFF -DWITH_IPP=OFF -DWITH_OPENCL=OFF -DWITH_FFMPEG=OFF -DCMAKE_INSTALL_RPATH=$ORIGIN -DCMAKE_BUILD_TYPE=Release -DOPENCV_EXTRA_MODULES_PATH=/workspace/opencv-source/opencv_contrib-5.1.0/modules -DBUILD_LIST=core,imgproc,imgcodecs,videoio,flann,geometry,calib,stereo,dnn,ml,objdetect,photo,features,video,highgui,stitching,ptcloud",
+  "PeAuditEvidence": "",
+  "WindowsTargetExecutionEvidence": "",
+  "ElfAuditEvidence": "LIFECYCLE_REFRESH_PRODUCER_ELF_EVIDENCE target=alpine.3.23-x64/full files=18 runtime_files=52 machine=X86-64 origin=18 producer_paths=0 direct_opencv=17 missing_dependencies=0",
+  "OpenCvCpuConfiguration": "CPU_BASELINE:STRING=SSE3;CPU_DISPATCH:STRING=SSE4_1;SSE4_2;AVX;FP16;AVX2;AVX_VNNI;AVX512_SKX;AVX512_CLX;CV_DISABLE_OPTIMIZATION:BOOL=OFF;#define CV_CPU_COMPILE_SSE 1;#define CV_CPU_BASELINE_COMPILE_SSE 1;#define CV_CPU_COMPILE_SSE2 1;#define CV_CPU_BASELINE_COMPILE_SSE2 1;#define CV_CPU_COMPILE_SSE3 1;#define CV_CPU_BASELINE_COMPILE_SSE3 1;#define CV_CPU_BASELINE_FEATURES 0 \\;#define CV_CPU_DISPATCH_COMPILE_SSE4_1 1;#define CV_CPU_DISPATCH_COMPILE_SSE4_2 1;#define CV_CPU_DISPATCH_COMPILE_AVX 1;#define CV_CPU_DISPATCH_COMPILE_FP16 1;#define CV_CPU_DISPATCH_COMPILE_AVX2 1;#define CV_CPU_DISPATCH_COMPILE_AVX_VNNI 1;#define CV_CPU_DISPATCH_COMPILE_AVX512_SKX 1;#define CV_CPU_DISPATCH_COMPILE_AVX512_CLX 1;#define CV_CPU_DISPATCH_FEATURES 0 \\;",
+  "ExcludedForeignToolDirectories": "",
+  "OpenCvAsmConfiguration": "",
+  "NativeWrapperSources": "[\"src/error_state.cpp\",\"src/version.cpp\",\"src/core/mat.cpp\",\"src/core/decomp.cpp\",\"src/core/operations.cpp\",\"src/core/persistence.cpp\",\"src/videoio/videoio.cpp\",\"src/imgcodecs.cpp\",\"src/imgproc.cpp\",\"src/calib3d.cpp\",\"src/stereo/stereo.cpp\",\"src/objdetect/objdetect.cpp\",\"src/objdetect/aruco.cpp\",\"src/xobjdetect/xobjdetect.cpp\",\"src/video/video.cpp\",\"src/tracking/tracking.cpp\",\"src/face/face.cpp\",\"src/saliency/saliency.cpp\",\"src/plot/plot.cpp\",\"src/shape/shape.cpp\",\"src/line_descriptor/line_descriptor.cpp\",\"src/phase_unwrapping/phase_unwrapping.cpp\",\"src/structured_light/structured_light.cpp\",\"src/intensity_transform/intensity_transform.cpp\",\"src/fuzzy/fuzzy.cpp\",\"src/hfs/hfs.cpp\",\"src/reg/reg.cpp\",\"src/surface_matching/surface_matching.cpp\",\"src/rapid/rapid.cpp\",\"src/alphamat/alphamat.cpp\",\"src/bioinspired/bioinspired.cpp\",\"src/xstereo/xstereo.cpp\",\"src/ximgproc/ximgproc.cpp\",\"src/optflow/optflow.cpp\",\"src/dnn/dnn.cpp\",\"src/highgui/highgui.cpp\",\"src/stitching/stitching.cpp\",\"src/ptcloud/ptcloud.cpp\",\"src/ml/ml.cpp\",\"src/bgsegm/bgsegm.cpp\",\"src/quality/quality.cpp\",\"src/xphoto/xphoto.cpp\",\"src/img_hash/img_hash.cpp\",\"src/photo/photo.cpp\",\"src/photo/hdr.cpp\",\"src/photo/ccm.cpp\",\"src/photo/intelligent_scissors.cpp\",\"src/features2d/features2d.cpp\",\"src/features2d/features2d_extra.cpp\"]",
+  "NativeWrapperSourceCount": "49",
+  "NativeAbiFunctionCount": "2669",
+  "ContainerImage": "alpine:3.23@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40",
+  "ContainerImageId": "sha256:0d3e09a185d997484a3ba1743b3223ed08d633b891cc05bc9a3dea5556f89ca2",
+  "ContainerImageDigest": "alpine@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40",
+  "ContainerDistro": "alpine",
+  "ContainerDistroVersion": "3.23.5",
+  "ContainerArchitecture": "x86_64",
+  "ContainerPackageArchitecture": "x86_64",
+  "ContainerLibc": "musl libc (x86_64)",
+  "PowerShellVersion": "7.4.17",
+  "PowerShellArchiveSha256": "143a1de65ea320c36a0b4bd1808fe65561e5ab12fd66d5f63f78b0b3d66b4397",
+  "OpenCvExtraCMakeArgs": "",
+  "OpenCvSourcePatchEvidence": "OPENCV_SOURCE_PATCH_OK path=packaging/runtime/patches/opencv-5.1.0-photo-ccm-instance-color-space.patch sha256=F0512BDB79E16E49595362E702159B5E3CA7445BAA157BB19E6974B6B2928BA1 target=modules/photo/src/ccm/ccm.cpp",
+  "OpenCvSourcePatches": [
+    {
+      "Path": "packaging/runtime/patches/opencv-5.1.0-photo-ccm-instance-color-space.patch",
+      "Sha256": "F0512BDB79E16E49595362E702159B5E3CA7445BAA157BB19E6974B6B2928BA1",
+      "Target": "modules/photo/src/ccm/ccm.cpp",
+      "Reason": "keep ColorCorrectionModel color-space state per instance"
+    }
+  ],
+  "RuntimeProfile": "full",
+  "RuntimeProfilePackageIdSuffix": "",
+  "BuildList": "core,imgproc,imgcodecs,videoio,flann,geometry,calib,stereo,dnn,ml,objdetect,photo,features,video,highgui,stitching,ptcloud",
+  "OpenCvVersion": "5.1.0",
+  "GenericLinuxPreview": false,
+  "GenericLinuxDependencyPolicy": "",
+  "SyntheticRuntimeInputs": false,
+  "ArtifactLayout": {
+    "NativeWrapper": "native-wrapper",
+    "OpenCvRuntime": "opencv-runtime",
+    "OpenCvSource": "opencv-source",
+    "OpenCvInstall": "opencv-install"
+  },
+  "RequiredModules": [
+    "core",
+    "imgcodecs",
+    "imgproc",
+    "videoio",
+    "flann",
+    "geometry",
+    "calib",
+    "stereo",
+    "dnn",
+    "ml",
+    "objdetect",
+    "photo",
+    "features",
+    "video",
+    "highgui",
+    "stitching",
+    "ptcloud"
+  ],
+  "InputRoots": {
+    "NativeRuntimeDir": "/workspace/OpenCV-CSharp-API/build/native-lifecycle-refresh",
+    "OpenCvRuntimeDir": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib",
+    "OpenCvSourceDir": "/workspace/opencv-source/opencv-5.1.0",
+    "OpenCvContribSourceDir": "/workspace/opencv-source/opencv_contrib-5.1.0",
+    "OpenCvInstallDir": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64"
+  },
+  "NativeLoaderFiles": [
+    {
+      "FileName": "libJYPPX.OpenCV.Native.so",
+      "SourcePath": "/workspace/OpenCV-CSharp-API/build/native-lifecycle-refresh/libJYPPX.OpenCV.Native.so",
+      "ArtifactPath": "native-wrapper/libJYPPX.OpenCV.Native.so"
+    }
+  ],
+  "RuntimeFiles": [
+    {
+      "FileName": "libopencv_core.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_core.so",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgcodecs.so",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so"
+    },
+    {
+      "FileName": "libopencv_imgproc.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgproc.so",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so"
+    },
+    {
+      "FileName": "libopencv_videoio.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_videoio.so",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so"
+    },
+    {
+      "FileName": "libopencv_flann.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_flann.so",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so"
+    },
+    {
+      "FileName": "libopencv_geometry.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_geometry.so",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so"
+    },
+    {
+      "FileName": "libopencv_calib.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_calib.so",
+      "ArtifactPath": "opencv-runtime/libopencv_calib.so"
+    },
+    {
+      "FileName": "libopencv_stereo.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stereo.so",
+      "ArtifactPath": "opencv-runtime/libopencv_stereo.so"
+    },
+    {
+      "FileName": "libopencv_dnn.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_dnn.so",
+      "ArtifactPath": "opencv-runtime/libopencv_dnn.so"
+    },
+    {
+      "FileName": "libopencv_ml.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ml.so",
+      "ArtifactPath": "opencv-runtime/libopencv_ml.so"
+    },
+    {
+      "FileName": "libopencv_objdetect.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_objdetect.so",
+      "ArtifactPath": "opencv-runtime/libopencv_objdetect.so"
+    },
+    {
+      "FileName": "libopencv_photo.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_photo.so",
+      "ArtifactPath": "opencv-runtime/libopencv_photo.so"
+    },
+    {
+      "FileName": "libopencv_features.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_features.so",
+      "ArtifactPath": "opencv-runtime/libopencv_features.so"
+    },
+    {
+      "FileName": "libopencv_video.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_video.so",
+      "ArtifactPath": "opencv-runtime/libopencv_video.so"
+    },
+    {
+      "FileName": "libopencv_highgui.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_highgui.so",
+      "ArtifactPath": "opencv-runtime/libopencv_highgui.so"
+    },
+    {
+      "FileName": "libopencv_stitching.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stitching.so",
+      "ArtifactPath": "opencv-runtime/libopencv_stitching.so"
+    },
+    {
+      "FileName": "libopencv_ptcloud.so",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ptcloud.so",
+      "ArtifactPath": "opencv-runtime/libopencv_ptcloud.so"
+    },
+    {
+      "FileName": "libopencv_calib.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_calib.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_calib.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_calib.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_calib.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_calib.so.501"
+    },
+    {
+      "FileName": "libopencv_core.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_core.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_core.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_core.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_core.so.501"
+    },
+    {
+      "FileName": "libopencv_dnn.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_dnn.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_dnn.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_dnn.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_dnn.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_dnn.so.501"
+    },
+    {
+      "FileName": "libopencv_features.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_features.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_features.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_features.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_features.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_features.so.501"
+    },
+    {
+      "FileName": "libopencv_flann.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_flann.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_flann.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_flann.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_flann.so.501"
+    },
+    {
+      "FileName": "libopencv_geometry.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_geometry.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_geometry.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_geometry.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_geometry.so.501"
+    },
+    {
+      "FileName": "libopencv_highgui.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_highgui.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_highgui.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_highgui.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_highgui.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_highgui.so.501"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgcodecs.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_imgcodecs.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgcodecs.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_imgcodecs.so.501"
+    },
+    {
+      "FileName": "libopencv_imgproc.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgproc.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_imgproc.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_imgproc.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_imgproc.so.501"
+    },
+    {
+      "FileName": "libopencv_ml.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ml.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_ml.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_ml.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ml.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_ml.so.501"
+    },
+    {
+      "FileName": "libopencv_objdetect.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_objdetect.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_objdetect.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_objdetect.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_objdetect.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_objdetect.so.501"
+    },
+    {
+      "FileName": "libopencv_photo.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_photo.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_photo.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_photo.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_photo.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_photo.so.501"
+    },
+    {
+      "FileName": "libopencv_ptcloud.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ptcloud.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_ptcloud.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_ptcloud.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_ptcloud.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_ptcloud.so.501"
+    },
+    {
+      "FileName": "libopencv_stereo.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stereo.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_stereo.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_stereo.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stereo.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_stereo.so.501"
+    },
+    {
+      "FileName": "libopencv_stitching.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stitching.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_stitching.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_stitching.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_stitching.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_stitching.so.501"
+    },
+    {
+      "FileName": "libopencv_video.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_video.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_video.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_video.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_video.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_video.so.501"
+    },
+    {
+      "FileName": "libopencv_videoio.so.5.1.0",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_videoio.so.5.1.0",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so.5.1.0"
+    },
+    {
+      "FileName": "libopencv_videoio.so.501",
+      "SourcePath": "/workspace/artifacts/opencv-install/opencv-5.1.0-alpine.3.23-x64/lib/libopencv_videoio.so.501",
+      "ArtifactPath": "opencv-runtime/libopencv_videoio.so.501"
+    }
+  ],
+  "LicenseFiles": [
+    {
+      "FileName": "LICENSE",
+      "SourcePath": "/workspace/opencv-source/opencv-5.1.0/LICENSE",
+      "ArtifactPath": "opencv-source/LICENSE"
+    },
+    {
+      "FileName": "opencv_contrib-LICENSE",
+      "SourcePath": "/workspace/opencv-source/opencv_contrib-5.1.0/LICENSE",
+      "ArtifactPath": "opencv-source/opencv_contrib-LICENSE"
+    }
+  ]
+}

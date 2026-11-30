@@ -102,3 +102,20 @@ The isolated build driver is `Build-LocalFedora51Candidate.py`; `New-LocalFedora
 ./scripts/Measure-LocalFedora51Evidence.ps1 -ArtifactDirectory <fedora-artifacts> -KitRoot <read-only-kit>
 ./scripts/Test-LocalFedora51Evidence.ps1 -RequireArtifacts
 ```
+
+## Hosted lifecycle candidates
+
+The [hosted lifecycle record](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json) closes the four Alpine 3.23/Fedora 44 Full/Mini candidate chains for OpenCV 5.1.0. Each GitHub-hosted producer passes all 118 project guards, compiles the matching official OpenCV/contrib tags in its digest-pinned target container, and passes 3/3 native CTest checks. Full contains 17 OpenCV modules, 49 wrapper sources and 2,669 ABI entries; Mini contains six modules, nine sources and 527 entries. The packaged native files match the producer byte for byte, with 52 Full or 19 Mini files.
+
+Each package run restores and builds its managed/runtime pair, then starts an independent container from the pinned target image. Eight native executions cover both profiles on net8.0 and net10.0. Calls exercise Mat, image conversion, PNG, VideoCapture construction, Full DNN blob/KNN and Mini NOT_LINKED behavior. ELF checks verify x86_64, `.so.501`, `$ORIGIN`, the expected direct module dependencies and zero missing dependencies. This scope does not establish file-backed video/model inference, optional backends or other architectures.
+
+The record distinguishes producer commit `6a39234a46409528ff3882a4f9dfa33dfae5a026` from package/consumer commit `d5e77355cd889083693873a090967d0b1846172e`. Their only differences are the isolated consumer SDK fix, its guard and the closeout record. Consumers select the installed SDK for their TFM. Alpine SDK 10.0.110 expects targeting packs 10.0.10 while the distribution supplies 10.0.13; the temporary project uses the installed newer reference packs of the same major/minor. Restore remains restricted to the local package feed. The toolchain and selection logs retain these actual versions.
+
+Original run/artifact IDs, GitHub archive digests, package/native SHA256 values and the retained producer, provenance and execution records bind all four chains. `Test-LifecycleRefreshHosted51Evidence.ps1` validates committed evidence and rejects altered publication, source, run, artifact and payload bindings; `-RequireArtifacts` also rechecks the downloaded archives, packages and producer files. Raw downloads remain under the record's artifact directory.
+
+```powershell
+./scripts/Measure-LifecycleRefreshHosted51Evidence.ps1 -ArtifactRoot <downloaded-target-directories> -RunManifest <four-verified-runs.json>
+./scripts/Test-LifecycleRefreshHosted51Evidence.ps1 -RequireArtifacts
+```
+
+These results complete the hosted candidate execution evidence. Both RIDs retain `lifecycle-refresh-pending`; active support/package promotion, complete third-party review, final release SBOMs and publication authorization remain separate work. Candidate workflows keep `PublicationAllowed=false`.

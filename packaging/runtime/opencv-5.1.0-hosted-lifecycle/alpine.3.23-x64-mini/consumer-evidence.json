@@ -1,0 +1,45 @@
+{
+  "SchemaVersion": 1,
+  "EvidenceKind": "lifecycle-refresh-package-consumer-native-execution",
+  "Rid": "alpine.3.23-x64",
+  "RuntimeProfile": "mini",
+  "OpenCvVersion": "5.1.0",
+  "PackageVersion": "5.1.0.0",
+  "ProducerRunId": "46377821237",
+  "PackageRunId": "46383710357",
+  "SourceCommit": "d5e77355cd889083693873a090967d0b1846172e",
+  "ManagedPackageSha256": "fe4a455c3e1f820fbe528c41c8a4060187a829c1716a67a2ff0484b44055020c",
+  "RuntimePackageSha256": "0d64225f84c514e7c12e015bc67ebec5e1b785f0bb73f7d3ce10aae48d6a3fa9",
+  "ConsumerContainerImage": "alpine:3.23@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40",
+  "ConsumerContainerImageId": "sha256:0d3e09a185d997484a3ba1743b3223ed08d633b891cc05bc9a3dea5556f89ca2",
+  "ConsumerContainerRepoDigests": [
+    "alpine@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40"
+  ],
+  "ConsumerTargetFrameworks": [
+    "net8.0",
+    "net10.0"
+  ],
+  "ExecutionLogs": [
+    {
+      "Path": "container-toolchain.log",
+      "Sha256": "0ae7590d124c381a01cde0f11ae1ecc66b833ac41de5582381b9922c98b7d6b4"
+    },
+    {
+      "Path": "native-consumer-net10.0.log",
+      "Sha256": "4e87b7423b0c2ccaa28ad34c6afaf571ef8ab41d318610b76db37726cdbbce19"
+    },
+    {
+      "Path": "native-consumer-net8.0.log",
+      "Sha256": "4ae8f4cf6717ae434c4ae9801f743c58e7980c7ac3a9e022b5d50310c5b9fd3d"
+    },
+    {
+      "Path": "package-elf.log",
+      "Sha256": "b39432f90413e4fd82737fc37ee29eebb8ccdea1a0022f5d4851bc7ba65cb489"
+    }
+  ],
+  "NativeElfAuditSucceeded": true,
+  "NativeSmokeCompiled": true,
+  "NativeSmokeExecuted": true,
+  "PublicationAllowed": false,
+  "RecordedAtUtc": "2026-11-30T08:46:24.7103872+00:00"
+}

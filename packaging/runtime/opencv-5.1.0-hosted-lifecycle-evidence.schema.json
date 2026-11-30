@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "evidenceKind", "status", "openCvVersion", "packageVersion", "producerSourceCommit", "packageSourceCommit", "sourceChangesSinceProducer", "candidateOnly", "publicationAllowed", "activeIdentityPromoted", "artifactDirectory", "sourceInputs", "chains", "coverage"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "evidenceKind": {"const": "hosted-lifecycle-refresh-5.1-source-package-native-consumer"},
+    "status": {"const": "verified-hosted-candidate-only"},
+    "openCvVersion": {"const": "5.1.0"},
+    "packageVersion": {"const": "5.1.0"},
+    "producerSourceCommit": {"$ref": "#/$defs/commit"},
+    "packageSourceCommit": {"$ref": "#/$defs/commit"},
+    "sourceChangesSinceProducer": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "candidateOnly": {"const": true},
+    "publicationAllowed": {"const": false},
+    "activeIdentityPromoted": {"const": false},
+    "artifactDirectory": {"type": "string", "pattern": "^artifacts/opencv-5\\.1\\.0-hosted-lifecycle/[0-9a-f]{40}$"},
+    "sourceInputs": {"type": "array", "minItems": 19, "maxItems": 19, "items": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/hash"}}}},
+    "chains": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/chain"}},
+    "coverage": {"const": {"targets": 4, "nativeExecutions": 8, "fullModules": 17, "miniModules": 6, "fullAbi": 2669, "miniAbi": 527, "fullSmoke": "core,imgproc,imgcodecs,videoio,dnn,ml_knn", "miniSmoke": "core,imgproc,imgcodecs,videoio,not_linked", "formalPromotionComplete": false, "finalReleaseSetComplete": false, "completeThirdPartyReview": false}}
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "archiveBytes", "githubDigest", "sha256"],
+      "properties": {"id": {"type": "integer", "minimum": 1}, "name": {"type": "string"}, "archiveBytes": {"type": "integer", "minimum": 1}, "githubDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "sourceCommit", "url", "workflow", "conclusion", "startedAt", "completedAt", "logs", "artifacts"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1}, "sourceCommit": {"$ref": "#/$defs/commit"},
+        "url": {"type": "string", "pattern": "^https://github\\.com/guojin-yan/OpenCV-CSharp-API/actions/runs/[0-9]+$"},
+        "workflow": {"enum": [".github/workflows/runtime-input.yml", ".github/workflows/pack.yml"]},
+        "conclusion": {"const": "success"}, "startedAt": {"type": "string"}, "completedAt": {"type": "string"},
+        "logs": {"$ref": "#/$defs/file"}, "artifacts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artifact"}},
+        "invariantGuards": {"const": 118}, "ctestPassed": {"const": 3}
+      }
+    },
+    "nativeFile": {"type": "object", "additionalProperties": false, "required": ["name", "bytes", "sha256"], "properties": {"name": {"type": "string"}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/hash"}}},
+    "chain": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rid", "profile", "producer", "package", "managedPackage", "runtimePackage", "evidence"],
+      "properties": {
+        "rid": {"enum": ["alpine.3.23-x64", "fedora.44-x64"]}, "profile": {"enum": ["full", "mini"]},
+        "producer": {"$ref": "#/$defs/run"}, "package": {"$ref": "#/$defs/run"}, "managedPackage": {"$ref": "#/$defs/file"},
+        "runtimePackage": {"type": "object", "additionalProperties": false, "required": ["file", "entries", "nativeFiles"], "properties": {"file": {"$ref": "#/$defs/file"}, "entries": {"type": "integer", "minimum": 1}, "nativeFiles": {"type": "array", "minItems": 19, "items": {"$ref": "#/$defs/nativeFile"}}}},
+        "evidence": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/file"}}
+      }
+    }
+  }
+}

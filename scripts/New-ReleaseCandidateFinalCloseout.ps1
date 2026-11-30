@@ -1240,6 +1240,10 @@ function Get-Record {
         "packaging/runtime/runtime-fedora-5.1-local-consumer-rid-graph.json",
         "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.json",
         "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.schema.json",
+        "scripts/Measure-LifecycleRefreshHosted51Evidence.ps1",
+        "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json",
         "scripts/Collect-Linux51ThirdPartyBuild.py",
         "scripts/New-Linux51ThirdPartyCandidates.py",
         "scripts/Invoke-Linux51ThirdPartyConsumer.ps1",
@@ -1917,6 +1921,9 @@ function Get-Record {
             CurrentLocalLinux51ThirdPartyCandidatesValidated = $true
             CurrentLocalFedora51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-fedora44-evidence.json"
             CurrentLocalFedora51ProducerAndConsumersValidated = $true
+            CurrentHostedLifecycle51Evidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json"
+            CurrentHostedLifecycle51ProducerPackageConsumersValidated = $true
+            CurrentLifecycle51ActiveIdentitiesPromoted = $false
             CurrentFedora44ActiveIdentityPromoted = $false
             CurrentCompleteSourceLicenseReviewClaimed = $false
             CurrentHeadlessActiveIdentityPromoted = $false
