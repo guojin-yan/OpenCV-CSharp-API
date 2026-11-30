@@ -7,6 +7,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+trap { Write-Host $_.ScriptStackTrace; throw }
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $contract = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/runtime-windows-x86-51-preview.json') -Raw | ConvertFrom-Json
 function Require([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
@@ -106,7 +107,8 @@ function Native-Toolchain {
     # Also set defaults for tools that configure without an explicit generator.
     $env:CMAKE_GENERATOR = 'Visual Studio 18 2026'
     $env:CMAKE_GENERATOR_TOOLSET = 'host=x64'
-    Require ((Get-Command cl.exe -CommandType Application).Source -ieq $cl.FullName) 'The active compiler is not the selected native x86 tool.'
+    $activeCompiler = Get-Command cl.exe -CommandType Application | Select-Object -First 1
+    Require ($activeCompiler.Source -ieq $cl.FullName) 'The active compiler is not the selected native x86 tool.'
     $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
     $os = Get-CimInstance Win32_OperatingSystem
     Require ([int]$cpu.Architecture -eq 9) 'The actual Windows host CPU is not AMD64.'

@@ -99,7 +99,7 @@ function Get-ProjectPropertyValues {
             continue
         }
 
-        $property = $propertyGroup.$Name
+        $property = @($propertyGroup.SelectNodes($Name))
         if ($null -eq $property) {
             continue
         }
@@ -390,9 +390,22 @@ if ($managedVersions.Count -eq 1 -and $managedPackageVersions.Count -eq 1 -and $
     Add-Violation $violations $managedProjectPath "Managed project Version and PackageVersion should match so OpenCV runtime identity stays in package version metadata"
 }
 
+# Same-run consumer snapshots retain their original bytes and are checked by
+# Test-WindowsArm6451Evidence.ps1; they are not runtime packaging projects.
+$archivedConsumerProjectPaths = @(
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net8.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net10.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/aot/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net8.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net10.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/Consumer.csproj'
+)
 $runtimeProjectFiles = @(
     Get-ChildItem -LiteralPath (Join-Path $repo "packaging/runtime") -Recurse -File -Filter "*.csproj" |
-        Where-Object { $_.FullName -notmatch "\\(bin|obj)\\" } |
+        Where-Object {
+            $_.FullName -notmatch '[\\/](bin|obj)[\\/]' -and
+                (Get-RepositoryRelativePath -Path $_.FullName) -cnotin $archivedConsumerProjectPaths
+        } |
         Sort-Object FullName
 )
 

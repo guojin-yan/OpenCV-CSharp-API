@@ -19,7 +19,7 @@ function Test-Boundary($Contract, [string]$Workflow) {
         $jobs[1].IndexOf('Initialize-UpstreamMapSourceEvidence.ps1') -lt $jobs[1].IndexOf('Test-ProjectInvariants.ps1')) 'Complete source validation is required alongside both producers.'
     foreach ($index in @(2, 3)) {
         Require ($jobs[$index].Contains('runs-on: windows-latest') -and $jobs[$index].Contains('profile: [full]') -and
-            $jobs[$index].Contains('fail-fast: false') -and $jobs[$index].Contains('if: always()')) 'Both profiles require native ARM64 runners and retained failure evidence.'
+            $jobs[$index].Contains('fail-fast: false') -and $jobs[$index].Contains('if: always()')) 'Both x64 jobs require the Full x86 profile and retained failure evidence.'
     }
     Require ($jobs[2] -notmatch '(?m)^    needs:' -and $jobs[2].Contains("if: github.repository == 'guojin-yan/OpenCV-CSharp-API'") -and $jobs[2].Contains('-Phase Produce') -and
         $jobs[3].Contains('needs: [validate, produce]') -and $jobs[3].Contains('-Phase Consume') -and
@@ -81,7 +81,7 @@ foreach ($profile in @('full')) {
     $stdout = $outTask.GetAwaiter().GetResult(); $stderr = $errTask.GetAwaiter().GetResult()
     Require ($process.ExitCode -eq 0 -and [string]::IsNullOrWhiteSpace($stderr)) 'The real pwsh -File CMake argument binding failed.'
     $plan = $stdout | ConvertFrom-Json
-    Require ($plan.BuildList -ceq $spec.buildList -and $plan.Platform -ceq 'Win32' -and $plan.Generator -ceq 'Visual Studio 18 2026') 'The actual native ARM64 profile build plan drifted.'
+    Require ($plan.BuildList -ceq $spec.buildList -and $plan.Platform -ceq 'Win32' -and $plan.Generator -ceq 'Visual Studio 18 2026') 'The actual Windows x86 profile build plan drifted.'
     foreach ($flag in ($contract.extraCMakeArgs -split ' ')) { Require ($plan.CMakeArgs -ccontains $flag) "The CMake argv parser lost a flag: $flag" }
     $process.Dispose()
 }
