@@ -106,14 +106,16 @@ if (-not (Test-Contains -Text $packManagedText -Needle "OpenCvCSharpManagedPacka
 }
 
 # Preserve immutable same-run consumers as evidence rather than packaging inputs.
-# Their original bytes are checked by Test-WindowsArm6451Evidence.ps1.
+# Their original bytes are checked by Test-WindowsArm6451Evidence.ps1 and Test-WindowsX8651Evidence.ps1.
 $archivedConsumerProjectPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net8.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net10.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/aot/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net8.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net10.0/Consumer.csproj',
-    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/Consumer.csproj'
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net8.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net10.0/Consumer.csproj'
 )
 $runtimeProjectFiles = @(
     Get-ChildItem -LiteralPath (Join-Path $repo "packaging/runtime") -Recurse -File -Filter "*.csproj" |

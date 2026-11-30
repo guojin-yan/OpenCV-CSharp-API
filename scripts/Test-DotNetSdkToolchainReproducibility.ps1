@@ -97,7 +97,9 @@ $archivedConsumerSdkPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/aot/global.json',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net8.0/global.json',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net10.0/global.json',
-    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/global.json'
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net8.0/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net10.0/global.json'
 )
 $globalJsonFiles = @(
     Get-ChildItem -LiteralPath $repo -Recurse -File -Filter "global.json" |

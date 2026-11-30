@@ -391,14 +391,16 @@ if ($managedVersions.Count -eq 1 -and $managedPackageVersions.Count -eq 1 -and $
 }
 
 # Same-run consumer snapshots retain their original bytes and are checked by
-# Test-WindowsArm6451Evidence.ps1; they are not runtime packaging projects.
+# Test-WindowsArm6451Evidence.ps1 and Test-WindowsX8651Evidence.ps1; they are not runtime packaging projects.
 $archivedConsumerProjectPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net8.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net10.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/aot/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net8.0/Consumer.csproj',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net10.0/Consumer.csproj',
-    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/Consumer.csproj'
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net8.0/Consumer.csproj',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x86/full/consumer/net10.0/Consumer.csproj'
 )
 $runtimeProjectFiles = @(
     Get-ChildItem -LiteralPath (Join-Path $repo "packaging/runtime") -Recurse -File -Filter "*.csproj" |
