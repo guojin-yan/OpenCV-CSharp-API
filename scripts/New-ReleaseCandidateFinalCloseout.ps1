@@ -27,7 +27,7 @@ function Normalize-Text {
 }
 
 function Get-Sha256Bytes {
-    param([Parameter(Mandatory)][byte[]]$Bytes)
+    param([Parameter(Mandatory)][AllowEmptyCollection()][byte[]]$Bytes)
 
     return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()
 }
@@ -1222,6 +1222,10 @@ function Get-Record {
         "scripts/Test-HostedLinux51AotWorkflow.ps1",
         "tools/HostedLinuxAotPackageSmoke/Program.cs",
         "tools/HostedLinuxAotPackageSmoke/consumer.csproj.in",
+        "scripts/Measure-HostedLinux51AotEvidence.py",
+        "scripts/Test-HostedLinux51AotEvidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.schema.json",
         "packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.json",
         "packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.schema.json",
         "scripts/Build-Linux51HeadlessCandidate.py",
@@ -1933,6 +1937,9 @@ function Get-Record {
             CurrentLocalLinux51VideoOnnxConsumersValidated = $true
             CurrentLocalLinux51AotEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.json"
             CurrentLocalLinux51AotConsumersValidated = $true
+            CurrentHostedLinux51AotEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.json"
+            CurrentHostedLinux51AotConsumersValidated = $true
+            CurrentHostedLinux51AotActiveIdentityPromoted = $false
             CurrentLocalLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json"
             CurrentLocalLinux51HeadlessCandidatesValidated = $true
             CurrentLocalLinux51ThirdPartyEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json"

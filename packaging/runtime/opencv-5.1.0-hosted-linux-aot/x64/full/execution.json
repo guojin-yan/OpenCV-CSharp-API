@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-preview-only",
+  "hosted": true,
+  "runId": "46414193720",
+  "sourceCommit": "464572db48cd51fb988492cda6e3608b8b18b7c6",
+  "runnerArch": "X64",
+  "architecture": "x64",
+  "profile": "full",
+  "nativeExecutions": 3,
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "containers": [
+    {
+      "role": "producer",
+      "image": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+      "imageId": "sha256:b8e6b596a32475661d9fcaf4a212fcc7736e0d8d1494973aefdbcc71c442d890",
+      "imageArchitecture": "amd64",
+      "imageOs": "linux",
+      "oomKilled": false,
+      "networks": [
+        "bridge"
+      ],
+      "mounts": [
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/feed",
+          "destination": "/feed",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot",
+          "destination": "/output",
+          "writable": true,
+          "type": "bind"
+        },
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/producer-kit",
+          "destination": "/kit",
+          "writable": false,
+          "type": "bind"
+        }
+      ]
+    },
+    {
+      "role": "consumer",
+      "distro": "ubuntu",
+      "image": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+      "imageId": "sha256:b8e6b596a32475661d9fcaf4a212fcc7736e0d8d1494973aefdbcc71c442d890",
+      "imageArchitecture": "amd64",
+      "imageOs": "linux",
+      "oomKilled": false,
+      "networks": [],
+      "mounts": [
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumer-kit",
+          "destination": "/kit",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumers/ubuntu",
+          "destination": "/results",
+          "writable": true,
+          "type": "bind"
+        }
+      ]
+    },
+    {
+      "role": "consumer",
+      "distro": "debian",
+      "image": "debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc",
+      "imageId": "sha256:a3fed23063cd6781681a3d48f0912e9ae9549ff02a0ae4f0f276dcb6d85118bc",
+      "imageArchitecture": "amd64",
+      "imageOs": "linux",
+      "oomKilled": false,
+      "networks": [],
+      "mounts": [
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumers/debian",
+          "destination": "/results",
+          "writable": true,
+          "type": "bind"
+        },
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumer-kit",
+          "destination": "/kit",
+          "writable": false,
+          "type": "bind"
+        }
+      ]
+    },
+    {
+      "role": "consumer",
+      "distro": "fedora",
+      "image": "fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e",
+      "imageId": "sha256:6e30e4af8c68a6f52124e211a25334562455e368db32f53ac4cdf361a75b3b26",
+      "imageArchitecture": "amd64",
+      "imageOs": "linux",
+      "oomKilled": false,
+      "networks": [],
+      "mounts": [
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumer-kit",
+          "destination": "/kit",
+          "writable": false,
+          "type": "bind"
+        },
+        {
+          "source": "/home/runner/work/_temp/hosted-linux-aot/consumers/fedora",
+          "destination": "/results",
+          "writable": true,
+          "type": "bind"
+        }
+      ]
+    }
+  ]
+}

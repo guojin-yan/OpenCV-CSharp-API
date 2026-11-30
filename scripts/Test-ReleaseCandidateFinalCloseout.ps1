@@ -1092,6 +1092,10 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-HostedLinux51AotWorkflow.ps1",
         "tools/HostedLinuxAotPackageSmoke/Program.cs",
         "tools/HostedLinuxAotPackageSmoke/consumer.csproj.in",
+        "scripts/Measure-HostedLinux51AotEvidence.py",
+        "scripts/Test-HostedLinux51AotEvidence.ps1",
+        "packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.json",
+        "packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.schema.json",
         "packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.json",
         "packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.schema.json",
         "scripts/Build-Linux51HeadlessCandidate.py",
@@ -1981,6 +1985,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51AotEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-aot-evidence.json' -and
         $revision.CurrentLocalLinux51AotEvidence.Sha256 -ceq $currentAotHash -and $revision.CurrentLocalLinux51AotConsumersValidated -and
         -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout Linux NativeAOT consumers must retain the pending hosted/release gate'
+    $currentHostedAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51AotEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-hosted-linux-aot-evidence.json' -and
+        $revision.CurrentHostedLinux51AotEvidence.Sha256 -ceq $currentHostedAotHash -and $revision.CurrentHostedLinux51AotConsumersValidated -and
+        -not $revision.CurrentHostedLinux51AotActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout hosted Linux NativeAOT must retain promotion and final release gates'
     $currentHeadlessHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json' -and
         $revision.CurrentLocalLinux51HeadlessEvidence.Sha256 -ceq $currentHeadlessHash -and $revision.CurrentLocalLinux51HeadlessCandidatesValidated -and
@@ -2170,6 +2178,13 @@ Assert-FixtureRejected -Name "premature x64 preview promotion" -ExpectedIssue "h
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentX64Preview51ActiveIdentityPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature hosted Linux AOT promotion" -ExpectedIssue "hosted Linux NativeAOT" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51AotActiveIdentityPromoted = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

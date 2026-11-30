@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "architecture": "arm64",
+  "uname": "aarch64",
+  "libc": "glibc 2.35",
+  "sdkVersion": "10.0.401",
+  "runtimeFrameworkVersion": "10.0.15",
+  "targetFramework": "net10.0",
+  "runtimeIdentifier": "linux-arm64",
+  "profile": "full",
+  "sourceCommit": "464572db48cd51fb988492cda6e3608b8b18b7c6",
+  "packageRunId": 46397002603,
+  "publishAot": true,
+  "publishTrimmed": true,
+  "trimMode": "partial",
+  "publishSingleFile": true,
+  "selfContained": true,
+  "nugetAuditEnabled": true,
+  "nu1903TreatedAsError": true,
+  "warningCount": 0,
+  "freshProjectAndCache": true,
+  "packageArchives": [
+    {
+      "path": "jyppx.opencv.csharp.api/5.1.0/jyppx.opencv.csharp.api.5.1.0.nupkg",
+      "bytes": 11912309,
+      "sha256": "00d2b622b0906071c76daee6b03dc8b59786e5317c9da33e5b431bd074af41ba",
+      "sha512": "687e4d3cfd5e7d65dbd0d064d2e75e755614d4d2934601b421857919c1cc33c28955f3308f6cb5da7dd46d8e0d7f058fd5edcaebee0b3e1708fe62e7593c9d5a"
+    },
+    {
+      "path": "jyppx.opencv.runtime.linux-arm64.preview/5.1.0/jyppx.opencv.runtime.linux-arm64.preview.5.1.0.nupkg",
+      "bytes": 50877311,
+      "sha256": "868b2db9f35b6bfeeea8b56a43cde5e81f6b683ecebc6b3bae6f9a3fe4ba14a3",
+      "sha512": "68eee8d6660e9702a16b27d11b211f7dbf3892cbf243538ee5a6bb950f638150405534ea1fc693046b71f1b2f6ecd8ec43678e06923a670a89024dd8ef18fa5f"
+    },
+    {
+      "path": "microsoft.aspnetcore.app.runtime.linux-arm64/10.0.15/microsoft.aspnetcore.app.runtime.linux-arm64.10.0.15.nupkg",
+      "bytes": 12423111,
+      "sha256": "a108f67e4399fe992da7899cd9e5d7d1b4858675eb4063aa68d8ec89d3c05987",
+      "sha512": "367093fa18b7696acd8b4dea676018f9079e985cfe1e280ee2a3588801ae5ac949662e4db155c5a652206c1bba9adb6aef12e5166825709cb4f0a932d0b49f3c"
+    },
+    {
+      "path": "microsoft.dotnet.ilcompiler/10.0.15/microsoft.dotnet.ilcompiler.10.0.15.nupkg",
+      "bytes": 95007,
+      "sha256": "18f4dfce0a64fdb6cfa248ca46d00f45798c324090a63bc4ea7f0ae712cc8cf6",
+      "sha512": "71934b7fa3f06c7ad739a6d6cdda89e7713f92e0cda1a07457f54fead93bf4a04f447f7741132c08f24c3f5f2a6fbd555b63ef6d058820700990875f49b9fd8a"
+    },
+    {
+      "path": "microsoft.net.illink.tasks/10.0.15/microsoft.net.illink.tasks.10.0.15.nupkg",
+      "bytes": 1533411,
+      "sha256": "214a4264933e9143fc1c39ba31e37640d03b6b71b4ec834c21d2bc07987f2ed9",
+      "sha512": "abf72e6718bc5cfc1ae1da4afbbcbdb772a82fb4faa90654b48aaa37de982b1d4a720aff6e10f42b753e39a2e5ad6567e91db752bb04afc14046a29856e13766"
+    },
+    {
+      "path": "microsoft.netcore.app.host.linux-arm64/10.0.15/microsoft.netcore.app.host.linux-arm64.10.0.15.nupkg",
+      "bytes": 5311602,
+      "sha256": "b4078e25eb2913c3c01e53ba4cfa3515e245906f8eced7136dc11aece034628d",
+      "sha512": "35d16b0ac253dd2a12bc069fbc22aaeb6e0663ed197846c951400d1138ac66dd8b373a7850d864af67c94a578aab8d893766464fbe80e29ec36bb4fb05b98ba6"
+    },
+    {
+      "path": "microsoft.netcore.app.runtime.linux-arm64/10.0.15/microsoft.netcore.app.runtime.linux-arm64.10.0.15.nupkg",
+      "bytes": 37588323,
+      "sha256": "d961065436d72ae4af7101d2b740e2c394102e8978d11731733ffd84377bd2a6",
+      "sha512": "bb21660620b9b152a7eff108ada2ff64beffe236c48ba141bdf9d9e7287986404de2f77eef60e08207e5fb054e49d9024162a3d0dabf3124583586454e6b609e"
+    },
+    {
+      "path": "microsoft.netcore.app.runtime.nativeaot.linux-arm64/10.0.15/microsoft.netcore.app.runtime.nativeaot.linux-arm64.10.0.15.nupkg",
+      "bytes": 25922682,
+      "sha256": "79571abea78dafda40afc49b9cafba40d595c17ad75779363d9a746149b20f00",
+      "sha512": "a7f079b5bcc800471524e6ced004fa78025c1db152ce787a24daefada1e8cf8474f441aed59b5771143e096ca7632042043bf873028a0e582e9214a391395413"
+    },
+    {
+      "path": "runtime.linux-arm64.microsoft.dotnet.ilcompiler/10.0.15/runtime.linux-arm64.microsoft.dotnet.ilcompiler.10.0.15.nupkg",
+      "bytes": 13175050,
+      "sha256": "3dff9a99a354781eae7cc71511841f10fb4bfdde993f257a834695bd18d13ec5",
+      "sha512": "c1d057ea611a3b2f9de729be8dbfaf41d6a5ed920be03680be545d9383b302f98c48453be36487e7ce3db0d7e489156147ddbe9766e634da57283844283f0488"
+    }
+  ],
+  "publishedFiles": [
+    {
+      "path": "HostedLinuxAotConsumer",
+      "bytes": 7620136,
+      "sha256": "c3d13b7e759df47d54fd8ff54666f8b3db89827c221af2effc93e3cc5b1a2709"
+    },
+    {
+      "path": "libJYPPX.OpenCV.Native.so",
+      "bytes": 5140400,
+      "sha256": "deef5b8d71f36d8954393ceec3085cd9859b0b63fd52f26a21624340f9c9cdf5"
+    },
+    {
+      "path": "libopencv_calib.so",
+      "bytes": 458048,
+      "sha256": "fe28bb1afbfab0f9e48805c1b86a60a9fcd981fc715ecf3610321f73737ade4b"
+    },
+    {
+      "path": "libopencv_calib.so.5.1.0",
+      "bytes": 458048,
+      "sha256": "fe28bb1afbfab0f9e48805c1b86a60a9fcd981fc715ecf3610321f73737ade4b"
+    },
+    {
+      "path": "libopencv_calib.so.501",
+      "bytes": 458048,
+      "sha256": "fe28bb1afbfab0f9e48805c1b86a60a9fcd981fc715ecf3610321f73737ade4b"
+    },
+    {
+      "path": "libopencv_core.so",
+      "bytes": 8239424,
+      "sha256": "d9433d0e14feaeaffee26537873cd3fd1ba48d87d5cd8773dc6827782d478c0f"
+    },
+    {
+      "path": "libopencv_core.so.5.1.0",
+      "bytes": 8239424,
+      "sha256": "d9433d0e14feaeaffee26537873cd3fd1ba48d87d5cd8773dc6827782d478c0f"
+    },
+    {
+      "path": "libopencv_core.so.501",
+      "bytes": 8239424,
+      "sha256": "d9433d0e14feaeaffee26537873cd3fd1ba48d87d5cd8773dc6827782d478c0f"
+    },
+    {
+      "path": "libopencv_dnn.so",
+      "bytes": 14182840,
+      "sha256": "3e09dc5c418709092b1b62b77019710af19c1dfec61c3b4bc52180ec5a5c3cf4"
+    },
+    {
+      "path": "libopencv_dnn.so.5.1.0",
+      "bytes": 14182840,
+      "sha256": "3e09dc5c418709092b1b62b77019710af19c1dfec61c3b4bc52180ec5a5c3cf4"
+    },
+    {
+      "path": "libopencv_dnn.so.501",
+      "bytes": 14182840,
+      "sha256": "3e09dc5c418709092b1b62b77019710af19c1dfec61c3b4bc52180ec5a5c3cf4"
+    },
+    {
+      "path": "libopencv_features.so",
+      "bytes": 825144,
+      "sha256": "cb60c8e8e3b40f475c599288955d35e78df0c0e7097718142704e72b57ebdcbc"
+    },
+    {
+      "path": "libopencv_features.so.5.1.0",
+      "bytes": 825144,
+      "sha256": "cb60c8e8e3b40f475c599288955d35e78df0c0e7097718142704e72b57ebdcbc"
+    },
+    {
+      "path": "libopencv_features.so.501",
+      "bytes": 825144,
+      "sha256": "cb60c8e8e3b40f475c599288955d35e78df0c0e7097718142704e72b57ebdcbc"
+    },
+    {
+      "path": "libopencv_flann.so",
+      "bytes": 638560,
+      "sha256": "4412d31d629fa7f8ac31681ea14c7be2d62e7b6f9efefce5ec956527541f698c"
+    },
+    {
+      "path": "libopencv_flann.so.5.1.0",
+      "bytes": 638560,
+      "sha256": "4412d31d629fa7f8ac31681ea14c7be2d62e7b6f9efefce5ec956527541f698c"
+    },
+    {
+      "path": "libopencv_flann.so.501",
+      "bytes": 638560,
+      "sha256": "4412d31d629fa7f8ac31681ea14c7be2d62e7b6f9efefce5ec956527541f698c"
+    },
+    {
+      "path": "libopencv_geometry.so",
+      "bytes": 1770448,
+      "sha256": "a4d980e372b3fd10c6ce6a60e0d764249afd3800eda584d61db88055deb95f8e"
+    },
+    {
+      "path": "libopencv_geometry.so.5.1.0",
+      "bytes": 1770448,
+      "sha256": "a4d980e372b3fd10c6ce6a60e0d764249afd3800eda584d61db88055deb95f8e"
+    },
+    {
+      "path": "libopencv_geometry.so.501",
+      "bytes": 1770448,
+      "sha256": "a4d980e372b3fd10c6ce6a60e0d764249afd3800eda584d61db88055deb95f8e"
+    },
+    {
+      "path": "libopencv_highgui.so",
+      "bytes": 219592,
+      "sha256": "640d25d9e59652ed57c53b48d0fb6ba102f6d8d92ba6f73e339b17784256c5a8"
+    },
+    {
+      "path": "libopencv_highgui.so.5.1.0",
+      "bytes": 219592,
+      "sha256": "640d25d9e59652ed57c53b48d0fb6ba102f6d8d92ba6f73e339b17784256c5a8"
+    },
+    {
+      "path": "libopencv_highgui.so.501",
+      "bytes": 219592,
+      "sha256": "640d25d9e59652ed57c53b48d0fb6ba102f6d8d92ba6f73e339b17784256c5a8"
+    },
+    {
+      "path": "libopencv_imgcodecs.so",
+      "bytes": 3182608,
+      "sha256": "40c27b0e2a7498ca0bfd1cc15cfe60f8a6c24f3fb3c69852caa99477ddaba0a0"
+    },
+    {
+      "path": "libopencv_imgcodecs.so.5.1.0",
+      "bytes": 3182608,
+      "sha256": "40c27b0e2a7498ca0bfd1cc15cfe60f8a6c24f3fb3c69852caa99477ddaba0a0"
+    },
+    {
+      "path": "libopencv_imgcodecs.so.501",
+      "bytes": 3182608,
+      "sha256": "40c27b0e2a7498ca0bfd1cc15cfe60f8a6c24f3fb3c69852caa99477ddaba0a0"
+    },
+    {
+      "path": "libopencv_imgproc.so",
+      "bytes": 7374120,
+      "sha256": "f447e45936dc20a197b77421ea94b9ba97a1e5b018284e26970a7094c7cc9569"
+    },
+    {
+      "path": "libopencv_imgproc.so.5.1.0",
+      "bytes": 7374120,
+      "sha256": "f447e45936dc20a197b77421ea94b9ba97a1e5b018284e26970a7094c7cc9569"
+    },
+    {
+      "path": "libopencv_imgproc.so.501",
+      "bytes": 7374120,
+      "sha256": "f447e45936dc20a197b77421ea94b9ba97a1e5b018284e26970a7094c7cc9569"
+    },
+    {
+      "path": "libopencv_ml.so",
+      "bytes": 657184,
+      "sha256": "9a1f10bee739353b48734a69e89d2d00679608d8d0eb3d993b26299a6467ebc2"
+    },
+    {
+      "path": "libopencv_ml.so.5.1.0",
+      "bytes": 657184,
+      "sha256": "9a1f10bee739353b48734a69e89d2d00679608d8d0eb3d993b26299a6467ebc2"
+    },
+    {
+      "path": "libopencv_ml.so.501",
+      "bytes": 657184,
+      "sha256": "9a1f10bee739353b48734a69e89d2d00679608d8d0eb3d993b26299a6467ebc2"
+    },
+    {
+      "path": "libopencv_objdetect.so",
+      "bytes": 1732496,
+      "sha256": "8e4fa65000cfae08ea3aeff0bddddf34c017a07c721b4789e19c50090c4381f7"
+    },
+    {
+      "path": "libopencv_objdetect.so.5.1.0",
+      "bytes": 1732496,
+      "sha256": "8e4fa65000cfae08ea3aeff0bddddf34c017a07c721b4789e19c50090c4381f7"
+    },
+    {
+      "path": "libopencv_objdetect.so.501",
+      "bytes": 1732496,
+      "sha256": "8e4fa65000cfae08ea3aeff0bddddf34c017a07c721b4789e19c50090c4381f7"
+    },
+    {
+      "path": "libopencv_photo.so",
+      "bytes": 1168896,
+      "sha256": "232fda87ded7f9c550cc3ee10e24f89fc5c093f483c68d653440f6a0224fc68f"
+    },
+    {
+      "path": "libopencv_photo.so.5.1.0",
+      "bytes": 1168896,
+      "sha256": "232fda87ded7f9c550cc3ee10e24f89fc5c093f483c68d653440f6a0224fc68f"
+    },
+    {
+      "path": "libopencv_photo.so.501",
+      "bytes": 1168896,
+      "sha256": "232fda87ded7f9c550cc3ee10e24f89fc5c093f483c68d653440f6a0224fc68f"
+    },
+    {
+      "path": "libopencv_ptcloud.so",
+      "bytes": 1071832,
+      "sha256": "0ac9296ea85caef4967c2bf59c3e6845404ee59872774f074a627eb10120c489"
+    },
+    {
+      "path": "libopencv_ptcloud.so.5.1.0",
+      "bytes": 1071832,
+      "sha256": "0ac9296ea85caef4967c2bf59c3e6845404ee59872774f074a627eb10120c489"
+    },
+    {
+      "path": "libopencv_ptcloud.so.501",
+      "bytes": 1071832,
+      "sha256": "0ac9296ea85caef4967c2bf59c3e6845404ee59872774f074a627eb10120c489"
+    },
+    {
+      "path": "libopencv_stereo.so",
+      "bytes": 207472,
+      "sha256": "d5c4fc8fea8e4fbab91a425d645f96fbe4e4feedf85fd55f8734aaca1a0cc1a2"
+    },
+    {
+      "path": "libopencv_stereo.so.5.1.0",
+      "bytes": 207472,
+      "sha256": "d5c4fc8fea8e4fbab91a425d645f96fbe4e4feedf85fd55f8734aaca1a0cc1a2"
+    },
+    {
+      "path": "libopencv_stereo.so.501",
+      "bytes": 207472,
+      "sha256": "d5c4fc8fea8e4fbab91a425d645f96fbe4e4feedf85fd55f8734aaca1a0cc1a2"
+    },
+    {
+      "path": "libopencv_stitching.so",
+      "bytes": 728880,
+      "sha256": "2182fe06fb5500ec00da5c6a7619ae8b528f26f8ab99b4a71ac889bebb85ac46"
+    },
+    {
+      "path": "libopencv_stitching.so.5.1.0",
+      "bytes": 728880,
+      "sha256": "2182fe06fb5500ec00da5c6a7619ae8b528f26f8ab99b4a71ac889bebb85ac46"
+    },
+    {
+      "path": "libopencv_stitching.so.501",
+      "bytes": 728880,
+      "sha256": "2182fe06fb5500ec00da5c6a7619ae8b528f26f8ab99b4a71ac889bebb85ac46"
+    },
+    {
+      "path": "libopencv_video.so",
+      "bytes": 1812608,
+      "sha256": "df993aac0e17a31f1a106131bf31877262cf914add57bf636b05daa28e22e8d9"
+    },
+    {
+      "path": "libopencv_video.so.5.1.0",
+      "bytes": 1812608,
+      "sha256": "df993aac0e17a31f1a106131bf31877262cf914add57bf636b05daa28e22e8d9"
+    },
+    {
+      "path": "libopencv_video.so.501",
+      "bytes": 1812608,
+      "sha256": "df993aac0e17a31f1a106131bf31877262cf914add57bf636b05daa28e22e8d9"
+    },
+    {
+      "path": "libopencv_videoio.so",
+      "bytes": 421008,
+      "sha256": "32201e2824e95620bd3d0474d7ad3397144103cb2463ee237c955ef13f85669e"
+    },
+    {
+      "path": "libopencv_videoio.so.5.1.0",
+      "bytes": 421008,
+      "sha256": "32201e2824e95620bd3d0474d7ad3397144103cb2463ee237c955ef13f85669e"
+    },
+    {
+      "path": "libopencv_videoio.so.501",
+      "bytes": 421008,
+      "sha256": "32201e2824e95620bd3d0474d7ad3397144103cb2463ee237c955ef13f85669e"
+    }
+  ],
+  "nativeElf": [
+    {
+      "name": "libJYPPX.OpenCV.Native.so",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_calib.so.501",
+        "libopencv_objdetect.so.501",
+        "libopencv_photo.so.501",
+        "libopencv_stereo.so.501",
+        "libopencv_stitching.so.501",
+        "libopencv_ptcloud.so.501",
+        "libopencv_ml.so.501",
+        "libopencv_highgui.so.501",
+        "libopencv_video.so.501",
+        "libopencv_videoio.so.501",
+        "libopencv_features.so.501",
+        "libopencv_dnn.so.501",
+        "libopencv_imgcodecs.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libJYPPX.OpenCV.Native.so"
+      ]
+    },
+    {
+      "name": "libopencv_calib.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_calib.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_core.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.34",
+        "GLIBCXX": "3.4.30",
+        "CXXABI": "1.3.13"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_core.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_dnn.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgcodecs.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.33",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_dnn.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_features.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_dnn.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.34",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_features.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_flann.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_flann.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_geometry.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.35",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_geometry.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_highgui.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgproc.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_highgui.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_imgcodecs.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgproc.so.501",
+        "libopencv_core.so.501",
+        "libm.so.6",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.34",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_imgcodecs.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_imgproc.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.35",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_imgproc.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_ml.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_ml.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_objdetect.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_features.so.501",
+        "libopencv_dnn.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_objdetect.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_photo.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_photo.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_ptcloud.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_video.so.501",
+        "libopencv_features.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.35",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_ptcloud.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_stereo.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.17",
+        "GLIBCXX": "3.4.21",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_stereo.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_stitching.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_features.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_flann.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_stitching.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_video.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_dnn.so.501",
+        "libopencv_imgproc.so.501",
+        "libopencv_geometry.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_video.so.501"
+      ]
+    },
+    {
+      "name": "libopencv_videoio.so.5.1.0",
+      "machine": "AArch64",
+      "needed": [
+        "libopencv_imgcodecs.so.501",
+        "libopencv_core.so.501",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "symbolMaxima": {
+        "GLIBC": "2.32",
+        "GLIBCXX": "3.4.29",
+        "CXXABI": "1.3.9"
+      },
+      "rpaths": [
+        "$ORIGIN"
+      ],
+      "sonames": [
+        "libopencv_videoio.so.501"
+      ]
+    }
+  ],
+  "executableElf": {
+    "machine": "AArch64",
+    "needed": [
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "symbolMaxima": {
+      "GLIBC": "2.34"
+    },
+    "rpaths": [],
+    "sonames": []
+  },
+  "clang": "Ubuntu clang version 14.0.0-1ubuntu1.1\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin"
+}

@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "hosted-linux-5.1-nativeaot-package-consumers",
+  "status": "verified-hosted-preview-only",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "hosted": true,
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "executedSourceCommit": "464572db48cd51fb988492cda6e3608b8b18b7c6",
+  "artifactDirectory": "artifacts/opencv-5.1.0-hosted-linux-aot/464572db48cd51fb988492cda6e3608b8b18b7c6",
+  "references": [
+    {
+      "path": "packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json",
+      "bytes": 36640,
+      "sha256": "7adf3a3c4bc33c1177d26ec3a430c65ffc86b03cda5dc6333dcc433c4d53f074"
+    },
+    {
+      "path": "packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json",
+      "bytes": 36479,
+      "sha256": "b1118045ff6f308183aeef92892c8743923a7d5b1842a1c6887caad2ff2fa413"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": ".github/workflows/linux-native-aot-preview.yml",
+      "bytes": 2954,
+      "sha256": "7b0f7aa31d243a46ca2d7a7f96b73948f41a23aef99e0d915c75891ee7266297"
+    },
+    {
+      "path": "packaging/runtime/runtime-hosted-linux-aot-preview.json",
+      "bytes": 2510,
+      "sha256": "0ed8bc3c2b7ec405342073cfb98ee6a50f8844a956d5b3cfb23e5bc5dd59f765"
+    },
+    {
+      "path": "packaging/runtime/runtime-hosted-linux-aot-preview.schema.json",
+      "bytes": 3754,
+      "sha256": "188ab3b0218584fe7df2fef0d8e38e36dcccffbbe0462cdbe08871ddb30fae26"
+    },
+    {
+      "path": "scripts/HostedLinux51Aot.py",
+      "bytes": 29050,
+      "sha256": "c8c1d0172852eecfb023ff5b128af509c4a50f11ca857c037955d6e2a01fd018"
+    },
+    {
+      "path": "scripts/Initialize-HostedLinux51Aot.sh",
+      "bytes": 1954,
+      "sha256": "8f944ff0ad27bb548675733b5cbb49d3f5ebeecae4387eb7286cd88e851f2c77"
+    },
+    {
+      "path": "scripts/Test-HostedLinux51AotWorkflow.ps1",
+      "bytes": 6375,
+      "sha256": "0baa16c9b54d22537d82cefd69728a0642468b9a2fc1cfb336ec6246880e52b8"
+    },
+    {
+      "path": "tools/HostedLinuxAotPackageSmoke/Program.cs",
+      "bytes": 8976,
+      "sha256": "10d98ac86b67cae4f63309beeba7c05476f439bad0b1604d7e09203e7db3c213"
+    },
+    {
+      "path": "tools/HostedLinuxAotPackageSmoke/consumer.csproj.in",
+      "bytes": 1005,
+      "sha256": "65b2fe874d442d40febbd28b05261649511e3446ad34b41e329c2e5e369c0453"
+    }
+  ],
+  "run": {
+    "id": 46414193720,
+    "sourceCommit": "464572db48cd51fb988492cda6e3608b8b18b7c6",
+    "url": "https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46414193720",
+    "workflow": ".github/workflows/linux-native-aot-preview.yml",
+    "conclusion": "success",
+    "artifacts": [
+      {
+        "id": 15376395077,
+        "name": "hosted-linux-aot-arm64-full",
+        "archiveBytes": 53499973,
+        "sha256": "86deb545c9830bdec476a78f5a0e419950464002ca000923871cf292d557f87c",
+        "githubDigest": "sha256:86deb545c9830bdec476a78f5a0e419950464002ca000923871cf292d557f87c"
+      },
+      {
+        "id": 15376058192,
+        "name": "hosted-linux-aot-arm64-mini",
+        "archiveBytes": 29125584,
+        "sha256": "9cd9f9cfb9429400d062cd841cb66bfea58500cbe410c7b4a04455fe0e1e76d1",
+        "githubDigest": "sha256:9cd9f9cfb9429400d062cd841cb66bfea58500cbe410c7b4a04455fe0e1e76d1"
+      },
+      {
+        "id": 15376320253,
+        "name": "hosted-linux-aot-x64-full",
+        "archiveBytes": 61459404,
+        "sha256": "83f84344b0e8bdbd662c3aadd9114f1eb7b6ec21930df6de1895cff513b0128c",
+        "githubDigest": "sha256:83f84344b0e8bdbd662c3aadd9114f1eb7b6ec21930df6de1895cff513b0128c"
+      },
+      {
+        "id": 15374429497,
+        "name": "hosted-linux-aot-x64-mini",
+        "archiveBytes": 35978921,
+        "sha256": "f261324a601da376eb122dad946369bf10cc02b989f08fdcbe0576bbcdff9c34",
+        "githubDigest": "sha256:f261324a601da376eb122dad946369bf10cc02b989f08fdcbe0576bbcdff9c34"
+      }
+    ],
+    "metadata": [
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/runs/46414193720/run.json",
+        "bytes": 12968,
+        "sha256": "f04e3d02dd6aa2d71d90077b1d34145bea3486e76501c0441cd99553c3d09b8a"
+      },
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/runs/46414193720/jobs.json",
+        "bytes": 11046,
+        "sha256": "a301372af891e97a4bf8e85f06aeecf6eef478a162e6b400acfb2447d9a9898d"
+      },
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/runs/46414193720/artifacts.json",
+        "bytes": 2904,
+        "sha256": "a159f35271d00b93f94062d24f814557c2a1cbe81b4b90d98fb589f9c7ff3ac7"
+      }
+    ],
+    "logs": {
+      "path": "artifacts/opencv-5.1.0-hosted-linux-aot/464572db48cd51fb988492cda6e3608b8b18b7c6/complete-job-logs.txt",
+      "bytes": 87093,
+      "sha256": "c1f5edbe33ea5b010f3d1a994cea72b07ccf4df9a32a281237ee123aa9b60d8f"
+    }
+  },
+  "variants": [
+    {
+      "architecture": "x64",
+      "profile": "full",
+      "artifact": "hosted-linux-aot-x64-full",
+      "inputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/inputs.json",
+        "bytes": 11711,
+        "sha256": "b96269cd897e207e3df376b5a7962ee3c802c82e80b0647af726a2aaf2b07ddc"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/producer.json",
+        "bytes": 22987,
+        "sha256": "d2f0ff672c7267461c71d400232d98911a33bb4e8d5ba528506bd7a8714c1468"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/execution.json",
+        "bytes": 3590,
+        "sha256": "1649aaf7be33bb0b774d82bd2a72f891602d7c173742ec85333a169e8f2505c0"
+      },
+      "buildLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/restore.stdout.log",
+          "bytes": 89,
+          "sha256": "3d2aabcdded92707bf6a988200f410c9587e6b708964a184c8b73e883ac956cf"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/restore.stderr.log",
+          "bytes": 670,
+          "sha256": "f67e92fd2ed736b2c538849898ed20ec576f9488f5df16cf95e895f564f1b215"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/publish.stdout.log",
+          "bytes": 143,
+          "sha256": "f3872eec10ac5de810a017d90a50ae8d55e92172b8f4819a5c2e7864d21cc734"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/publish.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "consumers": [
+        {
+          "distro": "ubuntu",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/ubuntu/consumer.json",
+            "bytes": 10726,
+            "sha256": "75a3bb14562328ba20a31d5fd1b67175f718b74e335bc49f66c8a8339136ee1c"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/ubuntu/execute.stdout.log",
+            "bytes": 1718,
+            "sha256": "ab65ed2c8add088d6d7a86bd83a47691d40c420e9b52cc719d46c86b3c7a6e9b"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/ubuntu/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "f40403c1513d2cca5b950d2b469a1a3f0641ce53e61b926619fe64e96efb7e17"
+          }
+        },
+        {
+          "distro": "debian",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/debian/consumer.json",
+            "bytes": 10723,
+            "sha256": "9032ff6bf36287ac779b8f49f28a74fb0d52911152b7181609a5a2108593dba9"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/debian/execute.stdout.log",
+            "bytes": 1718,
+            "sha256": "ab65ed2c8add088d6d7a86bd83a47691d40c420e9b52cc719d46c86b3c7a6e9b"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/debian/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "f40403c1513d2cca5b950d2b469a1a3f0641ce53e61b926619fe64e96efb7e17"
+          }
+        },
+        {
+          "distro": "fedora",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/fedora/consumer.json",
+            "bytes": 10723,
+            "sha256": "5bf0ae65b294e529f4cc3ebaf3e0017e6d4f4b34420032393dce09d655a7e0ad"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/fedora/execute.stdout.log",
+            "bytes": 1718,
+            "sha256": "ab65ed2c8add088d6d7a86bd83a47691d40c420e9b52cc719d46c86b3c7a6e9b"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/full/fedora/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "8ca7495469816f0b8c9c5ba9082f3f58d622fbff123b31606956eb135ef6ab9f"
+          }
+        }
+      ]
+    },
+    {
+      "architecture": "x64",
+      "profile": "mini",
+      "artifact": "hosted-linux-aot-x64-mini",
+      "inputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/inputs.json",
+        "bytes": 6453,
+        "sha256": "7b4ce4c6916ebed4afa3786b2cb34eeac375e78c51ba0283c8c220d9f0a4986c"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/producer.json",
+        "bytes": 11230,
+        "sha256": "01ad07de1fe4c8bc4a835e05668d0d933c65cb87a547222ae04d42266cf1fb5a"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/execution.json",
+        "bytes": 3590,
+        "sha256": "f8ec64472832f2e8fd8a974e4ca130030c63f198f5e2991b91429d9f92698c22"
+      },
+      "buildLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/restore.stdout.log",
+          "bytes": 89,
+          "sha256": "b4bd01007972b73428cd2e1eaf2b532cad6a427887b52fbfd66d5cdcabbb9c88"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/restore.stderr.log",
+          "bytes": 670,
+          "sha256": "f67e92fd2ed736b2c538849898ed20ec576f9488f5df16cf95e895f564f1b215"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/publish.stdout.log",
+          "bytes": 143,
+          "sha256": "f3872eec10ac5de810a017d90a50ae8d55e92172b8f4819a5c2e7864d21cc734"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/publish.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "consumers": [
+        {
+          "distro": "ubuntu",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/ubuntu/consumer.json",
+            "bytes": 5095,
+            "sha256": "132cfcd78ea99e7c271a4f62354034a3f6b19af85683a296ce85e57bb313784b"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/ubuntu/execute.stdout.log",
+            "bytes": 1054,
+            "sha256": "d77c8791efb48db4c9c2c8835645fffe9d47e7d3e294505288aed3ab948b9d6f"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/ubuntu/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "distro": "debian",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/debian/consumer.json",
+            "bytes": 5092,
+            "sha256": "d37bceacc9c6c42f4d3eb47579a1b70fd2d435d06f9d494e4de1a73d18912ee0"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/debian/execute.stdout.log",
+            "bytes": 1054,
+            "sha256": "d77c8791efb48db4c9c2c8835645fffe9d47e7d3e294505288aed3ab948b9d6f"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/debian/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "distro": "fedora",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/fedora/consumer.json",
+            "bytes": 5092,
+            "sha256": "8f8d806d9e22f5ed67b128bfc5872887ca645b37913f7cf2007df32749358514"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/fedora/execute.stdout.log",
+            "bytes": 1054,
+            "sha256": "d77c8791efb48db4c9c2c8835645fffe9d47e7d3e294505288aed3ab948b9d6f"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/x64/mini/fedora/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "architecture": "arm64",
+      "profile": "full",
+      "artifact": "hosted-linux-aot-arm64-full",
+      "inputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/inputs.json",
+        "bytes": 11746,
+        "sha256": "50f9964f0d4c08f0cb6ceb134922159040b5059f33690486d09a2889b6317e3f"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/producer.json",
+        "bytes": 23473,
+        "sha256": "073e47e03299286a925d092c25d8ea8e90ebc4ca15d423aec4d6a6c142db939c"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/execution.json",
+        "bytes": 3594,
+        "sha256": "755b4ad1edb50172cf34c07fb3a5e127c48f7ebf7f237e2ce1320e2c88a0d3c2"
+      },
+      "buildLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/restore.stdout.log",
+          "bytes": 89,
+          "sha256": "f17efc717ab71f16ce1a7eaaad9240fc9d69160ea9da06e8ca10c112786b0acf"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/restore.stderr.log",
+          "bytes": 670,
+          "sha256": "f67e92fd2ed736b2c538849898ed20ec576f9488f5df16cf95e895f564f1b215"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/publish.stdout.log",
+          "bytes": 145,
+          "sha256": "979fea95263af7628984409df673512fc0737206aa8155b02404b652e91bd2df"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/publish.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "consumers": [
+        {
+          "distro": "ubuntu",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/ubuntu/consumer.json",
+            "bytes": 10728,
+            "sha256": "76145c61e58d4101f3290ad8db2456cd7a55d085d32152d176f9faa62c5035d4"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/ubuntu/execute.stdout.log",
+            "bytes": 1720,
+            "sha256": "53c61869621f0ca34619423304206ff11edcc00b847bc4edef27b3cb95aed094"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/ubuntu/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "da5244cfb18e82f68a5911fb61de1abfa589ac8414ee1c1819de0ee8535e27e8"
+          }
+        },
+        {
+          "distro": "debian",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/debian/consumer.json",
+            "bytes": 10725,
+            "sha256": "d4df76291eac962006a9300c1e19f51153417b82ca86b5632f9e3d386d096685"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/debian/execute.stdout.log",
+            "bytes": 1720,
+            "sha256": "53c61869621f0ca34619423304206ff11edcc00b847bc4edef27b3cb95aed094"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/debian/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "f40403c1513d2cca5b950d2b469a1a3f0641ce53e61b926619fe64e96efb7e17"
+          }
+        },
+        {
+          "distro": "fedora",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/fedora/consumer.json",
+            "bytes": 10725,
+            "sha256": "a0f14d550b03537d6a3a7d75d2bc408e07c8525fcca7a8878c691a65f746cebd"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/fedora/execute.stdout.log",
+            "bytes": 1720,
+            "sha256": "53c61869621f0ca34619423304206ff11edcc00b847bc4edef27b3cb95aed094"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/full/fedora/execute.stderr.log",
+            "bytes": 126,
+            "sha256": "f40403c1513d2cca5b950d2b469a1a3f0641ce53e61b926619fe64e96efb7e17"
+          }
+        }
+      ]
+    },
+    {
+      "architecture": "arm64",
+      "profile": "mini",
+      "artifact": "hosted-linux-aot-arm64-mini",
+      "inputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/inputs.json",
+        "bytes": 6485,
+        "sha256": "bff105647f5fbca2bb40eb61dd898ea717ee1b4125ab3baf68a93edeacab76dc"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/producer.json",
+        "bytes": 11403,
+        "sha256": "909580ec0e72ef729c1b5a1233e2fa05775f77946b32706ec7fa8238c933f719"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/execution.json",
+        "bytes": 3594,
+        "sha256": "99d21d63771ea3444cc8fe2b12c6817b918e6f4678af91dd19f2782ad9d5d7e5"
+      },
+      "buildLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/restore.stdout.log",
+          "bytes": 89,
+          "sha256": "1a16e47bf7283d85ff18ba01a01af8adc71f3c5193c4f324380949d244e7dc84"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/restore.stderr.log",
+          "bytes": 670,
+          "sha256": "f67e92fd2ed736b2c538849898ed20ec576f9488f5df16cf95e895f564f1b215"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/publish.stdout.log",
+          "bytes": 145,
+          "sha256": "979fea95263af7628984409df673512fc0737206aa8155b02404b652e91bd2df"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/publish.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "consumers": [
+        {
+          "distro": "ubuntu",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/ubuntu/consumer.json",
+            "bytes": 5094,
+            "sha256": "3f4c2c637b625569964950accebf4e9f81c46f183ebce4ae3dff8d78155b8ffe"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/ubuntu/execute.stdout.log",
+            "bytes": 1056,
+            "sha256": "d3739014f035a7621521555742307bbc2473ba2f314a4e427cbc7e2f760481bb"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/ubuntu/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "distro": "debian",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/debian/consumer.json",
+            "bytes": 5091,
+            "sha256": "f791371862dca2b75d03e70565aa3f9151d6baf66d82d917c21f119a88d03880"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/debian/execute.stdout.log",
+            "bytes": 1056,
+            "sha256": "d3739014f035a7621521555742307bbc2473ba2f314a4e427cbc7e2f760481bb"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/debian/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "distro": "fedora",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/fedora/consumer.json",
+            "bytes": 5091,
+            "sha256": "d81a9e97eaa30758a72e4c36b7cbd7e6595eeaeb4c6e6d158187103f2ffcb8b2"
+          },
+          "stdout": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/fedora/execute.stdout.log",
+            "bytes": 1056,
+            "sha256": "d3739014f035a7621521555742307bbc2473ba2f314a4e427cbc7e2f760481bb"
+          },
+          "stderr": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-linux-aot/arm64/mini/fedora/execute.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "architectures": 2,
+    "profiles": 2,
+    "publishes": 4,
+    "consumers": 3,
+    "nativeExecutions": 12,
+    "publishWarnings": 0,
+    "crossCompilation": false,
+    "packageWideAotCompatibility": false,
+    "arbitraryModelsValidated": false,
+    "cameraNetworkValidated": false,
+    "completeThirdPartyReview": false,
+    "finalReleaseSetComplete": false
+  }
+}
