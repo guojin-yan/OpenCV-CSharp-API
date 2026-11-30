@@ -226,6 +226,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
+        with:
+          fetch-depth: 0
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         with:
@@ -612,6 +614,24 @@ jobs:
               throw "OpenCV contrib source clone failed."
             }
           }
+      - name: Verify selected upstream source revisions
+        if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
+        shell: pwsh
+        run: |
+          $sourceRoot = Join-Path (Split-Path $env:GITHUB_WORKSPACE -Parent) 'opencv-source'
+          $openCvCommit = (& git -C (Join-Path $sourceRoot 'opencv-${{ inputs.opencv_version }}') rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'OpenCV source revision is unavailable.' }
+          $contribCommit = 'not-used'
+          if ('${{ matrix.profile }}' -eq 'full') {
+            $contribCommit = (& git -C (Join-Path $sourceRoot 'opencv_contrib-${{ inputs.opencv_version }}') rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0) { throw 'Contrib source revision is unavailable.' }
+          }
+          if ('${{ inputs.opencv_version }}' -eq '5.1.0' -and
+              ($openCvCommit -cne 'e4f78fbcf1a773fbed69e14500e8b734963eb585' -or
+              ('${{ matrix.profile }}' -eq 'full' -and $contribCommit -cne 'b67a855188a3d683813731010f6d39ac614733a4'))) {
+            throw 'OpenCV 5.1.0 source differs from the audited official revisions.'
+          }
+          Write-Host "OPENCV_UPSTREAM_SOURCE_EVIDENCE profile=${{ matrix.profile }} tag=${{ inputs.opencv_version }} opencv_commit=$openCvCommit contrib_commit=$contribCommit"
       - name: Build OpenCV runtime
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         shell: pwsh

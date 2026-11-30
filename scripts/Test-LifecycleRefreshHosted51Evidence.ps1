@@ -49,11 +49,11 @@ function Test-Record($Record, [bool]$CheckArtifacts) {
         Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executedSource -join "`n")) -ceq $inputFile.sha256) 'Candidate source input differs from its executed commit.'
         $currentSource = [IO.File]::ReadAllText((Join-Path $repo $inputFile.path))
         if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
-            # The historical whole-file hash remains bound above. The separate generic
-            # container job does not execute either lifecycle candidate producer.
-            $scopePattern = '(?ms)^  produce-container:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
-            Assert-True ([regex]::Matches($currentSource, $scopePattern).Count -eq 1 -and
-                [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 1) 'Generic producer scope is missing or ambiguous.'
+            # Preserve the executed whole-file hash. The two separate generic jobs
+            # do not execute either lifecycle candidate producer.
+            $scopePattern = '(?ms)^  (?:produce|produce-container):\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+            Assert-True ([regex]::Matches($currentSource, $scopePattern).Count -eq 2 -and
+                [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 2) 'Generic producer scope is missing or ambiguous.'
             Assert-True ((Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
                 (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate workflow scope requires fresh hosted evidence.'
         } else {

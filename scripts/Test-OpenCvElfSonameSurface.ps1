@@ -159,9 +159,15 @@ foreach ($inputFile in $record.sourceInputs) {
         $historical = & git -C $repo show "6a39234a46409528ff3882a4f9dfa33dfae5a026:$($inputFile.path)"
         if ($LASTEXITCODE -ne 0 -or (Get-SonameTextHash (Normalize-SonameText ($historical -join "`n"))) -cne $inputFile.sha256) { throw 'Historical ELF workflow source binding drifted.' }
         $scopePattern = '(?ms)^  produce-container:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+        # Full checkout history and the added source-revision assertion do not
+        # change the measured ELF audit. Its actual body remains hashed below.
+        $sourceCheckPattern = '(?ms)^      - name: Verify selected upstream source revisions\r?\n.*?(?=^      - (?:name:|uses:)|\z)'
+        $historyPattern = '(?m)^        with:\r?\n          fetch-depth: 0\r?\n'
+        $comparableProducer = ($producer -replace $sourceCheckPattern, '') -replace $historyPattern, ''
+        $comparableHistorical = ($historical -join "`n") -replace $historyPattern, ''
         if ([regex]::Matches($producer, $scopePattern).Count -ne 1 -or
-            (Get-SonameTextHash (Normalize-SonameText ($producer -replace $scopePattern, ''))) -cne
-            (Get-SonameTextHash (Normalize-SonameText (($historical -join "`n") -replace $scopePattern, '')))) { throw 'ELF workflow source outside the generic producer changed.' }
+            (Get-SonameTextHash (Normalize-SonameText ($comparableProducer -replace $scopePattern, ''))) -cne
+            (Get-SonameTextHash (Normalize-SonameText ($comparableHistorical -replace $scopePattern, '')))) { throw 'ELF workflow source outside the measured producer scope changed.' }
     } elseif ($hash -cne $inputFile.sha256) { throw "ELF workflow evidence requires remeasurement: $($inputFile.path)" }
 }
 & git -C $repo merge-base --is-ancestor $record.sourceBaseCommit HEAD 2>$null

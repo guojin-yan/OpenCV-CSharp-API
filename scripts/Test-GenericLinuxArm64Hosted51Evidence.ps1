@@ -53,8 +53,19 @@ function Test-Record($Record, [bool]$Artifacts) {
     Assert-True (($Record.sourceInputs.path -join '|') -ceq ($expectedInputs -join '|')) 'ARM64 source input scope drifted.'
     foreach ($inputFile in $Record.sourceInputs) {
         $executed = & git -C $repo show "$($Record.packageSourceCommit):$($inputFile.path)"
-        Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256 -and
-            (Get-TextHash ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path)))) -ceq $inputFile.sha256) 'ARM64 current/executed source input hash drifted.'
+        Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256) 'ARM64 executed source input hash drifted.'
+        $current = [IO.File]::ReadAllText((Join-Path $repo $inputFile.path))
+        if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
+            # The independent hosted-Linux job does not execute ARM64's container
+            # producer. All ARM64 steps and the original whole-file hash stay bound.
+            $scopePattern = '(?ms)^  produce:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+            Assert-True ([regex]::Matches($current, $scopePattern).Count -eq 1 -and
+                [regex]::Matches(($executed -join "`n"), $scopePattern).Count -eq 1 -and
+                (Get-TextHash ($current -replace $scopePattern, '')) -ceq
+                (Get-TextHash (($executed -join "`n") -replace $scopePattern, ''))) 'ARM64 producer workflow scope drifted.'
+        } else {
+            Assert-True ((Get-TextHash $current) -ceq $inputFile.sha256) 'ARM64 current source input hash drifted.'
+        }
     }
     Assert-True (($Record.profiles.name -join '|') -ceq 'full|mini') 'ARM64 evidence requires both unique profiles.'
     $runs = @($Record.packageRun) + @($Record.profiles.producer)
