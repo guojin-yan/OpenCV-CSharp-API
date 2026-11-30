@@ -112,6 +112,8 @@ foreach ($token in @(
         'New-RuntimeInputArtifact.ps1',
         'awk -F '': '' ''/^model name[[:space:]]*:/{print $2; exit}'' /proc/cpuinfo',
         'ctest --test-dir build/native-lifecycle-refresh',
+        'artifact_owner="$(stat -c ''%u:%g'' .)"',
+        'chown -R "$artifact_owner" "$artifact_root"',
         'LIFECYCLE_REFRESH_PRODUCER_ELF_EVIDENCE',
         'grep -Fq ''$ORIGIN''')) {
     Assert-Contains -Text $shell -Needle $token -Path $shellRelativePath
@@ -168,5 +170,29 @@ foreach ($rid in $expectedImages.Keys) {
     }
 }
 
+if ($shell -match '(?m)^\s*(?:with_contrib_argument=|\$with_contrib_argument\b|-WithContrib\b)') {
+    throw 'Lifecycle-refresh production must preserve the exact candidate build list without appending optional contrib modules.'
+}
+$pwshPath = (Get-Command pwsh -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+$planWorkspace = [IO.Path]::GetFullPath((Join-Path $repo '..'))
+foreach ($ridRow in $matrix.rids) {
+    foreach ($profile in $matrix.profiles) {
+        $planJson = & $pwshPath -NoProfile -File (Join-Path $repo 'scripts/Build-OpenCV.ps1') `
+            -OpenCvVersion 5.1.0 -WorkspaceRoot $planWorkspace `
+            -Rid $ridRow.rid -BuildList $profile.buildList `
+            -RuntimePackageMatrix $matrixRelativePath -DescribeOnly
+        if ($LASTEXITCODE -ne 0) { throw 'Lifecycle-refresh build plan failed.' }
+        $plan = ($planJson -join "`n") | ConvertFrom-Json
+        $moduleCount = if ($profile.name -ceq 'full') { 17 } else { 6 }
+        $usesContrib = @($plan.CMakeArgs | Where-Object { $_ -like '-DOPENCV_EXTRA_MODULES_PATH=*' }).Count -eq 1
+        if ($plan.BuildList -cne $profile.buildList -or $plan.BuildList.Split(',').Count -ne $moduleCount -or
+            @($plan.CMakeArgs | Where-Object { $_ -ceq "-DBUILD_LIST=$($profile.buildList)" }).Count -ne 1 -or
+            $usesContrib -ne ($profile.name -ceq 'full')) {
+            throw "Candidate build plan changed its module or contrib contract: $($ridRow.rid)/$($profile.name)"
+        }
+    }
+}
+
+Write-Host 'LIFECYCLE_REFRESH_BUILD_PLANS_OK targets=4 full_modules=17 mini_modules=6 full_contrib=true'
 Write-Host 'Lifecycle-refresh candidate producer surface passed.'
 Write-Host 'The dispatch-only producer is isolated from active package and publication workflows, with digest-pinned Fedora 44/Alpine 3.23 container evidence and fixed PowerShell archive hashes.'

@@ -226,7 +226,6 @@ fi
 git -c advice.detachedHead=false -c core.autocrlf=false -c core.filemode=false clone --depth 1 --branch "$LIFECYCLE_REFRESH_OPENCV_VERSION" \
   https://github.com/opencv/opencv.git "$source_dir"
 
-with_contrib_argument=""
 if [ "$LIFECYCLE_REFRESH_PROFILE" = "full" ]; then
   contrib_source_dir="$source_root/opencv_contrib-$LIFECYCLE_REFRESH_OPENCV_VERSION"
   case "$contrib_source_dir" in
@@ -238,10 +237,11 @@ if [ "$LIFECYCLE_REFRESH_PROFILE" = "full" ]; then
   fi
   git -c advice.detachedHead=false -c core.autocrlf=false -c core.filemode=false clone --depth 1 --branch "$LIFECYCLE_REFRESH_OPENCV_VERSION" \
     https://github.com/opencv/opencv_contrib.git "$contrib_source_dir"
-  with_contrib_argument="-WithContrib"
 fi
 
 plan_path="/tmp/lifecycle-refresh-opencv-plan.json"
+# The candidate's build list is authoritative. Build-OpenCV resolves contrib
+# for its required ML module; -WithContrib would append optional modules.
 # shellcheck disable=SC2086
 pwsh -NoProfile -File ./scripts/Build-OpenCV.ps1 \
   -OpenCvVersion "$LIFECYCLE_REFRESH_OPENCV_VERSION" \
@@ -250,7 +250,6 @@ pwsh -NoProfile -File ./scripts/Build-OpenCV.ps1 \
   -BuildList "$LIFECYCLE_REFRESH_BUILD_LIST" \
   -ExtraCMakeArgs "${LIFECYCLE_REFRESH_EXTRA_CMAKE_ARGS:-}" \
   -RuntimePackageMatrix "$candidate_matrix" \
-  $with_contrib_argument \
   -DescribeOnly > "$plan_path"
 opencv_cmake_arguments="$(pwsh -NoProfile -Command "(Get-Content -LiteralPath '$plan_path' -Raw | ConvertFrom-Json).CMakeArgs -join ' '" | tr -d '\r\n')"
 test -n "$opencv_cmake_arguments"
@@ -263,7 +262,6 @@ pwsh -NoProfile -File ./scripts/Build-OpenCV.ps1 \
   -BuildList "$LIFECYCLE_REFRESH_BUILD_LIST" \
   -ExtraCMakeArgs "${LIFECYCLE_REFRESH_EXTRA_CMAKE_ARGS:-}" \
   -RuntimePackageMatrix "$candidate_matrix" \
-  $with_contrib_argument \
   -Build
 
 open_cv_build_dir="/workspace/artifacts/opencv-build/opencv-$LIFECYCLE_REFRESH_OPENCV_VERSION-$LIFECYCLE_REFRESH_RID"
@@ -412,5 +410,11 @@ pwsh -NoProfile -File ./scripts/New-RuntimeInputArtifact.ps1 \
   -OpenCvSourcePatchEvidence "$source_patch_evidence" \
   -OutputRoot artifacts/lifecycle-refresh-runtime-inputs \
   -RuntimePackageMatrix "$candidate_matrix"
+
+# The host writes the final candidate record after this root container exits.
+# Restore checkout ownership so that write also works on Linux bind mounts.
+artifact_root="artifacts/lifecycle-refresh-runtime-inputs/$LIFECYCLE_REFRESH_RID-$LIFECYCLE_REFRESH_PROFILE"
+artifact_owner="$(stat -c '%u:%g' .)"
+chown -R "$artifact_owner" "$artifact_root"
 
 echo "LIFECYCLE_REFRESH_CONTAINER_PRODUCER_OK target=$LIFECYCLE_REFRESH_RID/$LIFECYCLE_REFRESH_PROFILE publication_allowed=false"
