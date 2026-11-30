@@ -2852,7 +2852,10 @@ jobs:
       - pack-lifecycle-refresh-managed
       - pack-lifecycle-refresh-runtime
     if: ${{ needs.validate-lifecycle-refresh-candidate.result == 'success' && needs.pack-lifecycle-refresh-managed.result == 'success' && needs.pack-lifecycle-refresh-runtime.result == 'success' }}
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.validate-lifecycle-refresh-candidate.outputs.target_matrix) }}
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
@@ -2891,6 +2894,32 @@ jobs:
             -RuntimePackageMatrix './packaging/runtime/runtime-lifecycle-refresh-matrix.json' `
             -OpenCvVersion '${{ inputs.opencv_version }}' `
             -CompileNativeSmoke
+      - name: Execute candidate native consumers in the pinned target container
+        shell: bash
+        env:
+          LIFECYCLE_REFRESH_RID: ${{ matrix.rid }}
+          LIFECYCLE_REFRESH_PROFILE: ${{ matrix.profile }}
+          LIFECYCLE_REFRESH_OPENCV_VERSION: ${{ inputs.opencv_version }}
+          LIFECYCLE_REFRESH_PACKAGE_VERSION: ${{ inputs.package_version }}
+          LIFECYCLE_REFRESH_CONTAINER_IMAGE: ${{ matrix.container_image }}
+        run: |
+          set -euo pipefail
+          docker pull "$LIFECYCLE_REFRESH_CONTAINER_IMAGE"
+          test "$(docker image inspect "$LIFECYCLE_REFRESH_CONTAINER_IMAGE" --format '{{.Architecture}}')" = amd64
+          expected_digest="${LIFECYCLE_REFRESH_CONTAINER_IMAGE##*@}"
+          docker image inspect "$LIFECYCLE_REFRESH_CONTAINER_IMAGE" --format '{{join .RepoDigests ","}}' | grep -Fq "$expected_digest"
+          evidence_root="$GITHUB_WORKSPACE/artifacts/lifecycle-refresh-consumer/native-execution"
+          mkdir -p "$evidence_root"
+          docker run --rm \
+            -e LIFECYCLE_REFRESH_RID \
+            -e LIFECYCLE_REFRESH_PROFILE \
+            -e LIFECYCLE_REFRESH_OPENCV_VERSION \
+            -e LIFECYCLE_REFRESH_PACKAGE_VERSION \
+            -v "$GITHUB_WORKSPACE:/workspace:ro" \
+            -v "$evidence_root:/evidence" \
+            -w /tmp \
+            "$LIFECYCLE_REFRESH_CONTAINER_IMAGE" \
+            sh /workspace/scripts/Invoke-LifecycleRefreshContainerConsumer.sh
       - name: Write candidate package-consumer evidence
         shell: pwsh
         run: |
@@ -2898,26 +2927,56 @@ jobs:
           $managed = Get-ChildItem -LiteralPath (Join-Path $root 'nupkg-managed') -Filter '*.nupkg' -File
           $runtime = Get-ChildItem -LiteralPath (Join-Path $root 'nupkg-${{ inputs.lifecycle_refresh_rid }}-${{ inputs.lifecycle_refresh_profile }}') -Filter '*.nupkg' -File
           if ($managed.Count -ne 1 -or $runtime.Count -ne 1) { throw 'Candidate package evidence requires exactly one managed and one runtime package.' }
+          $executionRoot = Join-Path $root 'native-execution'
+          $frameworks = @('net8.0', 'net10.0')
+          foreach ($framework in $frameworks) {
+            $log = Get-Content -LiteralPath (Join-Path $executionRoot "native-consumer-$framework.log") -Raw
+            if ($log -notmatch 'TARGETED_NATIVE_SMOKE_OK .*profile=${{ matrix.profile }}' -or
+                -not $log.Contains('GitHub pack consumer restore guard passed.')) {
+              throw "Missing successful native execution evidence for $framework."
+            }
+          }
+          $elfLog = Get-Content -LiteralPath (Join-Path $executionRoot 'package-elf.log') -Raw
+          if (-not $elfLog.Contains('LIFECYCLE_REFRESH_CONSUMER_ELF_OK profile=${{ matrix.profile }}') -or
+              -not $elfLog.Contains('producer_paths=0') -or -not $elfLog.Contains('missing_dependencies=0')) {
+            throw 'Candidate package ELF audit evidence is missing.'
+          }
+          $image = @(& docker image inspect '${{ matrix.container_image }}' | ConvertFrom-Json)[0]
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate consumer image identity inspection failed.' }
+          $executionLogs = @(Get-ChildItem -LiteralPath $executionRoot -Filter '*.log' -File | Sort-Object Name | ForEach-Object {
+            [ordered]@{ Path = $_.Name; Sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+          })
           [ordered]@{
             SchemaVersion = 1
-            EvidenceKind = 'lifecycle-refresh-package-consumer-restore-build'
+            EvidenceKind = 'lifecycle-refresh-package-consumer-native-execution'
             Rid = '${{ inputs.lifecycle_refresh_rid }}'
             RuntimeProfile = '${{ inputs.lifecycle_refresh_profile }}'
             OpenCvVersion = '${{ inputs.opencv_version }}'
             PackageVersion = '${{ inputs.package_version }}'
             ProducerRunId = '${{ inputs.lifecycle_refresh_artifact_run_id }}'
+            PackageRunId = '${{ github.run_id }}'
+            SourceCommit = '${{ github.sha }}'
             ManagedPackageSha256 = (Get-FileHash -LiteralPath $managed.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             RuntimePackageSha256 = (Get-FileHash -LiteralPath $runtime.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            ConsumerContainerImage = '${{ matrix.container_image }}'
+            ConsumerContainerImageId = [string]$image.Id
+            ConsumerContainerRepoDigests = @($image.RepoDigests)
+            ConsumerTargetFrameworks = $frameworks
+            ExecutionLogs = $executionLogs
+            NativeElfAuditSucceeded = $true
             NativeSmokeCompiled = $true
-            NativeSmokeExecuted = $false
+            NativeSmokeExecuted = $true
             PublicationAllowed = $false
             RecordedAtUtc = [DateTimeOffset]::UtcNow.ToString('O')
           } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $root 'lifecycle-refresh-package-consumer-evidence.json') -Encoding utf8NoBOM
       - name: Upload candidate package-consumer evidence
+        if: ${{ always() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: lifecycle-refresh-package-consumer-evidence-${{ inputs.lifecycle_refresh_rid }}-${{ inputs.lifecycle_refresh_profile }}
-          path: artifacts/lifecycle-refresh-consumer/lifecycle-refresh-package-consumer-evidence.json
+          path: |
+            artifacts/lifecycle-refresh-consumer/lifecycle-refresh-package-consumer-evidence.json
+            artifacts/lifecycle-refresh-consumer/native-execution
           if-no-files-found: error
 
   verify-artifacts:

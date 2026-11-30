@@ -123,7 +123,9 @@ function Assert-HDEvidence([object]$r) {
     Assert-HD (@($r.kitManifest | Where-Object { $_.path -ceq 'packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg' -and $_.sha256 -ceq $r.managedPackage.sha256 -and $_.bytes -eq $r.managedPackage.bytes }).Count -eq 1) 'Managed package feed bytes drifted.'
     $feedRecords = @([ordered]@{ id = 'JYPPX.OpenCV.CSharp.API'; version = '5.1.0'; name = 'JYPPX.OpenCV.CSharp.API.5.1.0.nupkg'; sha256 = $r.managedPackage.sha256 })
     $feedRecords += @($r.packages | ForEach-Object { [ordered]@{ id = $_.id; version = $_.version; name = [IO.Path]::GetFileName($_.artifactPath); sha256 = $_.sha256 } })
-    $feedText = ($feedRecords | ConvertTo-Json -Depth 6) + "`n"
+    # The retained Windows-generated manifest has CRLF JSON lines and a final
+    # LF. Reconstruct those exact bytes independently of the guard's host OS.
+    $feedText = ($feedRecords | ConvertTo-Json -Depth 6).Replace("`r`n", "`n").Replace("`n", "`r`n") + "`n"
     Assert-HD (@($r.kitManifest | Where-Object { $_.path -ceq 'packages.json' -and $_.sha256 -ceq (Get-LocalLinux51TextHash $feedText) }).Count -eq 1) 'Consumer feed manifest differs from the measured packages.'
     $ids = @($r.producer.identity.id); $volumes = @(); $runCount = 0
     for ($i = 0; $i -lt 3; $i++) {

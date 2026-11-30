@@ -51,10 +51,14 @@ foreach ($token in @(
         'scripts/Pack-Runtime.ps1',
         'scripts/Test-GitHubPackArtifactMatrixSurface.ps1',
         'scripts/Test-GitHubPackConsumerRestoreSurface.ps1',
+        'scripts/Invoke-LifecycleRefreshContainerConsumer.sh',
         '-CompileNativeSmoke',
         "if (Test-Path -LiteralPath `$openCvInstallDir -PathType Container)",
         "'-OpenCvInstallDir', `$openCvInstallDir",
-        'NativeSmokeExecuted = $false',
+        'NativeSmokeExecuted = $true',
+        'NativeElfAuditSucceeded = $true',
+        "'net8.0', 'net10.0'",
+        'ConsumerContainerImageId = [string]$image.Id',
         'PublicationAllowed = $false')) {
     Assert-Contains -Needle $token -Issue 'Lifecycle-refresh package/consumer workflow lost a required token'
 }
@@ -79,6 +83,19 @@ Assert-Matches -Pattern '(?m)^  pack-managed:\s+needs: validate\s+if: \$\{\{ !in
 Assert-Matches -Pattern '(?m)^  pack-runtime:\s+needs: validate\s+if: \$\{\{ !inputs\.lifecycle_refresh_candidate && !inputs\.generic_linux_preview \}\}' -Issue 'Active runtime packaging must be skipped in candidate and generic preview modes'
 Assert-Contains -Needle 'actions: read' -Issue 'Candidate cross-run artifact consumers must request only Actions read permission'
 
+$consumerJob = [regex]::Match($workflow, '(?ms)^  verify-lifecycle-refresh-candidate:(?<body>.*?)(?=^  [A-Za-z0-9_-]+:|\z)').Groups['body'].Value
+foreach ($token in @('docker run --rm', '-v "$GITHUB_WORKSPACE:/workspace:ro"', '-v "$evidence_root:/evidence"', 'matrix.container_image', 'native-consumer-$framework.log', 'TARGETED_NATIVE_SMOKE_OK', 'NativeSmokeExecuted = $true')) {
+    if (-not $consumerJob.Contains($token, [StringComparison]::Ordinal)) {
+        $violations.Add([pscustomobject]@{ Issue = 'Candidate native execution must use an independent pinned container and checked execution logs'; Text = $token })
+    }
+}
+$consumerScript = [IO.File]::ReadAllText((Join-Path $repo 'scripts/Invoke-LifecycleRefreshContainerConsumer.sh'))
+foreach ($token in @('alpine.3.23-x64)', 'fedora.44-x64)', 'sha256sum -c -', 'for framework in net8.0 net10.0; do', '-RunNativeSmoke', 'LIFECYCLE_REFRESH_CONSUMER_ELF_OK', 'LD_LIBRARY_PATH', 'OPENCV_RUNTIME_ROOT', 'missing_dependencies=0')) {
+    if (-not $consumerScript.Contains($token, [StringComparison]::Ordinal)) {
+        $violations.Add([pscustomobject]@{ Issue = 'Candidate container consumer lost its native execution or dependency boundary'; Text = $token })
+    }
+}
+
 if ($violations.Count -gt 0) {
     Write-Host "Lifecycle-refresh candidate package surface failed with $($violations.Count) violation(s)."
     $violations | ForEach-Object { Write-Host "$($_.Issue) :: $($_.Text)" }
@@ -86,4 +103,4 @@ if ($violations.Count -gt 0) {
 }
 
 Write-Host 'Lifecycle-refresh candidate package/consumer surface passed.'
-Write-Host 'Candidate producer artifacts are packaged and restore/build-verified through an isolated, non-publishing dispatch path.'
+Write-Host 'Candidate packages execute native smoke on net8.0/net10.0 in an independent pinned container through a non-publishing dispatch path.'

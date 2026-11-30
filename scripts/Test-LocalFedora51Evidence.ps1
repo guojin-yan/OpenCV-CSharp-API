@@ -166,7 +166,8 @@ function Assert-F51Evidence($r) {
     }
     $c = $r.consumer
     $environment = (Get-F51Blob $c.blobs 'environment.json') | ConvertFrom-Json
-    $packageManifestText = (ConvertTo-Json -InputObject @($environment.packages) -Depth 5) + "`n"
+    # Preserve the measured Windows serializer's CRLF lines and trailing LF.
+    $packageManifestText = (ConvertTo-Json -InputObject @($environment.packages) -Depth 5).Replace("`r`n", "`n").Replace("`n", "`r`n") + "`n"
     Assert-F51 ($kit['packages.json'].bytes -eq [Text.Encoding]::UTF8.GetByteCount($packageManifestText) -and
         $kit['packages.json'].sha256 -ceq (Get-LocalLinux51TextHash $packageManifestText)) 'The executed package feed manifest differs from the read-only kit.'
     Assert-F51 ($c.rid -ceq 'fedora.44-x64' -and $environment.consumerRid -ceq $c.rid -and $environment.distro -ceq 'fedora' -and $environment.distroVersion -ceq '44' -and

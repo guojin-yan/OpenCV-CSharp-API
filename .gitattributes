@@ -1,2 +1,7 @@
 # Keep generated evidence and source hashes stable across Windows and Unix runners.
 * text=auto eol=lf
+
+# These historical Windows evidence files are bound by their original byte
+# hashes. Preserve their recorded CRLF spelling in every platform's checkout.
+packaging/performance/native-aot-smoke-evidence.json text eol=crlf
+packaging/runtime/runtime-headless-candidate-evidence.json text eol=crlf
