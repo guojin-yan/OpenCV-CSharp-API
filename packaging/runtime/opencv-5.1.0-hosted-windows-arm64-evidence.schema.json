@@ -1,0 +1,323 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evidenceKind",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "hosted",
+    "publicationAllowed",
+    "activeIdentityPromoted",
+    "executedSourceCommit",
+    "artifactDirectory",
+    "sourceInputs",
+    "run",
+    "variants",
+    "coverage",
+    "independentAudit"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "evidenceKind": {
+      "const": "hosted-windows-arm64-5.1-source-package-consumers"
+    },
+    "status": {
+      "const": "verified-hosted-preview-only"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "win-arm64"
+    },
+    "hosted": {
+      "const": true
+    },
+    "publicationAllowed": {
+      "const": false
+    },
+    "activeIdentityPromoted": {
+      "const": false
+    },
+    "executedSourceCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "artifactDirectory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceCommit",
+        "url",
+        "workflow",
+        "conclusion",
+        "artifacts",
+        "metadata",
+        "logs"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow": {
+          "const": ".github/workflows/windows-arm64-51-preview.yml"
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "archiveBytes",
+              "sha256",
+              "githubDigest"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "archiveBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "githubDigest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "metadata": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "logs": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "packages",
+          "producerInputs",
+          "producer",
+          "producerLogs",
+          "consumerInputs",
+          "execution",
+          "consumers"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          },
+          "packages": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/$defs/file"
+            }
+          },
+          "producerInputs": {
+            "$ref": "#/$defs/file"
+          },
+          "producer": {
+            "$ref": "#/$defs/file"
+          },
+          "producerLogs": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 11,
+            "items": {
+              "$ref": "#/$defs/file"
+            }
+          },
+          "consumerInputs": {
+            "$ref": "#/$defs/file"
+          },
+          "execution": {
+            "$ref": "#/$defs/file"
+          },
+          "consumers": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "evidence",
+                "logs",
+                "results",
+                "nativeLoaded",
+                "projectFiles",
+                "media"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "net8.0",
+                    "net10.0",
+                    "aot"
+                  ]
+                },
+                "evidence": {
+                  "$ref": "#/$defs/file"
+                },
+                "logs": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "$ref": "#/$defs/file"
+                  }
+                },
+                "results": {
+                  "type": "object",
+                  "minProperties": 18,
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "nativeLoaded": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 18,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "projectFiles": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "$ref": "#/$defs/file"
+                  }
+                },
+                "media": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/file"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "const": {
+        "nativeUpstreamBuilds": 2,
+        "nativeCtestPassed": 6,
+        "managedFrameworks": 15,
+        "managedExecutions": 4,
+        "nativeAotPublishes": 2,
+        "nativeAotExecutions": 2,
+        "publishWarnings": 0,
+        "crossCompilation": false,
+        "legacyMlasPatchApplied": false,
+        "packageWideAotCompatibility": false,
+        "consumersWithoutInstalledSdk": false,
+        "arbitraryModelsValidated": false,
+        "cameraNetworkValidated": false,
+        "completeThirdPartyReview": false,
+        "finalReleaseSetComplete": false
+      }
+    },
+    "independentAudit": {
+      "$ref": "#/$defs/file"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

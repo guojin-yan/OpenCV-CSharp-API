@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "profile": "full",
+  "rid": "win-arm64",
+  "hosted": true,
+  "sourceCommit": "cb79c692aa7ff634ee4e071ac14fd0a42fc646f2",
+  "runId": "46445461523",
+  "runAttempt": "1",
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "sourceInputs": [
+    {
+      "path": ".github/workflows/windows-arm64-51-preview.yml",
+      "bytes": 3420,
+      "sha256": "6c4161b339967d10cdacd59bc05b62a6014ef438a4c6b6c3bebd6282727adaaa"
+    },
+    {
+      "path": "Directory.Build.props",
+      "bytes": 1663,
+      "sha256": "3b553c0cc47ccd1d439e56bee88874c92db1d93646933bd0b13d3f60271e0de2"
+    },
+    {
+      "path": "packaging/runtime/JYPPX.OpenCV.runtime/JYPPX.OpenCV.runtime.csproj",
+      "bytes": 2369,
+      "sha256": "19a1c4cdf614457e2ca3f81d34947d2926de2f0e7055ff2063582c791dfa7455"
+    },
+    {
+      "path": "packaging/runtime/runtime-package-matrix.json",
+      "bytes": 12799,
+      "sha256": "d624176b7deb204276300cd73b8eab086960bc1853f00b4fdbbbd035cc42d90d"
+    },
+    {
+      "path": "packaging/runtime/runtime-windows-arm64-51-preview.json",
+      "bytes": 1230,
+      "sha256": "a17568c85b55e30979375c2f106b1ce15b1cf4bcf01c2827ac5137f7b5c73c0e"
+    },
+    {
+      "path": "packaging/runtime/runtime-windows-arm64-51-preview.schema.json",
+      "bytes": 2811,
+      "sha256": "7cc72f168b50b8a42ff5bd5ff3ba3cacc745a0fbc8649c22b928a8d703609457"
+    },
+    {
+      "path": "scripts/Apply-OpenCvSourcePatches.ps1",
+      "bytes": 2479,
+      "sha256": "9d16a28cdd6d8c9a36bebd9bb9c1ecb56aefe205dde144ddd504c71ff8cf89a4"
+    },
+    {
+      "path": "scripts/Build-Native.ps1",
+      "bytes": 2713,
+      "sha256": "26a0084fa4eccedff709b3fb4c7e69b8eaab1400e0735db7603fea894f248107"
+    },
+    {
+      "path": "scripts/Build-OpenCV.ps1",
+      "bytes": 20503,
+      "sha256": "fbb098b3f347d06bb0c4b608f0beef72d07b6c843d7281b97c42b34dc4d75a67"
+    },
+    {
+      "path": "scripts/HostedWindowsArm6451.ps1",
+      "bytes": 26796,
+      "sha256": "f7a13a11b3f86a6e8149c044e4922b89f8396c64f37feaa29a0d7734f73eed01"
+    },
+    {
+      "path": "scripts/Normalize-NuGetPackageDeterminism.ps1",
+      "bytes": 4909,
+      "sha256": "7e74c9411d1a8a8bd778e06f80415eb4b813a41249707736545b17e894c76c61"
+    },
+    {
+      "path": "scripts/Pack-Managed.ps1",
+      "bytes": 9259,
+      "sha256": "92a08ed56c3f7f915f640272cf11d272e72dda713f31c1bf046a862209f3c9d5"
+    },
+    {
+      "path": "scripts/Pack-Runtime.ps1",
+      "bytes": 11779,
+      "sha256": "8aacd01b624edf5197c2826f7df0f17afb42a5ced97a7bca46c0ef9f32949955"
+    },
+    {
+      "path": "scripts/PackageVersion.ps1",
+      "bytes": 2839,
+      "sha256": "160fe54349d1c0c19eb69e9b8f15570b4a461199618d75bf8cad4326134da4c1"
+    },
+    {
+      "path": "scripts/Stage-Runtime.ps1",
+      "bytes": 24812,
+      "sha256": "8ca0cebede1a80c65ae4e40c68d9fdec85eed799ca7e490c9591c078d1151957"
+    },
+    {
+      "path": "scripts/Test-WindowsArm6451PreviewWorkflow.ps1",
+      "bytes": 11927,
+      "sha256": "c63a7eb896770d49a3d9ceaf359ae24fbfb8f18c6d3fbc141f40433ebff16d49"
+    },
+    {
+      "path": "scripts/Test-WindowsRuntimePeClosure.ps1",
+      "bytes": 13848,
+      "sha256": "5371f4340a5e25fe5df3f42991c0f885d699c0d10c8e5bba437b8830f82c5962"
+    },
+    {
+      "path": "tools/HostedWindowsArm64PackageSmoke/Program.cs",
+      "bytes": 9470,
+      "sha256": "9fc39d128974db7b0fc921956e4049cef2c6be1ae002ca5fa211f8f7f0ecc64a"
+    },
+    {
+      "path": "tools/HostedWindowsArm64PackageSmoke/consumer.csproj.in",
+      "bytes": 1069,
+      "sha256": "4b8e801db8f3407f81e09f0bd573aa8148623a8f93288969aac1baa10b75cd95"
+    }
+  ],
+  "host": {
+    "runnerArch": "ARM64",
+    "processArchitecture": "Arm64",
+    "osArchitecture": "Arm64",
+    "image": "win11-vs2026-arm64",
+    "imageVersion": "20261123.225.2",
+    "osCaption": "Microsoft Windows 11 Enterprise",
+    "osVersion": "10.0.26200",
+    "cpu": "Cobalt 100",
+    "cpuArchitecture": 12,
+    "visualStudio": "18.12.12412.261",
+    "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+    "compilerVersion": "14.52.37029.0",
+    "dumpbin": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\dumpbin.exe",
+    "linker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\link.exe",
+    "compilerPeMachine": 43620,
+    "cmakeGeneratorToolset": "host=ARM64"
+  }
+}
