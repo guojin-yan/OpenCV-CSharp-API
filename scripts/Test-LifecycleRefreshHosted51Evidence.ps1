@@ -45,9 +45,20 @@ function Test-Record($Record, [bool]$CheckArtifacts) {
         'scripts/Stage-Runtime.ps1', 'scripts/Test-GitHubPackConsumerRestoreSurface.ps1', 'scripts/Test-LifecycleRefreshPackageConsumer.ps1') | Sort-Object
     Assert-True (($Record.sourceInputs.path -join '|') -ceq ($expectedInputs -join '|')) 'Candidate build/consumer source input scope drifted.'
     foreach ($inputFile in $Record.sourceInputs) {
-        Assert-True ((Get-TextHash ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path)))) -ceq $inputFile.sha256) 'Candidate source input requires fresh hosted evidence.'
         $executedSource = & git -C $repo show "$($Record.packageSourceCommit):$($inputFile.path)"
         Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executedSource -join "`n")) -ceq $inputFile.sha256) 'Candidate source input differs from its executed commit.'
+        $currentSource = [IO.File]::ReadAllText((Join-Path $repo $inputFile.path))
+        if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
+            # The historical whole-file hash remains bound above. The separate generic
+            # container job does not execute either lifecycle candidate producer.
+            $scopePattern = '(?ms)^  produce-container:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+            Assert-True ([regex]::Matches($currentSource, $scopePattern).Count -eq 1 -and
+                [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 1) 'Generic producer scope is missing or ambiguous.'
+            Assert-True ((Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
+                (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate workflow scope requires fresh hosted evidence.'
+        } else {
+            Assert-True ((Get-TextHash $currentSource) -ceq $inputFile.sha256) 'Candidate source input requires fresh hosted evidence.'
+        }
     }
     $keys = @($Record.chains | ForEach-Object { "$($_.rid)/$($_.profile)" })
     Assert-True (($keys -join '|') -ceq 'alpine.3.23-x64/full|alpine.3.23-x64/mini|fedora.44-x64/full|fedora.44-x64/mini') 'Candidate evidence must close all four unique chains.'

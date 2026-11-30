@@ -210,6 +210,7 @@ $expectedJobImages = [ordered]@{
     "verify-generic-linux-preview-debian" = $approvedByRid["debian.12-x64"]
     "verify-generic-linux-preview-fedora" = $approvedByRid["fedora.40-x64"]
     "verify-debian" = $approvedByRid["debian.12-arm64"]
+    "verify-baseline" = $approvedByRid["ubuntu.22.04-arm64"]
 }
 $jobContainers = [System.Collections.Generic.List[object]]::new()
 foreach ($workflowFile in $workflowFiles) {
@@ -231,8 +232,8 @@ foreach ($workflowFile in $workflowFiles) {
     }
 }
 
-if ($jobContainers.Count -ne 7) {
-    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflows must contain exactly seven job-level container selectors" -Text "actual=$($jobContainers.Count)"
+if ($jobContainers.Count -ne 8) {
+    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Workflows must contain exactly eight job-level container selectors" -Text "actual=$($jobContainers.Count)"
 }
 $seenJobs = @{}
 foreach ($container in $jobContainers) {

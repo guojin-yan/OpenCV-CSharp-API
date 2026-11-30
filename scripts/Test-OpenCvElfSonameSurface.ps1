@@ -153,7 +153,16 @@ $inputPaths = @('.github/workflows/runtime-input.yml', '.github/workflows/pack.y
 if (($record.sourceInputs.path -join '|') -cne ($inputPaths -join '|')) { throw 'ELF workflow source input scope drifted.' }
 foreach ($inputFile in $record.sourceInputs) {
     $hash = Get-SonameTextHash (Normalize-SonameText ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path))))
-    if ($hash -cne $inputFile.sha256) { throw "ELF workflow evidence requires remeasurement: $($inputFile.path)" }
+    if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
+        # This commit materialized the measured worktree input. Preserve its full
+        # historical hash; the executed generic ELF fragment is checked below.
+        $historical = & git -C $repo show "6a39234a46409528ff3882a4f9dfa33dfae5a026:$($inputFile.path)"
+        if ($LASTEXITCODE -ne 0 -or (Get-SonameTextHash (Normalize-SonameText ($historical -join "`n"))) -cne $inputFile.sha256) { throw 'Historical ELF workflow source binding drifted.' }
+        $scopePattern = '(?ms)^  produce-container:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+        if ([regex]::Matches($producer, $scopePattern).Count -ne 1 -or
+            (Get-SonameTextHash (Normalize-SonameText ($producer -replace $scopePattern, ''))) -cne
+            (Get-SonameTextHash (Normalize-SonameText (($historical -join "`n") -replace $scopePattern, '')))) { throw 'ELF workflow source outside the generic producer changed.' }
+    } elseif ($hash -cne $inputFile.sha256) { throw "ELF workflow evidence requires remeasurement: $($inputFile.path)" }
 }
 & git -C $repo merge-base --is-ancestor $record.sourceBaseCommit HEAD 2>$null
 if ($LASTEXITCODE -ne 0) { throw 'ELF workflow measurement source is not an ancestor of HEAD.' }

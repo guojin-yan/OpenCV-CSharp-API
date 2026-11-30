@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/fd14cc3140b4cfc1",
-  "SourceIdentity": "sha256:fd14cc3140b4cfc13730ce61aec5eb6fa87175cecfd63f5ca4818a3004de208a",
+  "CandidateId": "local-closeout/sha256/2b96ef1fb1fbcbe3",
+  "SourceIdentity": "sha256:2b96ef1fb1fbcbe357e65f00de98bd05f5afc31137895a7117a6aaeb7fb01860",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -110,8 +110,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3105,
-    "Sha256": "fd14cc3140b4cfc13730ce61aec5eb6fa87175cecfd63f5ca4818a3004de208a",
+    "FileCount": 3106,
+    "Sha256": "2b96ef1fb1fbcbe357e65f00de98bd05f5afc31137895a7117a6aaeb7fb01860",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1513,8 +1513,8 @@
   "EvidenceReferences": [
     {
       "Path": ".github/workflows/generic-linux-arm64-preview.yml",
-      "Sha256": "5d9a6c0388c757dc2f8c387e390aebe91b0123e441f329053104e2ae1f7e3405",
-      "Length": 9329
+      "Sha256": "e64158520f7469459c9c7e651ca004615b8fe08ae4ecb7f171067f96d3a186ea",
+      "Length": 13027
     },
     {
       "Path": ".github/workflows/pack.yml",
@@ -1528,8 +1528,8 @@
     },
     {
       "Path": ".github/workflows/runtime-input.yml",
-      "Sha256": "17543dfb1d1fd00e5c84e662ef1ed176851d201fb497a6a9eab1fe4183095ec2",
-      "Length": 214383
+      "Sha256": "2ea0ee38a316d0d4b824af21bcb3a4e2d23f7757d1b23ef981703128e0ef4ae5",
+      "Length": 214422
     },
     {
       "Path": "CHANGELOG.md",
@@ -5273,8 +5273,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "46642a40215bed900b975b4bea92b88cbe993ce953269da7112ebbf8bdaee911",
-      "Length": 162566
+      "Sha256": "ac98d7d92e7cd988232a9fc0b2fbd5cf59f830d54285c51ea3a14135f2e25c01",
+      "Length": 163301
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -7373,8 +7373,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "cb7e61ffc1beab784d642986d27af140926dd33a9b8629183bb33454438d37ee",
-      "Length": 234734
+      "Sha256": "2c9f8175d0df02bf9973e31464028e0b72d9d26c05b23b71ea6a1a486a0765d9",
+      "Length": 234795
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -7582,14 +7582,19 @@
       "Length": 7273
     },
     {
+      "Path": "scripts/Test-GenericLinuxArm64PreviewConsumer.ps1",
+      "Sha256": "103068ecfea7665f20a45f9d23230705d7ff16f77e71f17e84e11f4defa14841",
+      "Length": 10674
+    },
+    {
       "Path": "scripts/Test-GenericLinuxArm64PreviewMatrix.ps1",
       "Sha256": "23d9f6843dab25c30864c9cacfd50591a4738128611ef55b94430fd4f084ccb9",
       "Length": 4230
     },
     {
       "Path": "scripts/Test-GenericLinuxArm64PreviewPackageSurface.ps1",
-      "Sha256": "4a7c36dd18801f72d276b3ac3e68c55a067916a9f1331012834b2771fbbf2625",
-      "Length": 3454
+      "Sha256": "32946f02d3ca4f88b8cf90a9953b8c50bc33e852d033d53a3f6f1997c4fec614",
+      "Length": 5169
     },
     {
       "Path": "scripts/Test-GenericLinuxFeasibilityContract.ps1",
@@ -7708,8 +7713,8 @@
     },
     {
       "Path": "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
-      "Sha256": "66e12bc676eb851e0226d52392fb50a9e269dc980026ea71d51c80d6f16bff0e",
-      "Length": 17469
+      "Sha256": "e0cfb6b61b00b747b197278cdf7ada78388841df978c0e57c6ff6ab4985cc0b8",
+      "Length": 18345
     },
     {
       "Path": "scripts/Test-LifecycleRefreshRuntimeInputArtifact.ps1",
@@ -7853,8 +7858,8 @@
     },
     {
       "Path": "scripts/Test-OpenCvElfSonameSurface.ps1",
-      "Sha256": "a3b032a2c27f39e1cf3f687e38ff1b97c00cf73a3226437c3a0caff69d2db5c6",
-      "Length": 13815
+      "Sha256": "5e4804310afbc494e6437156921ae5956b8cf8d3c23085424935136af97d461e",
+      "Length": 14788
     },
     {
       "Path": "scripts/Test-OptFlowUpstreamMap.ps1",
@@ -7933,8 +7938,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "3512af2b21c48db88bd87a2f6d6bdbc0db2cb4af5b3656c1f3e726c634c6cce6",
-      "Length": 215845
+      "Sha256": "6e6284c619cd1b662bce0953b0a093f80920324f7ce1a0ef196bc5dccdfd91bd",
+      "Length": 215906
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",

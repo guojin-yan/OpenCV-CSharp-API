@@ -1214,6 +1214,7 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-GenericLinuxPreviewConsumer.ps1",
         "scripts/Test-GenericLinuxArm64PreviewMatrix.ps1",
         "scripts/Test-GenericLinuxArm64PreviewPackageSurface.ps1",
+        "scripts/Test-GenericLinuxArm64PreviewConsumer.ps1",
         "scripts/Test-HeadlessRuntimeProfileContract.ps1",
         "scripts/Measure-HeadlessCandidateEvidence.ps1",
         "scripts/Test-HeadlessCandidateEvidence.ps1",

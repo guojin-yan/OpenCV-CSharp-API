@@ -180,6 +180,10 @@ $expectations = [ordered]@{
                 actions = "read"
                 contents = "read"
             }
+            "verify-baseline" = New-PermissionMap @{
+                actions = "read"
+                contents = "read"
+            }
         }
         RequiredJobMarkers = [ordered]@{
             "pack" = @(
@@ -187,11 +191,15 @@ $expectations = [ordered]@{
                 "actions/download-artifact@"
             )
             "verify-ubuntu" = @(
-                "Test-GenericLinuxPreviewConsumer.ps1",
+                "Test-GenericLinuxArm64PreviewConsumer.ps1",
                 "actions/upload-artifact@"
             )
             "verify-debian" = @(
-                "Test-GenericLinuxPreviewConsumer.ps1",
+                "Test-GenericLinuxArm64PreviewConsumer.ps1",
+                "actions/upload-artifact@"
+            )
+            "verify-baseline" = @(
+                "Test-GenericLinuxArm64PreviewConsumer.ps1",
                 "actions/upload-artifact@"
             )
         }

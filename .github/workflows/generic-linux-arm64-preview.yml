@@ -49,6 +49,7 @@ jobs:
           $rows = @($profiles | ForEach-Object { [ordered]@{ profile = $_; run_id = if ($_ -eq 'full') { $env:FULL_RUN_ID } else { $env:MINI_RUN_ID } } })
           "profile_matrix=$(@{ include = $rows } | ConvertTo-Json -Compress -Depth 4)" >> $env:GITHUB_OUTPUT
 
+
   pack:
     needs: validate
     strategy:
@@ -126,32 +127,41 @@ jobs:
       - name: Restore build and native smoke on Ubuntu ARM64
         shell: pwsh
         run: |
-          pwsh -NoProfile -File ./scripts/Test-GenericLinuxPreviewConsumer.ps1 -ArtifactRoot ./artifacts/generic-linux-arm64-preview -ConsumerRid ubuntu.24.04-arm64 -RuntimeProfile '${{ matrix.profile }}' -ExpectedPackageVersion '${{ inputs.package_version }}' -OpenCvVersion '${{ inputs.opencv_version }}' -PreviewMatrixPath packaging/runtime/runtime-generic-linux-arm64-preview-matrix.json -RunNativeSmoke
+          foreach ($tfm in @('net8.0', 'net10.0')) {
+            pwsh -NoProfile -File ./scripts/Test-GenericLinuxArm64PreviewConsumer.ps1 -ArtifactRoot ./artifacts/generic-linux-arm64-preview -ConsumerRid ubuntu.24.04-arm64 -RuntimeProfile '${{ matrix.profile }}' -ExpectedPackageVersion '${{ inputs.package_version }}' -OpenCvVersion '${{ inputs.opencv_version }}' -ConsumerTargetFramework $tfm
+            if ($LASTEXITCODE -ne 0) { throw "Ubuntu ARM64 consumer failed: $tfm" }
+          }
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: generic-linux-arm64-preview-consumer-ubuntu-${{ matrix.profile }}
-          path: artifacts/generic-linux-arm64-preview/generic-linux-preview-consumer-evidence-*.json
+          path: artifacts/generic-linux-arm64-preview/generic-linux-arm64-preview-consumer-*
           if-no-files-found: error
 
-  verify-debian:
+  verify-baseline:
     needs: [validate, pack]
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.validate.outputs.profile_matrix) }}
     runs-on: ubuntu-24.04-arm
-    container: debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc
+    container: ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982
     permissions:
       actions: read
       contents: read
     steps:
-      - name: Install Debian ARM64 consumer tooling
+      - name: Install native ARM64 consumer tooling
         shell: bash
         env:
           POWERSHELL_SHA256: 68f3874cdb6cd564acf404103dfc410ee85435b02f0ad648e73a958853175d6c
         run: |
           set -euo pipefail
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl git gzip libicu72 libssl3 libunwind8 tar unzip zlib1g
+          . /etc/os-release
+          case "$ID:$VERSION_ID" in
+            ubuntu:22.04) icu_package=libicu70 ;;
+            debian:12|debian:12.*) icu_package=libicu72 ;;
+            *) echo "Unexpected ARM64 consumer distribution: $ID:$VERSION_ID" >&2; exit 1 ;;
+          esac
+          apt-get install -y --no-install-recommends binutils ca-certificates curl git gzip "$icu_package" libssl3 libunwind8 tar unzip zlib1g
           curl --proto '=https' --tlsv1.2 -fsSL https://github.com/PowerShell/PowerShell/releases/download/v7.4.17/powershell-7.4.17-linux-arm64.tar.gz -o /tmp/powershell.tar.gz
           echo "$POWERSHELL_SHA256  /tmp/powershell.tar.gz" | sha256sum -c -
           mkdir -p /opt/microsoft/powershell/7
@@ -173,12 +183,74 @@ jobs:
         with:
           name: generic-linux-arm64-preview-runtime-${{ matrix.profile }}
           path: artifacts/generic-linux-arm64-preview/nupkg-linux-arm64-preview-${{ matrix.profile }}
-      - name: Restore build and native smoke on Debian ARM64
+      - name: Restore build and native smoke in native ARM64 containers
         shell: pwsh
         run: |
-          pwsh -NoProfile -File ./scripts/Test-GenericLinuxPreviewConsumer.ps1 -ArtifactRoot ./artifacts/generic-linux-arm64-preview -ConsumerRid debian.12-arm64 -RuntimeProfile '${{ matrix.profile }}' -ExpectedPackageVersion '${{ inputs.package_version }}' -OpenCvVersion '${{ inputs.opencv_version }}' -PreviewMatrixPath packaging/runtime/runtime-generic-linux-arm64-preview-matrix.json -RunNativeSmoke
+          foreach ($tfm in @('net8.0', 'net10.0')) {
+            pwsh -NoProfile -File ./scripts/Test-GenericLinuxArm64PreviewConsumer.ps1 -ArtifactRoot ./artifacts/generic-linux-arm64-preview -ConsumerRid 'ubuntu.22.04-arm64' -RuntimeProfile '${{ matrix.profile }}' -ExpectedPackageVersion '${{ inputs.package_version }}' -OpenCvVersion '${{ inputs.opencv_version }}' -ConsumerTargetFramework $tfm
+            if ($LASTEXITCODE -ne 0) { throw "Container ARM64 consumer failed: $tfm" }
+          }
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: generic-linux-arm64-preview-consumer-debian-${{ matrix.profile }}
-          path: artifacts/generic-linux-arm64-preview/generic-linux-preview-consumer-evidence-*.json
+          name: generic-linux-arm64-preview-consumer-ubuntu.22.04-arm64-${{ matrix.profile }}
+          path: artifacts/generic-linux-arm64-preview/generic-linux-arm64-preview-consumer-*
+          if-no-files-found: error
+
+  verify-debian:
+    needs: [validate, pack]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.validate.outputs.profile_matrix) }}
+    runs-on: ubuntu-24.04-arm
+    container: debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Install native ARM64 consumer tooling
+        shell: bash
+        env:
+          POWERSHELL_SHA256: 68f3874cdb6cd564acf404103dfc410ee85435b02f0ad648e73a958853175d6c
+        run: |
+          set -euo pipefail
+          apt-get update
+          . /etc/os-release
+          case "$ID:$VERSION_ID" in
+            ubuntu:22.04) icu_package=libicu70 ;;
+            debian:12|debian:12.*) icu_package=libicu72 ;;
+            *) echo "Unexpected ARM64 consumer distribution: $ID:$VERSION_ID" >&2; exit 1 ;;
+          esac
+          apt-get install -y --no-install-recommends binutils ca-certificates curl git gzip "$icu_package" libssl3 libunwind8 tar unzip zlib1g
+          curl --proto '=https' --tlsv1.2 -fsSL https://github.com/PowerShell/PowerShell/releases/download/v7.4.17/powershell-7.4.17-linux-arm64.tar.gz -o /tmp/powershell.tar.gz
+          echo "$POWERSHELL_SHA256  /tmp/powershell.tar.gz" | sha256sum -c -
+          mkdir -p /opt/microsoft/powershell/7
+          tar -xzf /tmp/powershell.tar.gz -C /opt/microsoft/powershell/7
+          chmod +x /opt/microsoft/powershell/7/pwsh
+          ln -s /opt/microsoft/powershell/7/pwsh /usr/local/bin/pwsh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.x
+            9.0.316
+            8.0.423
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: generic-linux-arm64-preview-managed-${{ matrix.profile }}
+          path: artifacts/generic-linux-arm64-preview/nupkg-managed
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: generic-linux-arm64-preview-runtime-${{ matrix.profile }}
+          path: artifacts/generic-linux-arm64-preview/nupkg-linux-arm64-preview-${{ matrix.profile }}
+      - name: Restore build and native smoke in native ARM64 containers
+        shell: pwsh
+        run: |
+          foreach ($tfm in @('net8.0', 'net10.0')) {
+            pwsh -NoProfile -File ./scripts/Test-GenericLinuxArm64PreviewConsumer.ps1 -ArtifactRoot ./artifacts/generic-linux-arm64-preview -ConsumerRid 'debian.12-arm64' -RuntimeProfile '${{ matrix.profile }}' -ExpectedPackageVersion '${{ inputs.package_version }}' -OpenCvVersion '${{ inputs.opencv_version }}' -ConsumerTargetFramework $tfm
+            if ($LASTEXITCODE -ne 0) { throw "Container ARM64 consumer failed: $tfm" }
+          }
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: generic-linux-arm64-preview-consumer-debian.12-arm64-${{ matrix.profile }}
+          path: artifacts/generic-linux-arm64-preview/generic-linux-arm64-preview-consumer-*
           if-no-files-found: error
