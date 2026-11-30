@@ -101,7 +101,11 @@ try {
     Push-Location -LiteralPath $temporaryRoot
     try {
         "ARM64_PREVIEW_CONSUMER_TOOLCHAIN rid=$ConsumerRid profile=$RuntimeProfile framework=$ConsumerTargetFramework sdk=$sdkVersion architecture=Arm64 runner_arch=$env:RUNNER_ARCH" | Set-Content -LiteralPath $logPath -Encoding utf8NoBOM
-        & pwsh @arguments 2>&1 | Tee-Object -LiteralPath $logPath -Append
+        & pwsh @arguments 2>&1 | ForEach-Object {
+            $line = $_.ToString()
+            [IO.File]::AppendAllText($logPath, $line + "`n", [Text.UTF8Encoding]::new($false))
+            Write-Host $line
+        }
         if ($LASTEXITCODE -ne 0) { throw 'ARM64 native package consumer failed.' }
     } finally { Pop-Location }
     $log = [IO.File]::ReadAllText($logPath)
