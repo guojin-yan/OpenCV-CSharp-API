@@ -135,7 +135,7 @@ if ($Phase -ceq 'Produce') {
     $profileSpec = @($matrix.profiles | Where-Object name -CEQ $Profile)[0]
     $installRoot = Join-Path $work 'install'
     $buildArgs = @('-NoProfile', '-File', (Join-Path $repo 'scripts/Build-OpenCV.ps1'), '-WorkspaceRoot', $work, '-OpenCvSourceRoot', $sourceRoot,
-        '-OpenCvInstallRoot', $installRoot, '-OpenCvVersion', '5.1.0', '-Rid', 'win-arm64', '-BuildList', $profileSpec.buildList, '-ExtraCMakeArgs', $contract.extraCMakeArgs)
+        '-OpenCvInstallRoot', $installRoot, '-OpenCvVersion', '5.1.0', '-Rid', 'win-arm64', '-BuildList', $profileSpec.buildList, ('-ExtraCMakeArgs:' + $contract.extraCMakeArgs))
     $plan = Tool 'pwsh' ($buildArgs + '-DescribeOnly') (Join-Path $root 'build-plan') | ConvertFrom-Json
     Require ($plan.Generator -ceq 'Visual Studio 18 2026' -and $plan.Platform -ceq 'ARM64' -and $plan.BuildList -ceq $profileSpec.buildList) 'The native ARM64 build plan drifted.'
     [void](Tool 'pwsh' ($buildArgs + '-Build') (Join-Path $root 'opencv-build') $repo 4200)

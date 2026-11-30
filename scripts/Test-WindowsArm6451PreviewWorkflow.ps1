@@ -32,9 +32,31 @@ function Test-Boundary($Contract, [string]$Workflow) {
     }
 }
 Test-Boundary $contract $workflow
+$matrix = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/runtime-package-matrix.json') -Raw | ConvertFrom-Json
+# Exercise the real pwsh -File argv parser: a separate value beginning with -D
+# is treated as a new parameter. The colon form must retain every CMake flag.
+foreach ($profile in @('full', 'mini')) {
+    $spec = @($matrix.profiles | Where-Object name -CEQ $profile)[0]
+    $process = [Diagnostics.Process]::new()
+    $process.StartInfo.FileName = (Get-Command pwsh -CommandType Application | Select-Object -First 1).Source
+    $process.StartInfo.UseShellExecute = $false
+    $process.StartInfo.RedirectStandardOutput = $true
+    $process.StartInfo.RedirectStandardError = $true
+    foreach ($argument in @('-NoProfile', '-File', (Join-Path $repo 'scripts/Build-OpenCV.ps1'), '-Rid', 'win-arm64', '-BuildList', $spec.buildList,
+        ('-ExtraCMakeArgs:' + $contract.extraCMakeArgs), '-DescribeOnly')) { [void]$process.StartInfo.ArgumentList.Add($argument) }
+    Require ($process.Start()) 'Cannot start the actual CMake plan argv check.'
+    $outTask = $process.StandardOutput.ReadToEndAsync(); $errTask = $process.StandardError.ReadToEndAsync()
+    if (-not $process.WaitForExit(30000)) { $process.Kill($true); throw 'CMake argv preflight timed out.' }
+    $stdout = $outTask.GetAwaiter().GetResult(); $stderr = $errTask.GetAwaiter().GetResult()
+    Require ($process.ExitCode -eq 0 -and [string]::IsNullOrWhiteSpace($stderr)) 'The real pwsh -File CMake argument binding failed.'
+    $plan = $stdout | ConvertFrom-Json
+    Require ($plan.BuildList -ceq $spec.buildList -and $plan.Platform -ceq 'ARM64' -and $plan.Generator -ceq 'Visual Studio 18 2026') 'The actual native ARM64 profile build plan drifted.'
+    foreach ($flag in ($contract.extraCMakeArgs -split ' ')) { Require ($plan.CMakeArgs -ccontains $flag) "The CMake argv parser lost a flag: $flag" }
+    $process.Dispose()
+}
 foreach ($token in @('PROCESSOR_ARCHITEW6432', "OSArchitecture.ToString() -ceq 'Arm64'", "ProcessArchitecture.ToString() -ceq 'Arm64'",
     'Hostarm64', 'Pe-Machine $cl.FullName', '$cpu.Architecture -eq 12', '-host_arch=arm64 -arch=arm64', 'MSVC_CXX_ARCHITECTURE_ID',
-    'CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64', 'CMake selected a foreign host compiler.', 'Pe-Machine $actualCompiler',
+    'CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64', 'CMake selected a foreign host compiler.', 'Pe-Machine $actualCompiler', "'-ExtraCMakeArgs:' +",
     'legacyMlasPatchApplied = $false', '100% tests passed, 0 tests failed out of 3', 'Test-WindowsRuntimePeClosure.ps1',
     'producerInputs.sourceInputs', 'producer.runId -ceq $env:GITHUB_RUN_ID', 'Microsoft.DotNet.ILCompiler', 'runtime.win-arm64.Microsoft.DotNet.ILCompiler',
     'Microsoft.NET.ILLink.Tasks', 'The actual consumer executable is not ARM64.', 'The consumer restored different package bytes.', 'Unexpected native consumer stderr.')) {
