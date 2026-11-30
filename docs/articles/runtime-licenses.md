@@ -70,6 +70,10 @@ The exact list is determined by the OpenCV build configuration. CI packaging sho
 
 ## OpenCV 5.1 hosted Windows inventories
 
+The separate manual `windows-x64-51-build-inputs.yml` workflow retains original MSVC compiler, linker and librarian tracking logs before the producer workspace is discarded. It also retains observed source/header, generated input, object and library bytes, original candidate license texts and build declarations. `Collect-Windows51BuildInputs.ps1` binds the snapshot to the actual same-run producer, package hashes and native payload. The archive includes a manifest; both producer and fresh consumer jobs verify every retained entry and the parsed dependency counts. The existing net8/net10 and NativeAOT consumers execute the original packages after snapshot verification.
+
+`Test-WindowsBuildInputRetention.ps1` covers grouped UTF-16 tracking records, malformed paths, archive tampering, workflow boundaries and premature attribution/approval claims. Debug symbols and precompiled caches have metadata only; external Windows/SDK/compiler dependencies are inventoried without copying their files. Retention supplies inputs for a later component review. Candidate license files alone do not prove a component was used, and input collection does not approve complete component attribution, licenses, vulnerabilities or publication.
+
 The [hosted Windows SPDX inventory](release-candidate-closeout.md#opencv-510-hosted-windows-spdx-evidence) covers eight original unsigned archives from three successful build runs: x64/ARM64 managed, Full and Mini, plus x86 managed and Full. It inventories packaged license files and binds all 68 native DLLs to retained producer hashes. Different managed build commits remain separate candidates. Complete Windows component attribution needs actual compiler/link inputs; the Linux supplement below and the historical Windows 5.0 codec list do not establish that attribution. Transitive license/vulnerability review and final release approval remain pending.
 
 ## OpenCV 5.1 Linux candidate supplements
