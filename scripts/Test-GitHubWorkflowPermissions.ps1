@@ -183,6 +183,15 @@ $expectations = [ordered]@{
             "consume" = @("-Phase Consume", "actions/download-artifact@")
         }
     }
+    ".github/workflows/windows-x64-51-build-inputs.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "produce" = @("-Phase Produce", "Collect-Windows51BuildInputs.ps1", "actions/upload-artifact@")
+            "consume" = @("-Phase Consume", "Test-WindowsBuildInputSnapshot", "actions/download-artifact@")
+        }
+    }
     ".github/workflows/windows-x86-51-preview.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}

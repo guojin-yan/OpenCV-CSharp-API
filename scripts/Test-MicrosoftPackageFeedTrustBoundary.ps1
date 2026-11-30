@@ -165,6 +165,7 @@ $expectedWorkflowNames = @(
     "linux-native-aot-preview.yml",
     "windows-arm64-51-preview.yml",
     "windows-x64-51-preview.yml",
+    "windows-x64-51-build-inputs.yml",
     "windows-x86-51-preview.yml"
 )
 $workflowFiles = @(
@@ -176,7 +177,7 @@ $workflowDifference = @(
     Compare-Object -ReferenceObject $expectedWorkflowNames -DifferenceObject @($workflowFiles.Name)
 )
 if ($workflowDifference.Count -gt 0) {
-    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Microsoft feed trust guard requires the exact nine-workflow set" -Text (($workflowDifference | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ", ")
+    Add-Violation -Violations $violations -Path ".github/workflows" -Issue "Microsoft feed trust guard requires the exact declared workflow set" -Text (($workflowDifference | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ", ")
 }
 
 $runtimePath = Join-Path $workflowRoot "runtime-input.yml"

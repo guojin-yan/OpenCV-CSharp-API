@@ -103,6 +103,7 @@ $expectedWorkflowNames = @(
     "linux-native-aot-preview.yml",
     "windows-arm64-51-preview.yml",
     "windows-x64-51-preview.yml",
+    "windows-x64-51-build-inputs.yml",
     "windows-x86-51-preview.yml"
 )
 $workflowFiles = @(
@@ -118,7 +119,7 @@ if ($workflowDifference.Count -gt 0) {
     Add-Violation `
         -Violations $violations `
         -Path ".github/workflows" `
-        -Issue "Workflow container image guard requires the exact nine-workflow set" `
+        -Issue "Workflow container image guard requires the exact declared workflow set" `
         -Text (($workflowDifference | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ", ")
 }
 
