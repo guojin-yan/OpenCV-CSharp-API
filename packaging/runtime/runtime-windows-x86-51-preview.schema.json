@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "runner",
+    "nativeArchitecture",
+    "sdkVersion",
+    "net8SdkVersion",
+    "upstream",
+    "profiles",
+    "fullModules",
+    "fullAbi",
+    "managedFrameworks",
+    "managedExecutions",
+    "nativeAotPublishes",
+    "nativeAotExecutions",
+    "publicationAllowed",
+    "activeIdentityPromoted",
+    "legacyMlasPatchApplied",
+    "completeThirdPartyReview",
+    "finalReleaseSetComplete",
+    "packageWideAotCompatibility",
+    "cameraNetworkValidated",
+    "extraCMakeArgs",
+    "hostArchitecture",
+    "wow64ExecutionRequired",
+    "nativeWindowsX86OsValidated",
+    "compilerHost",
+    "compilerTarget",
+    "cmakePlatform",
+    "mlasSkipReason"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "preview-only"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "win-x86"
+    },
+    "runner": {
+      "const": "windows-latest"
+    },
+    "nativeArchitecture": {
+      "const": "X86"
+    },
+    "sdkVersion": {
+      "const": "10.0.401"
+    },
+    "net8SdkVersion": {
+      "const": "8.0.423"
+    },
+    "upstream": {
+      "const": {
+        "opencvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+        "contribCommit": "b67a855188a3d683813731010f6d39ac614733a4"
+      }
+    },
+    "profiles": {
+      "const": [
+        "full"
+      ]
+    },
+    "fullModules": {
+      "const": 17
+    },
+    "fullAbi": {
+      "const": 2669
+    },
+    "managedFrameworks": {
+      "const": [
+        "net8.0",
+        "net10.0"
+      ]
+    },
+    "managedExecutions": {
+      "const": 2
+    },
+    "nativeAotPublishes": {
+      "const": 0
+    },
+    "nativeAotExecutions": {
+      "const": 0
+    },
+    "publicationAllowed": {
+      "const": false
+    },
+    "activeIdentityPromoted": {
+      "const": false
+    },
+    "legacyMlasPatchApplied": {
+      "const": false
+    },
+    "completeThirdPartyReview": {
+      "const": false
+    },
+    "finalReleaseSetComplete": {
+      "const": false
+    },
+    "packageWideAotCompatibility": {
+      "const": false
+    },
+    "cameraNetworkValidated": {
+      "const": false
+    },
+    "extraCMakeArgs": {
+      "const": "-DCMAKE_ASM_COMPILER:FILEPATH=NOTFOUND -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_MSMF=OFF -DWITH_DSHOW=OFF -DWITH_QT=OFF -DWITH_OPENCL=OFF -DWITH_CUDA=OFF -DWITH_LAPACK=OFF -DWITH_IPP=OFF -DBUILD_opencv_world=OFF"
+    },
+    "hostArchitecture": {
+      "const": "X64"
+    },
+    "wow64ExecutionRequired": {
+      "const": true
+    },
+    "nativeWindowsX86OsValidated": {
+      "const": false
+    },
+    "compilerHost": {
+      "const": "Hostx64"
+    },
+    "compilerTarget": {
+      "const": "x86"
+    },
+    "cmakePlatform": {
+      "const": "Win32"
+    },
+    "mlasSkipReason": {
+      "const": "Windows kernels are only available for MSVC ARM64"
+    }
+  },
+  "title": "OpenCV 5.1 Windows x86 Full hosted preview contract"
+}

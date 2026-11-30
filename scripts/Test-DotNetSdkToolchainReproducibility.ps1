@@ -23,6 +23,7 @@ $expectedWorkflowSetupCounts = [ordered]@{
     ".github/workflows/generic-linux-arm64-preview.yml" = 4
     ".github/workflows/linux-native-aot-preview.yml" = 0
     ".github/workflows/windows-arm64-51-preview.yml" = 3
+    ".github/workflows/windows-x86-51-preview.yml" = 3
 }
 
 function Get-RelativePath {
@@ -88,11 +89,22 @@ function Test-ExactSequence {
 
 $violations = [System.Collections.Generic.List[object]]::new()
 $globalJsonPath = Join-Path $repo $globalJsonRelativePath
+# Immutable same-run consumer snapshots are evidence, outside the active build tree.
+# Their original bytes are checked by Test-WindowsArm6451Evidence.ps1.
+$archivedConsumerSdkPaths = @(
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net8.0/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net10.0/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/aot/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net8.0/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/net10.0/global.json',
+    'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/mini/consumer/aot/global.json'
+)
 $globalJsonFiles = @(
     Get-ChildItem -LiteralPath $repo -Recurse -File -Filter "global.json" |
         Where-Object {
             $relativePath = Get-RelativePath -Path $_.FullName
-            $relativePath -notmatch '(^|/)(?:\.git|bin|obj|artifacts|build|docs/api|docs/_site)/'
+            $relativePath -notmatch '(^|/)(?:\.git|bin|obj|artifacts|build|docs/api|docs/_site)/' -and
+                $relativePath -cnotin $archivedConsumerSdkPaths
         }
 )
 $globalJsonRelativePaths = @($globalJsonFiles | ForEach-Object { Get-RelativePath -Path $_.FullName })
@@ -345,7 +357,7 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
             [void]$actualVersions.Add($candidateLine.Trim())
         }
 
-        $stepExpectedVersions = if ($workflowRelativePath -ceq '.github/workflows/windows-arm64-51-preview.yml') {
+        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml')) {
             @('10.0.401', '9.0.316', '8.0.423')
         } else { $expectedSdkVersions }
         if (-not (Test-ExactSequence -Actual @($actualVersions) -Expected $stepExpectedVersions)) {
@@ -359,11 +371,11 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
     }
 }
 
-if ($totalSetupCount -ne 40 -or $totalDotnetVersionDeclarationCount -ne 40) {
+if ($totalSetupCount -ne 43 -or $totalDotnetVersionDeclarationCount -ne 43) {
     Add-Violation `
         -Violations $violations `
         -Path ".github/workflows" `
-        -Issue "Repository workflow SDK setup surface must remain exactly 40 bound blocks" `
+        -Issue "Repository workflow SDK setup surface must remain exactly 43 bound blocks" `
         -Text "setups=$totalSetupCount declarations=$totalDotnetVersionDeclarationCount"
 }
 if ($directSdkInstallCount -ne 2) {

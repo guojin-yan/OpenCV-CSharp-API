@@ -1,0 +1,11 @@
+# OpenCV 5.1 Windows x86 Full preview
+
+The manual `windows-x86-51-preview.yml` workflow builds and packages the fixed Full profile from official OpenCV and opencv_contrib 5.1.0. It pins the upstream commits in `packaging/runtime/runtime-windows-x86-51-preview.json` and retains the original packages and build records. The existing 5.0 Windows x86 records keep their measured scope. This new workflow has no publication step and does not change active support or package identities.
+
+The producer runs on Windows x64 with Visual Studio 18 `Hostx64/x86`, an explicitly selected `host=x64` toolset and `Win32` CMake platform. The compiler executable is AMD64; its target and all 18 packaged native DLLs must be I386. The linked wrapper must pass all three named CTest checks. OpenCV 5.1 disables MSVC x86 MLAS with `Windows kernels are only available for MSVC ARM64`; the historical 5.0 ASM skip reason and ARM64 source patch are not reused.
+
+A fresh Windows x64 job restores the exact same-run managed/runtime package pair. It publishes self-contained net8.0 and net10.0 I386 applications and runs both under WoW64. Each application checks `IsWow64Process2`, a 32-bit pointer size, native ABI 1, exact PNG pixels, three MJPG frames and EOF, two named identity ONNX inferences, and the native module paths. The runner has installed SDKs; this is evidence for x86 applications on Windows x64, with no claim about a 32-bit Windows installation. NativeAOT is outside this x86 workflow.
+
+The workflow and negative fixtures are validated by `scripts/Test-WindowsX8651PreviewWorkflow.ps1`. A completed run must be measured independently before claiming current-version execution: inspect the original artifact digests and ZIPs, actual compiler/cache/CTest output, I386 PE imports and exports, package/publish byte identity, restored package archives and independently decoded media. Workflow validation alone is not native execution evidence. Camera/network backends, complete third-party review, final SBOM, signing and release approval retain their separate gates.
+
+To roll back this increment, remove the standalone workflow, contract, consumer tooling and their guard registrations together. Preserve the previous Windows x86 evidence and support contract.

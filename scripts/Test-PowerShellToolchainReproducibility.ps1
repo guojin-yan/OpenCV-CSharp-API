@@ -219,7 +219,8 @@ $expectedWorkflowNames = @(
     "runtime-input.yml",
     "generic-linux-arm64-preview.yml",
     "linux-native-aot-preview.yml",
-    "windows-arm64-51-preview.yml"
+    "windows-arm64-51-preview.yml",
+    "windows-x86-51-preview.yml"
 )
 
 $workflowFiles = @(Get-ChildItem -LiteralPath $workflowRoot -File | Where-Object { $_.Extension -in @(".yml", ".yaml") } | Sort-Object Name)
