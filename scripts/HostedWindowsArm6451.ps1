@@ -178,10 +178,10 @@ if ($Phase -ceq 'Produce') {
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Test-WindowsRuntimePeClosure.ps1'), '-RuntimeDirectory', $native,
         '-Rid', 'win-arm64', '-RuntimeProfile', $Profile, '-OpenCvVersion', '5.1.0', '-DumpbinPath', $hostRecord.dumpbin) (Join-Path $root 'pe-audit'))
     $feed = Join-Path $root 'packages'; [IO.Directory]::CreateDirectory($feed) | Out-Null
-    [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Pack-Managed.ps1'), '-PackageVersion', '5.1.0', '-OpenCvVersion', '5.1.0',
+    [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Pack-Managed.ps1'), '-PackageVersion', '5.1.0.0', '-OpenCvVersion', '5.1.0',
         '-PackageRevision', '0', '-OutputDir', $feed, '-BuildOutputRoot', (Join-Path $work 'managed-build'), '-RestorePackagesPath', (Join-Path $work 'managed-cache')) (Join-Path $root 'managed-pack') $repo 900)
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Pack-Runtime.ps1'), '-Rid', 'win-arm64', '-RuntimeProfile', $Profile,
-        '-PackageVersion', '5.1.0', '-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-OutputDir', $feed, '-StageRuntime',
+        '-PackageVersion', '5.1.0.0', '-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-OutputDir', $feed, '-StageRuntime',
         '-StageOutputRoot', (Join-Path $work 'stage'), '-OpenCvNativeRuntimeDir', $native, '-OpenCvRuntimeDir', $runtime,
         '-OpenCvSourceDir', (Join-Path $sourceRoot 'opencv-5.1.0'), '-OpenCvInstallDir', $plan.InstallRoot) (Join-Path $root 'runtime-pack') $repo 600)
     $runtimePackage = @(Get-ChildItem -LiteralPath $feed -Filter 'JYPPX.OpenCV.runtime.win-arm64*.nupkg' -File)

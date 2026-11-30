@@ -56,6 +56,13 @@ $ctestFixtures = @(
     ($ctestCases + "`n100% tests passed out of 4`n")
 )
 foreach ($fixture in $ctestFixtures) { Require (-not (Native-Ctest $fixture)) 'Incomplete or failed native CTest output was accepted.' }
+. (Join-Path $repo 'scripts/PackageVersion.ps1')
+$packageVersions = @([regex]::Matches($implementation, "'-PackageVersion', '([^']+)'") | ForEach-Object { $_.Groups[1].Value })
+Require (($packageVersions -join '|') -ceq '5.1.0.0|5.1.0.0') 'Both real packaging commands require the four-part repository version.'
+foreach ($version in $packageVersions) {
+    $packageIdentity = Assert-OpenCvCSharpPackageVersion -Version $version -OpenCvVersion $contract.openCvVersion -PackageRevision 0
+    Require ($packageIdentity.NuGetVersion -ceq $contract.packageVersion) 'The actual packaging arguments normalize to a different NuGet version.'
+}
 $matrix = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/runtime-package-matrix.json') -Raw | ConvertFrom-Json
 # Exercise the real pwsh -File argv parser: a separate value beginning with -D
 # is treated as a new parameter. The colon form must retain every CMake flag.
@@ -81,7 +88,7 @@ foreach ($profile in @('full', 'mini')) {
 foreach ($token in @('PROCESSOR_ARCHITEW6432', "OSArchitecture.ToString() -ceq 'Arm64'", "ProcessArchitecture.ToString() -ceq 'Arm64'",
     'Hostarm64', 'Pe-Machine $cl.FullName', '$cpu.Architecture -eq 12', '-host_arch=arm64 -arch=arm64', 'MSVC_CXX_ARCHITECTURE_ID',
     'CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64', "'-T', 'host=ARM64'", 'CMake selected a foreign host compiler.', 'Pe-Machine $actualCompiler', "'-ExtraCMakeArgs:' +",
-    'legacyMlasPatchApplied = $false', 'Require (Native-Ctest ', 'Test-WindowsRuntimePeClosure.ps1', ("'-RuntimeDirectory', " + '$native'), 'The wrapper copied different OpenCV runtime bytes.',
+    'legacyMlasPatchApplied = $false', 'Require (Native-Ctest ', 'Test-WindowsRuntimePeClosure.ps1', ("'-RuntimeDirectory', " + '$native'), 'The wrapper copied different OpenCV runtime bytes.', "'-PackageVersion', '5.1.0.0'",
     'producerInputs.sourceInputs', 'producer.runId -ceq $env:GITHUB_RUN_ID', 'Microsoft.DotNet.ILCompiler', 'runtime.win-arm64.Microsoft.DotNet.ILCompiler',
     'Microsoft.NET.ILLink.Tasks', 'The actual consumer executable is not ARM64.', 'The consumer restored different package bytes.', 'Unexpected native consumer stderr.')) {
     Require ($implementation.Contains($token)) "Windows ARM64 implementation lost an execution check: $token"
