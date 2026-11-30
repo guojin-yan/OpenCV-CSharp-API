@@ -1,0 +1,263 @@
+﻿2026-11-30T19:31:57.5758951Z Current runner version: '2.338.2'
+2026-11-30T19:31:57.5799256Z ##[group]Runner Image Provisioner
+2026-11-30T19:31:57.5801270Z Hosted Compute Agent
+2026-11-30T19:31:57.5802606Z Version: 20261111.635
+2026-11-30T19:31:57.5803982Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T19:31:57.5805484Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T19:31:57.5807137Z Worker ID: {cc540cbc-4175-4428-90e0-8e05b60767d6}
+2026-11-30T19:31:57.5808591Z Region: northcentralus
+2026-11-30T19:31:57.5809805Z Cloud: Azure
+2026-11-30T19:31:57.5810900Z ##[endgroup]
+2026-11-30T19:31:57.5814175Z ##[group]Operating System
+2026-11-30T19:31:57.5815816Z Microsoft Windows Server 2025
+2026-11-30T19:31:57.5816754Z 10.0.26100
+2026-11-30T19:31:57.5817504Z Datacenter
+2026-11-30T19:31:57.5818248Z ##[endgroup]
+2026-11-30T19:31:57.5819035Z ##[group]Runner Image
+2026-11-30T19:31:57.5819814Z Image: windows-2025-vs2026
+2026-11-30T19:31:57.5820597Z Version: 20261123.321.1
+2026-11-30T19:31:57.5822678Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-11-30T19:31:57.5824820Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-11-30T19:31:57.5826227Z ##[endgroup]
+2026-11-30T19:31:57.5827702Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T19:31:57.5830023Z Contents: read
+2026-11-30T19:31:57.5830696Z Metadata: read
+2026-11-30T19:31:57.5831396Z ##[endgroup]
+2026-11-30T19:31:57.5834108Z Secret source: Actions
+2026-11-30T19:31:57.5835371Z Cache mode: write
+2026-11-30T19:31:57.5836440Z Prepare workflow directory
+2026-11-30T19:31:57.6379542Z Prepare all required actions
+2026-11-30T19:31:57.6461988Z Getting action download info
+2026-11-30T19:31:57.8739085Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T19:31:58.0992086Z Download action repository 'actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68' (SHA:a98b56852c35b8e3190ac28c8c2271da59106c68)
+2026-11-30T19:31:58.4361118Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-11-30T19:31:58.6777992Z Complete job name: produce (mini)
+2026-11-30T19:31:58.8508063Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T19:31:58.8509664Z with:
+2026-11-30T19:31:58.8510268Z   fetch-depth: 0
+2026-11-30T19:31:58.8510958Z   repository: guojin-yan/OpenCV-CSharp-API
+2026-11-30T19:31:58.8516114Z   token: ***
+2026-11-30T19:31:58.8516752Z   ssh-strict: true
+2026-11-30T19:31:58.8517382Z   ssh-user: git
+2026-11-30T19:31:58.8518004Z   persist-credentials: true
+2026-11-30T19:31:58.8518664Z   clean: true
+2026-11-30T19:31:58.8519290Z   sparse-checkout-cone-mode: true
+2026-11-30T19:31:58.8519990Z   fetch-tags: false
+2026-11-30T19:31:58.8520624Z   show-progress: true
+2026-11-30T19:31:58.8521257Z   lfs: false
+2026-11-30T19:31:58.8521892Z   submodules: false
+2026-11-30T19:31:58.8522525Z   set-safe-directory: true
+2026-11-30T19:31:58.8523207Z   allow-unsafe-pr-checkout: false
+2026-11-30T19:31:58.8524184Z ##[endgroup]
+2026-11-30T19:31:59.0118504Z Syncing repository: guojin-yan/OpenCV-CSharp-API
+2026-11-30T19:31:59.0121540Z ##[group]Getting Git version info
+2026-11-30T19:31:59.0122528Z Working directory is 'D:\a\OpenCV-CSharp-API\OpenCV-CSharp-API'
+2026-11-30T19:31:59.0800139Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T19:31:59.3889956Z git version 2.56.1.windows.1
+2026-11-30T19:31:59.3941510Z ##[endgroup]
+2026-11-30T19:31:59.3957432Z Temporarily overriding HOME='D:\a\_temp\efb7d46e-6671-49b8-84cc-a6f39bf491d5' before making global git config changes
+2026-11-30T19:31:59.3959563Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T19:31:59.3967753Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\OpenCV-CSharp-API\OpenCV-CSharp-API
+2026-11-30T19:31:59.4647894Z Deleting the contents of 'D:\a\OpenCV-CSharp-API\OpenCV-CSharp-API'
+2026-11-30T19:31:59.4652751Z ##[group]Determining repository object format
+2026-11-30T19:31:59.4655423Z ##[endgroup]
+2026-11-30T19:31:59.4656822Z ##[group]Initializing the repository
+2026-11-30T19:31:59.4664618Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\OpenCV-CSharp-API\OpenCV-CSharp-API
+2026-11-30T19:31:59.5445986Z Initialized empty Git repository in D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/
+2026-11-30T19:31:59.5504143Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/guojin-yan/OpenCV-CSharp-API
+2026-11-30T19:31:59.6341385Z ##[endgroup]
+2026-11-30T19:31:59.6343331Z ##[group]Disabling automatic garbage collection
+2026-11-30T19:31:59.6354945Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T19:31:59.6752676Z ##[endgroup]
+2026-11-30T19:31:59.6754186Z ##[group]Setting up auth
+2026-11-30T19:31:59.6755336Z Removing SSH command configuration
+2026-11-30T19:31:59.6763789Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T19:31:59.7173500Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T19:32:01.2235526Z Removing HTTP extra header
+2026-11-30T19:32:01.2244964Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T19:32:01.2639143Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T19:32:01.8806972Z Removing includeIf entries pointing to credentials config files
+2026-11-30T19:32:01.8819400Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T19:32:01.9228952Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T19:32:02.5320199Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T19:32:02.5725525Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:32:02.6122129Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:32:02.6565896Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:32:02.6964582Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:32:02.7365247Z ##[endgroup]
+2026-11-30T19:32:02.7365852Z ##[group]Fetching the repository
+2026-11-30T19:32:02.7379854Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T19:32:06.7723027Z From https://github.com/guojin-yan/OpenCV-CSharp-API
+2026-11-30T19:32:06.7726861Z  * [new branch]      main             -> origin/main
+2026-11-30T19:32:06.7727675Z  * [new branch]      opencv5.x        -> origin/opencv5.x
+2026-11-30T19:32:06.7729741Z  * [new tag]         v5.0.0           -> v5.0.0
+2026-11-30T19:32:06.7732423Z  * [new tag]         v5.0.0-preview.1 -> v5.0.0-preview.1
+2026-11-30T19:32:06.7795899Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/opencv5.x
+2026-11-30T19:32:07.0276996Z   origin/opencv5.x
+2026-11-30T19:32:07.0334335Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/opencv5.x
+2026-11-30T19:32:07.1416977Z 317d698eca55ba90a50526c3cd2eec433fbfc449
+2026-11-30T19:32:07.1484602Z ##[endgroup]
+2026-11-30T19:32:07.1485930Z ##[group]Determining the checkout info
+2026-11-30T19:32:07.1486559Z ##[endgroup]
+2026-11-30T19:32:07.1489080Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T19:32:07.3069711Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T19:32:07.3504507Z ##[group]Checking out the ref
+2026-11-30T19:32:07.3514902Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B opencv5.x refs/remotes/origin/opencv5.x
+2026-11-30T19:32:08.4108929Z Updating files:  93% (3339/3582)
+2026-11-30T19:32:08.4183139Z Updating files:  94% (3368/3582)
+2026-11-30T19:32:08.4270867Z Updating files:  95% (3403/3582)
+2026-11-30T19:32:08.4356701Z Updating files:  96% (3439/3582)
+2026-11-30T19:32:08.4439837Z Updating files:  97% (3475/3582)
+2026-11-30T19:32:08.4530276Z Updating files:  98% (3511/3582)
+2026-11-30T19:32:08.4609073Z Updating files:  99% (3547/3582)
+2026-11-30T19:32:08.4609780Z Updating files: 100% (3582/3582)
+2026-11-30T19:32:08.4610060Z Updating files: 100% (3582/3582), done.
+2026-11-30T19:32:08.4789659Z Switched to a new branch 'opencv5.x'
+2026-11-30T19:32:08.4855320Z branch 'opencv5.x' set up to track 'origin/opencv5.x'.
+2026-11-30T19:32:08.4964116Z ##[endgroup]
+2026-11-30T19:32:08.5869004Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T19:32:08.6423033Z 317d698eca55ba90a50526c3cd2eec433fbfc449
+2026-11-30T19:32:08.6928033Z ##[group]Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+2026-11-30T19:32:08.6928514Z with:
+2026-11-30T19:32:08.6928722Z   dotnet-version: 10.0.401
+9.0.316
+8.0.423
+
+2026-11-30T19:32:08.6929022Z   cache: false
+2026-11-30T19:32:08.6929273Z ##[endgroup]
+2026-11-30T19:32:08.9860554Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-11-30T19:32:10.4581681Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T19:32:10.5979382Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Version 10.0.401
+2026-11-30T19:32:21.7962640Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-win-x64.zip size is 300608304 bytes.
+2026-11-30T19:32:21.7968173Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-11-30T19:32:21.7995324Z dotnet-install: Extracting the archive.
+2026-11-30T19:32:41.5301719Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-11-30T19:32:41.5305630Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-11-30T19:32:41.5310325Z dotnet-install: Installed version is 10.0.401
+2026-11-30T19:32:41.5316708Z dotnet-install: Installation finished
+2026-11-30T19:32:41.6333081Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-11-30T19:32:42.5969757Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T19:32:42.7301094Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Version 9.0.316
+2026-11-30T19:32:51.9044962Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.316/dotnet-sdk-9.0.316-win-x64.zip size is 298113856 bytes.
+2026-11-30T19:32:51.9052039Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-11-30T19:32:51.9081091Z dotnet-install: Extracting the archive.
+2026-11-30T19:33:11.1688493Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-11-30T19:33:11.1691964Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-11-30T19:33:11.1697088Z dotnet-install: Installed version is 9.0.316
+2026-11-30T19:33:11.1701759Z dotnet-install: Installation finished
+2026-11-30T19:33:11.2624055Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-11-30T19:33:12.0942516Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T19:33:12.2248910Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\a98b56852c35b8e3190ac28c8c2271da59106c68\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Version 8.0.423
+2026-11-30T19:33:22.1397350Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.423/dotnet-sdk-8.0.423-win-x64.zip size is 285072593 bytes.
+2026-11-30T19:33:22.1403481Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-11-30T19:33:22.1433344Z dotnet-install: Extracting the archive.
+2026-11-30T19:33:37.8789422Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-11-30T19:33:37.8793008Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-11-30T19:33:37.8798453Z dotnet-install: Installed version is 8.0.423
+2026-11-30T19:33:37.8803452Z dotnet-install: Installation finished
+2026-11-30T19:33:37.9512339Z ##[group]Run ./scripts/HostedWindowsX6451.ps1 -Phase Produce -Profile 'mini' -OutputRoot "$env:RUNNER_TEMP/windows-x64-input-producer"
+2026-11-30T19:33:37.9513475Z [36;1m./scripts/HostedWindowsX6451.ps1 -Phase Produce -Profile 'mini' -OutputRoot "$env:RUNNER_TEMP/windows-x64-input-producer"[0m
+2026-11-30T19:33:37.9901143Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T19:33:37.9901504Z env:
+2026-11-30T19:33:37.9901716Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-11-30T19:33:37.9901974Z ##[endgroup]
+2026-11-30T19:34:26.7584346Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-toolset-configure
+2026-11-30T19:34:56.8935301Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-toolset-configure
+2026-11-30T19:35:55.9502471Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:36:27.6217577Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:37:01.3310722Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:37:35.2617435Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:38:07.3559438Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:38:38.3178034Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:39:09.3244583Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:39:41.8421361Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:40:15.2514882Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:40:46.1366747Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:41:16.7378421Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:41:48.9732994Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:42:19.8383524Z WINDOWS_X64_51_TOOL_RUNNING phase=opencv-build
+2026-11-30T19:43:44.9080231Z WINDOWS_X64_51_TOOL_RUNNING phase=managed-pack
+2026-11-30T19:44:19.1739923Z WINDOWS_X64_51_TOOL_RUNNING phase=managed-pack
+2026-11-30T19:45:02.8256713Z WINDOWS_X64_51_TOOL_RUNNING phase=managed-pack
+2026-11-30T19:45:34.4915329Z WINDOWS_X64_51_TOOL_RUNNING phase=managed-pack
+2026-11-30T19:45:47.8698401Z WINDOWS_X64_51_PRODUCER_OK profile=mini modules=6 ctest=3 machine=X64 publication=false
+2026-11-30T19:45:47.9200738Z ##[group]Run ./scripts/Collect-Windows51BuildInputs.ps1 -ProducerRoot "$env:RUNNER_TEMP/windows-x64-input-producer"
+2026-11-30T19:45:47.9201895Z [36;1m./scripts/Collect-Windows51BuildInputs.ps1 -ProducerRoot "$env:RUNNER_TEMP/windows-x64-input-producer"[0m
+2026-11-30T19:45:47.9279374Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T19:45:47.9279822Z env:
+2026-11-30T19:45:47.9280148Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-11-30T19:45:47.9280464Z ##[endgroup]
+2026-11-30T19:45:49.0342088Z [31;1mException: [0mD:\a\OpenCV-CSharp-API\OpenCV-CSharp-API\scripts\WindowsBuildInputRetention.Common.ps1:97[0m
+2026-11-30T19:45:49.0343421Z [31;1m[0m[36;1mLine |[0m
+2026-11-30T19:45:49.0344528Z [31;1m[0m[36;1m[36;1m  97 | [0m …             [36;1mthrow "Cannot parse original MSVC tracking log $($file.Fu[0m …[0m
+2026-11-30T19:45:49.0346076Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+2026-11-30T19:45:49.0347230Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mCannot parse original MSVC tracking log[0m
+2026-11-30T19:45:49.0350802Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mD:\a\_temp\windows-x64-input-producer-work\artifacts\opencv-build\opencv-5.1.0-windows-x64\3rdparty\harfbuzz\libharfbuzz.dir\Release\libharfbuzz.tlog\CL.6496.write.1.tlog: Tracking log contains an ambiguous Windows path: \\?\D:\A\_TEMP\WINDOWS-X64-INPUT-PRODUCER-WORK\ARTIFACTS\OPENCV-BUILD\OPENCV-5.1.0-WINDOWS-X64\3RDPARTY\HARFBUZZ\LIBHARFBUZZ.DIR\RELEASE\HB-COMMON.OBJ[0m
+2026-11-30T19:45:49.1013622Z ##[error]Process completed with exit code 1.
+2026-11-30T19:45:49.1233853Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-11-30T19:45:49.1234662Z with:
+2026-11-30T19:45:49.1234996Z   name: windows-x64-51-input-producer-mini
+2026-11-30T19:45:49.1235377Z   path: D:\a\_temp/windows-x64-input-producer
+2026-11-30T19:45:49.1235723Z   if-no-files-found: error
+2026-11-30T19:45:49.1236042Z   compression-level: 6
+2026-11-30T19:45:49.1236324Z   overwrite: false
+2026-11-30T19:45:49.1236601Z   include-hidden-files: false
+2026-11-30T19:45:49.1236890Z   archive: true
+2026-11-30T19:45:49.1237391Z env:
+2026-11-30T19:45:49.1237667Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-11-30T19:45:49.1237978Z ##[endgroup]
+2026-11-30T19:45:49.3245797Z With the provided path, there will be 36 files uploaded
+2026-11-30T19:45:49.3250015Z Artifact name is valid!
+2026-11-30T19:45:49.3251126Z Root directory input is valid!
+2026-11-30T19:45:49.6010194Z Uploading artifact: windows-x64-51-input-producer-mini.zip
+2026-11-30T19:45:49.6049113Z Beginning upload of artifact content to blob storage
+2026-11-30T19:45:50.4245672Z Uploaded bytes 8388608
+2026-11-30T19:45:50.7393436Z Uploaded bytes 16777216
+2026-11-30T19:45:50.9491004Z Uploaded bytes 22525321
+2026-11-30T19:45:50.9832899Z Finished uploading artifact content to blob storage!
+2026-11-30T19:45:50.9835694Z SHA256 digest of uploaded artifact is 0228ad6974f9152fdabbd3a48b746ab6f7208f09e42a4668b3ed9fa4cf536b44
+2026-11-30T19:45:50.9836572Z Finalizing artifact upload
+2026-11-30T19:45:51.4054365Z Artifact windows-x64-51-input-producer-mini successfully finalized. Artifact ID 15416680022
+2026-11-30T19:45:51.4055375Z Artifact windows-x64-51-input-producer-mini has been successfully uploaded! Final size is 22525321 bytes. Artifact ID is 15416680022
+2026-11-30T19:45:51.4063030Z Artifact download URL: https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46496226308/artifacts/15416680022
+2026-11-30T19:45:51.4468211Z Post job cleanup.
+2026-11-30T19:45:51.6252350Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T19:45:51.6635371Z git version 2.56.1.windows.1
+2026-11-30T19:45:51.6715532Z Temporarily overriding HOME='D:\a\_temp\a1d6121a-d706-4563-ac22-e45d829861bf' before making global git config changes
+2026-11-30T19:45:51.6717045Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T19:45:51.6728473Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\OpenCV-CSharp-API\OpenCV-CSharp-API
+2026-11-30T19:45:51.7136596Z Removing SSH command configuration
+2026-11-30T19:45:51.7148136Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T19:45:51.7558625Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T19:45:52.3549709Z Removing HTTP extra header
+2026-11-30T19:45:52.3560189Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T19:45:52.3973673Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T19:45:52.9503014Z Removing includeIf entries pointing to credentials config files
+2026-11-30T19:45:52.9514060Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T19:45:52.9864735Z includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path
+2026-11-30T19:45:52.9865750Z includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path
+2026-11-30T19:45:52.9866571Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T19:45:52.9867266Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T19:45:52.9911280Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path
+2026-11-30T19:45:53.0259646Z D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:45:53.0313405Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path D\:\\a\\_temp\\git\-credentials\-0ba56496\-6851\-4478\-bb7a\-8174a3168d7c\.config
+2026-11-30T19:45:53.0711183Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path
+2026-11-30T19:45:53.1055472Z D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:45:53.1102675Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-0ba56496\-6851\-4478\-bb7a\-8174a3168d7c\.config
+2026-11-30T19:45:53.1542947Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T19:45:53.1901691Z /github/runner_temp/git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:45:53.1948137Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0ba56496\-6851\-4478\-bb7a\-8174a3168d7c\.config
+2026-11-30T19:45:53.2339771Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T19:45:53.2679350Z /github/runner_temp/git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config
+2026-11-30T19:45:53.2725106Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0ba56496\-6851\-4478\-bb7a\-8174a3168d7c\.config
+2026-11-30T19:45:53.3103942Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T19:45:53.9047387Z Removing credentials config 'D:\a\_temp\git-credentials-0ba56496-6851-4478-bb7a-8174a3168d7c.config'
+2026-11-30T19:45:53.9260070Z Cleaning up orphan processes
+2026-11-30T19:45:53.9868796Z Terminate orphan process: pid (3640) (vctip)
+2026-11-30T19:45:53.9939932Z Terminate orphan process: pid (692) (MSBuild)
+2026-11-30T19:45:54.0046362Z Terminate orphan process: pid (7704) (conhost)
+2026-11-30T19:45:54.0252131Z Terminate orphan process: pid (6920) (dotnet)
+2026-11-30T19:45:54.0346167Z Terminate orphan process: pid (8704) (dotnet)
+2026-11-30T19:45:54.0442049Z Terminate orphan process: pid (716) (dotnet)
+2026-11-30T19:45:54.0675622Z Terminate orphan process: pid (5260) (VBCSCompiler)
+2026-11-30T19:45:54.0797813Z Terminate orphan process: pid (2660) (conhost)

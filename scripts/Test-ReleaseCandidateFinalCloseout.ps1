@@ -1611,6 +1611,64 @@ function Get-ExpectedEvidencePaths {
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
         "scripts/Test-WindowsBuildInputRetention.ps1",
+        "scripts/Measure-Windows51BuildInputEvidence.py",
+        "scripts/Test-Windows51BuildInputEvidence.ps1",
+        "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/run.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/jobs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/artifacts.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/validate-job.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/run.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/jobs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/failure-job.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/run.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/jobs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/failure-job.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/run.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/jobs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/failure-job.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/rejected-tracking-log.tlog",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/rejected-tracking-log-path.txt",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/run.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/jobs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/failure-job.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/producer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/inputs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-plan.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/wrapper-build.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/pe-audit.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-inputs/manifest.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-inputs/retention.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/inputs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/execution.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/producer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/inputs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-plan.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/wrapper-build.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/pe-audit.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-inputs/manifest.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-inputs/retention.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/inputs.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/execution.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/execute.stderr.log",
         "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-windows-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
@@ -2324,6 +2382,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentHostedWindows51SbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json' -and
         $revision.CurrentHostedWindows51SbomEvidence.Sha256 -ceq $hostedWindowsSbomHash -and $revision.CurrentHostedWindows51PackageInventoryValidated -and
         -not $revision.CurrentHostedWindows51FinalSbomApproved) -Issue 'Final closeout hosted Windows SPDX inventory cannot imply final SBOM approval'
+    $hostedWindowsBuildInputHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedWindows51BuildInputEvidence.Path -ceq 'packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json' -and
+        $revision.CurrentHostedWindows51BuildInputEvidence.Sha256 -ceq $hostedWindowsBuildInputHash -and $revision.CurrentHostedWindows51BuildInputsValidated -and
+        -not $revision.CurrentHostedWindows51ComponentAttributionComplete) -Issue 'Final closeout MSVC input retention cannot imply complete component attribution'
     $currentHeadlessHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json' -and
         $revision.CurrentLocalLinux51HeadlessEvidence.Sha256 -ceq $currentHeadlessHash -and $revision.CurrentLocalLinux51HeadlessCandidatesValidated -and
@@ -2541,6 +2603,13 @@ Assert-FixtureRejected -Name "premature hosted Windows final SBOM approval" -Exp
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedWindows51FinalSbomApproved = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature hosted MSVC component attribution" -ExpectedIssue "MSVC input retention" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedWindows51ComponentAttributionComplete = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

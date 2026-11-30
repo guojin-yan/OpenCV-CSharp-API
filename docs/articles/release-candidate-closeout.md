@@ -55,6 +55,16 @@ The [OpenCV 5.1 performance baseline](performance-5.1-baseline.md) adds twelve i
 
 Stop immediately on source or artifact hash drift, synthetic runtime inputs in a publish-capable path, incomplete PE/ELF closure, producer/search-path overrides, missing license or provenance evidence, a non-Repository or wrong-owner NuGet signature, payload drift outside `.signature.p7s`, private or incorrectly linked GitHub Packages, GitHub package byte drift, unapproved SBOM/publication state, missing Environment approval, or any attempt to publish from the compilation mirror.
 
+## OpenCV 5.1.0 MSVC build-input evidence
+
+The separate record `packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json` binds Full/Mini snapshots to a manual, read-only Windows x64 build run. Original producer manifests, MSVC input manifests, retention summaries, consumer records, execution logs and run metadata are retained under the matching directory. Large original GitHub archives, NuGet packages and nested input ZIPs remain under the record's ignored `artifacts/` paths.
+
+The independent collector checks original artifact digests/CRCs, the exact retained entry set and hashes, UTF-16 tracking groups and every observed input's presence in either the internal or external toolchain inventory. It verifies all 25 original build/package DLL bindings and six same-run net8/net10/NativeAOT consumers, including restored package and published native bytes. The recorded full invariant execution belongs to its original source commit; the additional evidence guard is separately validated. Failed earlier validation/retention runs remain failures in the record.
+
+Run `pwsh -NoProfile -File scripts/Test-Windows51BuildInputEvidence.ps1` to verify retained evidence and rejection fixtures. Use `-RequireArtifacts` to require and verify both original snapshot ZIPs. Input retention supports subsequent component attribution; complete component/license/vulnerability review, final SBOM approval, signing, support promotion and publication remain pending.
+
+本项保存实际 Windows x64 Full/Mini 编译、链接和静态库输入，并绑定同一 run 的包与消费者。原始跟踪日志字节保留，绝对路径中的父目录段仅在清单比对时归一化。输入采集不等同于第三方组件、许可证、漏洞或正式发布审核完成。
+
 ## Current Stable Package Contract
 
 The current release channel uses strict pack input `5.0.0.0` and normalized NuGet identity `5.0.0`. `5.0.0-preview.1` is already published and immutable, so its package identities, hashes, tag, and Release cannot be reused for the corrected ML runtime. The pack scripts accept exactly four numeric source components plus an optional lowercase SemVer prerelease suffix. Missing revision components, uppercase or malformed labels, numeric prerelease identifiers with leading zeroes, build metadata, OpenCV version drift, and package revision drift fail before `dotnet pack` runs.

@@ -1,0 +1,1442 @@
+﻿2026-11-30T20:08:46.3347608Z Current runner version: '2.338.2'
+2026-11-30T20:08:46.3365937Z ##[group]Runner Image Provisioner
+2026-11-30T20:08:46.3366573Z Hosted Compute Agent
+2026-11-30T20:08:46.3366931Z Version: 20261111.635
+2026-11-30T20:08:46.3367381Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T20:08:46.3367835Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T20:08:46.3368278Z Worker ID: {ef45bf87-027f-4ecc-89b5-054290458fe6}
+2026-11-30T20:08:46.3368758Z Region: centralus
+2026-11-30T20:08:46.3369111Z Cloud: Azure
+2026-11-30T20:08:46.3369515Z ##[endgroup]
+2026-11-30T20:08:46.3370313Z ##[group]Operating System
+2026-11-30T20:08:46.3370721Z Ubuntu
+2026-11-30T20:08:46.3371118Z 24.04.5
+2026-11-30T20:08:46.3371447Z LTS
+2026-11-30T20:08:46.3371812Z ##[endgroup]
+2026-11-30T20:08:46.3372159Z ##[group]Runner Image
+2026-11-30T20:08:46.3372664Z Image: ubuntu-24.04
+2026-11-30T20:08:46.3373108Z Version: 20261122.23.1
+2026-11-30T20:08:46.3373889Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T20:08:46.3374832Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T20:08:46.3375395Z ##[endgroup]
+2026-11-30T20:08:46.3376162Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T20:08:46.3377542Z Contents: read
+2026-11-30T20:08:46.3377997Z Metadata: read
+2026-11-30T20:08:46.3378354Z ##[endgroup]
+2026-11-30T20:08:46.3379799Z Secret source: Actions
+2026-11-30T20:08:46.3380345Z Cache mode: write
+2026-11-30T20:08:46.3380803Z Prepare workflow directory
+2026-11-30T20:08:46.3628809Z Prepare all required actions
+2026-11-30T20:08:46.3660929Z Getting action download info
+2026-11-30T20:08:46.5799083Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T20:08:46.6637207Z Download action repository 'actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68' (SHA:a98b56852c35b8e3190ac28c8c2271da59106c68)
+2026-11-30T20:08:47.1225076Z Complete job name: validate
+2026-11-30T20:08:47.1747912Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T20:08:47.1748422Z with:
+2026-11-30T20:08:47.1748663Z   fetch-depth: 0
+2026-11-30T20:08:47.1748941Z   repository: guojin-yan/OpenCV-CSharp-API
+2026-11-30T20:08:47.1750963Z   token: ***
+2026-11-30T20:08:47.1751202Z   ssh-strict: true
+2026-11-30T20:08:47.1751447Z   ssh-user: git
+2026-11-30T20:08:47.1751703Z   persist-credentials: true
+2026-11-30T20:08:47.1751978Z   clean: true
+2026-11-30T20:08:47.1752234Z   sparse-checkout-cone-mode: true
+2026-11-30T20:08:47.1752656Z   fetch-tags: false
+2026-11-30T20:08:47.1752906Z   show-progress: true
+2026-11-30T20:08:47.1753157Z   lfs: false
+2026-11-30T20:08:47.1753389Z   submodules: false
+2026-11-30T20:08:47.1753643Z   set-safe-directory: true
+2026-11-30T20:08:47.1753932Z   allow-unsafe-pr-checkout: false
+2026-11-30T20:08:47.1754353Z ##[endgroup]
+2026-11-30T20:08:47.4080792Z Syncing repository: guojin-yan/OpenCV-CSharp-API
+2026-11-30T20:08:47.4082206Z ##[group]Getting Git version info
+2026-11-30T20:08:47.4083025Z Working directory is '/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API'
+2026-11-30T20:08:47.4083638Z [command]/usr/bin/git version
+2026-11-30T20:08:47.4172674Z git version 2.56.1
+2026-11-30T20:08:47.4188933Z ##[endgroup]
+2026-11-30T20:08:47.4193498Z Temporarily overriding HOME='/home/runner/work/_temp/dba39b0a-1177-4199-915b-41a0a89cce3e' before making global git config changes
+2026-11-30T20:08:47.4194756Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T20:08:47.4197043Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API
+2026-11-30T20:08:47.4238682Z Deleting the contents of '/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API'
+2026-11-30T20:08:47.4240903Z ##[group]Determining repository object format
+2026-11-30T20:08:47.4241968Z ##[endgroup]
+2026-11-30T20:08:47.4242701Z ##[group]Initializing the repository
+2026-11-30T20:08:47.4244716Z [command]/usr/bin/git init /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API
+2026-11-30T20:08:47.4450873Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T20:08:47.4451840Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T20:08:47.4452758Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T20:08:47.4453476Z hint: call:
+2026-11-30T20:08:47.4453810Z hint:
+2026-11-30T20:08:47.4454247Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T20:08:47.4454763Z hint:
+2026-11-30T20:08:47.4455251Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T20:08:47.4456043Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T20:08:47.4456664Z hint:
+2026-11-30T20:08:47.4457010Z hint: 	git branch -m <name>
+2026-11-30T20:08:47.4457409Z hint:
+2026-11-30T20:08:47.4457968Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T20:08:47.4471475Z Initialized empty Git repository in /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/
+2026-11-30T20:08:47.4473416Z [command]/usr/bin/git remote add origin https://github.com/guojin-yan/OpenCV-CSharp-API
+2026-11-30T20:08:47.4528130Z ##[endgroup]
+2026-11-30T20:08:47.4530920Z ##[group]Disabling automatic garbage collection
+2026-11-30T20:08:47.4531529Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T20:08:47.4565663Z ##[endgroup]
+2026-11-30T20:08:47.4566496Z ##[group]Setting up auth
+2026-11-30T20:08:47.4566950Z Removing SSH command configuration
+2026-11-30T20:08:47.4570481Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T20:08:47.4610137Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T20:08:47.4955277Z Removing HTTP extra header
+2026-11-30T20:08:47.4960128Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T20:08:47.5000453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T20:08:47.5200662Z Removing includeIf entries pointing to credentials config files
+2026-11-30T20:08:47.5205229Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T20:08:47.5245593Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T20:08:47.5442850Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T20:08:47.5491040Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path /home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:08:47.5535707Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:08:47.5575018Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:08:47.5634523Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:08:47.5671735Z ##[endgroup]
+2026-11-30T20:08:47.5672156Z ##[group]Fetching the repository
+2026-11-30T20:08:47.5676475Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T20:08:48.8978081Z From https://github.com/guojin-yan/OpenCV-CSharp-API
+2026-11-30T20:08:48.8978834Z  * [new branch]      main             -> origin/main
+2026-11-30T20:08:48.8979515Z  * [new branch]      opencv5.x        -> origin/opencv5.x
+2026-11-30T20:08:48.8980026Z  * [new tag]         v5.0.0           -> v5.0.0
+2026-11-30T20:08:48.8980447Z  * [new tag]         v5.0.0-preview.1 -> v5.0.0-preview.1
+2026-11-30T20:08:48.9013521Z [command]/usr/bin/git branch --list --remote origin/opencv5.x
+2026-11-30T20:08:48.9030311Z   origin/opencv5.x
+2026-11-30T20:08:48.9043320Z [command]/usr/bin/git rev-parse refs/remotes/origin/opencv5.x
+2026-11-30T20:08:48.9071613Z 854ad54d70d2f22764c4b9a1f9f491dc22be1dbf
+2026-11-30T20:08:48.9075458Z ##[endgroup]
+2026-11-30T20:08:48.9076150Z ##[group]Determining the checkout info
+2026-11-30T20:08:48.9076972Z ##[endgroup]
+2026-11-30T20:08:48.9079521Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T20:08:48.9144703Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T20:08:48.9183418Z ##[group]Checking out the ref
+2026-11-30T20:08:48.9186116Z [command]/usr/bin/git checkout --progress --force -B opencv5.x refs/remotes/origin/opencv5.x
+2026-11-30T20:08:49.2286131Z Switched to a new branch 'opencv5.x'
+2026-11-30T20:08:49.2287819Z branch 'opencv5.x' set up to track 'origin/opencv5.x'.
+2026-11-30T20:08:49.2353298Z ##[endgroup]
+2026-11-30T20:08:49.2404370Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T20:08:49.2439676Z 854ad54d70d2f22764c4b9a1f9f491dc22be1dbf
+2026-11-30T20:08:49.2657696Z ##[group]Run actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+2026-11-30T20:08:49.2658386Z with:
+2026-11-30T20:08:49.2658938Z   dotnet-version: 10.0.401
+9.0.316
+8.0.423
+
+2026-11-30T20:08:49.2659548Z   cache: false
+2026-11-30T20:08:49.2660074Z ##[endgroup]
+2026-11-30T20:08:49.3608397Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+2026-11-30T20:08:49.7688534Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T20:08:49.7711020Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --version 10.0.401
+2026-11-30T20:08:50.4375942Z dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-x64.tar.gz
+2026-11-30T20:08:53.8321003Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-x64.tar.gz size is 240059572 bytes.
+2026-11-30T20:08:53.8327382Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-x64.tar.gz
+2026-11-30T20:08:57.3478506Z dotnet-install: Downloaded file size is 240059572 bytes.
+2026-11-30T20:08:57.3479083Z dotnet-install: The remote and local file sizes are equal.
+2026-11-30T20:08:57.5703806Z dotnet-install: Installed version is 10.0.401
+2026-11-30T20:08:57.5753739Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+2026-11-30T20:08:57.5757208Z dotnet-install: Note that the script does not resolve dependencies during installation.
+2026-11-30T20:08:57.5770201Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+2026-11-30T20:08:57.5770949Z dotnet-install: Installation finished successfully.
+2026-11-30T20:08:57.5774021Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+2026-11-30T20:08:57.8818924Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T20:08:57.8833398Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --version 9.0.316
+2026-11-30T20:08:59.1457784Z dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.316/dotnet-sdk-9.0.316-linux-x64.tar.gz
+2026-11-30T20:09:03.3710979Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.316/dotnet-sdk-9.0.316-linux-x64.tar.gz size is 218192299 bytes.
+2026-11-30T20:09:03.3712513Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.316/dotnet-sdk-9.0.316-linux-x64.tar.gz
+2026-11-30T20:09:06.7912172Z dotnet-install: Downloaded file size is 218192299 bytes.
+2026-11-30T20:09:06.7912861Z dotnet-install: The remote and local file sizes are equal.
+2026-11-30T20:09:07.0079731Z dotnet-install: Installed version is 9.0.316
+2026-11-30T20:09:07.0131669Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+2026-11-30T20:09:07.0132224Z dotnet-install: Note that the script does not resolve dependencies during installation.
+2026-11-30T20:09:07.0133182Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+2026-11-30T20:09:07.0134902Z dotnet-install: Installation finished successfully.
+2026-11-30T20:09:07.0144037Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+2026-11-30T20:09:07.3850597Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+2026-11-30T20:09:07.3859025Z [command]/home/runner/work/_actions/actions/setup-dotnet/a98b56852c35b8e3190ac28c8c2271da59106c68/externals/install-dotnet.sh --skip-non-versioned-files --version 8.0.423
+2026-11-30T20:09:08.1780548Z dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.423/dotnet-sdk-8.0.423-linux-x64.tar.gz
+2026-11-30T20:09:11.7549602Z dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.423/dotnet-sdk-8.0.423-linux-x64.tar.gz size is 216832058 bytes.
+2026-11-30T20:09:11.7573439Z dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.423/dotnet-sdk-8.0.423-linux-x64.tar.gz
+2026-11-30T20:09:15.1906222Z dotnet-install: Downloaded file size is 216832058 bytes.
+2026-11-30T20:09:15.1906705Z dotnet-install: The remote and local file sizes are equal.
+2026-11-30T20:09:15.4032645Z dotnet-install: Installed version is 8.0.423
+2026-11-30T20:09:15.4089062Z dotnet-install: Adding to current process PATH: `/usr/share/dotnet`. Note: This change will be visible only when sourcing script.
+2026-11-30T20:09:15.4090256Z dotnet-install: Note that the script does not resolve dependencies during installation.
+2026-11-30T20:09:15.4094244Z dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+2026-11-30T20:09:15.4095195Z dotnet-install: Installation finished successfully.
+2026-11-30T20:09:15.4475531Z ##[group]Run pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+2026-11-30T20:09:15.4475966Z [36;1mpwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1[0m
+2026-11-30T20:09:15.4476271Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }[0m
+2026-11-30T20:09:15.4476536Z [36;1mpwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1[0m
+2026-11-30T20:09:15.4476790Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }[0m
+2026-11-30T20:09:15.4510216Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-11-30T20:09:15.4510388Z env:
+2026-11-30T20:09:15.4510514Z   DOTNET_ROOT: /usr/share/dotnet
+2026-11-30T20:09:15.4510658Z ##[endgroup]
+2026-11-30T20:11:10.5304253Z UPSTREAM_MAP_SOURCE_EVIDENCE_OK opencvCommit=40738fb16ceddb5fb3fea747585f7ce6abb0605b contribCommit=755e50675d97db9b7d449d8bd6b09888646f6c6e opencv51Commit=e4f78fbcf1a773fbed69e14500e8b734963eb585 contrib51Commit=b67a855188a3d683813731010f6d39ac614733a4 files=942 downloaded=942 root=/home/runner/work/OpenCV-CSharp-API/opencv-source
+2026-11-30T20:11:10.8491550Z ==> Version-neutral naming
+2026-11-30T20:11:24.8836524Z Version-neutral naming guard passed. Suspicious fixed-major content/path identity patterns: 0.
+2026-11-30T20:11:24.8840800Z Allowed compatibility fixed-major active-content references: 0.
+2026-11-30T20:11:24.8853103Z Contextual fixed-major include-tree references: 2.
+2026-11-30T20:11:24.9281603Z <== Version-neutral naming passed
+2026-11-30T20:11:24.9288296Z ==> Managed native interop neutrality
+2026-11-30T20:11:25.8986807Z Managed native interop neutrality guard passed. Imports: 5438; unique neutral entrypoints: 2669; native manifest functions: 2669.
+2026-11-30T20:11:25.9395855Z <== Managed native interop neutrality passed
+2026-11-30T20:11:25.9405422Z ==> Build-info/runtime metadata consistency
+2026-11-30T20:11:26.3506783Z Build-info/runtime metadata consistency guard passed.
+2026-11-30T20:11:26.3507218Z Managed package ID: JYPPX.OpenCV.CSharp.API.
+2026-11-30T20:11:26.3507584Z Package/NuGet/OpenCV version: 5.1.0.0 / 5.1.0 / 5.1.0.
+2026-11-30T20:11:26.3507988Z Native ABI version: 1.
+2026-11-30T20:11:26.3508224Z Native loader: JYPPX.OpenCV.Native.
+2026-11-30T20:11:26.3869883Z <== Build-info/runtime metadata consistency passed
+2026-11-30T20:11:26.3874389Z ==> Public API namespace neutrality
+2026-11-30T20:11:27.6212143Z Public API namespace neutrality guard passed.
+2026-11-30T20:11:27.6228298Z Managed source files scanned: 871.
+2026-11-30T20:11:27.6228909Z Repository C# files scanned: 1157.
+2026-11-30T20:11:27.6229417Z Namespaces scanned: 870.
+2026-11-30T20:11:27.6229823Z Repository namespace declarations scanned: 1067.
+2026-11-30T20:11:27.6230215Z Public type declarations scanned: 705.
+2026-11-30T20:11:27.6588433Z <== Public API namespace neutrality passed
+2026-11-30T20:11:27.6597907Z ==> Consumer-facing naming
+2026-11-30T20:11:29.8215271Z Consumer-facing naming guard passed.
+2026-11-30T20:11:29.8230833Z Consumer-facing files scanned: 1074.
+2026-11-30T20:11:29.8242013Z Fixed-major compatibility references with explicit context: 0.
+2026-11-30T20:11:29.8631236Z <== Consumer-facing naming passed
+2026-11-30T20:11:29.8637458Z ==> Package install consumer surface
+2026-11-30T20:11:30.1356871Z Package install consumer surface guard passed.
+2026-11-30T20:11:30.1361698Z Consumer install files checked: 11.
+2026-11-30T20:11:30.1362064Z Managed package ID: JYPPX.OpenCV.CSharp.API.
+2026-11-30T20:11:30.1362536Z Runtime package example: JYPPX.OpenCV.runtime.win-x64.
+2026-11-30T20:11:30.1697836Z <== Package install consumer surface passed
+2026-11-30T20:11:30.1702578Z ==> Package metadata neutrality
+2026-11-30T20:11:30.9661492Z Package metadata neutrality guard passed.
+2026-11-30T20:11:30.9666113Z Project metadata files scanned: 126.
+2026-11-30T20:11:30.9666512Z Runtime package projects scanned: 1.
+2026-11-30T20:11:30.9666856Z Managed package ID: JYPPX.OpenCV.CSharp.API.
+2026-11-30T20:11:30.9667218Z Runtime package prefix: JYPPX.OpenCV.runtime.
+2026-11-30T20:11:30.9672988Z Package version fixtures: 3 accepted, 11 rejected.
+2026-11-30T20:11:31.0025114Z <== Package metadata neutrality passed
+2026-11-30T20:11:31.0029763Z ==> Image adapter license gate
+2026-11-30T20:11:31.2519656Z Image adapter license gate passed: core packable projects contain no adapter/UI image dependencies.
+2026-11-30T20:11:31.2832170Z <== Image adapter license gate passed
+2026-11-30T20:11:31.2840587Z ==> Managed package isolated artifact surface
+2026-11-30T20:11:53.5813258Z Managed package isolated artifact surface guard passed.
+2026-11-30T20:11:53.5813923Z Package artifact checked: JYPPX.OpenCV.CSharp.API.5.0.0.nupkg.
+2026-11-30T20:11:53.5814436Z Nuspec, root README, root logo, and metadata-only assembly name verified for net8.0.
+2026-11-30T20:11:53.6232931Z <== Managed package isolated artifact surface passed
+2026-11-30T20:11:53.6243171Z ==> Managed package representative API compile surface
+2026-11-30T20:12:19.7995113Z Managed package representative API compile surface guard passed.
+2026-11-30T20:12:19.7995828Z Temporary consumer referenced only JYPPX.OpenCV.CSharp.API at 5.0.0.0.
+2026-11-30T20:12:19.7996390Z Representative managed API surface compiled without native runtime package assets.
+2026-11-30T20:12:19.8348997Z <== Managed package representative API compile surface passed
+2026-11-30T20:12:19.8354137Z ==> Release package artifact surface
+2026-11-30T20:12:20.2931685Z Release package artifact surface guard passed.
+2026-11-30T20:12:20.2937187Z Release/package files checked: 34.
+2026-11-30T20:12:20.2939127Z Package output root: artifacts/packages.
+2026-11-30T20:12:20.2939777Z Runtime staging root: artifacts/runtime.
+2026-11-30T20:12:20.2940045Z Upload artifact name: nupkg.
+2026-11-30T20:12:20.3303261Z <== Release package artifact surface passed
+2026-11-30T20:12:20.3317226Z ==> Path/artifact naming
+2026-11-30T20:12:22.9378006Z Path/artifact naming guard passed.
+2026-11-30T20:12:22.9384204Z Repository path items scanned: 3987.
+2026-11-30T20:12:22.9384594Z Content files scanned: 1904.
+2026-11-30T20:12:22.9385159Z Contextual fixed-version path references: 214.
+2026-11-30T20:12:22.9799761Z <== Path/artifact naming passed
+2026-11-30T20:12:22.9805012Z ==> Documentation surface neutrality
+2026-11-30T20:12:23.2494122Z Documentation surface neutrality guard passed.
+2026-11-30T20:12:23.2499531Z DocFX metadata project: src/OpenCvSharp/OpenCvSharp.csproj.
+2026-11-30T20:12:23.2500315Z DocFX metadata output: api.
+2026-11-30T20:12:23.2500622Z DocFX site output: _site.
+2026-11-30T20:12:23.2505584Z Generated docs/api files scanned: 0.
+2026-11-30T20:12:23.2506000Z Generated docs/_site files scanned: 0.
+2026-11-30T20:12:23.2840614Z <== Documentation surface neutrality passed
+2026-11-30T20:12:23.2845047Z ==> Release notes and changelog contract
+2026-11-30T20:12:23.5324528Z RELEASE_NOTES_CONTRACT_OK current=5.1.0 versions=3
+2026-11-30T20:12:23.5671293Z <== Release notes and changelog contract passed
+2026-11-30T20:12:23.5675823Z ==> Documentation toolchain reproducibility
+2026-11-30T20:12:23.8504917Z Documentation toolchain reproducibility guard passed.
+2026-11-30T20:12:23.8509715Z DocFX package: docfx 2.78.5; local command: dotnet tool run docfx.
+2026-11-30T20:12:23.8514588Z Tool manifests checked: 1; floating/global DocFX workflow commands: 0.
+2026-11-30T20:12:23.8852508Z <== Documentation toolchain reproducibility passed
+2026-11-30T20:12:23.8857094Z ==> Sample model asset contract
+2026-11-30T20:12:24.2181733Z SAMPLE_MODEL_ASSET_CONTRACT_OK files=7 bundles=3 cache_verified=False
+2026-11-30T20:12:24.2506346Z <== Sample model asset contract passed
+2026-11-30T20:12:24.2512816Z ==> .NET SDK toolchain reproducibility
+2026-11-30T20:12:24.7318042Z .NET SDK toolchain reproducibility guard passed.
+2026-11-30T20:12:24.7324024Z Repository SDK major: 10 (roll-forward within .NET 10).
+2026-11-30T20:12:24.7324598Z Workflow setup blocks: 49 across 12 workflows; direct exact SDK installs: 2.
+2026-11-30T20:12:24.7330064Z Workflow SDK selections: 10.0.x, 9.0.316, 8.0.423.
+2026-11-30T20:12:24.7714873Z <== .NET SDK toolchain reproducibility passed
+2026-11-30T20:12:24.7719321Z ==> .NET installer supply-chain boundary
+2026-11-30T20:12:25.1143729Z .NET installer supply-chain boundary guard passed.
+2026-11-30T20:12:25.1149327Z Installer acquisitions/executions: 3/3; audited commit: 9c8552ae791982d3674fbb4d6ad887e536e7f506.
+2026-11-30T20:12:25.1150769Z PowerShell installer SHA256: BB1CE92F4397E24D4736A4658B9728FB8F9DB64A0D3F8E636BA408A866A6661D; Bash installer SHA256: 082F7685E156738A1B2E2ED8381A621870D4CE8E8C59278034556F05C186EB2E.
+2026-11-30T20:12:25.1151766Z Every installer payload is commit-pinned and hash-verified before execution.
+2026-11-30T20:12:25.1514012Z <== .NET installer supply-chain boundary passed
+2026-11-30T20:12:25.1518028Z ==> Workflow container image supply-chain boundary
+2026-11-30T20:12:25.7984321Z Workflow container image supply-chain boundary passed.
+2026-11-30T20:12:25.7989585Z Workflow files: 12; producer image rows: 14; job containers: 8; host-orchestrated images: 3; docker pulls: 10; docker runs: 5.
+2026-11-30T20:12:25.7990229Z All executable workflow container selections are bound to audited immutable SHA256 digests and exact target provenance.
+2026-11-30T20:12:25.8367207Z <== Workflow container image supply-chain boundary passed
+2026-11-30T20:12:25.8370554Z ==> Microsoft package-feed trust boundary
+2026-11-30T20:12:26.1979936Z Microsoft package-feed trust boundary passed.
+2026-11-30T20:12:26.1984595Z Key acquisitions: 8; APT scoped dearmor paths: 3; RPM verified local imports: 5; local RHEL 9 repo configurations: 5.
+2026-11-30T20:12:26.1992156Z Key SHA256: 2FA9C05D591A1582A9ABA276272478C262E95AD00ACF60EAEE1644D93941E3C6; full fingerprint: BC528686B50D79E339D3721CEB3E94ADBE1229CF.
+2026-11-30T20:12:26.1992906Z All trust actions occur after payload and full-fingerprint verification; remote prod.repo and remote gpgkey paths: 0.
+2026-11-30T20:12:26.2357692Z <== Microsoft package-feed trust boundary passed
+2026-11-30T20:12:26.2361347Z ==> PowerShell toolchain reproducibility
+2026-11-30T20:12:26.5798791Z PowerShell toolchain reproducibility guard passed.
+2026-11-30T20:12:26.5803257Z Classified contexts: APT=3, RPM=5, APK=2, ARM64 archives=3.
+2026-11-30T20:12:26.5811287Z Package-manager pins: apt=7.6.4-1.deb, rpm=powershell-7.6.4-1.rh.x86_64, apk=7.4.6-r1; ARM64 archive=7.4.17 68F3874CDB6CD564ACF404103DFC410EE85435B02F0AD648E73A958853175D6C.
+2026-11-30T20:12:26.6171647Z <== PowerShell toolchain reproducibility passed
+2026-11-30T20:12:26.6175370Z ==> Workflow invariant coverage
+2026-11-30T20:12:26.9274387Z Workflow invariant coverage guard passed.
+2026-11-30T20:12:26.9283338Z Workflow gates checked: 5.
+2026-11-30T20:12:26.9283879Z GitHub surface files scanned: 16.
+2026-11-30T20:12:26.9635322Z <== Workflow invariant coverage passed
+2026-11-30T20:12:26.9638196Z ==> GitHub Action supply-chain boundary
+2026-11-30T20:12:27.3173619Z GitHub Action supply-chain boundary guard passed.
+2026-11-30T20:12:27.3205352Z Workflow files checked: 12; uses declarations: 202; approved external actions: 6.
+2026-11-30T20:12:27.3206365Z Audited official release pins use Node.js 24 directly or through the immutable upload-pages composite dependency.
+2026-11-30T20:12:27.3207057Z Local actions: 0; digest-pinned Docker actions: 0.
+2026-11-30T20:12:27.3929087Z <== GitHub Action supply-chain boundary passed
+2026-11-30T20:12:27.3938528Z ==> GitHub workflow permissions
+2026-11-30T20:12:27.7766456Z GitHub workflow permissions guard passed.
+2026-11-30T20:12:27.7767419Z Workflow files checked: 12; jobs checked: 62; job-level permission blocks: 21.
+2026-11-30T20:12:27.7768716Z Workflow-level permissions are read-only; write scopes are limited to deploy-pages, GitHub Packages publishing jobs, and the Environment-gated GitHub Release job.
+2026-11-30T20:12:27.8169098Z <== GitHub workflow permissions passed
+2026-11-30T20:12:27.8172315Z ==> Workflow PowerShell syntax
+2026-11-30T20:12:28.3835392Z Workflow PowerShell syntax guard passed.
+2026-11-30T20:12:28.3835836Z Workflow files checked: 12; explicit pwsh scripts parsed: 132.
+2026-11-30T20:12:28.4244880Z <== Workflow PowerShell syntax passed
+2026-11-30T20:12:28.4248360Z ==> Workflow Bash syntax
+2026-11-30T20:12:29.0784029Z Workflow Bash syntax guard passed.
+2026-11-30T20:12:29.0788488Z Bash executable: /usr/bin/bash
+2026-11-30T20:12:29.0788986Z Workflow files checked: 12; explicit bash scripts parsed: 32.
+2026-11-30T20:12:29.1170934Z <== Workflow Bash syntax passed
+2026-11-30T20:12:29.1174547Z ==> Runtime package neutrality
+2026-11-30T20:12:29.4186313Z Runtime package neutrality guard passed. Runtime projects: 1; runtime README files: 1; sample/test copy projects: 26; staged native dirs with DLLs checked: 0.
+2026-11-30T20:12:29.4522287Z <== Runtime package neutrality passed
+2026-11-30T20:12:29.4525230Z ==> Runtime RID package template scalability
+2026-11-30T20:12:29.7473386Z Runtime RID package template scalability guard passed.
+2026-11-30T20:12:29.7482237Z RID/package files checked: 13.
+2026-11-30T20:12:29.7482999Z Runtime package matrix checked: full and mini profiles across configured RIDs; pack.yml selects exact JSON-derived rows before runner allocation.
+2026-11-30T20:12:29.7839199Z <== Runtime RID package template scalability passed
+2026-11-30T20:12:29.7842948Z ==> Runtime RID consumer selection surface
+2026-11-30T20:12:30.0370846Z Runtime RID consumer selection surface guard passed.
+2026-11-30T20:12:30.0375863Z Consumer RID files checked: 8.
+2026-11-30T20:12:30.0376472Z Runtime package shape: JYPPX.OpenCV.runtime.<rid>.
+2026-11-30T20:12:30.0376874Z Mini runtime package shape: JYPPX.OpenCV.runtime.<rid>.mini.
+2026-11-30T20:12:30.0700918Z <== Runtime RID consumer selection surface passed
+2026-11-30T20:12:30.0704438Z ==> Runtime package availability/fallback guidance
+2026-11-30T20:12:30.3329508Z Runtime package availability/fallback guidance guard passed.
+2026-11-30T20:12:30.3329933Z Runtime package matrix: packaging/runtime/runtime-package-matrix.json.
+2026-11-30T20:12:30.3330223Z Runtime package shape: JYPPX.OpenCV.runtime.<rid>.
+2026-11-30T20:12:30.3330483Z Mini runtime package shape: JYPPX.OpenCV.runtime.<rid>.mini.
+2026-11-30T20:12:30.3667249Z <== Runtime package availability/fallback guidance passed
+2026-11-30T20:12:30.3673381Z ==> Runtime fallback command/path consistency
+2026-11-30T20:12:30.6504174Z Runtime fallback command/path consistency guard passed.
+2026-11-30T20:12:30.6516237Z Local fallback docs checked: 8.
+2026-11-30T20:12:30.6516800Z Pack fallback docs checked: 6.
+2026-11-30T20:12:30.6517255Z Neutral pack fallback command: Pack-Runtime.ps1 -StageRuntime -OpenCvNativeRuntimeDir <runtime-native-dir>.
+2026-11-30T20:12:30.6864389Z <== Runtime fallback command/path consistency passed
+2026-11-30T20:12:30.6868151Z ==> Runtime native copy property propagation
+2026-11-30T20:12:41.3745107Z Runtime native copy property propagation guard passed.
+2026-11-30T20:12:41.3749258Z Sample/test project files checked: 26.
+2026-11-30T20:12:41.3749635Z MSBuild copy dry-run project files checked: 25.
+2026-11-30T20:12:41.3749940Z AndroidNativeLibrary project files checked: 1.
+2026-11-30T20:12:41.3750261Z Preferred runtime copy property: OpenCvNativeRuntimeDir.
+2026-11-30T20:12:41.4148517Z <== Runtime native copy property propagation passed
+2026-11-30T20:12:41.4150851Z ==> Runtime staging dry-run isolation
+2026-11-30T20:12:42.1985022Z Runtime staging dry-run isolation guard passed.
+2026-11-30T20:12:42.1989543Z Required OpenCV runtime modules staged: 17.
+2026-11-30T20:12:42.1989965Z Temporary OutputRoot and RuntimeProject were outside the repository and cleaned.
+2026-11-30T20:12:42.2334910Z <== Runtime staging dry-run isolation passed
+2026-11-30T20:12:42.2339011Z ==> Runtime pack stage-forwarding isolation
+2026-11-30T20:12:44.3545729Z Runtime pack stage-forwarding isolation guard passed.
+2026-11-30T20:12:44.3550115Z Required OpenCV runtime modules packaged: 17.
+2026-11-30T20:12:44.3550695Z Temporary StageOutputRoot, RuntimeProject, and package OutputDir were outside the repository and cleaned.
+2026-11-30T20:12:44.3992889Z <== Runtime pack stage-forwarding isolation passed
+2026-11-30T20:12:44.3993714Z ==> Runtime release-candidate preflight
+2026-11-30T20:12:50.8213459Z Runtime release-candidate preflight guard passed.
+2026-11-30T20:12:50.8213938Z Release-shaped manifests pass; Pack-Runtime -RequireReleasePreflight produces a package only for non-synthetic staged inputs.
+2026-11-30T20:12:50.8214349Z Mini release-shaped manifests accept empty optional-module collections.
+2026-11-30T20:12:50.8214622Z Synthetic manifests and stale mirrors are rejected by default.
+2026-11-30T20:12:50.8586886Z <== Runtime release-candidate preflight passed
+2026-11-30T20:12:50.8588468Z ==> Release support contract
+2026-11-30T20:12:51.5005617Z RELEASE_SUPPORT_CONTRACT_OK schema=2 package_surface=34 real=25 compatibility_only=4 pending=4 excluded=1 lifecycle_refresh_candidates=2 outside_matrix=macOS package_surface_support=false
+2026-11-30T20:12:51.5016324Z Release support contract passed.
+2026-11-30T20:12:51.5018007Z Package surface is explicitly separated from real support; Fedora 40 and Alpine 3.20 are compatibility-only, Fedora 44 and Alpine 3.23 are lifecycle-refresh candidates outside the active matrix, Windows x86 Full has verified hosted WoW64 evidence, Android x64/x86 Full/Mini have authoritative single-loader emulator evidence, Android ARM/ARM64 remain device-evidence-pending, Windows x86 mini remains excluded, and macOS remains outside the matrix.
+2026-11-30T20:12:51.5019533Z Schema migration fixtures rejected: schema v1, unknown root field, compatibility status promotion, lifecycle candidate status promotion, and lifecycle candidate field expansion.
+2026-11-30T20:12:51.5418135Z <== Release support contract passed
+2026-11-30T20:12:51.5419879Z ==> Lifecycle refresh runtime matrix
+2026-11-30T20:12:51.8515879Z LIFECYCLE_REFRESH_RUNTIME_MATRIX_OK candidates=2 targets=4 profiles=2 publication_allowed=false
+2026-11-30T20:12:51.8525014Z Lifecycle refresh runtime matrix passed.
+2026-11-30T20:12:51.8525741Z Fedora 44 and Alpine 3.23 Full/Mini validation inputs are digest-pinned and profile-aligned while remaining outside active package, support, and publication surfaces.
+2026-11-30T20:12:51.8922016Z <== Lifecycle refresh runtime matrix passed
+2026-11-30T20:12:51.8923797Z ==> Lifecycle refresh candidate producer surface
+2026-11-30T20:12:53.5216090Z LIFECYCLE_REFRESH_BUILD_PLANS_OK targets=4 full_modules=17 mini_modules=6 full_contrib=true
+2026-11-30T20:12:53.5216616Z Lifecycle-refresh candidate producer surface passed.
+2026-11-30T20:12:53.5217356Z The dispatch-only producer is isolated from active package and publication workflows, with digest-pinned Fedora 44/Alpine 3.23 container evidence and fixed PowerShell archive hashes.
+2026-11-30T20:12:53.5567655Z <== Lifecycle refresh candidate producer surface passed
+2026-11-30T20:12:53.5569500Z ==> Lifecycle refresh candidate package surface
+2026-11-30T20:12:53.8003305Z Lifecycle-refresh candidate package/consumer surface passed.
+2026-11-30T20:12:53.8004076Z Candidate packages execute native smoke on net8.0/net10.0 in an independent pinned container through a non-publishing dispatch path.
+2026-11-30T20:12:53.8341700Z <== Lifecycle refresh candidate package surface passed
+2026-11-30T20:12:53.8343347Z ==> Generic Linux RID feasibility contract
+2026-11-30T20:12:54.1795449Z GENERIC_LINUX_FEASIBILITY_OK target=linux-x64 status=preview-only references=3 profiles=2 proposed_glibc=2.35 package_identity_allowed=false
+2026-11-30T20:12:54.1796081Z Generic linux-x64 remains preview-only; distro-specific package identities and rollback boundaries are unchanged.
+2026-11-30T20:12:54.2198998Z <== Generic Linux RID feasibility contract passed
+2026-11-30T20:12:54.2200533Z ==> Generic Linux preview matrix
+2026-11-30T20:12:54.5293569Z GENERIC_LINUX_PREVIEW_MATRIX_OK target=linux-x64 status=preview-only producer=ubuntu.22.04-x64 consumers=3 profiles=2 publication_allowed=false
+2026-11-30T20:12:54.5294338Z Generic linux-x64 preview package identities are candidate-only and remain outside active publication surfaces.
+2026-11-30T20:12:54.5675450Z <== Generic Linux preview matrix passed
+2026-11-30T20:12:54.5677100Z ==> Generic Linux preview package surface
+2026-11-30T20:12:54.8075076Z GENERIC_LINUX_PREVIEW_PACKAGE_SURFACE_OK producer=ubuntu.22.04-x64 consumers=3 profiles=2 publication_allowed=false
+2026-11-30T20:12:54.8076078Z Preview package creation and consumer scripts are isolated from active publication and support matrices.
+2026-11-30T20:12:54.8439779Z <== Generic Linux preview package surface passed
+2026-11-30T20:12:54.8441211Z ==> Generic Linux ARM64 preview matrix
+2026-11-30T20:12:55.1942159Z GENERIC_LINUX_ARM64_PREVIEW_MATRIX_OK target=linux-arm64 status=preview-only producer=ubuntu.22.04-arm64 consumers=3 profiles=2 publication_allowed=false native_aarch64_required=true
+2026-11-30T20:12:55.2337382Z <== Generic Linux ARM64 preview matrix passed
+2026-11-30T20:12:55.2339375Z ==> Generic Linux ARM64 preview package surface
+2026-11-30T20:12:55.5256542Z GENERIC_LINUX_ARM64_PREVIEW_PACKAGE_SURFACE_OK producer=ubuntu.22.04-arm64 consumers=3 profiles=2 publication_allowed=false native_aarch64_required=true
+2026-11-30T20:12:55.5614371Z <== Generic Linux ARM64 preview package surface passed
+2026-11-30T20:12:55.5615805Z ==> Headless runtime profile contract
+2026-11-30T20:12:55.9161258Z HEADLESS_RUNTIME_PROFILE_CONTRACT_OK status=candidate-only suffix=.headless targets=3 profiles=2 omitted=highgui package_identity_allowed=false
+2026-11-30T20:12:55.9556653Z <== Headless runtime profile contract passed
+2026-11-30T20:12:55.9558371Z ==> Headless candidate evidence
+2026-11-30T20:12:56.2527911Z HEADLESS_CANDIDATE_EVIDENCE_OK source_commit=e218612596cff554cde74e071196074239b19368 profile=mini-headless-candidate frameworks=net8.0,net10.0 package_identity_allowed=false full_profile_pending=true
+2026-11-30T20:12:56.2900353Z <== Headless candidate evidence passed
+2026-11-30T20:12:56.2900807Z ==> Generic Linux musl feasibility contract
+2026-11-30T20:12:56.5958721Z GENERIC_LINUX_MUSL_FEASIBILITY_OK status=research-only targets=2 references=2 package_identity_allowed=false arm64_native_required=true
+2026-11-30T20:12:56.5959753Z Generic musl remains research-only; Alpine compatibility and glibc package rollback identities are unchanged.
+2026-11-30T20:12:56.6350412Z <== Generic Linux musl feasibility contract passed
+2026-11-30T20:12:56.6353284Z ==> Domestic platform certification matrix
+2026-11-30T20:12:56.9355527Z DOMESTIC_PLATFORM_CERTIFICATION_MATRIX_OK platforms=6 candidate=1 research=4 blocked=1 package_identity_policy=generic-linux-only
+2026-11-30T20:12:56.9743067Z <== Domestic platform certification matrix passed
+2026-11-30T20:12:56.9745795Z ==> OpenCL T-API UMat boundary contract
+2026-11-30T20:12:57.3148656Z OPENCL_TAPI_UMAT_CONTRACT_OK status=research-only runtime_policy=cpu-only states=3 package_identity_allowed=false gpu_claimed=false
+2026-11-30T20:12:57.3149522Z OpenCL/T-API/UMat remains research-only; current published runtime is CPU-only and CUDA is separately unclaimed.
+2026-11-30T20:12:57.3535118Z <== OpenCL T-API UMat boundary contract passed
+2026-11-30T20:12:57.3537341Z ==> Capabilities JSON contract
+2026-11-30T20:13:10.7949890Z CAPABILITIES_JSON_CONTRACT_OK schema=packaging/runtime/runtime-capabilities-json.schema.json modules=4 codecs=8 invalid_fixtures=2
+2026-11-30T20:13:10.8425587Z <== Capabilities JSON contract passed
+2026-11-30T20:13:10.8431026Z ==> Capability profile evidence
+2026-11-30T20:13:11.2275643Z CAPABILITY_PROFILE_EVIDENCE_OK source_commit=f2a7efdf383678820f2531475d52abbb0536e2ed packages=full,mini profiles=none,full,mini full_dlls=18 mini_dlls=7
+2026-11-30T20:13:11.2711011Z <== Capability profile evidence passed
+2026-11-30T20:13:11.2713081Z ==> OpenCV 5.1 isolated modern API evidence
+2026-11-30T20:13:12.1721333Z MODERN_API_51_EVIDENCE_OK source_commit=ce924179a9894532fe06c940c6d3c7d5c60715e1 full_dlls=43 mini_dlls=7 snapshots=3 test_runs=6 passed=76 negative_fixtures=15 preview_promotion=false
+2026-11-30T20:13:12.2185650Z <== OpenCV 5.1 isolated modern API evidence passed
+2026-11-30T20:13:12.2187811Z ==> Codec writer native evidence
+2026-11-30T20:13:12.5753920Z CODEC_WRITER_NATIVE_EVIDENCE_OK source_commit=b1b3ffa818855af8f66de3dc7bc11d734d8c9ef3 packages=2 test_rows=4 passed=32
+2026-11-30T20:13:12.6111528Z <== Codec writer native evidence passed
+2026-11-30T20:13:12.6113738Z ==> Codec writer allocation evidence
+2026-11-30T20:13:12.9548650Z CODEC_WRITER_ALLOCATION_EVIDENCE_OK source_commit=eda4e9c05d9f3516211b8e8bde1c4546e0790389 packages=2 test_rows=4 passed=8
+2026-11-30T20:13:12.9918137Z <== Codec writer allocation evidence passed
+2026-11-30T20:13:12.9919866Z ==> Codec benchmark harness
+2026-11-30T20:13:13.6846015Z   Determining projects to restore...
+2026-11-30T20:13:14.3917748Z   Restored /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/CodecBenchmark/CodecBenchmark.csproj (in 78 ms).
+2026-11-30T20:13:14.3934865Z   1 of 2 projects are up-to-date for restore.
+2026-11-30T20:13:19.4005836Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net8.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:19.6143791Z   CodecBenchmark -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/CodecBenchmark/bin/Release/net8.0/CodecBenchmark.dll
+2026-11-30T20:13:19.6351069Z 
+2026-11-30T20:13:19.6351913Z Build succeeded.
+2026-11-30T20:13:19.6352163Z     0 Warning(s)
+2026-11-30T20:13:19.6354091Z     0 Error(s)
+2026-11-30T20:13:19.6354236Z 
+2026-11-30T20:13:19.6354376Z Time Elapsed 00:00:05.22
+2026-11-30T20:13:20.3070565Z CODEC_BENCHMARK_HARNESS_OK status=skipped project=tools/CodecBenchmark iterations=0
+2026-11-30T20:13:20.3473619Z <== Codec benchmark harness passed
+2026-11-30T20:13:20.3475802Z ==> Video/DNN scenario benchmark harness
+2026-11-30T20:13:20.9017970Z   Determining projects to restore...
+2026-11-30T20:13:21.5438138Z   Restored /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/ScenarioBenchmark/ScenarioBenchmark.csproj (in 76 ms).
+2026-11-30T20:13:21.5454933Z   1 of 2 projects are up-to-date for restore.
+2026-11-30T20:13:22.2464228Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:22.6037289Z   ScenarioBenchmark -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/ScenarioBenchmark/bin/Release/net10.0/ScenarioBenchmark.dll
+2026-11-30T20:13:22.6356225Z 
+2026-11-30T20:13:22.6374769Z Build succeeded.
+2026-11-30T20:13:22.6383738Z     0 Warning(s)
+2026-11-30T20:13:22.6384088Z     0 Error(s)
+2026-11-30T20:13:22.6384311Z 
+2026-11-30T20:13:22.6384552Z Time Elapsed 00:00:01.96
+2026-11-30T20:13:23.7211883Z SCENARIO_BENCHMARK_HARNESS_OK status=skipped project=tools/ScenarioBenchmark iterations=0
+2026-11-30T20:13:23.7608660Z <== Video/DNN scenario benchmark harness passed
+2026-11-30T20:13:23.7610736Z ==> Image preflight mutation corpus
+2026-11-30T20:13:24.4281675Z   Determining projects to restore...
+2026-11-30T20:13:26.3147363Z   Restored /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tests/OpenCvSharp.Tests/OpenCvSharp.Tests.csproj (in 849 ms).
+2026-11-30T20:13:26.3171913Z   1 of 2 projects are up-to-date for restore.
+2026-11-30T20:13:31.8414376Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net8.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:31.8415285Z   OpenCvSharp.Tests -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tests/OpenCvSharp.Tests/bin/Release/net8.0/OpenCvSharp.Tests.dll
+2026-11-30T20:13:31.8416198Z Test run for /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tests/OpenCvSharp.Tests/bin/Release/net8.0/OpenCvSharp.Tests.dll (.NETCoreApp,Version=v8.0)
+2026-11-30T20:13:31.8416801Z A total of 1 test files matched the specified pattern.
+2026-11-30T20:13:31.8417229Z Results File: /tmp/opencv-preflight-tests-a216e557a3394ce4b2bee226ed251c68/preflight.trx
+2026-11-30T20:13:31.8417533Z 
+2026-11-30T20:13:31.8417891Z Passed!  - Failed:     0, Passed:   916, Skipped:     0, Total:   916, Duration: 433 ms - OpenCvSharp.Tests.dll (net8.0)
+2026-11-30T20:13:33.0543380Z IMAGE_PREFLIGHT_MUTATION_FRAMEWORK_OK framework=net8.0 tests_passed=916 timeout_seconds=120 trx=/tmp/opencv-preflight-tests-a216e557a3394ce4b2bee226ed251c68/preflight.trx
+2026-11-30T20:13:39.2218813Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:39.2219406Z   OpenCvSharp.Tests -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tests/OpenCvSharp.Tests/bin/Release/net10.0/OpenCvSharp.Tests.dll
+2026-11-30T20:13:39.2219998Z Test run for /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tests/OpenCvSharp.Tests/bin/Release/net10.0/OpenCvSharp.Tests.dll (.NETCoreApp,Version=v10.0)
+2026-11-30T20:13:39.2220416Z A total of 1 test files matched the specified pattern.
+2026-11-30T20:13:39.2220715Z Results File: /tmp/opencv-preflight-tests-43ecebe5a6474d7aa9ceb1074b297c95/preflight.trx
+2026-11-30T20:13:39.2220922Z 
+2026-11-30T20:13:39.2221125Z Passed!  - Failed:     0, Passed:   916, Skipped:     0, Total:   916, Duration: 490 ms - OpenCvSharp.Tests.dll (net10.0)
+2026-11-30T20:13:39.9420268Z IMAGE_PREFLIGHT_MUTATION_FRAMEWORK_OK framework=net10.0 tests_passed=916 timeout_seconds=120 trx=/tmp/opencv-preflight-tests-43ecebe5a6474d7aa9ceb1074b297c95/preflight.trx
+2026-11-30T20:13:39.9441079Z IMAGE_PREFLIGHT_MUTATION_CORPUS_OK fixtures=14 replacements=5 frameworks=2 minimum_mutations=1000 minimum_stream_cases=50 native_runtime_required=false
+2026-11-30T20:13:39.9949113Z <== Image preflight mutation corpus passed
+2026-11-30T20:13:39.9954021Z ==> Image preflight fuzz evidence
+2026-11-30T20:13:40.2963562Z IMAGE_PREFLIGHT_FUZZ_EVIDENCE_OK source_commit=a6e43db7e8df4ffb66405deae65042b72c4b8026 frameworks=2 clean=2 oom=0 crash=0 hang=0 resource_leak=0
+2026-11-30T20:13:40.3315392Z <== Image preflight fuzz evidence passed
+2026-11-30T20:13:40.3318044Z ==> Native codec mutation evidence
+2026-11-30T20:13:40.6711972Z CODEC_NATIVE_MUTATION_EVIDENCE_OK source_commit=065df07cd428bba951134e68a295a161858ae1b8 profiles=full,mini frameworks=net8.0,net10.0 clean=4 oom=0 crash=0 hang=0 rss_limit=268435456
+2026-11-30T20:13:40.7075209Z <== Native codec mutation evidence passed
+2026-11-30T20:13:40.7077870Z ==> Typed Mat benchmark harness
+2026-11-30T20:13:41.2233499Z   Determining projects to restore...
+2026-11-30T20:13:42.0088167Z   Restored /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/TypedMatBenchmark/TypedMatBenchmark.csproj (in 88 ms).
+2026-11-30T20:13:42.0109614Z   1 of 2 projects are up-to-date for restore.
+2026-11-30T20:13:42.5833927Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net8.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:42.9065893Z   TypedMatBenchmark -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/TypedMatBenchmark/bin/Release/net8.0/TypedMatBenchmark.dll
+2026-11-30T20:13:42.9234971Z 
+2026-11-30T20:13:42.9241293Z Build succeeded.
+2026-11-30T20:13:42.9241704Z     0 Warning(s)
+2026-11-30T20:13:42.9241926Z     0 Error(s)
+2026-11-30T20:13:42.9242032Z 
+2026-11-30T20:13:42.9242254Z Time Elapsed 00:00:00.89
+2026-11-30T20:13:43.6143131Z TYPED_MAT_BENCHMARK_HARNESS_OK framework=net8.0 status=skipped iterations=0
+2026-11-30T20:13:44.0276821Z   Determining projects to restore...
+2026-11-30T20:13:44.7868059Z   All projects are up-to-date for restore.
+2026-11-30T20:13:45.2094572Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:13:45.5156843Z   TypedMatBenchmark -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/tools/TypedMatBenchmark/bin/Release/net10.0/TypedMatBenchmark.dll
+2026-11-30T20:13:45.5440081Z 
+2026-11-30T20:13:45.5453399Z Build succeeded.
+2026-11-30T20:13:45.5453919Z     0 Warning(s)
+2026-11-30T20:13:45.5454368Z     0 Error(s)
+2026-11-30T20:13:45.5454607Z 
+2026-11-30T20:13:45.5454863Z Time Elapsed 00:00:00.74
+2026-11-30T20:13:46.1936383Z TYPED_MAT_BENCHMARK_HARNESS_OK framework=net10.0 status=skipped iterations=0
+2026-11-30T20:13:46.2287794Z <== Typed Mat benchmark harness passed
+2026-11-30T20:13:46.2290952Z ==> NativeAOT trim single-file smoke
+2026-11-30T20:13:46.4594194Z NATIVE_AOT_SMOKE_SKIPPED platform=non-windows reason=windows-linker-contract
+2026-11-30T20:13:46.4891084Z <== NativeAOT trim single-file smoke passed
+2026-11-30T20:13:46.4894005Z ==> NativeAOT smoke evidence
+2026-11-30T20:13:46.8735199Z NATIVE_AOT_SMOKE_EVIDENCE_OK source_commit=0614a9257ede85e0fdbab00513630b9ef3349a93 package_sha256=d0b6898df70684c3a39da6091adcabaf43b7d184347e8db4aba2059e652949ec files=46 native_payload=43 encoded_bytes=71 dnn_targets=1
+2026-11-30T20:13:46.9096128Z <== NativeAOT smoke evidence passed
+2026-11-30T20:13:46.9098181Z ==> NativeAOT trim warning ledger
+2026-11-30T20:13:47.1668149Z NATIVE_AOT_TRIM_WARNING_LEDGER_OK source_commit=8e85f6ec748e0a6143bc6f893651c9f4292e2151 rid=win-x64 warnings=0 files=3
+2026-11-30T20:13:47.2043229Z <== NativeAOT trim warning ledger passed
+2026-11-30T20:13:47.2045153Z ==> Performance benchmark evidence
+2026-11-30T20:13:47.5139371Z PERFORMANCE_BENCHMARK_EVIDENCE_OK codec_paths=5 typed_mat_frameworks=2 iterations=100 source_commit=45ef1609a0232026c99cce657106e6eb3dd4faa5 checksum=10077200
+2026-11-30T20:13:47.5495154Z <== Performance benchmark evidence passed
+2026-11-30T20:13:47.5496865Z ==> Video/DNN benchmark evidence
+2026-11-30T20:13:47.8239012Z VIDEO_DNN_BENCHMARK_EVIDENCE_OK source_commit=45ef1609a0232026c99cce657106e6eb3dd4faa5 native_payload=18 iterations=100 video_peak_ws=41865216 dnn_peak_ws=43937792
+2026-11-30T20:13:47.8605390Z <== Video/DNN benchmark evidence passed
+2026-11-30T20:13:47.8607389Z ==> PERF-001 relative regression baseline
+2026-11-30T20:13:48.2193200Z PERF001_REGRESSION_BASELINE_OK source_commit=45ef1609a0232026c99cce657106e6eb3dd4faa5 metrics=13 thresholds=elapsed+20%,allocations+10%,peak_ws+10%
+2026-11-30T20:13:48.2540686Z <== PERF-001 relative regression baseline passed
+2026-11-30T20:13:48.2542518Z ==> OpenCV 5.1 package-bound performance evidence
+2026-11-30T20:13:49.5829047Z PERFORMANCE_51_EVIDENCE_OK source=0440b7daece3cf59dec554673b4fc6463fd41a08 runs=12 metrics=14 repetitions=3 iterations=100 dlls=43 negative_fixtures=24 initial_baseline=true historical_comparison=false
+2026-11-30T20:13:49.6245991Z <== OpenCV 5.1 package-bound performance evidence passed
+2026-11-30T20:13:49.6246863Z ==> OpenCV ELF SONAME workflow compatibility
+2026-11-30T20:13:50.7401499Z ELF SONAME workflow guard passed: 7 versions, 12 invalid versions, 9 PowerShell name blocks, 13 shell name blocks, 14 dependency audits with negative controls.
+2026-11-30T20:13:50.7776165Z <== OpenCV ELF SONAME workflow compatibility passed
+2026-11-30T20:13:50.7777508Z ==> OpenCV 5.1 local Linux preview package/consumer evidence
+2026-11-30T20:13:52.0913906Z LOCAL_LINUX_51_EVIDENCE_OK profiles=2 consumer_distros=1 negative_fixtures=12 publication_allowed=false
+2026-11-30T20:13:52.1323629Z <== OpenCV 5.1 local Linux preview package/consumer evidence passed
+2026-11-30T20:13:52.1324485Z ==> OpenCV 5.1 local three-distro preview consumer evidence
+2026-11-30T20:13:53.4375103Z LOCAL_LINUX_51_EVIDENCE_OK profiles=2 consumer_distros=1 negative_fixtures=12 publication_allowed=false
+2026-11-30T20:13:53.8308866Z LOCAL_LINUX_51_DISTRO_EVIDENCE_OK distros=3 profiles=2 baseline_pairs=2 new_pairs=4 negative_fixtures=25 hosted=false publication_allowed=false
+2026-11-30T20:13:53.8704532Z <== OpenCV 5.1 local three-distro preview consumer evidence passed
+2026-11-30T20:13:53.8705824Z ==> OpenCV 5.1 Linux package VideoIO and ONNX execution evidence
+2026-11-30T20:13:55.2055771Z LOCAL_LINUX_51_MODULE_EVIDENCE_OK distros=3 native_runs=12 full_onnx_runs=6 mini_omission_runs=6 avi_runs=12 negative_fixtures=32 hosted=false publication_allowed=false
+2026-11-30T20:13:55.4872773Z <== OpenCV 5.1 Linux package VideoIO and ONNX execution evidence passed
+2026-11-30T20:13:55.4873668Z ==> OpenCV 5.1 Linux NativeAOT package execution evidence
+2026-11-30T20:13:58.2621254Z LOCAL_LINUX_51_AOT_EVIDENCE_OK publishes=2 executions=6 native_runtime=10.0.15 distros=3 negative_fixtures=32 hosted=false publication_allowed=false
+2026-11-30T20:13:58.3061710Z <== OpenCV 5.1 Linux NativeAOT package execution evidence passed
+2026-11-30T20:13:58.3063024Z ==> OpenCV 5.1 Linux Full and Mini headless candidate evidence
+2026-11-30T20:14:04.2423531Z HEADLESS_51_EVIDENCE_OK profiles=2 distros=3 executions=12 gui_negative_calls=72 native_ctest=6 negative_fixtures=27 candidate_only=true publication_allowed=false
+2026-11-30T20:14:04.2952907Z <== OpenCV 5.1 Linux Full and Mini headless candidate evidence passed
+2026-11-30T20:14:04.2953721Z ==> OpenCV 5.1 Linux build-bound third-party candidate evidence
+2026-11-30T20:14:17.9329951Z LINUX_51_THIRD_PARTY_EVIDENCE_OK components=15 archives=8 objects=1201 packages=4 distros=3 executions=24 eigen_source_files=343 negative_fixtures=28 candidate_only=true
+2026-11-30T20:14:17.9917344Z <== OpenCV 5.1 Linux build-bound third-party candidate evidence passed
+2026-11-30T20:14:17.9918137Z ==> OpenCV 5.1 Fedora 44 source and package consumer evidence
+2026-11-30T20:14:23.4832792Z FEDORA_51_EVIDENCE_OK upstream_builds=2 native_ctest=6 consumers=4 negative_fixtures=29 hosted=false publication_allowed=false
+2026-11-30T20:14:23.5314347Z <== OpenCV 5.1 Fedora 44 source and package consumer evidence passed
+2026-11-30T20:14:23.5318004Z ==> OpenCV 5.1 hosted lifecycle candidate package and native consumer evidence
+2026-11-30T20:14:26.2113911Z LIFECYCLE_REFRESH_HOSTED_51_OK targets=4 executions=8 negative_fixtures=15 artifact_checks=False active_promotion=false publication=false
+2026-11-30T20:14:26.2509321Z <== OpenCV 5.1 hosted lifecycle candidate package and native consumer evidence passed
+2026-11-30T20:14:26.2510245Z ==> OpenCV 5.1 hosted ARM64 preview source package and native consumer evidence
+2026-11-30T20:14:30.1126842Z GENERIC_LINUX_ARM64_HOSTED_51_OK profiles=2 consumers=3 executions=12 negative_fixtures=16 artifact_checks=False active_promotion=false publication=false
+2026-11-30T20:14:30.1538077Z <== OpenCV 5.1 hosted ARM64 preview source package and native consumer evidence passed
+2026-11-30T20:14:30.1538723Z ==> OpenCV 5.1 hosted Linux NativeAOT package consumer evidence
+2026-11-30T20:14:30.9845693Z HOSTED_LINUX_AOT_EVIDENCE_OK publishes=4 executions=12 architectures=2 negative_fixtures=20 publication=false
+2026-11-30T20:14:31.0232814Z <== OpenCV 5.1 hosted Linux NativeAOT package consumer evidence passed
+2026-11-30T20:14:31.0233895Z ==> Windows x86 5.1 hosted evidence
+2026-11-30T20:14:31.9177230Z WINDOWS_X86_51_EVIDENCE_OK builds=1 ctest=3 managed=2 aot=0 wow64=true negative_fixtures=24 publication=false
+2026-11-30T20:14:31.9549650Z <== Windows x86 5.1 hosted evidence passed
+2026-11-30T20:14:31.9550878Z ==> Windows x64 5.1 hosted evidence
+2026-11-30T20:14:33.0426424Z WINDOWS_X64_51_EVIDENCE_OK builds=2 ctest=6 managed=4 aot=2 negative_fixtures=24 publication=false
+2026-11-30T20:14:33.0836326Z <== Windows x64 5.1 hosted evidence passed
+2026-11-30T20:14:33.0838212Z ==> OpenCV 5.1 native Windows ARM64 source package and AOT evidence
+2026-11-30T20:14:34.0415802Z WINDOWS_ARM64_51_EVIDENCE_OK builds=2 ctest=6 managed=4 aot=2 negative_fixtures=16 publication=false
+2026-11-30T20:14:34.0908774Z <== OpenCV 5.1 native Windows ARM64 source package and AOT evidence passed
+2026-11-30T20:14:34.0910312Z ==> OpenCV 5.1 native Windows x64 preview workflow
+2026-11-30T20:14:35.2103795Z WINDOWS_X64_51_WORKFLOW_OK profiles=2 managed=4 aot=2 negative_fixtures=28 publication=false
+2026-11-30T20:14:35.2488765Z <== OpenCV 5.1 native Windows x64 preview workflow passed
+2026-11-30T20:14:35.2491341Z ==> OpenCV 5.1 Windows x86 Full WoW64 preview workflow
+2026-11-30T20:14:35.9678687Z WINDOWS_X86_51_WORKFLOW_OK profiles=1 managed=2 aot=0 wow64=true negative_fixtures=28 publication=false
+2026-11-30T20:14:36.0036798Z <== OpenCV 5.1 Windows x86 Full WoW64 preview workflow passed
+2026-11-30T20:14:36.0037792Z ==> OpenCV 5.1 native Windows ARM64 preview workflow
+2026-11-30T20:14:37.0773055Z WINDOWS_ARM64_51_WORKFLOW_OK profiles=2 managed=4 aot=2 negative_fixtures=28 publication=false
+2026-11-30T20:14:37.1133797Z <== OpenCV 5.1 native Windows ARM64 preview workflow passed
+2026-11-30T20:14:37.1136373Z ==> OpenCV 5.1 hosted Linux NativeAOT preview workflow
+2026-11-30T20:14:37.4092250Z HOSTED_LINUX_AOT_WORKFLOW_OK architectures=2 profiles=2 consumers=3 executions=12 negative_fixtures=17 publication=false
+2026-11-30T20:14:37.4440114Z <== OpenCV 5.1 hosted Linux NativeAOT preview workflow passed
+2026-11-30T20:14:37.4441152Z ==> OpenCV 5.1 hosted x64 preview source package and native consumer evidence
+2026-11-30T20:14:41.7297262Z GENERIC_LINUX_X64_HOSTED_51_OK profiles=2 consumers=3 executions=12 negative_fixtures=18 artifact_checks=False active_promotion=false publication=false
+2026-11-30T20:14:41.7711176Z <== OpenCV 5.1 hosted x64 preview source package and native consumer evidence passed
+2026-11-30T20:14:41.7712584Z ==> Typed Mat target-framework matrix
+2026-11-30T20:14:43.6371529Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net46/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:43.6498324Z 
+2026-11-30T20:14:43.6511683Z Build succeeded.
+2026-11-30T20:14:43.6513817Z     0 Warning(s)
+2026-11-30T20:14:43.6514018Z     0 Error(s)
+2026-11-30T20:14:43.6514118Z 
+2026-11-30T20:14:43.6514266Z Time Elapsed 00:00:01.54
+2026-11-30T20:14:43.7009516Z TYPED_MAT_TFM_BUILD_OK framework=net46
+2026-11-30T20:14:45.5506384Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net461/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:45.5670144Z 
+2026-11-30T20:14:45.5673477Z Build succeeded.
+2026-11-30T20:14:45.5673721Z     0 Warning(s)
+2026-11-30T20:14:45.5673893Z     0 Error(s)
+2026-11-30T20:14:45.5674004Z 
+2026-11-30T20:14:45.5674137Z Time Elapsed 00:00:01.68
+2026-11-30T20:14:45.5879767Z TYPED_MAT_TFM_BUILD_OK framework=net461
+2026-11-30T20:14:47.4110804Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net462/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:47.4286689Z 
+2026-11-30T20:14:47.4287164Z Build succeeded.
+2026-11-30T20:14:47.4287401Z     0 Warning(s)
+2026-11-30T20:14:47.4287574Z     0 Error(s)
+2026-11-30T20:14:47.4287786Z 
+2026-11-30T20:14:47.4287900Z Time Elapsed 00:00:01.69
+2026-11-30T20:14:47.4489865Z TYPED_MAT_TFM_BUILD_OK framework=net462
+2026-11-30T20:14:49.3356789Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net47/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:49.3521889Z 
+2026-11-30T20:14:49.3525254Z Build succeeded.
+2026-11-30T20:14:49.3537769Z     0 Warning(s)
+2026-11-30T20:14:49.3537973Z     0 Error(s)
+2026-11-30T20:14:49.3538079Z 
+2026-11-30T20:14:49.3538216Z Time Elapsed 00:00:01.75
+2026-11-30T20:14:49.3729716Z TYPED_MAT_TFM_BUILD_OK framework=net47
+2026-11-30T20:14:51.1677393Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net471/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:51.1899727Z 
+2026-11-30T20:14:51.1900287Z Build succeeded.
+2026-11-30T20:14:51.1900605Z     0 Warning(s)
+2026-11-30T20:14:51.1900798Z     0 Error(s)
+2026-11-30T20:14:51.1915232Z 
+2026-11-30T20:14:51.1915543Z Time Elapsed 00:00:01.67
+2026-11-30T20:14:51.2098198Z TYPED_MAT_TFM_BUILD_OK framework=net471
+2026-11-30T20:14:53.0226435Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net472/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:53.0402084Z 
+2026-11-30T20:14:53.0411566Z Build succeeded.
+2026-11-30T20:14:53.0411816Z     0 Warning(s)
+2026-11-30T20:14:53.0412083Z     0 Error(s)
+2026-11-30T20:14:53.0412186Z 
+2026-11-30T20:14:53.0413773Z Time Elapsed 00:00:01.68
+2026-11-30T20:14:53.0616709Z TYPED_MAT_TFM_BUILD_OK framework=net472
+2026-11-30T20:14:55.0287350Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net48/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:55.0459946Z 
+2026-11-30T20:14:55.0464809Z Build succeeded.
+2026-11-30T20:14:55.0465496Z     0 Warning(s)
+2026-11-30T20:14:55.0465814Z     0 Error(s)
+2026-11-30T20:14:55.0465971Z 
+2026-11-30T20:14:55.0466099Z Time Elapsed 00:00:01.81
+2026-11-30T20:14:55.0679575Z TYPED_MAT_TFM_BUILD_OK framework=net48
+2026-11-30T20:14:56.8271663Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net481/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:56.8448504Z 
+2026-11-30T20:14:56.8450250Z Build succeeded.
+2026-11-30T20:14:56.8450523Z     0 Warning(s)
+2026-11-30T20:14:56.8450713Z     0 Error(s)
+2026-11-30T20:14:56.8450814Z 
+2026-11-30T20:14:56.8450960Z Time Elapsed 00:00:01.62
+2026-11-30T20:14:56.8645097Z TYPED_MAT_TFM_BUILD_OK framework=net481
+2026-11-30T20:14:58.9120709Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/netcoreapp3.1/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:14:58.9287895Z 
+2026-11-30T20:14:58.9290875Z Build succeeded.
+2026-11-30T20:14:58.9291307Z     0 Warning(s)
+2026-11-30T20:14:58.9292002Z     0 Error(s)
+2026-11-30T20:14:58.9292713Z 
+2026-11-30T20:14:58.9293316Z Time Elapsed 00:00:01.90
+2026-11-30T20:14:58.9473863Z TYPED_MAT_TFM_BUILD_OK framework=netcoreapp3.1
+2026-11-30T20:15:00.9754123Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net5.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:00.9909113Z 
+2026-11-30T20:15:00.9912161Z Build succeeded.
+2026-11-30T20:15:00.9913201Z     0 Warning(s)
+2026-11-30T20:15:00.9927001Z     0 Error(s)
+2026-11-30T20:15:00.9927303Z 
+2026-11-30T20:15:00.9927527Z Time Elapsed 00:00:01.85
+2026-11-30T20:15:01.0136850Z TYPED_MAT_TFM_BUILD_OK framework=net5.0
+2026-11-30T20:15:03.2527757Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net6.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:03.2716056Z 
+2026-11-30T20:15:03.2719003Z Build succeeded.
+2026-11-30T20:15:03.2719604Z     0 Warning(s)
+2026-11-30T20:15:03.2719918Z     0 Error(s)
+2026-11-30T20:15:03.2720604Z 
+2026-11-30T20:15:03.2720993Z Time Elapsed 00:00:02.09
+2026-11-30T20:15:03.2984790Z TYPED_MAT_TFM_BUILD_OK framework=net6.0
+2026-11-30T20:15:07.5453839Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net7.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:07.5638506Z 
+2026-11-30T20:15:07.5646994Z Build succeeded.
+2026-11-30T20:15:07.5647516Z     0 Warning(s)
+2026-11-30T20:15:07.5647712Z     0 Error(s)
+2026-11-30T20:15:07.5647819Z 
+2026-11-30T20:15:07.5647944Z Time Elapsed 00:00:04.11
+2026-11-30T20:15:07.5867165Z TYPED_MAT_TFM_BUILD_OK framework=net7.0
+2026-11-30T20:15:08.1255108Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net8.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:08.1416678Z 
+2026-11-30T20:15:08.1417098Z Build succeeded.
+2026-11-30T20:15:08.1417336Z     0 Warning(s)
+2026-11-30T20:15:08.1417495Z     0 Error(s)
+2026-11-30T20:15:08.1417568Z 
+2026-11-30T20:15:08.1417661Z Time Elapsed 00:00:00.40
+2026-11-30T20:15:08.1610064Z TYPED_MAT_TFM_BUILD_OK framework=net8.0
+2026-11-30T20:15:13.8639575Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net9.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:13.8833702Z 
+2026-11-30T20:15:13.8845388Z Build succeeded.
+2026-11-30T20:15:13.8845900Z     0 Warning(s)
+2026-11-30T20:15:13.8846258Z     0 Error(s)
+2026-11-30T20:15:13.8847720Z 
+2026-11-30T20:15:13.8848095Z Time Elapsed 00:00:05.57
+2026-11-30T20:15:13.9047444Z TYPED_MAT_TFM_BUILD_OK framework=net9.0
+2026-11-30T20:15:14.4677618Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:14.4867584Z 
+2026-11-30T20:15:14.4879343Z Build succeeded.
+2026-11-30T20:15:14.4881538Z     0 Warning(s)
+2026-11-30T20:15:14.4881982Z     0 Error(s)
+2026-11-30T20:15:14.4882098Z 
+2026-11-30T20:15:14.4882220Z Time Elapsed 00:00:00.41
+2026-11-30T20:15:14.5140283Z TYPED_MAT_TFM_BUILD_OK framework=net10.0
+2026-11-30T20:15:14.5168386Z TYPED_MAT_TFM_MATRIX_OK frameworks=15 span_preview_tfms=netcoreapp3.1+ old_tfms=net46-net7
+2026-11-30T20:15:14.5535593Z <== Typed Mat target-framework matrix passed
+2026-11-30T20:15:14.5537379Z ==> Typed Mat native lifetime evidence
+2026-11-30T20:15:14.8739043Z TYPED_MAT_NATIVE_LIFETIME_EVIDENCE_OK source_commit=8ad3f68390389f5e8d18b6cda2dc31b474a88b92 native_payload=18 frameworks=net8.0,net10.0 passed=18
+2026-11-30T20:15:14.9093037Z <== Typed Mat native lifetime evidence passed
+2026-11-30T20:15:14.9094127Z ==> Typed Mat owner/lifetime TFM matrix
+2026-11-30T20:15:15.2908459Z TYPED_MAT_OWNER_LIFETIME_MATRIX_OK source_commit=a6e43db7e8df4ffb66405deae65042b72c4b8026 frameworks=15 legacy_excluded=8 compile_only=4 native_verified=3 stable_promotion_allowed=false
+2026-11-30T20:15:15.3295400Z <== Typed Mat owner/lifetime TFM matrix passed
+2026-11-30T20:15:15.3296396Z ==> Async video owner contract
+2026-11-30T20:15:15.5951008Z ASYNC_VIDEO_OWNER_CONTRACT_OK status=design-only outcomes=7 queue_policies=3 package_identity_allowed=false
+2026-11-30T20:15:15.6313773Z <== Async video owner contract passed
+2026-11-30T20:15:15.6314820Z ==> DNN diagnostics contract
+2026-11-30T20:15:15.8867038Z DNN_DIAGNOSTICS_CONTRACT_OK status=design-only states=4 promotion_gates=6 package_identity_allowed=false
+2026-11-30T20:15:15.9241036Z <== DNN diagnostics contract passed
+2026-11-30T20:15:15.9242007Z ==> Image format policy
+2026-11-30T20:15:16.1632473Z IMAGE_FORMAT_POLICY_OK formats=16 limits=11 final_precision_claim=unknown-until-decode
+2026-11-30T20:15:16.1992895Z <== Image format policy passed
+2026-11-30T20:15:16.1994120Z ==> Modern API preview samples
+2026-11-30T20:15:17.1244363Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:17.2527773Z   ConsoleSamples -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/samples/ConsoleSamples/bin/Release/net10.0/ConsoleSamples.dll
+2026-11-30T20:15:17.2713143Z 
+2026-11-30T20:15:17.2713727Z Build succeeded.
+2026-11-30T20:15:17.2714024Z     0 Warning(s)
+2026-11-30T20:15:17.2714297Z     0 Error(s)
+2026-11-30T20:15:17.2714402Z 
+2026-11-30T20:15:17.2719791Z Time Elapsed 00:00:00.73
+2026-11-30T20:15:18.8986066Z MODERN_API_PREVIEW_SAMPLES_OK commands=typed-mat,buffered-codec,platform-probe,headless-smoke headless_status=skipped native_runtime_optional=true
+2026-11-30T20:15:18.9314169Z <== Modern API preview samples passed
+2026-11-30T20:15:18.9315543Z ==> Platform probe sample
+2026-11-30T20:15:19.9386296Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:20.0558428Z   ConsoleSamples -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/samples/ConsoleSamples/bin/Release/net10.0/ConsoleSamples.dll
+2026-11-30T20:15:20.0784145Z 
+2026-11-30T20:15:20.0788924Z Build succeeded.
+2026-11-30T20:15:20.0789335Z     0 Warning(s)
+2026-11-30T20:15:20.0789682Z     0 Error(s)
+2026-11-30T20:15:20.0790436Z 
+2026-11-30T20:15:20.0790581Z Time Elapsed 00:00:00.81
+2026-11-30T20:15:21.6105678Z PLATFORM_PROBE_SAMPLE_OK command=platform-probe path_free=true native_runtime_optional=true
+2026-11-30T20:15:21.6423416Z <== Platform probe sample passed
+2026-11-30T20:15:21.6424770Z ==> v5.1.0 compatibility change ledger
+2026-11-30T20:15:22.7023096Z V510_CHANGE_LEDGER_OK entries=126 from=5.0.0 to=5.1.0 native_abi=1
+2026-11-30T20:15:22.7023812Z OPENCV_510_SOURCE_BUILD_EVIDENCE_OK input_files=1190 full_exports=2669 mini_exports=527 native_ctest=6 managed=4180 historical_catalog=5.0.0 parser_slices=73 calibration_schur_bit=27
+2026-11-30T20:15:22.7447365Z <== v5.1.0 compatibility change ledger passed
+2026-11-30T20:15:22.7448517Z ==> Codec buffer lease prototype boundary
+2026-11-30T20:15:22.9755313Z CODEC_BUFFER_LEASE_PROTOTYPE_OK facts=6 public_api=absent native_abi=absent operation_guard=verified callback_exactly_once=verified
+2026-11-30T20:15:23.0085823Z <== Codec buffer lease prototype boundary passed
+2026-11-30T20:15:23.0086956Z ==> API/ABI baseline contract
+2026-11-30T20:15:25.5215936Z MANAGED_API_BASELINE_OK assembly=JYPPX.OpenCV.CSharp.API types=647 members=7010 namespaces=41 sha256=80635f6646045b27f868736dc7200270bdbba10426204bf5d0336b71f2777a6c mode=check
+2026-11-30T20:15:27.3903475Z Parsed 2669 public declarations from 45 headers.
+2026-11-30T20:15:27.3904509Z Found 2900 unique public identifiers using 'jyppx_ocv_'.
+2026-11-30T20:15:27.3915265Z Return types: const char*=2, int=2527, void=140
+2026-11-30T20:15:27.4282542Z Verified /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp.Native/generated/native_abi_manifest.txt
+2026-11-30T20:15:27.4283392Z Verified /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp.Native/generated/native_abi_mini_manifest.txt
+2026-11-30T20:15:28.9199033Z IMGPROC_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:15:28.9680807Z IMGPROC_UPSTREAM_MAP_OK declarations=203 callable=167 implemented=161 missing=0 omitted=6 fixtures=10 sha256=5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a mode=check
+2026-11-30T20:15:29.0046480Z IMGPROC_UPSTREAM_MAP_CONTRACT_OK declarations=203 callables=167 implemented=161 missing=0 fixtures=10 sha256=5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a
+2026-11-30T20:15:30.4264381Z IMGCODECS_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:15:30.4513232Z IMGCODECS_UPSTREAM_MAP_OK declarations=39 callable=22 implemented=22 missing=0 omitted=0 fixtures=10 sha256=fedb1e9cc6713238cec6043af94b55d346ecdcf568b12c1da1b88ab49ae761f5 mode=check
+2026-11-30T20:15:30.4744206Z IMGCODECS_UPSTREAM_MAP_CONTRACT_OK declarations=39 callables=22 implemented=22 missing=0 fixtures=10 sha256=fedb1e9cc6713238cec6043af94b55d346ecdcf568b12c1da1b88ab49ae761f5
+2026-11-30T20:15:31.8462061Z VIDEOIO_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:15:31.8817733Z VIDEOIO_UPSTREAM_MAP_OK declarations=71 callable=40 implemented=40 missing=0 omitted=0 fixtures=10 sha256=b7605406830526c0b1afc4afc674aaa4a0cf307f1cb3652a489f8545a5cb8de8 mode=check
+2026-11-30T20:15:31.9106146Z VIDEOIO_UPSTREAM_MAP_CONTRACT_OK declarations=71 callables=40 implemented=40 missing=0 fixtures=10 sha256=b7605406830526c0b1afc4afc674aaa4a0cf307f1cb3652a489f8545a5cb8de8
+2026-11-30T20:15:32.0453619Z VIDEOIO_REGISTRY_SURFACE_OK operations=12 native=22 managed=12 headerSha256=8471f25b7c501b797ab01e8531d36b4250c929d1533da7e75da2024cbf46180c surfaceSha256=b629bec86d9bd6dbf428a4b524fd473c01454e6a9ece39aaadf672b4f93373f8
+2026-11-30T20:15:33.4471304Z CALIB3D_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:15:33.4928962Z CALIB3D_UPSTREAM_MAP_OK declarations=194 callable=167 implemented=167 missing=0 omitted=0 fixtures=11 sha256=d171ffc695c3eae70ffe415a3ef75c83cee21cdfe0add3d990b8304f17cb5ed5 mode=check
+2026-11-30T20:15:33.5171127Z CALIB3D_UPSTREAM_MAP_CONTRACT_OK declarations=194 callables=167 implemented=167 missing=0 fixtures=11 sha256=d171ffc695c3eae70ffe415a3ef75c83cee21cdfe0add3d990b8304f17cb5ed5
+2026-11-30T20:15:35.0905778Z CORE_UPSTREAM_MAP_OK declarations=258 callables=215 implemented=176 missing=0 omitted=29 fixtures=13 sha256=cfaaed815e4c7f0173739f17fdb8b13fc5f995cee7c26542b52640a9fefcb1f1 mode=check
+2026-11-30T20:15:35.1239012Z CORE_UPSTREAM_MAP_CONTRACT_OK declarations=258 callables=215 implemented=176 missing=0 fixtures=13 sha256=cfaaed815e4c7f0173739f17fdb8b13fc5f995cee7c26542b52640a9fefcb1f1
+2026-11-30T20:15:36.5751054Z DNN_UPSTREAM_MAP_OK declarations=182 callables=159 implemented=74 missing=0 omitted=77 fixtures=15 sha256=2c7674703c8a5104839e0bc80e610e2a7939e6b8842b0df742ad226de05a0d19 mode=check
+2026-11-30T20:15:36.6007559Z DNN_UPSTREAM_MAP_CONTRACT_OK declarations=182 callables=159 implemented=74 missing=0 fixtures=15 sha256=2c7674703c8a5104839e0bc80e610e2a7939e6b8842b0df742ad226de05a0d19
+2026-11-30T20:15:38.0416418Z FEATURES_UPSTREAM_MAP_OK declarations=183 callables=160 implemented=134 missing=0 omitted=26 fixtures=15 sha256=af315fa7f08a8f88a391a710297372fb11997b84c1084fab10adfcb19ce7e20b mode=check
+2026-11-30T20:15:38.0646146Z FEATURES_UPSTREAM_MAP_CONTRACT_OK declarations=183 callables=160 implemented=134 missing=0 fixtures=15 sha256=af315fa7f08a8f88a391a710297372fb11997b84c1084fab10adfcb19ce7e20b
+2026-11-30T20:15:39.4595449Z HIGHGUI_UPSTREAM_MAP_OK declarations=33 callables=26 implemented=20 omitted=3 conditional=3 missing=0 extensions=4 fixtures=17 sha256=83d4e9b279217e6315176cb344dd56bcfb90ae4d6c9afbc645be72c162752961 mode=check
+2026-11-30T20:15:39.5044371Z HIGHGUI_UPSTREAM_MAP_GUARD_OK declarations=33 callables=26 implemented=20 omitted=3 conditional=3 missing=0 extensions=4 fixtures=17
+2026-11-30T20:15:40.9649025Z OBJDETECT_UPSTREAM_MAP_OK declarations=195 callables=163 implemented=153 missing=0 omitted=10 fixtures=15 sha256=7fa633737f1967bbb38f6d31c632a41f0b136f3d06f1e0f81bf984f5349097e7 mode=check
+2026-11-30T20:15:40.9878177Z OBJDETECT_UPSTREAM_MAP_CONTRACT_OK declarations=195 callables=163 implemented=153 missing=0 fixtures=15 sha256=7fa633737f1967bbb38f6d31c632a41f0b136f3d06f1e0f81bf984f5349097e7
+2026-11-30T20:15:42.4369499Z PHOTO_UPSTREAM_MAP_OK declarations=145 callables=120 implemented=120 missing=0 omitted=0 fixtures=16 sha256=34a940bdd523e26d508d6fd20896f5347e3c39d21ccd97d9c5f5909f55be8428 mode=check
+2026-11-30T20:15:42.4796645Z PHOTO_UPSTREAM_MAP_CONTRACT_OK declarations=145 callables=120 implemented=120 missing=0 fixtures=16 sha256=34a940bdd523e26d508d6fd20896f5347e3c39d21ccd97d9c5f5909f55be8428
+2026-11-30T20:15:44.0897395Z ML_UPSTREAM_MAP_OK declarations=241 callables=208 implemented=208 missing=0 fixtures=17 sha256=e446feada2420463a08fd02934f9610ba6773ad757c131915000e3d8021fb2ee mode=check
+2026-11-30T20:15:44.1116667Z ML_UPSTREAM_MAP_CONTRACT_OK declarations=241 callables=208 implemented=208 missing=0 fixtures=17 sha256=e446feada2420463a08fd02934f9610ba6773ad757c131915000e3d8021fb2ee
+2026-11-30T20:15:45.5405549Z TRACKING_UPSTREAM_MAP_OK declarations=35 primary=10/5 legacy=25/16 implemented=21 missing=0 fixtures=17 sha256=798f07fee6f6648a2c1faf74004b92e740f50c552685b48f97f73432c983a0b5 mode=check
+2026-11-30T20:15:45.5648399Z TRACKING_UPSTREAM_MAP_GUARD_OK declarations=35 primary=10/5 legacy=25/16 implemented=21 fixtures=17
+2026-11-30T20:15:47.1999583Z STITCHING_UPSTREAM_MAP_OK declarations=207 callables=158 implemented=156 missing=0 seam=9 timelapser=4 utility=7 projector=2 fixtures=32 sha256=dd89f9bac6104644aa040d7c7dbc77597f8b28597441487dbef02edd1b6b71f0 mode=check
+2026-11-30T20:15:47.2438546Z STITCHING_UPSTREAM_MAP_GUARD_OK declarations=207 high-level=24/21/21 public-warper=12/10/10 blender=28/24/24 exposure=53/45/45 matcher=23/16/14 camera-motion=31/20/20 seam=18/9/9 timelapser=7/4/4 utility=7/7/7 detail-warper=4/2/2 implemented=156 missing=0 unsupported=2 fixtures=32
+2026-11-30T20:15:48.6673787Z VIDEO_UPSTREAM_MAP_OK declarations=168 callables=145 implemented=138 missing=0 omitted=7 fixtures=17 sha256=3b0c00ec0f05ed3cf27b28f56a7679abf2f351d384d0c88910a03bb39d8627f0 mode=check
+2026-11-30T20:15:48.6899766Z VIDEO_UPSTREAM_MAP_CONTRACT_OK declarations=168 callables=145 implemented=138 missing=0 fixtures=17 sha256=3b0c00ec0f05ed3cf27b28f56a7679abf2f351d384d0c88910a03bb39d8627f0
+2026-11-30T20:15:50.0066329Z API_ABI_BASELINE_OK managed_types=647 managed_members=7010 namespaces=41 native_full=2669 native_mini=527 imgproc_callables=167 imgproc_implemented=161 imgcodecs_callables=22 imgcodecs_implemented=22 videoio_callables=40 videoio_implemented=40 registry_operations=12 calib3d_callables=167 calib3d_implemented=167 core_callables=215 core_implemented=176 dnn_callables=159 dnn_implemented=74 features_callables=160 features_implemented=134 highgui_callables=26 highgui_implemented=20 highgui_missing=0 objdetect_callables=163 objdetect_implemented=153 photo_callables=120 photo_implemented=120 ml_callables=208 ml_implemented=208 ml_missing=0 tracking_callables=21 tracking_implemented=21 tracking_missing=0 stitching_callables=158 stitching_implemented=156 stitching_missing=0 video_callables=145 video_implemented=138 video_missing=0 managed_sha256=80635f6646045b27f868736dc7200270bdbba10426204bf5d0336b71f2777a6c
+2026-11-30T20:15:50.0068584Z API/ABI baseline contract passed.
+2026-11-30T20:15:50.0069212Z Negative fixtures rejected: missing type, duplicate member, reorder, fixed-major identity, stale hash, native reorder, native fixed-major primary prefix, missing gap inventory, pending Span family.
+2026-11-30T20:15:50.0568515Z <== API/ABI baseline contract passed
+2026-11-30T20:15:50.0570365Z ==> Native-to-managed binding map
+2026-11-30T20:15:50.6072077Z   Determining projects to restore...
+2026-11-30T20:15:51.1652576Z   All projects are up-to-date for restore.
+2026-11-30T20:15:51.3852255Z   OpenCvSharp -> /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp/bin/Release/net10.0/JYPPX.OpenCV.CSharp.API.dll
+2026-11-30T20:15:51.3945930Z 
+2026-11-30T20:15:51.3949647Z Build succeeded.
+2026-11-30T20:15:51.3950158Z     0 Warning(s)
+2026-11-30T20:15:51.3950323Z     0 Error(s)
+2026-11-30T20:15:51.3951678Z 
+2026-11-30T20:15:51.3951782Z Time Elapsed 00:00:00.21
+2026-11-30T20:15:52.7916692Z NATIVE_MANAGED_BINDING_MAP_OK native=2669 bound=2669 unbound=0 managed_only=0 imports=2719 sha256=18f1b48a44860e06a1179db7020bd3dc93dd4b60c18cc3f1415b05a824d22733 mode=check
+2026-11-30T20:15:57.5514533Z NATIVE_MANAGED_BINDING_MAP_CONTRACT_OK native=2669 bound=2669 unbound=0 managed_only=0 imports=2719 sha256=18f1b48a44860e06a1179db7020bd3dc93dd4b60c18cc3f1415b05a824d22733
+2026-11-30T20:15:57.5515597Z Negative fixtures rejected: missing, duplicate, reorder, entrypoint drift, fixed-major identity, stale hash, undocumented classification, nondeterministic source ordering.
+2026-11-30T20:15:57.5917911Z <== Native-to-managed binding map passed
+2026-11-30T20:15:57.5919006Z ==> Configured upstream map suite
+2026-11-30T20:15:58.2097685Z UPSTREAM_MAP_CATALOG_ROW_OK module=calib3d declarations=194 negative_fixtures=11 missing=0 generator=tools/Calib3DUpstreamMap
+2026-11-30T20:15:59.5576192Z CALIB3D_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:15:59.6031694Z CALIB3D_UPSTREAM_MAP_OK declarations=194 callable=167 implemented=167 missing=0 omitted=0 fixtures=11 sha256=d171ffc695c3eae70ffe415a3ef75c83cee21cdfe0add3d990b8304f17cb5ed5 mode=check
+2026-11-30T20:15:59.6643957Z CALIB3D_UPSTREAM_MAP_CONTRACT_OK declarations=194 callables=167 implemented=167 missing=0 fixtures=11 sha256=d171ffc695c3eae70ffe415a3ef75c83cee21cdfe0add3d990b8304f17cb5ed5
+2026-11-30T20:15:59.7440304Z UPSTREAM_MAP_CATALOG_ROW_OK module=core declarations=258 negative_fixtures=13 missing=0 generator=tools/CoreUpstreamMap
+2026-11-30T20:16:01.1436150Z CORE_UPSTREAM_MAP_OK declarations=258 callables=215 implemented=176 missing=0 omitted=29 fixtures=13 sha256=cfaaed815e4c7f0173739f17fdb8b13fc5f995cee7c26542b52640a9fefcb1f1 mode=check
+2026-11-30T20:16:01.2042765Z CORE_UPSTREAM_MAP_CONTRACT_OK declarations=258 callables=215 implemented=176 missing=0 fixtures=13 sha256=cfaaed815e4c7f0173739f17fdb8b13fc5f995cee7c26542b52640a9fefcb1f1
+2026-11-30T20:16:01.2561906Z UPSTREAM_MAP_CATALOG_ROW_OK module=cnn_3dobj declarations=7 negative_fixtures=12 missing=0 generator=tools/Cnn3DObjUpstreamMap
+2026-11-30T20:16:01.6944393Z CNN_3DOBJ_UPSTREAM_MAP_OK declarations=7 callable=5 implemented=0 missing=0 omitted=5 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=7f764a01806a9e8c730a2f0966e5b8156aeaa77d525191d87f1da04d1b7f170e mode=check
+2026-11-30T20:16:01.7574152Z CNN_3DOBJ_UPSTREAM_MAP_CONTRACT_OK declarations=7 callables=5 implemented=0 omitted=5 missing=0 metadata=2 native=0 managed=0 external_caffe=true sha256=7f764a01806a9e8c730a2f0966e5b8156aeaa77d525191d87f1da04d1b7f170e
+2026-11-30T20:16:01.8075572Z UPSTREAM_MAP_CATALOG_ROW_OK module=signal declarations=1 negative_fixtures=12 missing=0 generator=tools/SignalUpstreamMap
+2026-11-30T20:16:02.2315346Z SIGNAL_UPSTREAM_MAP_OK declarations=1 callable=1 implemented=0 missing=0 omitted=1 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=88662b9743a6825cad8695fe8fc788f99196c0430dddfd8b09f9b8908bfe7678 mode=check
+2026-11-30T20:16:02.2873282Z SIGNAL_UPSTREAM_MAP_CONTRACT_OK declarations=1 callables=1 implemented=0 omitted=1 missing=0 metadata=0 native=0 managed=0 external_dependencies=0 sha256=88662b9743a6825cad8695fe8fc788f99196c0430dddfd8b09f9b8908bfe7678
+2026-11-30T20:16:02.3397648Z UPSTREAM_MAP_CATALOG_ROW_OK module=dpm declarations=2 negative_fixtures=12 missing=0 generator=tools/DpmUpstreamMap
+2026-11-30T20:16:02.7166914Z DPM_UPSTREAM_MAP_OK declarations=2 callable=0 implemented=0 missing=0 omitted=0 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=b0e24a5485d5b3dbeb6add5228bd2ed450d91bcec4df4079fa6fddde6ea274d7 mode=check
+2026-11-30T20:16:02.7281839Z DPM_UPSTREAM_MAP_CONTRACT_OK declarations=2 callables=0 implemented=0 omitted=0 missing=0 metadata=2 native=0 managed=0 sha256=b0e24a5485d5b3dbeb6add5228bd2ed450d91bcec4df4079fa6fddde6ea274d7
+2026-11-30T20:16:02.7660732Z UPSTREAM_MAP_CATALOG_ROW_OK module=hdf declarations=38 negative_fixtures=12 missing=0 generator=tools/HdfUpstreamMap
+2026-11-30T20:16:03.2462551Z HDF_UPSTREAM_MAP_OK declarations=38 callable=37 implemented=0 missing=0 omitted=37 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=73c94abdcc189dca33b3b0e5eb191269ec5a34a90dd8b86c5d95a9edb626914a mode=check
+2026-11-30T20:16:03.2627244Z HDF_UPSTREAM_MAP_CONTRACT_OK declarations=38 callables=37 implemented=0 omitted=37 missing=0 metadata=1 native=0 managed=0 external_dependencies=1 sha256=73c94abdcc189dca33b3b0e5eb191269ec5a34a90dd8b86c5d95a9edb626914a
+2026-11-30T20:16:03.3219231Z UPSTREAM_MAP_CATALOG_ROW_OK module=text declarations=47 negative_fixtures=12 missing=0 generator=tools/TextUpstreamMap
+2026-11-30T20:16:03.7924580Z TEXT_UPSTREAM_MAP_OK declarations=47 callable=30 implemented=0 missing=0 omitted=30 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=1b804578982bb04e1d5728850db13de25dfd5e4d8fe6155f6f4302a5211a2513 mode=check
+2026-11-30T20:16:03.8098817Z TEXT_UPSTREAM_MAP_CONTRACT_OK declarations=47 callables=30 implemented=0 omitted=30 missing=0 metadata=17 native=0 managed=0 external_dependencies=2 sha256=1b804578982bb04e1d5728850db13de25dfd5e4d8fe6155f6f4302a5211a2513
+2026-11-30T20:16:03.8594819Z UPSTREAM_MAP_CATALOG_ROW_OK module=dnn declarations=182 negative_fixtures=15 missing=0 generator=tools/DnnUpstreamMap
+2026-11-30T20:16:05.2593561Z DNN_UPSTREAM_MAP_OK declarations=182 callables=159 implemented=74 missing=0 omitted=77 fixtures=15 sha256=2c7674703c8a5104839e0bc80e610e2a7939e6b8842b0df742ad226de05a0d19 mode=check
+2026-11-30T20:16:05.3192101Z DNN_UPSTREAM_MAP_CONTRACT_OK declarations=182 callables=159 implemented=74 missing=0 fixtures=15 sha256=2c7674703c8a5104839e0bc80e610e2a7939e6b8842b0df742ad226de05a0d19
+2026-11-30T20:16:05.3519191Z UPSTREAM_MAP_CATALOG_ROW_OK module=dnn_superres declarations=10 negative_fixtures=12 missing=0 generator=tools/DnnSuperresUpstreamMap
+2026-11-30T20:16:05.7863660Z DNN_SUPERRES_UPSTREAM_MAP_OK declarations=10 callable=9 implemented=0 missing=0 omitted=9 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=5d8b06d467c592322f1c63513600b0fe0e53904c3978573cf95b55dc90667f9f mode=check
+2026-11-30T20:16:05.8493649Z DNN_SUPERRES_UPSTREAM_MAP_CONTRACT_OK declarations=10 callables=9 implemented=0 omitted=9 missing=0 metadata=1 native=0 managed=0 model_dependency=true sha256=5d8b06d467c592322f1c63513600b0fe0e53904c3978573cf95b55dc90667f9f
+2026-11-30T20:16:05.8959090Z UPSTREAM_MAP_CATALOG_ROW_OK module=features declarations=183 negative_fixtures=15 missing=0 generator=tools/FeaturesUpstreamMap
+2026-11-30T20:16:07.3051568Z FEATURES_UPSTREAM_MAP_OK declarations=183 callables=160 implemented=134 missing=0 omitted=26 fixtures=15 sha256=af315fa7f08a8f88a391a710297372fb11997b84c1084fab10adfcb19ce7e20b mode=check
+2026-11-30T20:16:07.3709939Z FEATURES_UPSTREAM_MAP_CONTRACT_OK declarations=183 callables=160 implemented=134 missing=0 fixtures=15 sha256=af315fa7f08a8f88a391a710297372fb11997b84c1084fab10adfcb19ce7e20b
+2026-11-30T20:16:07.4082977Z UPSTREAM_MAP_CATALOG_ROW_OK module=highgui declarations=33 negative_fixtures=17 missing=0 generator=tools/HighGuiUpstreamMap
+2026-11-30T20:16:08.8193161Z HIGHGUI_UPSTREAM_MAP_OK declarations=33 callables=26 implemented=20 omitted=3 conditional=3 missing=0 extensions=4 fixtures=17 sha256=83d4e9b279217e6315176cb344dd56bcfb90ae4d6c9afbc645be72c162752961 mode=check
+2026-11-30T20:16:08.8856505Z HIGHGUI_UPSTREAM_MAP_GUARD_OK declarations=33 callables=26 implemented=20 omitted=3 conditional=3 missing=0 extensions=4 fixtures=17
+2026-11-30T20:16:08.9285766Z UPSTREAM_MAP_CATALOG_ROW_OK module=imgcodecs declarations=39 negative_fixtures=10 missing=0 generator=tools/ImgCodecsUpstreamMap
+2026-11-30T20:16:10.2443753Z IMGCODECS_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:16:10.2668111Z IMGCODECS_UPSTREAM_MAP_OK declarations=39 callable=22 implemented=22 missing=0 omitted=0 fixtures=10 sha256=fedb1e9cc6713238cec6043af94b55d346ecdcf568b12c1da1b88ab49ae761f5 mode=check
+2026-11-30T20:16:10.3242863Z IMGCODECS_UPSTREAM_MAP_CONTRACT_OK declarations=39 callables=22 implemented=22 missing=0 fixtures=10 sha256=fedb1e9cc6713238cec6043af94b55d346ecdcf568b12c1da1b88ab49ae761f5
+2026-11-30T20:16:10.3670330Z UPSTREAM_MAP_CATALOG_ROW_OK module=imgproc declarations=203 negative_fixtures=10 missing=0 generator=tools/ImgProcUpstreamMap
+2026-11-30T20:16:11.6667841Z IMGPROC_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:16:11.7089432Z IMGPROC_UPSTREAM_MAP_OK declarations=203 callable=167 implemented=161 missing=0 omitted=6 fixtures=10 sha256=5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a mode=check
+2026-11-30T20:16:11.7702013Z IMGPROC_UPSTREAM_MAP_CONTRACT_OK declarations=203 callables=167 implemented=161 missing=0 fixtures=10 sha256=5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a
+2026-11-30T20:16:11.8074788Z UPSTREAM_MAP_CATALOG_ROW_OK module=ml declarations=241 negative_fixtures=17 missing=0 generator=tools/MlUpstreamMap
+2026-11-30T20:16:13.1866400Z ML_UPSTREAM_MAP_OK declarations=241 callables=208 implemented=208 missing=0 fixtures=17 sha256=e446feada2420463a08fd02934f9610ba6773ad757c131915000e3d8021fb2ee mode=check
+2026-11-30T20:16:13.2519127Z ML_UPSTREAM_MAP_CONTRACT_OK declarations=241 callables=208 implemented=208 missing=0 fixtures=17 sha256=e446feada2420463a08fd02934f9610ba6773ad757c131915000e3d8021fb2ee
+2026-11-30T20:16:13.3011306Z UPSTREAM_MAP_CATALOG_ROW_OK module=objdetect declarations=195 negative_fixtures=15 missing=0 generator=tools/ObjDetectUpstreamMap
+2026-11-30T20:16:14.6641643Z OBJDETECT_UPSTREAM_MAP_OK declarations=195 callables=163 implemented=153 missing=0 omitted=10 fixtures=15 sha256=7fa633737f1967bbb38f6d31c632a41f0b136f3d06f1e0f81bf984f5349097e7 mode=check
+2026-11-30T20:16:14.7313423Z OBJDETECT_UPSTREAM_MAP_CONTRACT_OK declarations=195 callables=163 implemented=153 missing=0 fixtures=15 sha256=7fa633737f1967bbb38f6d31c632a41f0b136f3d06f1e0f81bf984f5349097e7
+2026-11-30T20:16:14.7718331Z UPSTREAM_MAP_CATALOG_ROW_OK module=photo declarations=145 negative_fixtures=16 missing=0 generator=tools/PhotoUpstreamMap
+2026-11-30T20:16:16.1346148Z PHOTO_UPSTREAM_MAP_OK declarations=145 callables=120 implemented=120 missing=0 omitted=0 fixtures=16 sha256=34a940bdd523e26d508d6fd20896f5347e3c39d21ccd97d9c5f5909f55be8428 mode=check
+2026-11-30T20:16:16.2044539Z PHOTO_UPSTREAM_MAP_CONTRACT_OK declarations=145 callables=120 implemented=120 missing=0 fixtures=16 sha256=34a940bdd523e26d508d6fd20896f5347e3c39d21ccd97d9c5f5909f55be8428
+2026-11-30T20:16:16.2594487Z UPSTREAM_MAP_CATALOG_ROW_OK module=stitching declarations=207 negative_fixtures=32 missing=0 generator=tools/StitchingUpstreamMap
+2026-11-30T20:16:17.8067283Z STITCHING_UPSTREAM_MAP_OK declarations=207 callables=158 implemented=156 missing=0 seam=9 timelapser=4 utility=7 projector=2 fixtures=32 sha256=dd89f9bac6104644aa040d7c7dbc77597f8b28597441487dbef02edd1b6b71f0 mode=check
+2026-11-30T20:16:17.9424226Z STITCHING_UPSTREAM_MAP_GUARD_OK declarations=207 high-level=24/21/21 public-warper=12/10/10 blender=28/24/24 exposure=53/45/45 matcher=23/16/14 camera-motion=31/20/20 seam=18/9/9 timelapser=7/4/4 utility=7/7/7 detail-warper=4/2/2 implemented=156 missing=0 unsupported=2 fixtures=32
+2026-11-30T20:16:17.9826770Z UPSTREAM_MAP_CATALOG_ROW_OK module=tracking declarations=35 negative_fixtures=17 missing=0 generator=tools/TrackingUpstreamMap
+2026-11-30T20:16:19.3696796Z TRACKING_UPSTREAM_MAP_OK declarations=35 primary=10/5 legacy=25/16 implemented=21 missing=0 fixtures=17 sha256=798f07fee6f6648a2c1faf74004b92e740f50c552685b48f97f73432c983a0b5 mode=check
+2026-11-30T20:16:19.4350509Z TRACKING_UPSTREAM_MAP_GUARD_OK declarations=35 primary=10/5 legacy=25/16 implemented=21 fixtures=17
+2026-11-30T20:16:19.4740462Z UPSTREAM_MAP_CATALOG_ROW_OK module=video declarations=168 negative_fixtures=17 missing=0 generator=tools/VideoUpstreamMap
+2026-11-30T20:16:20.9027388Z VIDEO_UPSTREAM_MAP_OK declarations=168 callables=145 implemented=138 missing=0 omitted=7 fixtures=17 sha256=3b0c00ec0f05ed3cf27b28f56a7679abf2f351d384d0c88910a03bb39d8627f0 mode=check
+2026-11-30T20:16:20.9693057Z VIDEO_UPSTREAM_MAP_CONTRACT_OK declarations=168 callables=145 implemented=138 missing=0 fixtures=17 sha256=3b0c00ec0f05ed3cf27b28f56a7679abf2f351d384d0c88910a03bb39d8627f0
+2026-11-30T20:16:21.0127683Z UPSTREAM_MAP_CATALOG_ROW_OK module=videoio declarations=71 negative_fixtures=10 missing=0 generator=tools/VideoIOUpstreamMap
+2026-11-30T20:16:22.4128801Z VIDEOIO_UPSTREAM_MAP_BASE_VALIDATION_OK
+2026-11-30T20:16:22.4528026Z VIDEOIO_UPSTREAM_MAP_OK declarations=71 callable=40 implemented=40 missing=0 omitted=0 fixtures=10 sha256=b7605406830526c0b1afc4afc674aaa4a0cf307f1cb3652a489f8545a5cb8de8 mode=check
+2026-11-30T20:16:22.5210673Z VIDEOIO_UPSTREAM_MAP_CONTRACT_OK declarations=71 callables=40 implemented=40 missing=0 fixtures=10 sha256=b7605406830526c0b1afc4afc674aaa4a0cf307f1cb3652a489f8545a5cb8de8
+2026-11-30T20:16:22.5561308Z UPSTREAM_MAP_CATALOG_ROW_OK module=xphoto declarations=47 negative_fixtures=12 missing=0 generator=tools/XPhotoUpstreamMap
+2026-11-30T20:16:23.0278666Z XPHOTO_UPSTREAM_MAP_OK declarations=47 callable=39 implemented=30 missing=0 omitted=9 fixtures=12 sha256=a9c834231ffdc96daf31ed0432d70d2471a100c779768579549a00d1caa3521b mode=check
+2026-11-30T20:16:23.1278616Z XPHOTO_UPSTREAM_MAP_CONTRACT_OK declarations=47 callables=39 implemented=30 omitted=9 missing=0 fixtures=12 sha256=a9c834231ffdc96daf31ed0432d70d2471a100c779768579549a00d1caa3521b
+2026-11-30T20:16:23.1962149Z UPSTREAM_MAP_CATALOG_ROW_OK module=ximgproc declarations=249 negative_fixtures=15 missing=0 generator=tools/XImgProcUpstreamMap
+2026-11-30T20:16:25.1918917Z XIMGPROC_UPSTREAM_MAP_OK declarations=249 callable=212 implemented=189 missing=0 omitted=23 fixtures=15 sha256=641c5287700fc0fd9b645581f03321b592ea10a15be439963ae02a2b538ed1a3 mode=check
+2026-11-30T20:16:25.5298429Z XIMGPROC_UPSTREAM_MAP_CONTRACT_OK declarations=249 callables=212 implemented=189 omitted=23 missing=0 fixtures=15 sha256=641c5287700fc0fd9b645581f03321b592ea10a15be439963ae02a2b538ed1a3
+2026-11-30T20:16:25.5791082Z UPSTREAM_MAP_CATALOG_ROW_OK module=optflow declarations=85 negative_fixtures=12 missing=0 generator=tools/OptFlowUpstreamMap
+2026-11-30T20:16:26.1900524Z OPTFLOW_UPSTREAM_MAP_OK declarations=85 callable=71 implemented=70 missing=0 omitted=1 fixtures=12 nativeEvidence=27 managedEvidence=41 sha256=e0f06658edbe35f6f9d44f8eaeeae5532cdbeb26075592a0f412fe839c807d06 mode=check
+2026-11-30T20:16:26.2344717Z OPTFLOW_UPSTREAM_MAP_CONTRACT_OK declarations=85 callables=71 implemented=70 omitted=1 missing=0 fixtures=12 nativeEvidence=27 sha256=e0f06658edbe35f6f9d44f8eaeeae5532cdbeb26075592a0f412fe839c807d06
+2026-11-30T20:16:26.2883445Z UPSTREAM_MAP_CATALOG_ROW_OK module=bgsegm declarations=66 negative_fixtures=12 missing=0 generator=tools/BgSegmUpstreamMap
+2026-11-30T20:16:26.8384358Z BGSEGM_UPSTREAM_MAP_OK declarations=66 callable=58 implemented=50 missing=0 omitted=8 fixtures=12 nativeEvidence=18 managedEvidence=28 sha256=e36ecdc1676a7abede1d811af9a99272057b69479112ee0011d5cd3b4a5f9a1f mode=check
+2026-11-30T20:16:26.8864417Z BGSEGM_UPSTREAM_MAP_CONTRACT_OK declarations=66 callables=58 implemented=50 omitted=8 missing=0 fixtures=12 nativeEvidence=18 sha256=e36ecdc1676a7abede1d811af9a99272057b69479112ee0011d5cd3b4a5f9a1f
+2026-11-30T20:16:26.9378359Z UPSTREAM_MAP_CATALOG_ROW_OK module=face declarations=62 negative_fixtures=12 missing=0 generator=tools/FaceUpstreamMap
+2026-11-30T20:16:27.5664637Z FACE_UPSTREAM_MAP_OK declarations=62 callable=49 implemented=40 missing=0 omitted=9 fixtures=12 nativeEvidence=43 managedEvidence=36 sha256=272ca0b88d4991d3a06bda6dd23a25a24f5b0fb77b6eba83f134847b9edfe076 mode=check
+2026-11-30T20:16:27.6050601Z FACE_UPSTREAM_MAP_CONTRACT_OK declarations=62 callables=49 implemented=40 omitted=9 missing=0 modelDependencies=1 sha256=272ca0b88d4991d3a06bda6dd23a25a24f5b0fb77b6eba83f134847b9edfe076
+2026-11-30T20:16:27.6690160Z UPSTREAM_MAP_CATALOG_ROW_OK module=quality declarations=37 negative_fixtures=12 missing=0 generator=tools/QualityUpstreamMap
+2026-11-30T20:16:28.2015572Z QUALITY_UPSTREAM_MAP_OK declarations=37 callable=31 implemented=29 missing=0 omitted=2 fixtures=12 nativeEvidence=17 managedEvidence=18 sha256=af237dbbffa64f077c668a7210f5c0b4f97bfa6f85a2092f18f6ce5f876ff8c6 mode=check
+2026-11-30T20:16:28.2393075Z QUALITY_UPSTREAM_MAP_CONTRACT_OK declarations=37 callables=31 implemented=29 omitted=2 missing=0 modelDependencies=1 sha256=af237dbbffa64f077c668a7210f5c0b4f97bfa6f85a2092f18f6ce5f876ff8c6
+2026-11-30T20:16:28.2909096Z UPSTREAM_MAP_CATALOG_ROW_OK module=img_hash declarations=31 negative_fixtures=12 missing=0 generator=tools/ImgHashUpstreamMap
+2026-11-30T20:16:28.7885297Z IMG_HASH_UPSTREAM_MAP_OK declarations=31 callable=23 implemented=23 missing=0 omitted=0 fixtures=12 nativeEvidence=22 managedEvidence=28 sha256=8e32f95c711615a94ef6430660fb5c77ccc93bd5aeae33ea8f6936f3d047623f mode=check
+2026-11-30T20:16:28.8243570Z IMG_HASH_UPSTREAM_MAP_CONTRACT_OK declarations=31 callables=23 implemented=23 omitted=0 missing=0 sha256=8e32f95c711615a94ef6430660fb5c77ccc93bd5aeae33ea8f6936f3d047623f
+2026-11-30T20:16:28.8743805Z UPSTREAM_MAP_CATALOG_ROW_OK module=line_descriptor declarations=34 negative_fixtures=12 missing=0 generator=tools/LineDescriptorUpstreamMap
+2026-11-30T20:16:29.3903199Z LINE_DESCRIPTOR_UPSTREAM_MAP_OK declarations=34 callable=28 implemented=14 missing=0 omitted=14 fixtures=12 nativeEvidence=17 managedEvidence=24 sha256=b2d5a5c034c4ee393797ecce430d1b5e9237ff633d49344be2232ab31c002023 mode=check
+2026-11-30T20:16:29.4345697Z LINE_DESCRIPTOR_UPSTREAM_MAP_CONTRACT_OK declarations=34 callables=28 implemented=14 omitted=14 missing=0 sha256=b2d5a5c034c4ee393797ecce430d1b5e9237ff633d49344be2232ab31c002023
+2026-11-30T20:16:29.4829495Z UPSTREAM_MAP_CATALOG_ROW_OK module=freetype declarations=7 negative_fixtures=12 missing=0 generator=tools/FreetypeUpstreamMap
+2026-11-30T20:16:29.9432605Z FREETYPE_UPSTREAM_MAP_OK declarations=7 callable=6 implemented=0 missing=0 omitted=6 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=dc0ed6274f60bf39a86fff6ef8b43dfe4bb008e59184bf58d8df84a86f1d1c13 mode=check
+2026-11-30T20:16:30.0011356Z FREETYPE_UPSTREAM_MAP_CONTRACT_OK declarations=7 callables=6 implemented=0 omitted=6 missing=0 optional_dependency=true sha256=dc0ed6274f60bf39a86fff6ef8b43dfe4bb008e59184bf58d8df84a86f1d1c13
+2026-11-30T20:16:30.0448103Z UPSTREAM_MAP_CATALOG_ROW_OK module=alphamat declarations=1 negative_fixtures=12 missing=0 generator=tools/AlphaMatUpstreamMap
+2026-11-30T20:16:30.5007963Z ALPHAMAT_UPSTREAM_MAP_OK declarations=1 callable=1 implemented=1 missing=0 omitted=0 fixtures=12 nativeEvidence=1 managedEvidence=2 sha256=fde1993eecf4d280eabbdbd00e1f9c1f9731b74e32c5d498c4763280c12454cf mode=check
+2026-11-30T20:16:30.5323712Z ALPHAMAT_UPSTREAM_MAP_CONTRACT_OK declarations=1 callables=1 implemented=1 omitted=0 missing=0 managed_overloads=2 sha256=fde1993eecf4d280eabbdbd00e1f9c1f9731b74e32c5d498c4763280c12454cf
+2026-11-30T20:16:30.5723252Z UPSTREAM_MAP_CATALOG_ROW_OK module=intensity_transform declarations=6 negative_fixtures=12 missing=0 generator=tools/IntensityTransformUpstreamMap
+2026-11-30T20:16:31.0646389Z INTENSITY_TRANSFORM_UPSTREAM_MAP_OK declarations=6 callable=6 implemented=6 missing=0 omitted=0 fixtures=12 nativeEvidence=6 managedEvidence=12 sha256=5c2dcb127044d11bb01fca210e53570eae1d760fb1cac59411ca91267f514465 mode=check
+2026-11-30T20:16:31.1080604Z INTENSITY_TRANSFORM_UPSTREAM_MAP_CONTRACT_OK declarations=6 callables=6 implemented=6 omitted=0 missing=0 native=6 managed=12 sha256=5c2dcb127044d11bb01fca210e53570eae1d760fb1cac59411ca91267f514465
+2026-11-30T20:16:31.1541643Z UPSTREAM_MAP_CATALOG_ROW_OK module=plot declarations=21 negative_fixtures=12 missing=0 generator=tools/PlotUpstreamMap
+2026-11-30T20:16:31.7111874Z PLOT_UPSTREAM_MAP_OK declarations=21 callable=20 implemented=20 missing=0 omitted=0 fixtures=12 nativeEvidence=20 managedEvidence=21 sha256=1ba5125f474dffe62981bfc2b0302aafa382a5954e25efe51805b0e578851b92 mode=check
+2026-11-30T20:16:31.8505557Z PLOT_UPSTREAM_MAP_CONTRACT_OK declarations=21 callables=20 implemented=20 omitted=0 missing=0 native=20 managed=21 lifetime_symbol=outside_parser_scope sha256=1ba5125f474dffe62981bfc2b0302aafa382a5954e25efe51805b0e578851b92
+2026-11-30T20:16:31.8996737Z UPSTREAM_MAP_CATALOG_ROW_OK module=bioinspired declarations=36 negative_fixtures=12 missing=0 generator=tools/BioInspiredUpstreamMap
+2026-11-30T20:16:32.4412933Z BIOINSPIRED_UPSTREAM_MAP_OK declarations=36 callable=32 implemented=32 missing=0 omitted=0 fixtures=12 nativeEvidence=31 managedEvidence=31 sha256=7aeda7db027538149c59c2b7150f9c47c5fbb703e2defa774764d3436f03d5c6 mode=check
+2026-11-30T20:16:32.5374483Z BIOINSPIRED_UPSTREAM_MAP_CONTRACT_OK declarations=36 callables=32 implemented=32 omitted=0 missing=0 native=31 managed=31 sha256=7aeda7db027538149c59c2b7150f9c47c5fbb703e2defa774764d3436f03d5c6
+2026-11-30T20:16:32.5890053Z UPSTREAM_MAP_CATALOG_ROW_OK module=phase_unwrapping declarations=7 negative_fixtures=12 missing=0 generator=tools/PhaseUnwrappingUpstreamMap
+2026-11-30T20:16:33.0517636Z PHASE_UNWRAPPING_UPSTREAM_MAP_OK declarations=7 callable=4 implemented=3 missing=0 omitted=1 fixtures=12 nativeEvidence=3 managedEvidence=3 sha256=a103466ec5669b4b8858b1cd59b66bca5f9907c891f788b22f0f49c64ff70ead mode=check
+2026-11-30T20:16:33.2214028Z PHASE_UNWRAPPING_UPSTREAM_MAP_CONTRACT_OK declarations=7 callables=4 implemented=3 omitted=1 missing=0 native=3 managed=3 lifetime_symbol=outside_parser_scope sha256=a103466ec5669b4b8858b1cd59b66bca5f9907c891f788b22f0f49c64ff70ead
+2026-11-30T20:16:33.2648088Z UPSTREAM_MAP_CATALOG_ROW_OK module=hfs declarations=18 negative_fixtures=12 missing=0 generator=tools/HfsUpstreamMap
+2026-11-30T20:16:33.7675927Z HFS_UPSTREAM_MAP_OK declarations=18 callable=17 implemented=17 missing=0 omitted=0 fixtures=12 nativeEvidence=7 managedEvidence=10 sha256=d2d3555615cacf3048b4f581933fff1aabdc89780830d2eeb17d57d75a932c31 mode=check
+2026-11-30T20:16:33.9418378Z HFS_UPSTREAM_MAP_CONTRACT_OK declarations=18 callables=17 implemented=17 omitted=0 missing=0 native=7 managed=10 lifetime_symbol=outside_parser_scope sha256=d2d3555615cacf3048b4f581933fff1aabdc89780830d2eeb17d57d75a932c31
+2026-11-30T20:16:33.9889857Z UPSTREAM_MAP_CATALOG_ROW_OK module=fuzzy declarations=18 negative_fixtures=12 missing=0 generator=tools/FuzzyUpstreamMap
+2026-11-30T20:16:34.4896260Z FUZZY_UPSTREAM_MAP_OK declarations=18 callable=16 implemented=16 missing=0 omitted=0 fixtures=12 nativeEvidence=16 managedEvidence=16 sha256=659ae4aadea20bfa86991a51db72c1c7d5346730270f246089a78deba29b53c8 mode=check
+2026-11-30T20:16:34.5864441Z FUZZY_UPSTREAM_MAP_CONTRACT_OK declarations=18 callables=16 implemented=16 omitted=0 missing=0 native=16 managed=16 metadata_enums=2 sha256=659ae4aadea20bfa86991a51db72c1c7d5346730270f246089a78deba29b53c8
+2026-11-30T20:16:34.6364306Z UPSTREAM_MAP_CATALOG_ROW_OK module=rapid declarations=17 negative_fixtures=12 missing=0 generator=tools/RapidUpstreamMap
+2026-11-30T20:16:35.1552840Z RAPID_UPSTREAM_MAP_OK declarations=17 callable=13 implemented=12 missing=0 omitted=1 fixtures=12 nativeEvidence=12 managedEvidence=12 sha256=b8e7a376bda91134262b2728c08eb03d3ee3b825d2a26fe46986b2dae47c508e mode=check
+2026-11-30T20:16:35.2865447Z RAPID_UPSTREAM_MAP_CONTRACT_OK declarations=17 callables=13 implemented=12 omitted=1 missing=0 metadata_classes=4 native=12 managed=12 lifetime_symbol=outside_parser_scope sha256=b8e7a376bda91134262b2728c08eb03d3ee3b825d2a26fe46986b2dae47c508e
+2026-11-30T20:16:35.3336472Z UPSTREAM_MAP_CATALOG_ROW_OK module=shape declarations=66 negative_fixtures=12 missing=0 generator=tools/ShapeUpstreamMap
+2026-11-30T20:16:35.9019920Z SHAPE_UPSTREAM_MAP_OK declarations=66 callable=55 implemented=20 missing=0 omitted=35 fixtures=12 nativeEvidence=18 managedEvidence=19 sha256=b018151b7b42aef0441c4487dbbc69410157878d0a457a2a1e1e262a7ca72943 mode=check
+2026-11-30T20:16:36.0619460Z SHAPE_UPSTREAM_MAP_CONTRACT_OK declarations=66 callables=55 implemented=20 omitted=35 missing=0 metadata_classes=11 native=18 managed=19 outside_scope=3 sha256=b018151b7b42aef0441c4487dbbc69410157878d0a457a2a1e1e262a7ca72943
+2026-11-30T20:16:36.1097824Z UPSTREAM_MAP_CATALOG_ROW_OK module=structured_light declarations=20 negative_fixtures=12 missing=0 generator=tools/StructuredLightUpstreamMap
+2026-11-30T20:16:36.6024599Z STRUCTURED_LIGHT_UPSTREAM_MAP_OK declarations=20 callable=14 implemented=11 missing=0 omitted=3 fixtures=12 nativeEvidence=12 managedEvidence=11 sha256=09bbe1954da3e5f342e553e6d4091211b13e04fa503074194ae75df8b6e531be mode=check
+2026-11-30T20:16:36.9344630Z STRUCTURED_LIGHT_UPSTREAM_MAP_CONTRACT_OK declarations=20 callables=14 implemented=11 omitted=3 missing=0 metadata=6 native=12 managed=11 sha256=09bbe1954da3e5f342e553e6d4091211b13e04fa503074194ae75df8b6e531be
+2026-11-30T20:16:36.9859834Z UPSTREAM_MAP_CATALOG_ROW_OK module=saliency declarations=39 negative_fixtures=12 missing=0 generator=tools/SaliencyUpstreamMap
+2026-11-30T20:16:37.4873765Z SALIENCY_UPSTREAM_MAP_OK declarations=39 callable=31 implemented=29 missing=0 omitted=2 fixtures=12 nativeEvidence=27 managedEvidence=21 sha256=f62159164ca0283249ea8170654589cc9ae07e1c6b3e0737ddd6439ecfbbe2f9 mode=check
+2026-11-30T20:16:37.6409411Z SALIENCY_UPSTREAM_MAP_CONTRACT_OK declarations=39 callables=31 implemented=29 omitted=2 missing=0 metadata=8 native=27 managed=21 sha256=f62159164ca0283249ea8170654589cc9ae07e1c6b3e0737ddd6439ecfbbe2f9
+2026-11-30T20:16:37.6908915Z UPSTREAM_MAP_CATALOG_ROW_OK module=surface_matching declarations=27 negative_fixtures=12 missing=0 generator=tools/SurfaceMatchingUpstreamMap
+2026-11-30T20:16:38.1758924Z SURFACE_MATCHING_UPSTREAM_MAP_OK declarations=27 callable=23 implemented=7 missing=0 omitted=16 fixtures=12 nativeEvidence=6 managedEvidence=5 sha256=2f7f088ed4de9c554f46a79a7e08bb5deb5b11dbfd3e9480a6b5ff9ba2e7cbd2 mode=check
+2026-11-30T20:16:38.3103139Z SURFACE_MATCHING_UPSTREAM_MAP_CONTRACT_OK declarations=27 callables=23 implemented=7 omitted=16 missing=0 metadata=4 native=6 managed=5 sha256=2f7f088ed4de9c554f46a79a7e08bb5deb5b11dbfd3e9480a6b5ff9ba2e7cbd2
+2026-11-30T20:16:38.3628872Z UPSTREAM_MAP_CATALOG_ROW_OK module=reg declarations=63 negative_fixtures=12 missing=0 generator=tools/RegUpstreamMap
+2026-11-30T20:16:38.9456523Z REG_UPSTREAM_MAP_OK declarations=63 callable=51 implemented=48 missing=0 omitted=3 fixtures=12 nativeEvidence=20 managedEvidence=22 sha256=1dd55da90fd1d92c14ba492db33fbd727e97141180d1e4caff1a62f4ccec855f mode=check
+2026-11-30T20:16:39.0475959Z REG_UPSTREAM_MAP_CONTRACT_OK declarations=63 callables=51 implemented=48 omitted=3 missing=0 metadata=12 native=20 managed=22 sha256=1dd55da90fd1d92c14ba492db33fbd727e97141180d1e4caff1a62f4ccec855f
+2026-11-30T20:16:39.0982049Z UPSTREAM_MAP_CATALOG_ROW_OK module=xstereo declarations=14 negative_fixtures=12 missing=0 generator=tools/XStereoUpstreamMap
+2026-11-30T20:16:39.5835418Z XSTEREO_UPSTREAM_MAP_OK declarations=14 callable=10 implemented=8 missing=0 omitted=2 fixtures=12 nativeEvidence=10 managedEvidence=9 sha256=5878d163e02c9a20c65df5745e145184b8340ca1cd8fe95fe06a7dc3c28673a7 mode=check
+2026-11-30T20:16:39.6848003Z XSTEREO_UPSTREAM_MAP_CONTRACT_OK declarations=14 callables=10 implemented=8 omitted=2 missing=0 metadata=4 native=10 managed=9 sha256=5878d163e02c9a20c65df5745e145184b8340ca1cd8fe95fe06a7dc3c28673a7
+2026-11-30T20:16:39.7247531Z UPSTREAM_MAP_CATALOG_ROW_OK module=ptcloud declarations=22 negative_fixtures=12 missing=0 generator=tools/PtCloudUpstreamMap
+2026-11-30T20:16:40.0018931Z PTCLOUD_UPSTREAM_EXTRACTION_OK declarations=22 headers=1
+2026-11-30T20:16:40.2857365Z PTCLOUD_UPSTREAM_MAP_OK declarations=22 callable=19 implemented=19 missing=0 omitted=0 fixtures=12 nativeEvidence=13 managedEvidence=21 sha256=ad6cb09f4de25b611e255fa5fa61b02ceea19cb8ac4d8aec34b1923452d0bc4c mode=check
+2026-11-30T20:16:40.3812163Z PTCLOUD_UPSTREAM_MAP_CONTRACT_OK declarations=22 callables=19 implemented=19 omitted=0 missing=0 metadata=3 native=13 managed=21 sha256=ad6cb09f4de25b611e255fa5fa61b02ceea19cb8ac4d8aec34b1923452d0bc4c
+2026-11-30T20:16:40.4277730Z UPSTREAM_MAP_CATALOG_ROW_OK module=xobjdetect declarations=34 negative_fixtures=12 missing=0 generator=tools/XObjDetectUpstreamMap
+2026-11-30T20:16:40.9019189Z XOBJDETECT_UPSTREAM_MAP_OK declarations=34 callable=27 implemented=20 missing=0 omitted=7 fixtures=12 nativeEvidence=27 managedEvidence=21 sha256=e95d33dbf2f2b35b5fdbb0aced3d926b9940d9cd843b02f2ebe0149839c161ab mode=check
+2026-11-30T20:16:41.0022750Z XOBJDETECT_UPSTREAM_MAP_CONTRACT_OK declarations=34 callable=27 implemented=20 missing=0 omitted=7 metadata=7 native=27 managed=21 sha256=e95d33dbf2f2b35b5fdbb0aced3d926b9940d9cd843b02f2ebe0149839c161ab
+2026-11-30T20:16:41.0476580Z UPSTREAM_MAP_CATALOG_ROW_OK module=wechat_qrcode declarations=5 negative_fixtures=12 missing=0 generator=tools/WechatQRCodeUpstreamMap
+2026-11-30T20:16:41.4513035Z WECHAT_QRCODE_UPSTREAM_MAP_OK declarations=5 callable=4 implemented=0 missing=0 omitted=4 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=64a6a4fca4b75318a4cdf72784548c302872728033045be09068fd2f5957920c mode=check
+2026-11-30T20:16:41.5066396Z WECHAT_QRCODE_UPSTREAM_MAP_CONTRACT_OK declarations=5 callables=4 implemented=0 omitted=4 missing=0 metadata=1 native=0 managed=0 model_dependency=true sha256=64a6a4fca4b75318a4cdf72784548c302872728033045be09068fd2f5957920c
+2026-11-30T20:16:41.5451360Z UPSTREAM_MAP_CATALOG_ROW_OK module=xfeatures2d declarations=21 negative_fixtures=12 missing=0 generator=tools/XFeatures2DUpstreamMap
+2026-11-30T20:16:41.9851659Z XFEATURES2D_UPSTREAM_MAP_OK declarations=21 callable=18 implemented=0 missing=0 omitted=18 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=cc37b07619c0a359b2413b8757d3387c092f93269c90bb610a9743999060ab73 mode=check
+2026-11-30T20:16:42.0004940Z XFEATURES2D_UPSTREAM_MAP_CONTRACT_OK declarations=21 callables=18 implemented=0 omitted=18 missing=0 metadata=3 native=0 managed=0 external_dependencies=2 sha256=cc37b07619c0a359b2413b8757d3387c092f93269c90bb610a9743999060ab73
+2026-11-30T20:16:42.0461198Z UPSTREAM_MAP_CATALOG_ROW_OK module=dnn_objdetect declarations=4 negative_fixtures=12 missing=0 generator=tools/DnnObjDetectUpstreamMap
+2026-11-30T20:16:42.4638168Z DNN_OBJDETECT_UPSTREAM_MAP_OK declarations=4 callable=2 implemented=0 missing=0 omitted=2 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=08af4fda797cce9272e953b6e8c212987dafa0ebed69c8517aa3ef02f860ed64 mode=check
+2026-11-30T20:16:42.4801803Z DNN_OBJDETECT_UPSTREAM_MAP_CONTRACT_OK declarations=4 callables=2 public_fields=8 protected_helpers=excluded implemented=0 omitted=2 missing=0 metadata=2 native=0 managed=0 model_dependency=true sha256=08af4fda797cce9272e953b6e8c212987dafa0ebed69c8517aa3ef02f860ed64
+2026-11-30T20:16:42.5193958Z UPSTREAM_MAP_CATALOG_ROW_OK module=ccalib declarations=12 negative_fixtures=12 missing=0 generator=tools/CcalibUpstreamMap
+2026-11-30T20:16:42.9367031Z CCALIB_UPSTREAM_MAP_OK declarations=12 callable=8 implemented=0 missing=0 omitted=8 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=26a22b4fb1445990395aebd4965bd99b41425502effe6dc7b7c0cad46c0757d3 mode=check
+2026-11-30T20:16:42.9469297Z CCALIB_UPSTREAM_MAP_CONTRACT_OK declarations=12 callable=8 implemented=0 omitted=8 missing=0 metadata=4 native=0 managed=0 sha256=26a22b4fb1445990395aebd4965bd99b41425502effe6dc7b7c0cad46c0757d3
+2026-11-30T20:16:42.9874229Z UPSTREAM_MAP_CATALOG_ROW_OK module=superres declarations=96 negative_fixtures=12 missing=0 generator=tools/SuperresUpstreamMap
+2026-11-30T20:16:43.4738164Z SUPERRES_UPSTREAM_MAP_OK declarations=96 callable=89 implemented=0 missing=0 omitted=89 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=0be576cfa48aad6a71ec8bcc2eca48ff31afbca0fb35e0601d13349f7459f209 mode=check
+2026-11-30T20:16:43.5575512Z SUPERRES_UPSTREAM_MAP_CONTRACT_OK declarations=96 callable=89 implemented=0 omitted=89 missing=0 metadata=7 native=0 managed=0 parser_mode=non-wrapper-public-declarations sha256=0be576cfa48aad6a71ec8bcc2eca48ff31afbca0fb35e0601d13349f7459f209
+2026-11-30T20:16:43.6012675Z UPSTREAM_MAP_CATALOG_ROW_OK module=julia declarations=1 negative_fixtures=12 missing=0 generator=tools/JuliaUpstreamMap
+2026-11-30T20:16:44.0108630Z JULIA_UPSTREAM_MAP_OK declarations=1 callable=1 implemented=0 missing=0 omitted=1 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=61ce611dca97076a13c9cf1abdd6c1c54ce9864778364d132690e964d995e7b8 mode=check
+2026-11-30T20:16:44.0218656Z JULIA_UPSTREAM_MAP_CONTRACT_OK declarations=1 callables=1 implemented=0 omitted=1 missing=0 metadata=0 native=0 managed=0 external_dependencies=1 sha256=61ce611dca97076a13c9cf1abdd6c1c54ce9864778364d132690e964d995e7b8
+2026-11-30T20:16:44.0637852Z UPSTREAM_MAP_CATALOG_ROW_OK module=rgbd declarations=105 negative_fixtures=12 missing=0 generator=tools/RgbdUpstreamMap
+2026-11-30T20:16:44.5565678Z RGBD_UPSTREAM_MAP_OK declarations=105 callable=88 implemented=0 missing=0 omitted=88 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=22f26e53c89975523e113da4aa9b06702df829a3a4b03294d31c3858a91e1ae9 mode=check
+2026-11-30T20:16:44.6363281Z RGBD_UPSTREAM_MAP_CONTRACT_OK declarations=105 callables=88 implemented=0 omitted=88 missing=0 metadata=17 native=0 managed=0 external_dependencies=2 sha256=22f26e53c89975523e113da4aa9b06702df829a3a4b03294d31c3858a91e1ae9
+2026-11-30T20:16:44.6886902Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudaarithm declarations=89 negative_fixtures=12 missing=0 generator=tools/CudaArithmUpstreamMap
+2026-11-30T20:16:45.1660410Z CUDAARITHM_UPSTREAM_MAP_OK declarations=89 callable=86 implemented=0 missing=0 omitted=86 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=78bead26e13d6d32eec141ab8d48b0636e4f27201f8d60d90316852f6078da22 mode=check
+2026-11-30T20:16:45.2678443Z CUDAARITHM_UPSTREAM_MAP_CONTRACT_OK declarations=89 callables=86 implemented=0 omitted=86 missing=0 metadata=3 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=78bead26e13d6d32eec141ab8d48b0636e4f27201f8d60d90316852f6078da22
+2026-11-30T20:16:45.3125513Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudabgsegm declarations=18 negative_fixtures=12 missing=0 generator=tools/CudaBgSegmUpstreamMap
+2026-11-30T20:16:45.7325950Z CUDABGSEGM_UPSTREAM_MAP_OK declarations=18 callable=16 implemented=0 missing=0 omitted=16 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=0c29d37fff4ad7de411ef038b95665c589bb745be1ccc4aa6f8c3f4273315a09 mode=check
+2026-11-30T20:16:45.8103368Z CUDABGSEGM_UPSTREAM_MAP_CONTRACT_OK declarations=18 callables=16 implemented=0 omitted=16 missing=0 metadata=2 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=0c29d37fff4ad7de411ef038b95665c589bb745be1ccc4aa6f8c3f4273315a09
+2026-11-30T20:16:45.8537263Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudafilters declarations=16 negative_fixtures=12 missing=0 generator=tools/CudaFiltersUpstreamMap
+2026-11-30T20:16:46.2699798Z CUDAFILTERS_UPSTREAM_MAP_OK declarations=16 callable=15 implemented=0 missing=0 omitted=15 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=0024d60bf6653fb834e6f8b13f2a8729846060e4ef84d13e1e3902303a16e743 mode=check
+2026-11-30T20:16:46.3443537Z CUDAFILTERS_UPSTREAM_MAP_CONTRACT_OK declarations=16 callables=15 implemented=0 omitted=15 missing=0 metadata=1 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=0024d60bf6653fb834e6f8b13f2a8729846060e4ef84d13e1e3902303a16e743
+2026-11-30T20:16:46.3927867Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudaimgproc declarations=93 negative_fixtures=12 missing=0 generator=tools/CudaImgProcUpstreamMap
+2026-11-30T20:16:46.8588035Z CUDAIMGPROC_UPSTREAM_MAP_OK declarations=93 callable=83 implemented=0 missing=0 omitted=83 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=d52b5dbd5ba1a33208910a903ffd7eb52eca37a030dda28e77dd1b9c0b1b527f mode=check
+2026-11-30T20:16:46.9309943Z CUDAIMGPROC_UPSTREAM_MAP_CONTRACT_OK declarations=93 callables=83 implemented=0 omitted=83 missing=0 metadata=10 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=d52b5dbd5ba1a33208910a903ffd7eb52eca37a030dda28e77dd1b9c0b1b527f
+2026-11-30T20:16:46.9771809Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudacodec declarations=45 negative_fixtures=12 missing=0 generator=tools/CudaCodecUpstreamMap
+2026-11-30T20:16:47.4344255Z CUDACODEC_UPSTREAM_MAP_OK declarations=45 callable=23 implemented=0 missing=0 omitted=23 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=da38018a05b2487671a04c275b9bb04ecff98f4e8dce4affc6c78e8cb2a2e573 mode=check
+2026-11-30T20:16:47.4954608Z CUDACODEC_UPSTREAM_MAP_CONTRACT_OK declarations=45 callables=23 implemented=0 omitted=23 missing=0 metadata=22 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_APPLE_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=da38018a05b2487671a04c275b9bb04ecff98f4e8dce4affc6c78e8cb2a2e573
+2026-11-30T20:16:47.5399944Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudawarping declarations=13 negative_fixtures=12 missing=0 generator=tools/CudaWarpingUpstreamMap
+2026-11-30T20:16:47.9718114Z CUDAWARPING_UPSTREAM_MAP_OK declarations=13 callable=13 implemented=0 missing=0 omitted=13 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=135ba3ce8b955e15c74f0cd2ae57b66cd64e801efc0e8df244765e50feab07c1 mode=check
+2026-11-30T20:16:48.0380582Z CUDAWARPING_UPSTREAM_MAP_CONTRACT_OK declarations=13 callables=13 implemented=0 omitted=13 missing=0 metadata=0 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=135ba3ce8b955e15c74f0cd2ae57b66cd64e801efc0e8df244765e50feab07c1
+2026-11-30T20:16:48.0789595Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudafeatures2d declarations=64 negative_fixtures=12 missing=0 generator=tools/CudaFeatures2DUpstreamMap
+2026-11-30T20:16:48.5469120Z CUDAFEATURES2D_UPSTREAM_MAP_OK declarations=64 callable=58 implemented=0 missing=0 omitted=58 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=73b6f1fb4e81b4803dd458062f4b1a0853a3f035c277bdf5fe765517f5958b18 mode=check
+2026-11-30T20:16:48.6267289Z CUDAFEATURES2D_UPSTREAM_MAP_CONTRACT_OK declarations=64 callables=58 implemented=0 omitted=58 missing=0 metadata=6 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=73b6f1fb4e81b4803dd458062f4b1a0853a3f035c277bdf5fe765517f5958b18
+2026-11-30T20:16:48.6751017Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudaobjdetect declarations=46 negative_fixtures=12 missing=0 generator=tools/CudaObjDetectUpstreamMap
+2026-11-30T20:16:49.1281728Z CUDAOBJDETECT_UPSTREAM_MAP_OK declarations=46 callable=44 implemented=0 missing=0 omitted=44 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=7309fcbf343989be395a99cae228c4faa14dd3b9c2484f5dcea0615a5f08bce9 mode=check
+2026-11-30T20:16:49.1884246Z CUDAOBJDETECT_UPSTREAM_MAP_CONTRACT_OK declarations=46 callables=44 implemented=0 omitted=44 missing=0 metadata=2 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=7309fcbf343989be395a99cae228c4faa14dd3b9c2484f5dcea0615a5f08bce9
+2026-11-30T20:16:49.2344634Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudaoptflow declarations=93 negative_fixtures=12 missing=0 generator=tools/CudaOptFlowUpstreamMap
+2026-11-30T20:16:49.7233157Z CUDAOPTFLOW_UPSTREAM_MAP_OK declarations=93 callable=79 implemented=0 missing=0 omitted=79 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=ac45508b1fb05e0a6154e42cf050161da9dc52fbb5b2ab5a5c6b511abedfde6a mode=check
+2026-11-30T20:16:49.7949360Z CUDAOPTFLOW_UPSTREAM_MAP_CONTRACT_OK declarations=93 callables=79 implemented=0 omitted=79 missing=0 metadata=14 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=ac45508b1fb05e0a6154e42cf050161da9dc52fbb5b2ab5a5c6b511abedfde6a
+2026-11-30T20:16:49.8389909Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudastereo declarations=50 negative_fixtures=12 missing=0 generator=tools/CudaStereoUpstreamMap
+2026-11-30T20:16:50.2925031Z CUDASTEREO_UPSTREAM_MAP_OK declarations=50 callable=45 implemented=0 missing=0 omitted=45 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=270329519bbc9f109301db62a0dfdfb5b4cd620777b94a1588b3ae34475a387c mode=check
+2026-11-30T20:16:50.3666917Z CUDASTEREO_UPSTREAM_MAP_CONTRACT_OK declarations=50 callables=45 implemented=0 omitted=45 missing=0 metadata=5 native=0 managed=0 external_dependencies=2 build_condition=NOT_IOS_AND_NOT_WINRT_AND_(HAVE_CUDA_OR_BUILD_CUDA_STUBS) sha256=270329519bbc9f109301db62a0dfdfb5b4cd620777b94a1588b3ae34475a387c
+2026-11-30T20:16:50.4175449Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudalegacy declarations=221 negative_fixtures=12 missing=0 generator=tools/CudaLegacyUpstreamMap
+2026-11-30T20:16:50.9443133Z CUDALEGACY_UPSTREAM_MAP_OK declarations=221 callable=191 implemented=0 missing=0 omitted=191 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=a63a1faebd85b919c4dce51941f13ea333a31019a23c418e876cc485feb90442 mode=check
+2026-11-30T20:16:51.0208144Z CUDALEGACY_UPSTREAM_MAP_CONTRACT_OK declarations=221 callables=191 implemented=0 omitted=191 missing=0 metadata=30 native=0 managed=0 external_dependencies=2 build_condition=HAVE_CUDA sha256=a63a1faebd85b919c4dce51941f13ea333a31019a23c418e876cc485feb90442
+2026-11-30T20:16:51.0782557Z UPSTREAM_MAP_CATALOG_ROW_OK module=videostab declarations=278 negative_fixtures=12 missing=0 generator=tools/VideoStabUpstreamMap
+2026-11-30T20:16:51.5854158Z VIDEOSTAB_UPSTREAM_MAP_OK declarations=278 callable=232 implemented=0 missing=0 omitted=232 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=89bfcd3658f739039a555b7a3ca79d05162a8505774029f5bae974ffecc85c64 mode=check
+2026-11-30T20:16:51.6606095Z VIDEOSTAB_UPSTREAM_MAP_CONTRACT_OK declarations=278 callable=232 implemented=0 omitted=232 missing=0 metadata=46 protected_excluded=22 native=0 managed=0 parser_mode=non-wrapper-public-declarations sha256=89bfcd3658f739039a555b7a3ca79d05162a8505774029f5bae974ffecc85c64
+2026-11-30T20:16:51.7077304Z UPSTREAM_MAP_CATALOG_ROW_OK module=cvv declarations=20 negative_fixtures=12 missing=0 generator=tools/CvvUpstreamMap
+2026-11-30T20:16:52.1647115Z CVV_UPSTREAM_MAP_OK declarations=20 callable=18 implemented=0 missing=0 omitted=18 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=ed143a8d17d85fd817bc95054c3da6d90d573dc1748e33d9911989195bb10698 mode=check
+2026-11-30T20:16:52.2251279Z CVV_UPSTREAM_MAP_CONTRACT_OK declarations=20 callable=18 implemented=0 omitted=18 missing=0 metadata=2 native=0 managed=0 externalDependencies=1 sha256=ed143a8d17d85fd817bc95054c3da6d90d573dc1748e33d9911989195bb10698
+2026-11-30T20:16:52.2863886Z UPSTREAM_MAP_CATALOG_ROW_OK module=datasets declarations=163 negative_fixtures=12 missing=0 generator=tools/DatasetsUpstreamMap
+2026-11-30T20:16:52.8205674Z DATASETS_UPSTREAM_MAP_OK declarations=163 callable=83 implemented=0 missing=0 omitted=83 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=7f678cb20b355be3109fa96edb8c935fd2b2d83e124a0deb93ce850330977143 mode=check
+2026-11-30T20:16:52.9114242Z DATASETS_UPSTREAM_MAP_CONTRACT_OK declarations=163 callable=83 implemented=0 omitted=83 missing=0 metadata=80 native=0 managed=0 externalDependencies=1 sha256=7f678cb20b355be3109fa96edb8c935fd2b2d83e124a0deb93ce850330977143
+2026-11-30T20:16:52.9656158Z UPSTREAM_MAP_CATALOG_ROW_OK module=viz declarations=269 negative_fixtures=12 missing=0 generator=tools/VizUpstreamMap
+2026-11-30T20:16:53.4834939Z VIZ_UPSTREAM_MAP_OK declarations=269 callable=225 implemented=0 missing=0 omitted=225 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=dfff0e359914083dcef58b133e0ea7597a8b84d4c33e4bea77f89d5d967ba2e6 mode=check
+2026-11-30T20:16:53.5713082Z VIZ_UPSTREAM_MAP_CONTRACT_OK declarations=269 callable=225 implemented=0 omitted=225 missing=0 metadata=44 native=0 managed=0 externalDependencies=2 sha256=dfff0e359914083dcef58b133e0ea7597a8b84d4c33e4bea77f89d5d967ba2e6
+2026-11-30T20:16:53.6183997Z UPSTREAM_MAP_CATALOG_ROW_OK module=ovis declarations=42 negative_fixtures=12 missing=0 generator=tools/OvisUpstreamMap
+2026-11-30T20:16:54.1061235Z OVIS_UPSTREAM_MAP_OK declarations=42 callable=38 implemented=0 missing=0 omitted=38 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=b01fedba6e266fd7d7eb2459b2e80aa01ac7edd36080ef4e860c45e5e272c9d2 mode=check
+2026-11-30T20:16:54.1917166Z OVIS_UPSTREAM_MAP_CONTRACT_OK declarations=42 callable=38 implemented=0 omitted=38 missing=0 metadata=4 native=0 managed=0 externalDependencies=2 sha256=b01fedba6e266fd7d7eb2459b2e80aa01ac7edd36080ef4e860c45e5e272c9d2
+2026-11-30T20:16:54.2520279Z UPSTREAM_MAP_CATALOG_ROW_OK module=fastcv declarations=71 negative_fixtures=12 missing=0 generator=tools/FastCVUpstreamMap
+2026-11-30T20:16:54.7449441Z FASTCV_UPSTREAM_MAP_OK declarations=71 callable=66 implemented=0 missing=0 omitted=66 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=fcb81059010d51821cc881dcb32017cb7ca098ca58286cc141bcee678c2512ae mode=check
+2026-11-30T20:16:55.0983037Z FASTCV_UPSTREAM_MAP_CONTRACT_OK declarations=71 callable=66 upstreamWrapperAnnotated=46 implemented=0 omitted=66 missing=0 native=0 managed=0 fixtures=12 externalDependencies=2 sha256=fcb81059010d51821cc881dcb32017cb7ca098ca58286cc141bcee678c2512ae
+2026-11-30T20:16:55.1544780Z UPSTREAM_MAP_CATALOG_ROW_OK module=cannops declarations=201 negative_fixtures=12 missing=0 generator=tools/CannOpsUpstreamMap
+2026-11-30T20:16:55.6463108Z CANNOPS_UPSTREAM_MAP_OK declarations=201 callable=188 implemented=0 missing=0 omitted=188 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=9c5a07d6cd0130c44eed6292a70cde1d2f6282d0bbd28100c16d5ac906547fb0 mode=check
+2026-11-30T20:16:56.1884799Z CANNOPS_UPSTREAM_MAP_CONTRACT_OK declarations=201 callable=188 implemented=0 omitted=188 missing=0 headers=8 inlineReconciled=16 privateInlineExcluded=2 native=0 managed=0 fixtures=12 externalDependencies=3 sha256=9c5a07d6cd0130c44eed6292a70cde1d2f6282d0bbd28100c16d5ac906547fb0
+2026-11-30T20:16:56.2389163Z UPSTREAM_MAP_CATALOG_ROW_OK module=sfm declarations=62 negative_fixtures=12 missing=0 generator=tools/SfmUpstreamMap
+2026-11-30T20:16:56.7137675Z SFM_UPSTREAM_MAP_OK declarations=62 callable=55 implemented=0 missing=0 omitted=55 fixtures=12 nativeEvidence=0 managedEvidence=0 sha256=4c4ce06f25b3fb4821c779dd4d2c95658e44894bba21b6563e0a72b25f7016bc mode=check
+2026-11-30T20:16:56.9564777Z SFM_UPSTREAM_MAP_CONTRACT_OK declarations=62 callable=55 implemented=0 omitted=55 missing=0 headers=10 base=28 ceres=34 ceresCallable=28 native=0 managed=0 fixtures=12 externalDependencies=3 sha256=4c4ce06f25b3fb4821c779dd4d2c95658e44894bba21b6563e0a72b25f7016bc
+2026-11-30T20:16:57.0359441Z UPSTREAM_MAP_CATALOG_ROW_OK module=cudev declarations=144 negative_fixtures=28 missing=0 generator=tools/CudevUpstreamMap
+2026-11-30T20:16:57.5988490Z CUDEV_UPSTREAM_MAP_OK declarations=144 callable=110 implemented=0 missing=0 omitted=110 fixtures=28 nativeEvidence=0 managedEvidence=0 sha256=5ccae967640c4a2230675f63531145384854797463eb8499601467571351ae16 mode=check
+2026-11-30T20:18:05.1927790Z CUDEV_SOURCE_CALLABLE_CONTRACT_OK declarations=5433 direct=1096 macroGenerated=4337 templates=1979 expansions=1088 reconciled=110 declarationErrors=0 bodyDiagnostics=28 fixtures=12
+2026-11-30T20:18:05.1934706Z CUDEV_UPSTREAM_MAP_CONTRACT_OK parserDeclarations=144 parserCallable=110 omitted=110 missing=0 headers=76 templates=1100 macroDefinitions=49 macroInvocations=1206 fixtures=28 completeCallableCoverage=false cudaVerified=false
+2026-11-30T20:18:05.3044573Z UPSTREAM_MAP_CATALOG_ROW_OK module=matlab declarations=190 negative_fixtures=36 missing=0 generator=tools/MatlabUpstreamMap
+2026-11-30T20:18:05.8351532Z MATLAB_UPSTREAM_MAP_OK declarations=190 callable=185 implemented=0 missing=0 omitted=185 fixtures=36 nativeEvidence=0 managedEvidence=0 sha256=2a603a38769e3952ce74646b74c2fb8a86f06f421169b97f9aed4c9382533592 mode=check
+2026-11-30T20:18:16.6795271Z MATLAB_SOURCE_CALLABLE_CONTRACT_OK declarations=242 templates=39 definitions=238 reconciled=185 friendFunctions=1 initializers=10 declarationErrors=0 bodyDiagnostics=1 fixtures=18
+2026-11-30T20:18:16.6802974Z MATLAB_UPSTREAM_MAP_CONTRACT_OK parserDeclarations=190 parserCallable=185 omitted=185 missing=0 headers=4 templates=38 conditionals=22 fixtures=36 completeCallableCoverage=false matlabVerified=false
+2026-11-30T20:18:16.7574992Z UPSTREAM_MAP_CATALOG_OK modules=73 upstream=5.0.0 classification_policy=shared semantic_guards=73 schema_negative_fixtures=4 canonical_text_negative_fixtures=3 repository_wide_parity_claimed=false
+2026-11-30T20:18:16.8307965Z <== Configured upstream map suite passed
+2026-11-30T20:18:16.8309280Z ==> OpenCV 5.1 DNN upstream map
+2026-11-30T20:18:18.4306422Z DNN_510_UPSTREAM_MAP_OK declarations=185 callables=161 implemented=68 omitted=85 unsupported=2 missing=0 added=12 removed=9 fixtures=22 mode=check
+2026-11-30T20:18:18.5048165Z DNN_510_UPSTREAM_CONTRACT_OK declarations=185 added=12 removed=9 fixtures=22
+2026-11-30T20:18:18.5379056Z <== OpenCV 5.1 DNN upstream map passed
+2026-11-30T20:18:18.5380125Z ==> OpenCV 5.1 shared upstream map refresh
+2026-11-30T20:18:20.3482639Z UPSTREAM_510_REFRESH_OK module=core declarations=276 implemented=176 omitted=46 missing=0 fixtures=30 mode=check
+2026-11-30T20:18:20.4187793Z UPSTREAM_510_REFRESH_OK module=imgproc declarations=206 implemented=161 omitted=8 missing=0 fixtures=30 mode=check
+2026-11-30T20:18:20.4308453Z UPSTREAM_510_REFRESH_OK module=imgcodecs declarations=39 implemented=22 omitted=0 missing=0 fixtures=30 mode=check
+2026-11-30T20:18:20.5178179Z UPSTREAM_510_REFRESH_OK module=calib3d declarations=208 implemented=169 omitted=0 missing=0 fixtures=37 mode=check
+2026-11-30T20:18:20.5593468Z UPSTREAM_510_REFRESH_OK module=features declarations=199 implemented=134 omitted=39 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.5739680Z UPSTREAM_510_REFRESH_OK module=highgui declarations=35 implemented=20 omitted=5 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.6209519Z UPSTREAM_510_REFRESH_OK module=ml declarations=241 implemented=208 omitted=0 missing=0 fixtures=33 mode=check
+2026-11-30T20:18:20.6646225Z UPSTREAM_510_REFRESH_OK module=objdetect declarations=196 implemented=153 omitted=11 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.6911581Z UPSTREAM_510_REFRESH_OK module=photo declarations=145 implemented=120 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.7322978Z UPSTREAM_510_REFRESH_OK module=stitching declarations=207 implemented=156 omitted=0 missing=0 fixtures=33 mode=check
+2026-11-30T20:18:20.7380690Z UPSTREAM_510_REFRESH_OK module=tracking declarations=35 implemented=21 omitted=0 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:20.7688476Z UPSTREAM_510_REFRESH_OK module=video declarations=168 implemented=138 omitted=7 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.7905812Z UPSTREAM_510_REFRESH_OK module=videoio declarations=74 implemented=40 omitted=1 missing=0 fixtures=31 mode=check
+2026-11-30T20:18:20.8008835Z UPSTREAM_510_REFRESH_OK module=xphoto declarations=47 implemented=30 omitted=9 missing=0 fixtures=33 mode=check
+2026-11-30T20:18:20.8548977Z UPSTREAM_510_REFRESH_OK module=ximgproc declarations=249 implemented=189 omitted=23 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.8720052Z UPSTREAM_510_REFRESH_OK module=optflow declarations=85 implemented=70 omitted=1 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.8817893Z UPSTREAM_510_REFRESH_OK module=bgsegm declarations=66 implemented=50 omitted=8 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.8924428Z UPSTREAM_510_REFRESH_OK module=face declarations=62 implemented=40 omitted=9 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.8978333Z UPSTREAM_510_REFRESH_OK module=quality declarations=37 implemented=29 omitted=2 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9037738Z UPSTREAM_510_REFRESH_OK module=img_hash declarations=31 implemented=23 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9095185Z UPSTREAM_510_REFRESH_OK module=line_descriptor declarations=34 implemented=14 omitted=14 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9114307Z UPSTREAM_510_REFRESH_OK module=freetype declarations=7 implemented=0 omitted=6 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9168259Z UPSTREAM_510_REFRESH_OK module=alphamat declarations=1 implemented=1 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9171863Z UPSTREAM_510_REFRESH_OK module=intensity_transform declarations=6 implemented=6 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9207662Z UPSTREAM_510_REFRESH_OK module=plot declarations=21 implemented=20 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9265471Z UPSTREAM_510_REFRESH_OK module=bioinspired declarations=36 implemented=32 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9280310Z UPSTREAM_510_REFRESH_OK module=phase_unwrapping declarations=7 implemented=3 omitted=1 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9308420Z UPSTREAM_510_REFRESH_OK module=hfs declarations=18 implemented=17 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9365932Z UPSTREAM_510_REFRESH_OK module=fuzzy declarations=18 implemented=16 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9399680Z UPSTREAM_510_REFRESH_OK module=rapid declarations=17 implemented=12 omitted=1 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9482123Z UPSTREAM_510_REFRESH_OK module=shape declarations=66 implemented=20 omitted=35 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9531384Z UPSTREAM_510_REFRESH_OK module=structured_light declarations=20 implemented=11 omitted=3 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9581880Z UPSTREAM_510_REFRESH_OK module=saliency declarations=39 implemented=29 omitted=2 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9627348Z UPSTREAM_510_REFRESH_OK module=surface_matching declarations=27 implemented=7 omitted=16 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9727288Z UPSTREAM_510_REFRESH_OK module=reg declarations=63 implemented=48 omitted=3 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9754709Z UPSTREAM_510_REFRESH_OK module=xstereo declarations=14 implemented=8 omitted=2 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9798153Z UPSTREAM_510_REFRESH_OK module=ptcloud declarations=22 implemented=19 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9864421Z UPSTREAM_510_REFRESH_OK module=xobjdetect declarations=34 implemented=20 omitted=7 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9875641Z UPSTREAM_510_REFRESH_OK module=wechat_qrcode declarations=5 implemented=0 omitted=4 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9891665Z UPSTREAM_510_REFRESH_OK module=dnn_superres declarations=10 implemented=0 omitted=9 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9905865Z UPSTREAM_510_REFRESH_OK module=cnn_3dobj declarations=7 implemented=0 omitted=5 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9912282Z UPSTREAM_510_REFRESH_OK module=signal declarations=1 implemented=0 omitted=1 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9921605Z UPSTREAM_510_REFRESH_OK module=dpm declarations=2 implemented=0 omitted=0 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:20.9994533Z UPSTREAM_510_REFRESH_OK module=hdf declarations=38 implemented=0 omitted=37 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:21.0067855Z UPSTREAM_510_REFRESH_OK module=text declarations=47 implemented=0 omitted=30 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:21.0100634Z UPSTREAM_510_REFRESH_OK module=xfeatures2d declarations=21 implemented=0 omitted=18 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:21.0118625Z UPSTREAM_510_REFRESH_OK module=dnn_objdetect declarations=4 implemented=0 omitted=2 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.0153044Z UPSTREAM_510_REFRESH_OK module=ccalib declarations=12 implemented=0 omitted=8 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:21.0254176Z UPSTREAM_510_REFRESH_OK module=superres declarations=96 implemented=0 omitted=89 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.0268312Z UPSTREAM_510_REFRESH_OK module=julia declarations=1 implemented=0 omitted=1 missing=0 fixtures=32 mode=check
+2026-11-30T20:18:21.0433180Z UPSTREAM_510_REFRESH_OK module=rgbd declarations=105 implemented=0 omitted=88 missing=0 fixtures=35 mode=check
+2026-11-30T20:18:21.0863880Z UPSTREAM_510_REFRESH_OK module=videostab declarations=278 implemented=0 omitted=232 missing=0 fixtures=38 mode=check
+2026-11-30T20:18:21.0909030Z UPSTREAM_510_REFRESH_OK module=cvv declarations=20 implemented=0 omitted=18 missing=0 fixtures=37 mode=check
+2026-11-30T20:18:21.1125069Z UPSTREAM_510_REFRESH_OK module=datasets declarations=163 implemented=0 omitted=83 missing=0 fixtures=36 mode=check
+2026-11-30T20:18:21.1569576Z UPSTREAM_510_REFRESH_OK module=cannops declarations=201 implemented=0 omitted=188 missing=0 fixtures=39 mode=check
+2026-11-30T20:18:21.1745600Z UPSTREAM_510_REFRESH_OK module=cudaarithm declarations=89 implemented=0 omitted=86 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.1782830Z UPSTREAM_510_REFRESH_OK module=cudabgsegm declarations=18 implemented=0 omitted=16 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.1860739Z UPSTREAM_510_REFRESH_OK module=cudacodec declarations=45 implemented=0 omitted=23 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.1969161Z UPSTREAM_510_REFRESH_OK module=cudafeatures2d declarations=64 implemented=0 omitted=58 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.2005743Z UPSTREAM_510_REFRESH_OK module=cudafilters declarations=16 implemented=0 omitted=15 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.2190231Z UPSTREAM_510_REFRESH_OK module=cudaimgproc declarations=93 implemented=0 omitted=83 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.2600372Z UPSTREAM_510_REFRESH_OK module=cudalegacy declarations=221 implemented=0 omitted=191 missing=0 fixtures=36 mode=check
+2026-11-30T20:18:21.2657170Z UPSTREAM_510_REFRESH_OK module=cudaobjdetect declarations=46 implemented=0 omitted=44 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.2847673Z UPSTREAM_510_REFRESH_OK module=cudaoptflow declarations=93 implemented=0 omitted=79 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.2938940Z UPSTREAM_510_REFRESH_OK module=cudastereo declarations=50 implemented=0 omitted=45 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:21.3004002Z UPSTREAM_510_REFRESH_OK module=cudawarping declarations=13 implemented=0 omitted=13 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:22.1510062Z UPSTREAM_510_SOURCE_INVENTORY_OK module=cudev headers=76 source_callables=5463 fixtures=13
+2026-11-30T20:18:22.2039089Z UPSTREAM_510_REFRESH_OK module=cudev declarations=144 implemented=0 omitted=110 missing=0 fixtures=50 mode=check
+2026-11-30T20:18:22.2378708Z UPSTREAM_510_REFRESH_OK module=fastcv declarations=71 implemented=0 omitted=66 missing=0 fixtures=39 mode=check
+2026-11-30T20:18:22.2682676Z UPSTREAM_510_SOURCE_INVENTORY_OK module=matlab headers=4 source_callables=242 fixtures=13
+2026-11-30T20:18:22.3111274Z UPSTREAM_510_REFRESH_OK module=matlab declarations=190 implemented=0 omitted=185 missing=0 fixtures=51 mode=check
+2026-11-30T20:18:22.3219472Z UPSTREAM_510_REFRESH_OK module=ovis declarations=42 implemented=0 omitted=38 missing=0 fixtures=34 mode=check
+2026-11-30T20:18:22.3439745Z UPSTREAM_510_REFRESH_OK module=sfm declarations=62 implemented=0 omitted=55 missing=0 fixtures=39 mode=check
+2026-11-30T20:18:22.4048008Z UPSTREAM_510_REFRESH_OK module=viz declarations=269 implemented=0 omitted=225 missing=0 fixtures=39 mode=check
+2026-11-30T20:18:22.4057839Z UPSTREAM_510_CATALOG_OK slices=73 pending=0 shared_generator_fixtures=2420 repository_wide_parity=false
+2026-11-30T20:19:32.2797802Z CUDEV_SOURCE_CALLABLE_CONTRACT_OK declarations=5463 direct=1096 macroGenerated=4367 templates=2009 expansions=1092 reconciled=110 declarationErrors=0 bodyDiagnostics=28 fixtures=12
+2026-11-30T20:19:32.2799080Z CUDEV_UPSTREAM_MAP_CONTRACT_OK parserDeclarations=144 parserCallable=110 omitted=110 missing=0 headers=76 templates=1100 macroDefinitions=49 macroInvocations=1210 fixtures=28 completeCallableCoverage=false cudaVerified=false
+2026-11-30T20:19:40.3988531Z MATLAB_SOURCE_CALLABLE_CONTRACT_OK declarations=242 templates=39 definitions=238 reconciled=185 friendFunctions=1 initializers=10 declarationErrors=0 bodyDiagnostics=1 fixtures=18
+2026-11-30T20:19:40.3990721Z MATLAB_UPSTREAM_MAP_CONTRACT_OK parserDeclarations=190 parserCallable=185 omitted=185 missing=0 headers=4 templates=38 conditionals=22 fixtures=36 completeCallableCoverage=false matlabVerified=false
+2026-11-30T20:19:40.3991793Z UPSTREAM_510_REFRESH_CONTRACT_OK slices=73 pending=0 declarations=5778 shared_generator_fixtures=2420 source_semantic_fixtures=64
+2026-11-30T20:19:40.4881645Z <== OpenCV 5.1 shared upstream map refresh passed
+2026-11-30T20:19:40.4882266Z ==> VideoIO registry surface
+2026-11-30T20:19:40.8521162Z VIDEOIO_REGISTRY_SURFACE_OK operations=12 native=22 managed=12 headerSha256=8471f25b7c501b797ab01e8531d36b4250c929d1533da7e75da2024cbf46180c surfaceSha256=b629bec86d9bd6dbf428a4b524fd473c01454e6a9ece39aaadf672b4f93373f8
+2026-11-30T20:19:40.8879922Z <== VideoIO registry surface passed
+2026-11-30T20:19:40.8880893Z ==> Release candidate provenance
+2026-11-30T20:19:41.3262303Z Release candidate provenance guard passed.
+2026-11-30T20:19:41.3264371Z Deterministic package manifest, NuGet.org repository-signing handoff, explicit SBOM readiness, rollback metadata, and non-publishing policy validated.
+2026-11-30T20:19:41.3265363Z Negative fixtures rejected: changed hash, extra entry, RID drift, mutable feed, malformed manifest, publication attempt.
+2026-11-30T20:19:41.3657209Z <== Release candidate provenance passed
+2026-11-30T20:19:41.3658782Z ==> Release readiness contract
+2026-11-30T20:19:42.4648863Z Release readiness contract passed.
+2026-11-30T20:19:42.4649497Z NuGet.org repository-signature/SBOM state machine, package hash binding, private-key exclusion, read-only feed policy, and hosted win-x86 promotion checklist validated.
+2026-11-30T20:19:42.4650215Z Negative fixtures rejected: missing repository policy, package hash drift, unsigned marked signed, SBOM drift, nondeterminism, mutable feed, publication, private key.
+2026-11-30T20:19:42.5065567Z <== Release readiness contract passed
+2026-11-30T20:19:42.5066887Z ==> Release package SPDX SBOM
+2026-11-30T20:19:53.2877439Z RELEASE_PACKAGE_SBOM_OK format=SPDX-2.3 deterministic=true negative_fixtures=17 private_keys=false remote_mutation=false
+2026-11-30T20:19:53.2877851Z Release package SBOM guard passed.
+2026-11-30T20:19:53.2878363Z Validated exact normalized package bytes, source/runtime provenance, file closure, SPDX relationships, deterministic serialization, and fail-closed package/document drift.
+2026-11-30T20:19:53.3277357Z <== Release package SPDX SBOM passed
+2026-11-30T20:19:53.3279020Z ==> OpenCV 5.1 local package-bound SBOM evidence
+2026-11-30T20:19:57.1827628Z LOCAL_SBOM_51_EVIDENCE_OK packages=3 documents=3 managed_tfms=15 native_dlls=50 consumers=4 artifacts_checked=0 logs_checked=0 negative_fixtures=22 final_release_set=false approved=false
+2026-11-30T20:19:57.2248261Z <== OpenCV 5.1 local package-bound SBOM evidence passed
+2026-11-30T20:19:57.2249452Z ==> OpenCV 5.1 hosted Windows package-bound SBOM evidence
+2026-11-30T20:19:58.4434088Z HOSTED_WINDOWS_51_SBOM_OK packages=8 documents=8 rids=3 native_dlls=68 archive_copies_checked=0 negative_fixtures=29
+2026-11-30T20:19:58.4879404Z <== OpenCV 5.1 hosted Windows package-bound SBOM evidence passed
+2026-11-30T20:19:58.4880255Z ==> Windows MSVC build input retention
+2026-11-30T20:19:58.9492068Z WINDOWS_BUILD_INPUT_RETENTION_GUARD_OK parser_negative_fixtures=10 snapshot_negative_fixtures=15 root_scope_checks=3
+2026-11-30T20:19:58.9643293Z WINDOWS_BUILD_INPUT_WORKFLOW_GUARD_OK negative_fixtures=10
+2026-11-30T20:19:59.0020047Z <== Windows MSVC build input retention passed
+2026-11-30T20:19:59.0021040Z ==> Release signing boundary
+2026-11-30T20:19:59.5490769Z NUGET_PACKAGE_NORMALIZED package=JYPPX.OpenCV.runtime.win-x64.5.0.0.nupkg sha256=fcea8d761fd7875fb8b355fc42c179e4501974a8533e100c4b875ad9bba2503d bytes=1046 entries=4 timestamp=2000-01-01T00:00:00Z
+2026-11-30T20:20:00.2973553Z RELEASE_SIGNING_BOUNDARY_OK normalized_sha256=fcea8d761fd7875fb8b355fc42c179e4501974a8533e100c4b875ad9bba2503d signed_sha256=8ad86e8db0ea2a06f74343bc97c8d49a6b4f9a43aa9665c806852a95e143f2cc entries=4 sbom_format=SPDX-2.3 approval=not-approved-by-default publication=blocked
+2026-11-30T20:20:00.3041206Z Release signing boundary passed.
+2026-11-30T20:20:00.3042566Z Validated normalized-input signing, post-signing hash binding, immutable public references, SPDX-2.3 provenance, explicit approval scope, workflow ordering, private-key exclusion, and publication blocking.
+2026-11-30T20:20:00.3043607Z Negative fixtures rejected: pre-normalization hash drift, post-signing byte drift, missing normalization, private key, mutable references, SBOM drift, missing provenance, approval hash/status/mutation drift, missing pack normalization, direct workflow signing.
+2026-11-30T20:20:00.3439520Z <== Release signing boundary passed
+2026-11-30T20:20:00.3441325Z ==> NuGet.org repository-signing boundary
+2026-11-30T20:20:00.9569372Z NUGET_PUBLICATION_MANIFEST_OK packages=26 runtimes=25 source=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa version=5.0.0
+2026-11-30T20:20:00.9570565Z Record: /tmp/opencv-nuget-repository-boundary-0833bd312dd646589561ed96cfcb3c15/publication-manifest.json
+2026-11-30T20:20:01.3019727Z NUGET_PUBLICATION_MANIFEST_OK packages=26 runtimes=25 source=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa version=5.0.0
+2026-11-30T20:20:01.3020615Z Record: /tmp/opencv-nuget-repository-boundary-0833bd312dd646589561ed96cfcb3c15/publication-manifest.json
+2026-11-30T20:20:05.4726525Z   Determining projects to restore...
+2026-11-30T20:20:05.7240391Z   Restored /tmp/opencv-nuget-repository-boundary-0833bd312dd646589561ed96cfcb3c15/fixture/Fixture.csproj (in 52 ms).
+2026-11-30T20:20:05.9522987Z   Fixture -> /tmp/opencv-nuget-repository-boundary-0833bd312dd646589561ed96cfcb3c15/fixture/bin/Release/net8.0/Fixture.dll
+2026-11-30T20:20:06.1505513Z   The package JYPPX.OpenCV.RepositorySigning.Fixture.1.0.0 is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+2026-11-30T20:20:06.1508442Z   Successfully created package '/tmp/opencv-nuget-repository-boundary-0833bd312dd646589561ed96cfcb3c15/packages/JYPPX.OpenCV.RepositorySigning.Fixture.1.0.0.nupkg'.
+2026-11-30T20:20:10.7504092Z NUGET_REPOSITORY_SIGNING_BOUNDARY_OK strategy=nuget.org-repository-signing owner=GuojinYan public_key_required=false private_key_present=false live_reference=false
+2026-11-30T20:20:10.7504990Z Negative fixtures rejected: unsigned package, fake signature, payload drift, verifier bypass surface, compatibility-only/pending/excluded runtime targets, artifact drift, hash casing, package-count drift.
+2026-11-30T20:20:10.7935347Z <== NuGet.org repository-signing boundary passed
+2026-11-30T20:20:10.7936187Z ==> Public feed verification contract
+2026-11-30T20:20:12.1132522Z NUGET_PUBLIC_FEED_READ_ONLY_FIXTURE_OK https_only=true upload_attempted=false live_request=false
+2026-11-30T20:20:12.1218408Z Public feed verification contract passed.
+2026-11-30T20:20:12.1662261Z <== Public feed verification contract passed
+2026-11-30T20:20:12.1663526Z ==> Release change-control record
+2026-11-30T20:20:12.9284781Z RELEASE_CHANGE_CONTROL_OK packages=2 sboms=0 support_matrix_entries=34 publication=not-published approval=not-approved evidence_kind=deterministic-fixture record_sha256=fefc4beb0737bba4d99ca753d5bb98c48892c7448eba2cde1dffe018ed123303 mode=write
+2026-11-30T20:20:12.9286140Z RELEASE_PACKAGE_HASH package=JYPPX.OpenCV.CSharp.API/5.0.0.0 sha256=703997f62f3796bf05a6662427deca9adb5c4477ff1c35148d06f999b8c8b9ef bytes=235
+2026-11-30T20:20:12.9287107Z RELEASE_PACKAGE_HASH package=JYPPX.OpenCV.runtime.win-x64/5.0.0.0 sha256=d8a967bc8b937ef5aa0dbd01a6a292d67efcc4440c34d1dac1e482a8caecb3cf bytes=250
+2026-11-30T20:20:12.9287695Z Release change-control record passed.
+2026-11-30T20:20:12.9288509Z Negative fixtures rejected: package/SBOM closure, timestamp, candidate/OpenCV identity, evidence classification, change summary, closeout hash/state, approval inputs, record identity, hash, reviewer, rollback, publication, private key, secret token, nondeterminism, support matrix/contract, hosted gate.
+2026-11-30T20:20:12.9716786Z <== Release change-control record passed
+2026-11-30T20:20:12.9717614Z ==> Final release candidate closeout
+2026-11-30T20:20:16.3187315Z RELEASE_CANDIDATE_CLOSEOUT_RECORD_OK candidate=local-closeout/sha256/8d2e3b295a0deb8b files=3581 source_sha256=8d2e3b295a0deb8b7c3a34e773ce9557453591e513a5cc47d29fa3417a152a2f mode=check
+2026-11-30T20:20:32.5223146Z RELEASE_CANDIDATE_FINAL_CLOSEOUT_OK candidate=local-closeout/sha256/8d2e3b295a0deb8b blockers=8 evidence=2018 source_files=3581
+2026-11-30T20:20:32.5224325Z Final release closeout guard passed.
+2026-11-30T20:20:32.5225545Z Negative fixtures rejected: missing evidence, source hash drift, source identity drift, support-count drift, false hosted promotion, false signing readiness, premature approval/publication, mutable public reference, nondeterministic ordering.
+2026-11-30T20:20:32.5809723Z <== Final release candidate closeout passed
+2026-11-30T20:20:32.5810636Z ==> Release package reproducibility
+2026-11-30T20:20:33.1807498Z NUGET_PACKAGE_NORMALIZED package=fixture1.nupkg sha256=06205043b5fb9dfa30c84043587f7bad4724f985513230556e0271339e4d6ef8 bytes=1102 entries=4 timestamp=2000-01-01T00:00:00Z
+2026-11-30T20:20:33.5070741Z NUGET_PACKAGE_NORMALIZED package=fixture2.nupkg sha256=06205043b5fb9dfa30c84043587f7bad4724f985513230556e0271339e4d6ef8 bytes=1102 entries=4 timestamp=2000-01-01T00:00:00Z
+2026-11-30T20:20:33.8497705Z NUGET_PACKAGE_NORMALIZED package=fixture1.nupkg sha256=06205043b5fb9dfa30c84043587f7bad4724f985513230556e0271339e4d6ef8 bytes=1102 entries=4 timestamp=2000-01-01T00:00:00Z
+2026-11-30T20:20:34.3592916Z RELEASE_PACKAGE_REPRODUCIBILITY_OK entries=4 fixed_timestamp=2000-01-01T00:00:00Z hash=06205043b5fb9dfa30c84043587f7bad4724f985513230556e0271339e4d6ef8
+2026-11-30T20:20:34.3670253Z Release package reproducibility guard passed.
+2026-11-30T20:20:34.3671004Z Validated deterministic ZIP ordering/timestamps, canonical core-properties relationships, idempotence, signed-package refusal, and managed/runtime pack integration.
+2026-11-30T20:20:34.4032647Z <== Release package reproducibility passed
+2026-11-30T20:20:34.4033994Z ==> Real runtime pack input boundary
+2026-11-30T20:20:34.6694933Z Real runtime pack input boundary guard passed.
+2026-11-30T20:20:34.6695601Z Synthetic validation remains non-publishing package-surface evidence only.
+2026-11-30T20:20:34.6696263Z Real runtime package inputs must already exist on the selected runner or come from an explicit artifact handoff.
+2026-11-30T20:20:34.7048464Z <== Real runtime pack input boundary passed
+2026-11-30T20:20:34.7049692Z ==> Real runtime input producer surface
+2026-11-30T20:20:35.3314976Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x64-full
+2026-11-30T20:20:35.3315577Z Runtime input artifact name: runtime-input-win-x64-full
+2026-11-30T20:20:35.3321010Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.3802236Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x64-mini
+2026-11-30T20:20:35.3802885Z Runtime input artifact name: runtime-input-win-x64-mini
+2026-11-30T20:20:35.3803438Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.4287654Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x86-full
+2026-11-30T20:20:35.4288423Z Runtime input artifact name: runtime-input-win-x86-full
+2026-11-30T20:20:35.4289225Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-x86-full/runtime-input.provenance.json
+2026-11-30T20:20:35.4715613Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-arm64-full
+2026-11-30T20:20:35.4716380Z Runtime input artifact name: runtime-input-win-arm64-full
+2026-11-30T20:20:35.4717252Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-arm64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.4971285Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-arm64-mini
+2026-11-30T20:20:35.4972098Z Runtime input artifact name: runtime-input-win-arm64-mini
+2026-11-30T20:20:35.4973112Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/win-arm64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.5712231Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-x64-full
+2026-11-30T20:20:35.5713224Z Runtime input artifact name: runtime-input-ubuntu.22.04-x64-full
+2026-11-30T20:20:35.5714065Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.6079951Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-x64-mini
+2026-11-30T20:20:35.6080823Z Runtime input artifact name: runtime-input-ubuntu.22.04-x64-mini
+2026-11-30T20:20:35.6081654Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.6705780Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-arm64-full
+2026-11-30T20:20:35.6706596Z Runtime input artifact name: runtime-input-ubuntu.22.04-arm64-full
+2026-11-30T20:20:35.6707452Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-arm64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.7152884Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-arm64-mini
+2026-11-30T20:20:35.7153733Z Runtime input artifact name: runtime-input-ubuntu.22.04-arm64-mini
+2026-11-30T20:20:35.7154611Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.22.04-arm64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.7771786Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-x64-full
+2026-11-30T20:20:35.7772632Z Runtime input artifact name: runtime-input-ubuntu.24.04-x64-full
+2026-11-30T20:20:35.7773152Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.8079455Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-x64-mini
+2026-11-30T20:20:35.8080274Z Runtime input artifact name: runtime-input-ubuntu.24.04-x64-mini
+2026-11-30T20:20:35.8081178Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.8661563Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-arm64-full
+2026-11-30T20:20:35.8662820Z Runtime input artifact name: runtime-input-ubuntu.24.04-arm64-full
+2026-11-30T20:20:35.8663696Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-arm64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.8998383Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-arm64-mini
+2026-11-30T20:20:35.8999225Z Runtime input artifact name: runtime-input-ubuntu.24.04-arm64-mini
+2026-11-30T20:20:35.9000105Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/ubuntu.24.04-arm64-mini/runtime-input.provenance.json
+2026-11-30T20:20:35.9555852Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-x64-full
+2026-11-30T20:20:35.9559480Z Runtime input artifact name: runtime-input-debian.12-x64-full
+2026-11-30T20:20:35.9560328Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:35.9872979Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-x64-mini
+2026-11-30T20:20:35.9873949Z Runtime input artifact name: runtime-input-debian.12-x64-mini
+2026-11-30T20:20:35.9874846Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.0421461Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-arm64-full
+2026-11-30T20:20:36.0422879Z Runtime input artifact name: runtime-input-debian.12-arm64-full
+2026-11-30T20:20:36.0423761Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-arm64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.0736286Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-arm64-mini
+2026-11-30T20:20:36.0737100Z Runtime input artifact name: runtime-input-debian.12-arm64-mini
+2026-11-30T20:20:36.0737960Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/debian.12-arm64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.1294822Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/fedora.40-x64-full
+2026-11-30T20:20:36.1295619Z Runtime input artifact name: runtime-input-fedora.40-x64-full
+2026-11-30T20:20:36.1296480Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/fedora.40-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.1600672Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/fedora.40-x64-mini
+2026-11-30T20:20:36.1601466Z Runtime input artifact name: runtime-input-fedora.40-x64-mini
+2026-11-30T20:20:36.1602293Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/fedora.40-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.2146962Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rhel.9-x64-full
+2026-11-30T20:20:36.2147723Z Runtime input artifact name: runtime-input-rhel.9-x64-full
+2026-11-30T20:20:36.2148531Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rhel.9-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.2460899Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rhel.9-x64-mini
+2026-11-30T20:20:36.2461711Z Runtime input artifact name: runtime-input-rhel.9-x64-mini
+2026-11-30T20:20:36.2462696Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rhel.9-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.3020485Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rocky.9-x64-full
+2026-11-30T20:20:36.3021300Z Runtime input artifact name: runtime-input-rocky.9-x64-full
+2026-11-30T20:20:36.3022107Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rocky.9-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.3347383Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rocky.9-x64-mini
+2026-11-30T20:20:36.3348213Z Runtime input artifact name: runtime-input-rocky.9-x64-mini
+2026-11-30T20:20:36.3349329Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/rocky.9-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.3902956Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/alpine.3.20-x64-full
+2026-11-30T20:20:36.3903773Z Runtime input artifact name: runtime-input-alpine.3.20-x64-full
+2026-11-30T20:20:36.3904625Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/alpine.3.20-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.4217119Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/alpine.3.20-x64-mini
+2026-11-30T20:20:36.4217910Z Runtime input artifact name: runtime-input-alpine.3.20-x64-mini
+2026-11-30T20:20:36.4219058Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/alpine.3.20-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.4815765Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm64-full
+2026-11-30T20:20:36.4816545Z Runtime input artifact name: runtime-input-android-arm64-full
+2026-11-30T20:20:36.4817390Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.5120132Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm64-mini
+2026-11-30T20:20:36.5120935Z Runtime input artifact name: runtime-input-android-arm64-mini
+2026-11-30T20:20:36.5121764Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.5678491Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm-full
+2026-11-30T20:20:36.5679319Z Runtime input artifact name: runtime-input-android-arm-full
+2026-11-30T20:20:36.5680162Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm-full/runtime-input.provenance.json
+2026-11-30T20:20:36.5969584Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm-mini
+2026-11-30T20:20:36.5970393Z Runtime input artifact name: runtime-input-android-arm-mini
+2026-11-30T20:20:36.5971228Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-arm-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.6526555Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x64-full
+2026-11-30T20:20:36.6527369Z Runtime input artifact name: runtime-input-android-x64-full
+2026-11-30T20:20:36.6528198Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x64-full/runtime-input.provenance.json
+2026-11-30T20:20:36.6813621Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x64-mini
+2026-11-30T20:20:36.6814405Z Runtime input artifact name: runtime-input-android-x64-mini
+2026-11-30T20:20:36.6815259Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x64-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.7353833Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x86-full
+2026-11-30T20:20:36.7354595Z Runtime input artifact name: runtime-input-android-x86-full
+2026-11-30T20:20:36.7355407Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x86-full/runtime-input.provenance.json
+2026-11-30T20:20:36.7774705Z Runtime input artifact directory: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x86-mini
+2026-11-30T20:20:36.7775512Z Runtime input artifact name: runtime-input-android-x86-mini
+2026-11-30T20:20:36.7776305Z Runtime input provenance: /tmp/opencv-csharp-runtime-input-fixture-7184c02607354e04aecf77df7fbd0b6c/out/android-x86-mini/runtime-input.provenance.json
+2026-11-30T20:20:36.9345016Z Real runtime input producer surface guard passed.
+2026-11-30T20:20:36.9349347Z Producer artifacts: runtime-input-win-x64-full, runtime-input-win-x64-mini, runtime-input-win-x86-full, runtime-input-win-arm64-full, runtime-input-win-arm64-mini, runtime-input-ubuntu.24.04-x64-full, runtime-input-ubuntu.24.04-x64-mini, runtime-input-ubuntu.24.04-arm64-full, runtime-input-ubuntu.24.04-arm64-mini, runtime-input-ubuntu.22.04-x64-full, runtime-input-ubuntu.22.04-x64-mini, runtime-input-ubuntu.22.04-arm64-full, runtime-input-ubuntu.22.04-arm64-mini, runtime-input-debian.12-x64-full, runtime-input-debian.12-x64-mini, runtime-input-debian.12-arm64-full, runtime-input-debian.12-arm64-mini, runtime-input-fedora.40-x64-full, runtime-input-fedora.40-x64-mini, runtime-input-rhel.9-x64-full, runtime-input-rhel.9-x64-mini, runtime-input-rocky.9-x64-full, runtime-input-rocky.9-x64-mini, runtime-input-alpine.3.20-x64-full, runtime-input-alpine.3.20-x64-mini, runtime-input-android-arm64-full, runtime-input-android-arm64-mini, runtime-input-android-arm-full, runtime-input-android-arm-mini, runtime-input-android-x64-full, runtime-input-android-x64-mini, runtime-input-android-x86-full, runtime-input-android-x86-mini.
+2026-11-30T20:20:36.9353781Z Producer handoff layout: native-wrapper, opencv-runtime, opencv-source, optional opencv-install.
+2026-11-30T20:20:36.9851107Z <== Real runtime input producer surface passed
+2026-11-30T20:20:36.9851983Z ==> Native runtime profile boundary
+2026-11-30T20:20:37.3966656Z Native runtime profile boundary guard passed.
+2026-11-30T20:20:37.3971638Z Mini native sources: 9; full native sources: 49.
+2026-11-30T20:20:37.3971984Z Mini ABI functions: 527; full ABI functions: 2669.
+2026-11-30T20:20:37.4352697Z <== Native runtime profile boundary passed
+2026-11-30T20:20:37.4353661Z ==> Runtime package local consumer restore
+2026-11-30T20:20:41.1380865Z Runtime package local consumer restore guard passed.
+2026-11-30T20:20:41.1390596Z Required OpenCV runtime modules restored and copied: 17.
+2026-11-30T20:20:41.1391168Z Temporary local NuGet source, packages cache, and consumer project were outside the repository and cleaned.
+2026-11-30T20:20:41.1761376Z <== Runtime package local consumer restore passed
+2026-11-30T20:20:41.1762639Z ==> Managed/runtime package-pair local consumer
+2026-11-30T20:20:51.8160795Z Managed/runtime package-pair local consumer guard passed.
+2026-11-30T20:20:51.8161379Z Managed and runtime packages restored at matching four-part version metadata: 5.0.0.0.
+2026-11-30T20:20:51.8172752Z Required OpenCV runtime modules restored and copied with managed compile asset: 17.
+2026-11-30T20:20:51.8585045Z <== Managed/runtime package-pair local consumer passed
+2026-11-30T20:20:51.8585853Z ==> Targeted real pack consumer verification
+2026-11-30T20:20:52.1841698Z Targeted real pack consumer verification surface guard passed.
+2026-11-30T20:20:52.1842563Z Verified factual target: win-x86/full has successful hosted full-only Windows WoW64 producer, package, PE closure, and X86 consumer evidence.
+2026-11-30T20:20:52.1844136Z Hosted targets: win-x64/full and win-x64/mini on actual Windows x64; win-arm64/full and win-arm64/mini in their separate native Windows ARM64 verifier; ubuntu.24.04-x64/full, ubuntu.24.04-x64/mini, ubuntu.22.04-x64/full, ubuntu.22.04-x64/mini; ubuntu.24.04-arm64/full and ubuntu.24.04-arm64/mini run in their separate native ARM64 verifier.
+2026-11-30T20:20:52.1846731Z Container targets: ubuntu.22.04-arm64/full and ubuntu.22.04-arm64/mini through host-orchestrated official Ubuntu 22.04 on native AArch64; debian.12-arm64/full and debian.12-arm64/mini through host-orchestrated official Debian 12 on native AArch64; debian.12-x64/full and debian.12-x64/mini in debian:12; fedora.40-x64/full and fedora.40-x64/mini in fedora:40; rocky.9-x64/full and rocky.9-x64/mini in rockylinux:9; rhel.9-x64/full and rhel.9-x64/mini in official Red Hat UBI 9.8; alpine.3.20-x64/full and alpine.3.20-x64/mini through host-orchestrated alpine:3.20.
+2026-11-30T20:20:52.1847855Z All targeted execution is non-synthetic and non-publishing.
+2026-11-30T20:20:52.1848314Z Packaged native smoke modules: mini core,imgproc,imgcodecs,videoio plus NOT_LINKED compatibility evidence; full adds dnn and a trained ML KNN prediction.
+2026-11-30T20:20:52.2196697Z <== Targeted real pack consumer verification passed
+2026-11-30T20:20:52.2197754Z ==> Runtime availability workflow/release surface
+2026-11-30T20:20:52.4970098Z Runtime availability workflow/release surface guard passed.
+2026-11-30T20:20:52.4971025Z Runtime package shape: JYPPX.OpenCV.runtime.<rid>.
+2026-11-30T20:20:52.4971403Z Mini runtime package shape: JYPPX.OpenCV.runtime.<rid>.mini.
+2026-11-30T20:20:52.4982943Z Workflow/release GitHub files checked: 7.
+2026-11-30T20:20:52.5330137Z <== Runtime availability workflow/release surface passed
+2026-11-30T20:20:52.5331119Z ==> Real native runtime build matrix coverage
+2026-11-30T20:21:17.6538951Z Real native runtime build matrix coverage guard passed.
+2026-11-30T20:21:17.6542915Z RID build plans checked: 17.
+2026-11-30T20:21:17.6543379Z Runtime profiles checked per RID: 2.
+2026-11-30T20:21:17.6543891Z RID-aware staging default probes checked: win-x86, ubuntu.24.04-x64, fedora.40-x64, android-arm64.
+2026-11-30T20:21:17.7021611Z <== Real native runtime build matrix coverage passed
+2026-11-30T20:21:17.7022658Z ==> Runtime package docs discoverability
+2026-11-30T20:21:17.9405520Z Runtime package docs discoverability guard passed.
+2026-11-30T20:21:17.9419299Z Runtime docs entry points checked: 12.
+2026-11-30T20:21:17.9419705Z Runtime package shape: JYPPX.OpenCV.runtime.<rid>.
+2026-11-30T20:21:17.9420569Z Mini runtime package shape: JYPPX.OpenCV.runtime.<rid>.mini.
+2026-11-30T20:21:17.9856444Z <== Runtime package docs discoverability passed
+2026-11-30T20:21:17.9857011Z ==> Native header package boundary
+2026-11-30T20:21:18.2241902Z Native header package boundary guard passed.
+2026-11-30T20:21:18.2242301Z Source-tree header surface: src/OpenCvSharp.Native/include/open_cv_sharp.
+2026-11-30T20:21:18.2242702Z Runtime package header payload: absent.
+2026-11-30T20:21:18.2589652Z <== Native header package boundary passed
+2026-11-30T20:21:18.2590471Z ==> Native CMake target/export boundary
+2026-11-30T20:21:18.4755829Z Native CMake target/export boundary guard passed.
+2026-11-30T20:21:18.4756227Z Native CMake target: JYPPX.OpenCV.Native.
+2026-11-30T20:21:18.4756481Z CMake package install/export surface: absent.
+2026-11-30T20:21:18.5102053Z <== Native CMake target/export boundary passed
+2026-11-30T20:21:18.5103053Z ==> Native CTest/output naming boundary
+2026-11-30T20:21:18.7364268Z Native CTest/output naming boundary guard passed.
+2026-11-30T20:21:18.7364680Z Native smoke target: JYPPX.OpenCV.NativeSmoke.
+2026-11-30T20:21:18.7685730Z <== Native CTest/output naming boundary passed
+2026-11-30T20:21:18.7687142Z ==> Native ABI export audit boundary
+2026-11-30T20:21:18.9866922Z Native ABI export audit boundary guard passed.
+2026-11-30T20:21:18.9867535Z Cross-architecture Windows audit uses dumpbin export tables; same-architecture audit retains dynamic loading.
+2026-11-30T20:21:19.0201386Z <== Native ABI export audit boundary passed
+2026-11-30T20:21:19.0202949Z ==> Native runtime-root/PATH copy boundary
+2026-11-30T20:21:19.2676269Z Native runtime-root/PATH copy boundary guard passed.
+2026-11-30T20:21:19.2676660Z Neutral runtime root: OPENCV_CSHARP_OPENCV_RUNTIME_ROOT.
+2026-11-30T20:21:19.2676933Z Native CTest PATH starts with the primary target output directory.
+2026-11-30T20:21:19.2677283Z Copied opencv*.dll files remain factual upstream artifacts.
+2026-11-30T20:21:19.3034983Z <== Native runtime-root/PATH copy boundary passed
+2026-11-30T20:21:19.3035943Z ==> Runtime doc link integrity
+2026-11-30T20:21:19.6335925Z Runtime doc link integrity guard passed.
+2026-11-30T20:21:19.6348286Z Runtime docs entry points checked: 12.
+2026-11-30T20:21:19.6348607Z Runtime TOC hrefs checked: 7.
+2026-11-30T20:21:19.6348994Z Runtime package README path: packaging/runtime/JYPPX.OpenCV.runtime/README.md.
+2026-11-30T20:21:19.6708138Z <== Runtime doc link integrity passed
+2026-11-30T20:21:19.6709347Z ==> No unpublished compatibility surface
+2026-11-30T20:21:23.6928910Z Unpublished compatibility surface guard passed.
+2026-11-30T20:21:23.6944323Z Repository files inspected: 3582.
+2026-11-30T20:21:23.7355749Z <== No unpublished compatibility surface passed
+2026-11-30T20:21:23.7356732Z ==> Native ABI manifest generated-file freshness
+2026-11-30T20:21:25.8655472Z Parsed 2669 public declarations from 45 headers.
+2026-11-30T20:21:25.8655886Z Found 2900 unique public identifiers using 'jyppx_ocv_'.
+2026-11-30T20:21:25.8667386Z Return types: const char*=2, int=2527, void=140
+2026-11-30T20:21:25.9145754Z Verified /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp.Native/generated/native_abi_manifest.txt
+2026-11-30T20:21:25.9146384Z Verified /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/src/OpenCvSharp.Native/generated/native_abi_mini_manifest.txt
+2026-11-30T20:21:25.9540429Z <== Native ABI manifest generated-file freshness passed
+2026-11-30T20:21:25.9571704Z Project invariant guard suite passed. Guards run: 131.
+2026-11-30T20:21:26.1040459Z Post job cleanup.
+2026-11-30T20:21:26.2030971Z Post job cleanup.
+2026-11-30T20:21:26.2698668Z [command]/usr/bin/git version
+2026-11-30T20:21:26.2744835Z git version 2.56.1
+2026-11-30T20:21:26.2771215Z Temporarily overriding HOME='/home/runner/work/_temp/da4d18c7-950f-41a3-8755-6fe4d961520a' before making global git config changes
+2026-11-30T20:21:26.2771947Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T20:21:26.2775712Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API
+2026-11-30T20:21:26.2813856Z Removing SSH command configuration
+2026-11-30T20:21:26.2818905Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T20:21:26.2855113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T20:21:26.3096900Z Removing HTTP extra header
+2026-11-30T20:21:26.3101917Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T20:21:26.3145958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T20:21:26.3383348Z Removing includeIf entries pointing to credentials config files
+2026-11-30T20:21:26.3390019Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T20:21:26.3430618Z includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path
+2026-11-30T20:21:26.3431241Z includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path
+2026-11-30T20:21:26.3437358Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T20:21:26.3438333Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T20:21:26.3439598Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path
+2026-11-30T20:21:26.3476752Z /home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:21:26.3485334Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-55f8742f\-d5f9\-4ddd\-84fd\-89caefe3d15f\.config
+2026-11-30T20:21:26.3530222Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path
+2026-11-30T20:21:26.3565612Z /home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:21:26.3573332Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenCV-CSharp-API/OpenCV-CSharp-API/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-55f8742f\-d5f9\-4ddd\-84fd\-89caefe3d15f\.config
+2026-11-30T20:21:26.3616942Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T20:21:26.3649974Z /github/runner_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:21:26.3656443Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-55f8742f\-d5f9\-4ddd\-84fd\-89caefe3d15f\.config
+2026-11-30T20:21:26.3699126Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T20:21:26.3734892Z /github/runner_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config
+2026-11-30T20:21:26.3740932Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-55f8742f\-d5f9\-4ddd\-84fd\-89caefe3d15f\.config
+2026-11-30T20:21:26.3785125Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T20:21:26.3996935Z Removing credentials config '/home/runner/work/_temp/git-credentials-55f8742f-d5f9-4ddd-84fd-89caefe3d15f.config'
+2026-11-30T20:21:26.4136449Z Cleaning up orphan processes
+2026-11-30T20:21:26.4347876Z Terminate orphan process: pid (3717) (VBCSCompiler)
+2026-11-30T20:21:26.4368975Z Terminate orphan process: pid (3910) (dotnet)
+2026-11-30T20:21:26.4387364Z Terminate orphan process: pid (5987) (dotnet)
+2026-11-30T20:21:26.4404937Z Terminate orphan process: pid (5988) (dotnet)
+2026-11-30T20:21:26.4422465Z Terminate orphan process: pid (5989) (dotnet)

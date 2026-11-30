@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/8d2e3b295a0deb8b",
-  "SourceIdentity": "sha256:8d2e3b295a0deb8b7c3a34e773ce9557453591e513a5cc47d29fa3417a152a2f",
+  "CandidateId": "local-closeout/sha256/2ba10f01431bae51",
+  "SourceIdentity": "sha256:2ba10f01431bae51179dcd17870a02c6d0ecf3fea8228c9306d43e53d9a07218",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -92,6 +92,13 @@
     },
     "CurrentHostedWindows51PackageInventoryValidated": true,
     "CurrentHostedWindows51FinalSbomApproved": false,
+    "CurrentHostedWindows51BuildInputEvidence": {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json",
+      "Sha256": "3a96d030b53d8481a4c1466249f097a12dc343a68748faaa2f8b7098327d8042",
+      "Length": 28400
+    },
+    "CurrentHostedWindows51BuildInputsValidated": true,
+    "CurrentHostedWindows51ComponentAttributionComplete": false,
     "CurrentLocalLinux51HeadlessEvidence": {
       "Path": "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json",
       "Sha256": "8bb50d1a31c094e1a1ff1a313cce7a65a67f832de0fd7961dcdf88d4a7d4f4fc",
@@ -159,8 +166,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3581,
-    "Sha256": "8d2e3b295a0deb8b7c3a34e773ce9557453591e513a5cc47d29fa3417a152a2f",
+    "FileCount": 3639,
+    "Sha256": "2ba10f01431bae51179dcd17870a02c6d0ecf3fea8228c9306d43e53d9a07218",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5347,8 +5354,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "b66c6a99dc49cb321a21e0d5ef393b0bed2ec0cd429a61e3a7f0ab05dd3a2f74",
-      "Length": 174091
+      "Sha256": "a48e182fc9e87da97f00aa261081346dd9e5f894b07c728a9f4a0a40d035f538",
+      "Length": 174653
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5987,8 +5994,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "1e13cb0c63e5b27f18199c4746c195f9ba3706e10b4a841ba4afd24d7a788ac2",
-      "Length": 16572
+      "Sha256": "a5b1c5ab31f0c2f52981f0872291498b32c1fd48926c69a669a93b7d23573175",
+      "Length": 18344
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6539,6 +6546,286 @@
       "Path": "packaging/release/opencv-5.1.0-local-sbom/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
       "Sha256": "8f711042b54a24193a01f2d238292e51c7af5d1c96b9c289ab137decb6720d17",
       "Length": 32716
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json",
+      "Sha256": "3a96d030b53d8481a4c1466249f097a12dc343a68748faaa2f8b7098327d8042",
+      "Length": 28400
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.schema.json",
+      "Sha256": "ce6fb5deb46446c8752def1383bb4cd8fd06dd63dc6664db6f7a285cdf2b9b74",
+      "Length": 5284
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/artifacts.json",
+      "Sha256": "f5d4b13b3567b914e9bcbf1f1b1f7696064b7181ae8b8298e8cff11180bb9abf",
+      "Length": 2937
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/failure-job.log",
+      "Sha256": "9eb67c55f3deb2c7f5cda1d59e8e1de4b26b34e90372bf08624183cbdde7c5e4",
+      "Length": 30225
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/jobs.json",
+      "Sha256": "b968445f5e1881fe59f6ba1c1ebeabd8d107a38f40b948bdfd26368bbedfab80",
+      "Length": 8580
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46490908752/run.json",
+      "Sha256": "e8a14ab122a73e509f46c4e86eadeed34da88deca947d878b4de0a6aec15ecc3",
+      "Length": 12981
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/failure-job.log",
+      "Sha256": "84737287b6dd9f4e36dad8cac6502646784afeabe1c0624b80a186133ee1869b",
+      "Length": 24990
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/jobs.json",
+      "Sha256": "f5e5e145f7c2d69622666387e53530d2492ec7a468329475a8ac7df6b77e8028",
+      "Length": 8580
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46492821411/run.json",
+      "Sha256": "e18f0e7593c4d357a681f77152a5329dfa9fd883f68ab590176b4e6ed2c902fc",
+      "Length": 12976
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/failure-job.log",
+      "Sha256": "da87f0b5622ee0d0bc5b766743dce580f0b4f034f2d1c17154f48ac15de86fe0",
+      "Length": 26281
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/jobs.json",
+      "Sha256": "1d48df1da3c830294ba95b39f37142c64bf373fec3bb1e1bfdbf58e5de5b3613",
+      "Length": 8580
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/rejected-tracking-log-path.txt",
+      "Sha256": "9c0b6cca3c8e691fb909c9c3abeafdea09135a400bf7ffe7e3f091316f892dd0",
+      "Length": 171
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/rejected-tracking-log.tlog",
+      "Sha256": "8c60dbcea2b398e267f973fd19f7bca2b70f82eabe673ded79f38ee39c5de4fa",
+      "Length": 25338
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46496226308/run.json",
+      "Sha256": "bf973249315f0efbb5a27c665922d04c8ad792479661dee2c7c7fd1c85733984",
+      "Length": 12977
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/failure-job.log",
+      "Sha256": "341c391a8ddf874cc2f0c57bac1b7d00593cf9a9dd9674c4b93faabd2ae70cba",
+      "Length": 27155
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/jobs.json",
+      "Sha256": "a6dacefbfd404809ab49133ed33f464de88da0eb01c461ee14fa1d492c09ecbd",
+      "Length": 8580
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/failed-runs/46499575697/run.json",
+      "Sha256": "b6374f141b13eae992b226e6b8f9ec3493f41b213cfccac5c3fa3161131bcab3",
+      "Length": 12983
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/consumer.json",
+      "Sha256": "6d41b860be8739cd3903ef1cfc566fdac6f3cde4f977b998178274dcacc11ee1",
+      "Length": 9154
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/execute.stderr.log",
+      "Sha256": "970aeed33e3c5d7cb232120c345db7f1d9177f34cbc4be68cdb19e7828df1a8e",
+      "Length": 127
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/aot/execute.stdout.log",
+      "Sha256": "c7dd7eec8902ac7fe89e799a50d49d1113e0570528d056d2c7bab55f2a7bc976",
+      "Length": 2230
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/execution.json",
+      "Sha256": "9ad58dec2024ca4fd546a4da99938085dff93f28c541afc4f66c7def77e28707",
+      "Length": 509
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/inputs.json",
+      "Sha256": "1aec9f5b29c45ef6c7242232b1f4bab636f95e460182d41aef7ae82e4fcba82e",
+      "Length": 4497
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/consumer.json",
+      "Sha256": "e12eb296525b14890cbdbdd42dd9b20d9cb81b369c3805ae0270b160c361f048",
+      "Length": 8186
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/execute.stderr.log",
+      "Sha256": "94faed1994e08c470746f55679d3684009a7ee1d9df9b918930b44dd64ff15f3",
+      "Length": 127
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net10.0/execute.stdout.log",
+      "Sha256": "2b62c46e12ef530f22607cd8e723cfa21a4bb4411ef3390cb091d5e75fe2427a",
+      "Length": 2303
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/consumer.json",
+      "Sha256": "db29ccd305a9a2c0145f4fe51d9775227140b68cc7b78c59a400807af3b3761a",
+      "Length": 8181
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/execute.stderr.log",
+      "Sha256": "9412342d39baad50b3f577fb2a483cf0c58b329f0ad51bb6706a7bb9498fc82a",
+      "Length": 127
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/consumer/net8.0/execute.stdout.log",
+      "Sha256": "3ec29473220ef6fc3063a7c80e821905342016e63e4e0e4f5bc5246376059351",
+      "Length": 2284
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-inputs/manifest.json",
+      "Sha256": "a4aa53d81a4714990e4eac829a413824278ac15839d0681a59284060592ac02b",
+      "Length": 2388082
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-inputs/retention.json",
+      "Sha256": "c8a9e1e74419462d642a00bb126b5224cee1367916c815ca920ca3ccd9101cfa",
+      "Length": 15182
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/build-plan.stdout.log",
+      "Sha256": "a98c94a6d5ec612f8b06ecd3f364394d77809ef45ce7a398621d892d11c39237",
+      "Length": 3387
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/inputs.json",
+      "Sha256": "939d11de33adacaa306c61dedea643571753b3ff4d3f9e691f312a1ded32bce9",
+      "Length": 4497
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/pe-audit.stdout.log",
+      "Sha256": "94eec1cb188a189373fab9574530a7c7f13de58850d645604522f57cc998618f",
+      "Length": 183
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/producer.json",
+      "Sha256": "4f205f5b9c4ca0dec5a3e2dc5e90dcc58b5752d72a96a879c641d4775226e7aa",
+      "Length": 4053
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/full/producer/wrapper-build.stdout.log",
+      "Sha256": "8bdecc4c33e2620a8bb382c094308198c059ed4fe2e857ae12b2f60de301d240",
+      "Length": 4980
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/jobs.json",
+      "Sha256": "a7ef88bf54868cd8a4ca35785140959318c93e46cf804c4fed17fefb54e8546f",
+      "Length": 13393
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/consumer.json",
+      "Sha256": "caba95655b34c813e8858f5d8b9eacefb0ed5ece91269d350dca7e786ddadc74",
+      "Length": 5686
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/execute.stderr.log",
+      "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Length": 0
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/aot/execute.stdout.log",
+      "Sha256": "af1d0159569f21a393f30cb290f03935b91e890c495d38529f227ad00b726f29",
+      "Length": 1280
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/execution.json",
+      "Sha256": "9ef42af92c27bb598e8ec1c624ee846920507ad8c67e5be6179a809764716b04",
+      "Length": 509
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/inputs.json",
+      "Sha256": "819d6ebb1ed261eebe6ca77845f20153600b20277eb5cd984b9b062c7b34dc42",
+      "Length": 4497
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/consumer.json",
+      "Sha256": "47e0a3e015825bf0d27419daae924d6ce1ec909a97db3bf21285e1990dc49e24",
+      "Length": 4718
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/execute.stderr.log",
+      "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Length": 0
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net10.0/execute.stdout.log",
+      "Sha256": "a7ff642fc0f7a07c7ccff6eaf1e53f964d7fe8d918ed47d5666de1b8200d583d",
+      "Length": 1309
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/consumer.json",
+      "Sha256": "b42ae959664823a2bce47016ba779eb6a09a8c54f0bab28f251bb97c1827dcf7",
+      "Length": 4713
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/execute.stderr.log",
+      "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Length": 0
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/consumer/net8.0/execute.stdout.log",
+      "Sha256": "d6e8328fcabc493519116a715367d8458d1caa76cbecbeb62ceece0f21bbbbd1",
+      "Length": 1301
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-inputs/manifest.json",
+      "Sha256": "30eb88964a17e2675b288101bb252d5b176420e98600648fe665c0fbc24848cb",
+      "Length": 1349667
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-inputs/retention.json",
+      "Sha256": "eff1d572576d9cc905ca8a06cdcac8e25126c28b74be099776101a3b6d6aab65",
+      "Length": 7145
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/build-plan.stdout.log",
+      "Sha256": "b954b5fb9879a3c16665aeef90ad16f321239ae7a0049a106551ac59650aef98",
+      "Length": 3112
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/inputs.json",
+      "Sha256": "ed34d4127102a3ba45d3560f989dca33cf544da2f0605fa03cba71edd8804168",
+      "Length": 4481
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/pe-audit.stdout.log",
+      "Sha256": "789eda4ca360afd7b831a9b5e6d06ec40715a880cef128b81a3c8c6929d283ce",
+      "Length": 179
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/producer.json",
+      "Sha256": "e506c31c2f13f8cc16cc25e78586e6dbb12639a42e4e5f5c533dacf1f9a8250c",
+      "Length": 2166
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/mini/producer/wrapper-build.stdout.log",
+      "Sha256": "374e15e65db4fb356b4416287b390b10708c210b0d7435370162767147abbe40",
+      "Length": 1912
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/run.json",
+      "Sha256": "2db819caae259ea55e1b725af64feb26dfbe53ccf3ea7733d589515adb37d884",
+      "Length": 12978
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-windows-build-inputs/validate-job.log",
+      "Sha256": "3187546723a82d1061a6112d292fc2f360c1b46cb41ce064631e7f018d116303",
+      "Length": 177405
     },
     {
       "Path": "packaging/runtime/JYPPX.OpenCV.runtime/buildTransitive/JYPPX.OpenCV.runtime.targets",
@@ -8961,6 +9248,11 @@
       "Length": 8047
     },
     {
+      "Path": "scripts/Measure-Windows51BuildInputEvidence.py",
+      "Sha256": "3f944ffb3c3015c58a56d374d25f079c7d38a2276bdc9ff790909c6f818fc078",
+      "Length": 24274
+    },
+    {
       "Path": "scripts/Measure-WindowsArm6451Evidence.py",
       "Sha256": "e44d8e643f9794935afdbb56fa74b7827dcca1451bfb294ed6094760115778c3",
       "Length": 13111
@@ -9012,8 +9304,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "15d45d558c15264f5ba65e913a5c726e92abd2f9b8f7d5a38e8f9d82777bae44",
-      "Length": 268320
+      "Sha256": "aa27ed7e74493550724498afa39308f1ebad54a7364c0833789f1d762997a8b6",
+      "Length": 274151
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -9607,8 +9899,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "e1a542a938244f4ff3e6d72a8188a9acce313c8ae3e895a04f341306db6bce10",
-      "Length": 254180
+      "Sha256": "cc852a61a370411f15db06bd7d30a68a1651c24a74e51eaa08bf0289f1b187bb",
+      "Length": 260771
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -9784,6 +10076,11 @@
       "Path": "scripts/Test-WechatQRCodeUpstreamMap.ps1",
       "Sha256": "c75b3fdb74b1b77afc243be960828fcba680b3862dcf261103d914407fe3a7a5",
       "Length": 3760
+    },
+    {
+      "Path": "scripts/Test-Windows51BuildInputEvidence.ps1",
+      "Sha256": "b88e4019b934f3f0b18d2d7a03b6bd60d070bd09548b71787a06622ce762a882",
+      "Length": 26496
     },
     {
       "Path": "scripts/Test-WindowsArm6451Evidence.ps1",
@@ -11653,7 +11950,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 131,
+    "InvariantGuardCount": 132,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

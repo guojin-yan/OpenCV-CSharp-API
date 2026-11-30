@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "openCvVersion", "packageVersion", "rid", "executedSourceCommit", "runId", "metadata", "artifacts", "sourceInputs", "generatorInputs", "invariants", "variants", "failedRuns", "limits"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-windows-build-inputs-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-hosted-msvc-input-retention-only"},
+    "openCvVersion": {"const": "5.1.0"},
+    "packageVersion": {"const": "5.1.0"},
+    "rid": {"const": "win-x64"},
+    "executedSourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "runId": {"type": "integer", "minimum": 1},
+    "metadata": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/file"}},
+    "sourceInputs": {"type": "array", "minItems": 22, "maxItems": 22, "items": {"$ref": "#/$defs/file"}},
+    "generatorInputs": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/file"}},
+    "artifacts": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "archive"],
+        "properties": {"id": {"type": "integer", "minimum": 1}, "name": {"type": "string", "pattern": "^windows-x64-51-input-(producer|consumer)-(full|mini)$"}, "archive": {"$ref": "#/$defs/file"}}
+      }
+    },
+    "invariants": {
+      "type": "object", "additionalProperties": false, "required": ["count", "names", "log"],
+      "properties": {"count": {"const": 131}, "names": {"type": "array", "minItems": 131, "maxItems": 131, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "log": {"$ref": "#/$defs/file"}}
+    },
+    "variants": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["profile", "summary", "producerFiles", "consumerFiles", "snapshotArchive"],
+        "properties": {
+          "profile": {"enum": ["full", "mini"]},
+          "summary": {"$ref": "#/$defs/summary"},
+          "producerFiles": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/file"}},
+          "consumerFiles": {"type": "array", "minItems": 11, "maxItems": 11, "items": {"$ref": "#/$defs/file"}},
+          "snapshotArchive": {"$ref": "#/$defs/file"}
+        }
+      }
+    },
+    "failedRuns": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "sourceCommit", "failedJob", "files", "diagnostics", "artifact"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1}, "sourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "failedJob": {"enum": ["validate", "produce (mini)"]}, "files": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/file"}},
+          "diagnostics": {"type": "array", "maxItems": 2, "items": {"$ref": "#/$defs/file"}},
+          "artifact": {"anyOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["id", "name", "archive"], "properties": {"id": {"type": "integer", "minimum": 1}, "name": {"const": "windows-x64-51-input-producer-mini"}, "archive": {"$ref": "#/$defs/file"}}}]}
+        }
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["componentAttributionComplete", "licenseReviewComplete", "vulnerabilityReviewComplete", "precompiledCachesAndDebugSymbolsRetained", "externalToolchainFilesRetained", "finalReleaseSbomApproved", "publicationAllowed"],
+      "properties": {
+        "componentAttributionComplete": {"const": false}, "licenseReviewComplete": {"const": false}, "vulnerabilityReviewComplete": {"const": false},
+        "precompiledCachesAndDebugSymbolsRetained": {"const": false}, "externalToolchainFilesRetained": {"const": false}, "finalReleaseSbomApproved": {"const": false}, "publicationAllowed": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[^:\\\\]+$"}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["files", "retainedFiles", "trackingLogs", "trackingGroups", "dependencyPaths", "externalToolchainInputs", "compiledObjects", "libraries", "nativeBindings"],
+      "properties": {
+        "files": {"type": "integer", "minimum": 1}, "retainedFiles": {"type": "integer", "minimum": 1}, "trackingLogs": {"type": "integer", "minimum": 21},
+        "trackingGroups": {"type": "integer", "minimum": 1}, "dependencyPaths": {"type": "integer", "minimum": 1},
+        "externalToolchainInputs": {"type": "integer", "minimum": 1}, "compiledObjects": {"type": "integer", "minimum": 101}, "libraries": {"type": "integer", "minimum": 4}, "nativeBindings": {"enum": [18, 7]}
+      }
+    }
+  }
+}
