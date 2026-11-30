@@ -441,6 +441,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "OpenCV 5.1 hosted Linux NativeAOT preview workflow"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51AotWorkflow.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "OpenCV 5.1 hosted x64 preview source package and native consumer evidence"
         Script = Join-Path $repo "scripts/Test-GenericLinuxHosted51Evidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)

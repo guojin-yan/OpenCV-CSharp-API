@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/946cf59138801d65",
-  "SourceIdentity": "sha256:946cf59138801d65c3732d66e2603c23cdda28f2ec5a4be210343667a34c870f",
+  "CandidateId": "local-closeout/sha256/dfc8aa4c8089a3f3",
+  "SourceIdentity": "sha256:dfc8aa4c8089a3f375ab2fe700614e8b9c96409c0c76da4c4f228233e106aba1",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -124,8 +124,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3183,
-    "Sha256": "946cf59138801d65c3732d66e2603c23cdda28f2ec5a4be210343667a34c870f",
+    "FileCount": 3191,
+    "Sha256": "dfc8aa4c8089a3f375ab2fe700614e8b9c96409c0c76da4c4f228233e106aba1",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1529,6 +1529,11 @@
       "Path": ".github/workflows/generic-linux-arm64-preview.yml",
       "Sha256": "e64158520f7469459c9c7e651ca004615b8fe08ae4ecb7f171067f96d3a186ea",
       "Length": 13027
+    },
+    {
+      "Path": ".github/workflows/linux-native-aot-preview.yml",
+      "Sha256": "7b0f7aa31d243a46ca2d7a7f96b73948f41a23aef99e0d915c75891ee7266297",
+      "Length": 2954
     },
     {
       "Path": ".github/workflows/pack.yml",
@@ -5287,8 +5292,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "286bac81789d5ce4a70522112d04e3c2e9ea452146bf3fe7d79e4eee7758339e",
-      "Length": 166006
+      "Sha256": "0a955cf54e8a2eb7bb9dfb171809138344c69183d4c427c66c9c793a164fdd75",
+      "Length": 166860
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6656,6 +6661,16 @@
       "Length": 4051
     },
     {
+      "Path": "packaging/runtime/runtime-hosted-linux-aot-preview.json",
+      "Sha256": "0ed8bc3c2b7ec405342073cfb98ee6a50f8844a956d5b3cfb23e5bc5dd59f765",
+      "Length": 2510
+    },
+    {
+      "Path": "packaging/runtime/runtime-hosted-linux-aot-preview.schema.json",
+      "Sha256": "188ab3b0218584fe7df2fef0d8e38e36dcccffbbe0462cdbe08871ddb30fae26",
+      "Length": 3754
+    },
+    {
       "Path": "packaging/runtime/runtime-opencl-tapi-umat-contract.json",
       "Sha256": "cea7f43b1ce8edd6ecc96c187493c270b732375a0e970726bafcc37eb901a618",
       "Length": 4928
@@ -7146,9 +7161,19 @@
       "Length": 4877
     },
     {
+      "Path": "scripts/HostedLinux51Aot.py",
+      "Sha256": "c8c1d0172852eecfb023ff5b128af509c4a50f11ca857c037955d6e2a01fd018",
+      "Length": 29050
+    },
+    {
       "Path": "scripts/Initialize-CudevSyntaxParser.ps1",
       "Sha256": "adf4ada0e6df06dd3614da1583e537c4d0cecd7783f43a4fa2e0447a8add5ba6",
       "Length": 1490
+    },
+    {
+      "Path": "scripts/Initialize-HostedLinux51Aot.sh",
+      "Sha256": "8f944ff0ad27bb548675733b5cbb49d3f5ebeecae4387eb7286cd88e851f2c77",
+      "Length": 1954
     },
     {
       "Path": "scripts/Initialize-Linux51HeadlessConsumer.sh",
@@ -7417,8 +7442,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "72dca8e91ccf4232b39d2cb6de22d4e91d117bb0c6571e5fc4ba5e6aeffecb5a",
-      "Length": 236054
+      "Sha256": "71e9fb5ae925ed2dd8d615ebf54dc71474bc83f11a6ab6e0adcb6aa02ee6ff54",
+      "Length": 236513
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -7716,6 +7741,11 @@
       "Length": 2161
     },
     {
+      "Path": "scripts/Test-HostedLinux51AotWorkflow.ps1",
+      "Sha256": "0baa16c9b54d22537d82cefd69728a0642468b9a2fc1cfb336ec6246880e52b8",
+      "Length": 6375
+    },
+    {
       "Path": "scripts/Test-ImageAdapterLicenseGate.ps1",
       "Sha256": "573c1693d52da812a8885ade1f1472da4ab648274b2c4780df1c88cefc1499d5",
       "Length": 2886
@@ -7997,8 +8027,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "9b50dc4deb09852c6eb4e28993b0882506794cd7cee6866bb413317257516117",
-      "Length": 218667
+      "Sha256": "70dbc03a0aae547a39ad884b310f11c69b71fab1d83b4973baa16ff4063f959e",
+      "Length": 219126
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -9286,6 +9316,16 @@
       "Length": 5336
     },
     {
+      "Path": "tools/HostedLinuxAotPackageSmoke/Program.cs",
+      "Sha256": "10d98ac86b67cae4f63309beeba7c05476f439bad0b1604d7e09203e7db3c213",
+      "Length": 8976
+    },
+    {
+      "Path": "tools/HostedLinuxAotPackageSmoke/consumer.csproj.in",
+      "Sha256": "65b2fe874d442d40febbd28b05261649511e3446ad34b41e329c2e5e369c0453",
+      "Length": 1005
+    },
+    {
       "Path": "tools/ImgCodecsUpstreamMap/ImgCodecsUpstreamMap.csproj",
       "Sha256": "0005ec40db41e3c4ab60f933dd3c7ab18c83100795183649088f80be2bdc0c2d",
       "Length": 239
@@ -9963,7 +10003,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 121,
+    "InvariantGuardCount": 122,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
