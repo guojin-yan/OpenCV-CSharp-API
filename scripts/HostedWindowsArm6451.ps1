@@ -64,6 +64,18 @@ function Pe-Machine([string]$Path) {
     Require ($offset -ge 64 -and $offset + 24 -le $data.Length -and [BitConverter]::ToUInt32($data, $offset) -eq 17744) 'Invalid PE header.'
     return [int][BitConverter]::ToUInt16($data, $offset + 4)
 }
+function Native-CMake([string]$BuildDirectory, [string]$Name) {
+    $cache = [IO.File]::ReadAllText((Join-Path $BuildDirectory 'CMakeCache.txt'))
+    Require ($cache.Contains('CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64')) 'CMake did not retain its explicitly selected native ARM64 host toolset.'
+    $proofs = @(Get-ChildItem -LiteralPath (Join-Path $BuildDirectory 'CMakeFiles') -Recurse -File -Filter 'CMakeCXXCompiler.cmake')
+    Require ($proofs.Count -eq 1) 'Expected one actual CMake C++ compiler identity.'
+    $proof = [IO.File]::ReadAllText($proofs[0].FullName)
+    Require ($proof -match '(?im)^set\(CMAKE_CXX_COMPILER "([^"]+[\\/]Hostarm64[\\/]arm64[\\/]cl\.exe)"\)') 'CMake selected a foreign host compiler.'
+    $actualCompiler = $Matches[1]
+    Require ((Pe-Machine $actualCompiler) -eq 0xaa64) 'The actual CMake compiler executable is not ARM64.'
+    Copy-Item -LiteralPath $proofs[0].FullName -Destination (Join-Path $root ($Name + '-CMakeCXXCompiler.cmake'))
+    Copy-Item -LiteralPath (Join-Path $BuildDirectory 'CMakeCache.txt') -Destination (Join-Path $root ($Name + '-CMakeCache.txt'))
+}
 function Native-Toolchain {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
     $instances = @(Tool $vswhere @('-latest', '-products', '*', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.ARM64', '-format', 'json') (Join-Path $root 'vswhere') | ConvertFrom-Json)
@@ -82,6 +94,7 @@ function Native-Toolchain {
     $foreign = '(?i)(?:^|[\\/])(?:mingw(?:32|64)?|msys(?:2|64)?|cygwin(?:64)?)(?:[\\/]|$)'
     $env:PATH = @($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch $foreign }) -join ';'
     Remove-Item Env:ASM -ErrorAction SilentlyContinue
+    $env:CMAKE_GENERATOR_TOOLSET = 'host=ARM64'
     Require ((Get-Command cl.exe -CommandType Application).Source -ieq $cl.FullName) 'The active compiler is not the selected native ARM64 tool.'
     $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
     $os = Get-CimInstance Win32_OperatingSystem
@@ -89,7 +102,8 @@ function Native-Toolchain {
     return [ordered]@{ runnerArch = $env:RUNNER_ARCH; processArchitecture = 'Arm64'; osArchitecture = 'Arm64'; image = $env:ImageOS;
         imageVersion = $env:ImageVersion; osCaption = $os.Caption; osVersion = $os.Version; cpu = $cpu.Name; cpuArchitecture = [int]$cpu.Architecture;
         visualStudio = $vs.installationVersion; compiler = $cl.FullName; compilerVersion = $cl.VersionInfo.ProductVersion;
-        dumpbin = (Join-Path $cl.DirectoryName 'dumpbin.exe'); linker = (Join-Path $cl.DirectoryName 'link.exe'); compilerPeMachine = 0xaa64 }
+        dumpbin = (Join-Path $cl.DirectoryName 'dumpbin.exe'); linker = (Join-Path $cl.DirectoryName 'link.exe'); compilerPeMachine = 0xaa64;
+        cmakeGeneratorToolset = $env:CMAKE_GENERATOR_TOOLSET }
 }
 $hostRecord = Native-Toolchain
 $commit = (Tool 'git' @('-C', $repo, 'rev-parse', 'HEAD') (Join-Path $root 'source')).Trim()
@@ -125,6 +139,7 @@ if ($Phase -ceq 'Produce') {
     $plan = Tool 'pwsh' ($buildArgs + '-DescribeOnly') (Join-Path $root 'build-plan') | ConvertFrom-Json
     Require ($plan.Generator -ceq 'Visual Studio 18 2026' -and $plan.Platform -ceq 'ARM64' -and $plan.BuildList -ceq $profileSpec.buildList) 'The native ARM64 build plan drifted.'
     [void](Tool 'pwsh' ($buildArgs + '-Build') (Join-Path $root 'opencv-build') $repo 4200)
+    Native-CMake $plan.BuildDir 'opencv'
     $configs = @($plan.ExpectedOpenCvConfigCMake | Where-Object { Test-Path -LiteralPath $_ })
     Require ($configs.Count -ge 1) 'OpenCV did not install its CMake config.'
     $bins = @($plan.ExpectedRuntimeDirs | Where-Object { Test-Path -LiteralPath $_ })
@@ -134,6 +149,7 @@ if ($Phase -ceq 'Produce') {
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Build-Native.ps1'), '-OpenCvDir', ([IO.Path]::GetDirectoryName($configs[0])),
         '-BuildDir', $wrapper, '-Generator', 'Visual Studio 18 2026', '-Platform', 'ARM64', '-RuntimeProfile', $Profile) (Join-Path $root 'wrapper-build') $repo 1200)
     Require ([IO.File]::ReadAllText((Join-Path $root 'wrapper-build.stdout.log')).Contains('100% tests passed, 0 tests failed out of 3')) 'Three actual native CTest executions are required.'
+    Native-CMake $wrapper 'wrapper'
     $native = Join-Path $wrapper 'Release'
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Test-WindowsRuntimePeClosure.ps1'), '-NativeWrapperDirectory', $native,
         '-OpenCvRuntimeDirectory', $runtime, '-Rid', 'win-arm64', '-RuntimeProfile', $Profile, '-OpenCvVersion', '5.1.0', '-DumpbinPath', $hostRecord.dumpbin) (Join-Path $root 'pe-audit'))

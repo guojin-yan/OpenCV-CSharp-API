@@ -165,6 +165,24 @@ $expectations = [ordered]@{
         JobPermissions = [ordered]@{}
         RequiredJobMarkers = [ordered]@{}
     }
+    ".github/workflows/linux-native-aot-preview.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{
+            "aot" = New-PermissionMap @{ actions = "read"; contents = "read" }
+        }
+        RequiredJobMarkers = [ordered]@{
+            "aot" = @("HostedLinux51Aot.py prepare", "HostedLinux51Aot.py host")
+        }
+    }
+    ".github/workflows/windows-arm64-51-preview.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "produce" = @("-Phase Produce", "actions/upload-artifact@")
+            "consume" = @("-Phase Consume", "actions/download-artifact@")
+        }
+    }
     ".github/workflows/generic-linux-arm64-preview.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{
