@@ -169,8 +169,14 @@ if ($Phase -ceq 'Produce') {
     Require (Native-Ctest ([IO.File]::ReadAllText((Join-Path $root 'wrapper-build.stdout.log')))) 'Three actual native CTest executions are required.'
     Native-CMake $wrapper 'wrapper'
     $native = Join-Path $wrapper 'Release'
-    [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Test-WindowsRuntimePeClosure.ps1'), '-NativeWrapperDirectory', $native,
-        '-OpenCvRuntimeDirectory', $runtime, '-Rid', 'win-arm64', '-RuntimeProfile', $Profile, '-OpenCvVersion', '5.1.0', '-DumpbinPath', $hostRecord.dumpbin) (Join-Path $root 'pe-audit'))
+    # The wrapper's post-build step copies OpenCV DLLs beside the loader for
+    # CTest. Audit that complete closure once and bind it to the installed DLLs.
+    foreach ($module in $profileSpec.modules) {
+        $name = "opencv_$($module)510.dll"
+        Require ((Hash (Join-Path $native $name)) -ceq (Hash (Join-Path $runtime $name))) 'The wrapper copied different OpenCV runtime bytes.'
+    }
+    [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Test-WindowsRuntimePeClosure.ps1'), '-RuntimeDirectory', $native,
+        '-Rid', 'win-arm64', '-RuntimeProfile', $Profile, '-OpenCvVersion', '5.1.0', '-DumpbinPath', $hostRecord.dumpbin) (Join-Path $root 'pe-audit'))
     $feed = Join-Path $root 'packages'; [IO.Directory]::CreateDirectory($feed) | Out-Null
     [void](Tool 'pwsh' @('-NoProfile', '-File', (Join-Path $repo 'scripts/Pack-Managed.ps1'), '-PackageVersion', '5.1.0', '-OpenCvVersion', '5.1.0',
         '-PackageRevision', '0', '-OutputDir', $feed, '-BuildOutputRoot', (Join-Path $work 'managed-build'), '-RestorePackagesPath', (Join-Path $work 'managed-cache')) (Join-Path $root 'managed-pack') $repo 900)

@@ -81,7 +81,7 @@ foreach ($profile in @('full', 'mini')) {
 foreach ($token in @('PROCESSOR_ARCHITEW6432', "OSArchitecture.ToString() -ceq 'Arm64'", "ProcessArchitecture.ToString() -ceq 'Arm64'",
     'Hostarm64', 'Pe-Machine $cl.FullName', '$cpu.Architecture -eq 12', '-host_arch=arm64 -arch=arm64', 'MSVC_CXX_ARCHITECTURE_ID',
     'CMAKE_GENERATOR_TOOLSET:INTERNAL=host=ARM64', "'-T', 'host=ARM64'", 'CMake selected a foreign host compiler.', 'Pe-Machine $actualCompiler', "'-ExtraCMakeArgs:' +",
-    'legacyMlasPatchApplied = $false', 'Require (Native-Ctest ', 'Test-WindowsRuntimePeClosure.ps1',
+    'legacyMlasPatchApplied = $false', 'Require (Native-Ctest ', 'Test-WindowsRuntimePeClosure.ps1', ("'-RuntimeDirectory', " + '$native'), 'The wrapper copied different OpenCV runtime bytes.',
     'producerInputs.sourceInputs', 'producer.runId -ceq $env:GITHUB_RUN_ID', 'Microsoft.DotNet.ILCompiler', 'runtime.win-arm64.Microsoft.DotNet.ILCompiler',
     'Microsoft.NET.ILLink.Tasks', 'The actual consumer executable is not ARM64.', 'The consumer restored different package bytes.', 'Unexpected native consumer stderr.')) {
     Require ($implementation.Contains($token)) "Windows ARM64 implementation lost an execution check: $token"
