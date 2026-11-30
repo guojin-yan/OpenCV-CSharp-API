@@ -21,9 +21,12 @@ if ($LASTEXITCODE -ne 0 -or $env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_REPO
     $producer.upstream.opencvCommit -cne 'e4f78fbcf1a773fbed69e14500e8b734963eb585' -or
     $producer.upstream.contribCommit -cne 'b67a855188a3d683813731010f6d39ac614733a4' -or
     @($producer.nativeFiles).Count -ne $(if ($producer.profile -ceq 'full') { 18 } else { 7 })) { throw 'Expected the real same-run Windows x64 producer.' }
-if (-not ([IO.Path]::GetFullPath($plan.BuildDir)).StartsWith($work + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Producer build directory escaped its fresh workspace.' }
+foreach ($directory in @($plan.BuildDir, $plan.InstallRoot)) {
+    if (-not ([IO.Path]::GetFullPath($directory)).StartsWith($work + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Producer build/install directory escaped its fresh workspace.' }
+}
 $roots = [ordered]@{ opencv = Join-Path $work 'source/opencv-5.1.0'; repo = $repo; build = $plan.BuildDir
-    wrapper = Join-Path $work 'native'; 'package-native' = Join-Path $work 'package-expanded/runtimes/win-x64/native' }
+    install = $plan.InstallRoot; wrapper = Join-Path $work 'native'; workspace = $work
+    'package-native' = Join-Path $work 'package-expanded/runtimes/win-x64/native' }
 if ($producer.profile -ceq 'full') { $roots.contrib = Join-Path $work 'source/opencv_contrib-5.1.0' }
 $nativeBindings = foreach ($file in $producer.nativeFiles) {
     $path = Join-Path $roots['package-native'] $file.path

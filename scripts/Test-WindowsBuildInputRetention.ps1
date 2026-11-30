@@ -3,6 +3,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'WindowsBuildInputRetention.Common.ps1')
 function Encode-Tlog([string]$Text) { return [byte[]]([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes($Text)) }
+$scope = [ordered]@{ workspace = Join-Path ([IO.Path]::GetTempPath()) 'msvc-input-root-fixture'
+    install = Join-Path ([IO.Path]::GetTempPath()) 'msvc-input-root-fixture/install' }
+if ((Resolve-WindowsRetentionEntry -Roots $scope -Path (Join-Path $scope.install 'include/opencv2/core.hpp')) -cne 'roots/install/include/opencv2/core.hpp' -or
+    (Resolve-WindowsRetentionEntry -Roots $scope -Path (Join-Path $scope.workspace 'generated/extra.h')) -cne 'roots/workspace/generated/extra.h' -or
+    $null -ne (Resolve-WindowsRetentionEntry -Roots $scope -Path (Join-Path ([IO.Path]::GetTempPath()) 'other-producer/input.h'))) { throw 'Installed and generated producer inputs must retain their most specific owned root; unrelated paths must remain external.' }
 $valid = "^C:\source\a.cpp|C:\source\b.cpp`r`nC:\source\shared.h`r`nC:\build\generated.h`r`n^C:\source\c.cpp`r`nC:\source\other.h`r`n"
 $rows = @(Read-WindowsBuildTrackingLog -Bytes (Encode-Tlog $valid))
 if ($rows.Count -ne 2 -or $rows[0].primaries.Count -ne 2 -or $rows[0].files.Count -ne 2 -or $rows[1].files.Count -ne 1) { throw 'MSBuild grouped source/header tracking was not preserved.' }
@@ -95,7 +100,7 @@ try {
     if (-not $resolved.StartsWith($allowed, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolved) -notmatch '^opencv-build-input-fixtures-[0-9a-f]{32}$') { throw 'Fixture cleanup escaped its temporary directory.' }
     Remove-Item -LiteralPath $resolved -Recurse -Force
 }
-Write-Host 'WINDOWS_BUILD_INPUT_RETENTION_GUARD_OK parser_negative_fixtures=10 snapshot_negative_fixtures=15'
+Write-Host 'WINDOWS_BUILD_INPUT_RETENTION_GUARD_OK parser_negative_fixtures=10 snapshot_negative_fixtures=15 root_scope_checks=3'
 
 $workflow = [IO.File]::ReadAllText((Join-Path $RepositoryRoot '.github/workflows/windows-x64-51-build-inputs.yml')).Replace("`r`n", "`n")
 function Assert-InputRetentionWorkflow([string]$Text) {
