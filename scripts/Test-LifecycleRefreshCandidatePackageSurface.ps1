@@ -96,6 +96,15 @@ foreach ($token in @('alpine.3.23-x64)', 'fedora.44-x64)', 'sha256sum -c -', 'fo
         $violations.Add([pscustomobject]@{ Issue = 'Candidate container consumer lost its native execution or dependency boundary'; Text = $token })
     }
 }
+$consumerWrapper = [IO.File]::ReadAllText((Join-Path $repo 'scripts/Test-LifecycleRefreshPackageConsumer.ps1'))
+foreach ($token in @('dotnet --list-sdks', "rollForward = 'disable'", "Join-Path `$temporaryRoot 'global.json'", 'Push-Location -LiteralPath $temporaryRoot', 'LIFECYCLE_REFRESH_CONSUMER_SDK',
+        'Microsoft.NETCoreSdk.BundledVersions.props', 'KnownFrameworkReference Update=', 'LIFECYCLE_REFRESH_CONSUMER_TARGETING_PACK',
+        '$packVersion.Major -eq $expectedVersion.Major', '$packVersion.Minor -eq $expectedVersion.Minor', '$packVersion -ge $expectedVersion',
+        "[Environment]::SetEnvironmentVariable('DirectoryBuildTargetsPath', `$previousBuildTargetsPath)")) {
+    if (-not $consumerWrapper.Contains($token, [StringComparison]::Ordinal)) {
+        $violations.Add([pscustomobject]@{ Issue = 'Candidate consumer must select its matching installed SDK in an isolated directory'; Text = $token })
+    }
+}
 
 if ($violations.Count -gt 0) {
     Write-Host "Lifecycle-refresh candidate package surface failed with $($violations.Count) violation(s)."
