@@ -54,6 +54,10 @@ if (-not (Test-Path -LiteralPath $sunRasterTestPath -PathType Leaf)) { throw 'Su
 if (@($manifest.frameworks).Count -ne 2 -or @($manifest.replacementBytes).Count -ne 5 -or @($manifest.fixtures).Count -lt 13) { throw 'Mutation corpus manifest dimensions drifted.' }
 
 $frameworks = @('net8.0', 'net10.0')
+# A fresh checkout has no test SDK imports or assets file. Restore before the
+# timed executions so --no-restore cannot silently skip VSTest discovery.
+& $dotnetCommand.Source restore $project
+if ($LASTEXITCODE -ne 0) { throw "Image preflight test restore failed with exit code $LASTEXITCODE." }
 foreach ($framework in $frameworks) {
     $resultsDirectory = Join-Path ([IO.Path]::GetTempPath()) ('opencv-preflight-tests-' + [Guid]::NewGuid().ToString('N'))
     $trxPath = Join-Path $resultsDirectory 'preflight.trx'
