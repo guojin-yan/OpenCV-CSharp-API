@@ -56,6 +56,14 @@ function Test-Record($Record, [bool]$CheckArtifacts) {
                 [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 2) 'Generic producer scope is missing or ambiguous.'
             Assert-True ((Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
                 (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate workflow scope requires fresh hosted evidence.'
+        } elseif ($inputFile.path -ceq '.github/workflows/pack.yml') {
+            # Independent generic consumers do not package or consume lifecycle
+            # candidates. Keep all lifecycle jobs and the executed full hash bound.
+            $scopePattern = '(?ms)^  verify-generic-linux-preview-(?:ubuntu|debian|fedora):\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+            Assert-True ([regex]::Matches($currentSource, $scopePattern).Count -eq 3 -and
+                [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 3 -and
+                (Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
+                (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate package workflow scope requires fresh hosted evidence.'
         } else {
             Assert-True ((Get-TextHash $currentSource) -ceq $inputFile.sha256) 'Candidate source input requires fresh hosted evidence.'
         }

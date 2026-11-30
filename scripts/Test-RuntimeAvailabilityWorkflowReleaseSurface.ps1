@@ -186,7 +186,7 @@ foreach ($token in @(
         'verify-generic-linux-preview-fedora:',
         'fromJSON(needs.validate-generic-linux-preview.outputs.profile_matrix)',
         'scripts/New-GenericLinuxPreviewPackage.ps1',
-        'scripts/Test-GenericLinuxPreviewConsumer.ps1',
+        'scripts/Test-GenericLinuxHosted51Consumer.ps1',
         'runtime-input-ubuntu.22.04-x64-${{ matrix.profile }}',
         'run-id: ${{ matrix.run_id }}',
         'generic-linux-preview-runtime-${{ matrix.profile }}')) {

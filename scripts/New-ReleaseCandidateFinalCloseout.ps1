@@ -1344,6 +1344,7 @@ function Get-Record {
         "scripts/New-GenericLinuxPreviewPackage.ps1",
         "scripts/Test-GenericLinuxPreviewPackageSurface.ps1",
         "scripts/Test-GenericLinuxPreviewConsumer.ps1",
+        "scripts/Test-GenericLinuxHosted51Consumer.ps1",
         "scripts/Test-GenericLinuxArm64PreviewMatrix.ps1",
         "scripts/Test-GenericLinuxArm64PreviewPackageSurface.ps1",
         "scripts/Test-GenericLinuxArm64PreviewConsumer.ps1",

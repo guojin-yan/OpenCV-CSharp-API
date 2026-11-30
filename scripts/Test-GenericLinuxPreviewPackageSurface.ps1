@@ -9,7 +9,7 @@ $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $matrixRelativePath = 'packaging/runtime/runtime-generic-linux-preview-matrix.json'
 $schemaRelativePath = 'packaging/runtime/runtime-generic-linux-preview-matrix.schema.json'
 $packageScriptRelativePath = 'scripts/New-GenericLinuxPreviewPackage.ps1'
-$consumerScriptRelativePath = 'scripts/Test-GenericLinuxPreviewConsumer.ps1'
+$consumerScriptRelativePath = 'scripts/Test-GenericLinuxHosted51Consumer.ps1'
 $managedConsumerScriptRelativePath = 'scripts/Test-GitHubPackConsumerRestoreSurface.ps1'
 $packWorkflowRelativePath = '.github/workflows/pack.yml'
 $producerWorkflowRelativePath = '.github/workflows/runtime-input.yml'
@@ -110,8 +110,8 @@ foreach ($token in @(
         'RuntimeAssetRidOverride',
         'ConsumerRuntimeRidOverride',
         'runtime-generic-linux-preview-matrix.json',
-        'runtime_asset_rid',
-        'GENERIC_LINUX_PREVIEW_CONSUMER_OK')) {
+        'runtimeAssetRid',
+        'GENERIC_LINUX_X64_PREVIEW_CONSUMER_OK')) {
     if ($consumerText.IndexOf($token, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
         throw "$consumerScriptRelativePath is missing required independent consumer boundary: $token"
     }
@@ -150,7 +150,7 @@ foreach ($token in @(
         'generic-linux-preview-runtime-input-ubuntu.22.04-x64-${{ matrix.profile }}',
         'run-id: ${{ matrix.run_id }}',
         'scripts/New-GenericLinuxPreviewPackage.ps1',
-        'scripts/Test-GenericLinuxPreviewConsumer.ps1',
+        'scripts/Test-GenericLinuxHosted51Consumer.ps1',
         'generic-linux-preview-consumer-ubuntu-${{ matrix.profile }}',
         'generic-linux-preview-consumer-debian-${{ matrix.profile }}',
         'generic-linux-preview-consumer-fedora-${{ matrix.profile }}',
@@ -169,6 +169,11 @@ foreach ($jobName in @(
     $jobMatch = [regex]::Match($packWorkflowText, "(?ms)^  $([regex]::Escape($jobName)):(?<body>.*?)(?=^  [A-Za-z0-9_-]+:|\z)")
     if (-not $jobMatch.Success) {
         throw "$packWorkflowRelativePath is missing generic Linux preview job: $jobName"
+    }
+    if ($jobName.StartsWith('verify-', [StringComparison]::Ordinal)) {
+        foreach ($required in @("foreach (`$tfm in @('net8.0', 'net10.0'))", '-ConsumerTargetFramework $tfm', 'generic-linux-preview-consumer-evidence-*.log')) {
+            if (-not $jobMatch.Groups['body'].Value.Contains($required)) { throw "Missing independent framework execution or log evidence: $jobName/$required" }
+        }
     }
     foreach ($forbidden in @('dotnet nuget push', 'gh release', 'publish_github_packages')) {
         if ($jobName -eq 'validate-generic-linux-preview' -and $forbidden -eq 'publish_github_packages') {

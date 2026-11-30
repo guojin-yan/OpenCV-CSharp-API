@@ -168,6 +168,13 @@ foreach ($inputFile in $record.sourceInputs) {
         if ([regex]::Matches($producer, $scopePattern).Count -ne 1 -or
             (Get-SonameTextHash (Normalize-SonameText ($comparableProducer -replace $scopePattern, ''))) -cne
             (Get-SonameTextHash (Normalize-SonameText ($comparableHistorical -replace $scopePattern, '')))) { throw 'ELF workflow source outside the measured producer scope changed.' }
+    } elseif ($inputFile.path -ceq '.github/workflows/pack.yml') {
+        $historical = & git -C $repo show "6a39234a46409528ff3882a4f9dfa33dfae5a026:$($inputFile.path)"
+        if ($LASTEXITCODE -ne 0 -or (Get-SonameTextHash (Normalize-SonameText ($historical -join "`n"))) -cne $inputFile.sha256) { throw 'Historical ELF pack workflow source binding drifted.' }
+        $scopePattern = '(?ms)^  verify-generic-linux-preview-(?:ubuntu|debian|fedora):\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
+        if ([regex]::Matches($pack, $scopePattern).Count -ne 3 -or [regex]::Matches(($historical -join "`n"), $scopePattern).Count -ne 3 -or
+            (Get-SonameTextHash (Normalize-SonameText ($pack -replace $scopePattern, ''))) -cne
+            (Get-SonameTextHash (Normalize-SonameText (($historical -join "`n") -replace $scopePattern, '')))) { throw 'Measured ELF pack workflow scope changed.' }
     } elseif ($hash -cne $inputFile.sha256) { throw "ELF workflow evidence requires remeasurement: $($inputFile.path)" }
 }
 & git -C $repo merge-base --is-ancestor $record.sourceBaseCommit HEAD 2>$null
