@@ -2885,13 +2885,11 @@ jobs:
             -SelectedRid '${{ inputs.lifecycle_refresh_rid }}' `
             -SelectedRuntimeProfile '${{ inputs.lifecycle_refresh_profile }}' `
             -RuntimePackageMatrix './packaging/runtime/runtime-lifecycle-refresh-matrix.json'
-          pwsh -NoProfile -File ./scripts/Test-GitHubPackConsumerRestoreSurface.ps1 `
+          pwsh -NoProfile -File ./scripts/Test-LifecycleRefreshPackageConsumer.ps1 `
             -ArtifactRoot $artifactRoot `
             -ExpectedPackageVersion '${{ inputs.package_version }}' `
-            -ExpectedSyntheticRuntimeInputs false `
             -SelectedRid '${{ inputs.lifecycle_refresh_rid }}' `
             -SelectedRuntimeProfile '${{ inputs.lifecycle_refresh_profile }}' `
-            -RuntimePackageMatrix './packaging/runtime/runtime-lifecycle-refresh-matrix.json' `
             -OpenCvVersion '${{ inputs.opencv_version }}' `
             -CompileNativeSmoke
       - name: Execute candidate native consumers in the pinned target container

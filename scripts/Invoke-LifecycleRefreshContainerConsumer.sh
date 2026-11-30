@@ -108,13 +108,11 @@ cat /evidence/package-elf.log
 
 for framework in net8.0 net10.0; do
   consumer_log="/evidence/native-consumer-$framework.log"
-  if ! pwsh -NoProfile -File /workspace/scripts/Test-GitHubPackConsumerRestoreSurface.ps1 \
+  if ! pwsh -NoProfile -File /workspace/scripts/Test-LifecycleRefreshPackageConsumer.ps1 \
     -ArtifactRoot "$artifact_root" \
     -ExpectedPackageVersion "$LIFECYCLE_REFRESH_PACKAGE_VERSION" \
-    -ExpectedSyntheticRuntimeInputs false \
     -SelectedRid "$LIFECYCLE_REFRESH_RID" \
     -SelectedRuntimeProfile "$LIFECYCLE_REFRESH_PROFILE" \
-    -RuntimePackageMatrix packaging/runtime/runtime-lifecycle-refresh-matrix.json \
     -OpenCvVersion "$LIFECYCLE_REFRESH_OPENCV_VERSION" \
     -ConsumerTargetFramework "$framework" \
     -RunNativeSmoke > "$consumer_log" 2>&1; then

@@ -52,6 +52,7 @@ foreach ($token in @(
         'scripts/Test-GitHubPackArtifactMatrixSurface.ps1',
         'scripts/Test-GitHubPackConsumerRestoreSurface.ps1',
         'scripts/Invoke-LifecycleRefreshContainerConsumer.sh',
+        'scripts/Test-LifecycleRefreshPackageConsumer.ps1',
         '-CompileNativeSmoke',
         "if (Test-Path -LiteralPath `$openCvInstallDir -PathType Container)",
         "'-OpenCvInstallDir', `$openCvInstallDir",
