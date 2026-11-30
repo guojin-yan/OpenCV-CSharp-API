@@ -102,6 +102,7 @@ $expectedWorkflowNames = @(
     "generic-linux-arm64-preview.yml",
     "linux-native-aot-preview.yml",
     "windows-arm64-51-preview.yml",
+    "windows-x64-51-preview.yml",
     "windows-x86-51-preview.yml"
 )
 $workflowFiles = @(

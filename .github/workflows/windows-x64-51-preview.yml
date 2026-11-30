@@ -1,0 +1,93 @@
+name: windows-x64-51-preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Validate the current source and native preview boundary
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }
+          pwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }
+
+  produce:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: windows-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [full, mini]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Build official OpenCV 5.1 and package the native X64 profile
+        shell: pwsh
+        run: |
+          ./scripts/HostedWindowsX6451.ps1 -Phase Produce -Profile '${{ matrix.profile }}' -OutputRoot "$env:RUNNER_TEMP/windows-x64-preview"
+      - name: Retain actual producer packages and native build evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: windows-x64-51-producer-${{ matrix.profile }}
+          path: ${{ runner.temp }}/windows-x64-preview
+          if-no-files-found: error
+
+  consume:
+    needs: [validate, produce]
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [full, mini]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: windows-x64-51-producer-${{ matrix.profile }}
+          path: ${{ runner.temp }}/windows-x64-producer-input
+      - name: Run net8 and net10 package consumers and publish native X64 AOT
+        shell: pwsh
+        run: |
+          ./scripts/HostedWindowsX6451.ps1 -Phase Consume -Profile '${{ matrix.profile }}' -InputRoot "$env:RUNNER_TEMP/windows-x64-producer-input" -OutputRoot "$env:RUNNER_TEMP/windows-x64-consumer"
+      - name: Retain actual managed and AOT execution artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: windows-x64-51-consumer-${{ matrix.profile }}
+          path: ${{ runner.temp }}/windows-x64-consumer
+          if-no-files-found: error

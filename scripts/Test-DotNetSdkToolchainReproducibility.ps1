@@ -23,6 +23,7 @@ $expectedWorkflowSetupCounts = [ordered]@{
     ".github/workflows/generic-linux-arm64-preview.yml" = 4
     ".github/workflows/linux-native-aot-preview.yml" = 0
     ".github/workflows/windows-arm64-51-preview.yml" = 3
+    ".github/workflows/windows-x64-51-preview.yml" = 3
     ".github/workflows/windows-x86-51-preview.yml" = 3
 }
 
@@ -359,7 +360,7 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
             [void]$actualVersions.Add($candidateLine.Trim())
         }
 
-        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml')) {
+        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml', '.github/workflows/windows-x64-51-preview.yml')) {
             @('10.0.401', '9.0.316', '8.0.423')
         } else { $expectedSdkVersions }
         if (-not (Test-ExactSequence -Actual @($actualVersions) -Expected $stepExpectedVersions)) {
@@ -373,11 +374,11 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
     }
 }
 
-if ($totalSetupCount -ne 43 -or $totalDotnetVersionDeclarationCount -ne 43) {
+if ($totalSetupCount -ne 46 -or $totalDotnetVersionDeclarationCount -ne 46) {
     Add-Violation `
         -Violations $violations `
         -Path ".github/workflows" `
-        -Issue "Repository workflow SDK setup surface must remain exactly 43 bound blocks" `
+        -Issue "Repository workflow SDK setup surface must remain exactly 46 bound blocks" `
         -Text "setups=$totalSetupCount declarations=$totalDotnetVersionDeclarationCount"
 }
 if ($directSdkInstallCount -ne 2) {
