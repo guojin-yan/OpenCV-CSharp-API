@@ -179,8 +179,10 @@ foreach ($token in @(
         'Get-FileHash -LiteralPath $downloadPath -Algorithm SHA256',
         '$maximumDownloadAttempts = 4',
         'for ($attempt = 1; $attempt -le $maximumDownloadAttempts; $attempt++)',
-        '@("imgproc", "imgcodecs", "videoio", "calib3d", "core", "dnn", "features", "highgui", "objdetect", "photo", "video")',
-        '@("ml", "tracking", "stitching")',
+        'compatibility/upstream-map-catalog.json',
+        '$catalog.maps',
+        '$catalog.moduleCount',
+        '$rawNames | Select-Object -Unique',
         'opencv-source/opencv-5.0.0/',
         'opencv-source/opencv_contrib-5.0.0/')) {
     if ((Get-TokenIndex -Text $sourceEvidenceText -Token $token) -lt 0) {
