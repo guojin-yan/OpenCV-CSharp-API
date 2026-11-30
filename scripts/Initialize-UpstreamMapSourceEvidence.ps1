@@ -16,34 +16,12 @@ $source51Prefix = "opencv-source/opencv-5.1.0/"
 $openCv51Commit = "e4f78fbcf1a773fbed69e14500e8b734963eb585"
 $contrib51Prefix = "opencv-source/opencv_contrib-5.1.0/"
 $contrib51Commit = "b67a855188a3d683813731010f6d39ac614733a4"
-$rawNames = @("imgproc", "imgcodecs", "videoio", "calib3d", "core", "dnn", "features", "highgui", "objdetect", "photo", "video") + @("ml", "tracking", "stitching")
-$rawNames += @("structured_light")
-$rawNames += @("saliency")
-$rawNames += @("surface_matching")
-$rawNames += @("reg")
-$rawNames += @("wechat_qrcode")
-$rawNames += @("cnn_3dobj")
-$rawNames += @("dpm")
-$rawNames += @("hdf")
-$rawNames += @("text")
-$rawNames += @("xfeatures2d")
-$rawNames += @("dnn_objdetect")
-$rawNames += @("ccalib")
-$rawNames += @("superres")
-$rawNames += @("julia")
-$rawNames += @("rgbd")
-$rawNames += @("cudaarithm")
-$rawNames += @("videostab")
-$rawNames += @("ovis")
-$rawNames += @("viz")
-$rawNames += @("fastcv")
-$rawNames += @("cannops")
-$rawNames += @("sfm")
-$rawNames += @("cudev")
-$rawNames += @("matlab")
-$rawNames += @("cudabgsegm")
-$rawNames += @("cudafilters")
-$rawNames += @("cudaimgproc")
+$catalog = Get-Content -LiteralPath (Join-Path $repo 'compatibility/upstream-map-catalog.json') -Raw | ConvertFrom-Json
+$rawNames = @($catalog.maps | ForEach-Object { [string]$_.id })
+if ($rawNames.Count -ne [int]$catalog.moduleCount -or @($rawNames | Select-Object -Unique).Count -ne $rawNames.Count -or
+    @($rawNames | Where-Object { $_ -cnotmatch '^[a-z][a-z0-9_]*$' }).Count -ne 0) {
+    throw 'Upstream map source initialization requires the complete, unique module catalog.'
+}
 $maximumDownloadAttempts = 4
 $required = [System.Collections.Generic.Dictionary[string, string]]::new([StringComparer]::Ordinal)
 
@@ -80,12 +58,15 @@ foreach ($name in $rawNames) {
     $raw = Get-Content -LiteralPath $rawPath -Raw | ConvertFrom-Json
     Add-RequiredFile -Path ([string]$raw.headerPath) -Sha256 ([string]$raw.headerSha256)
     Add-RequiredFile -Path ([string]$raw.parserPath) -Sha256 ([string]$raw.parserSha256)
-    foreach ($propertyName in @("compatibilityHeaders", "sourceHeaders")) {
+    foreach ($propertyName in @("compatibilityHeaders", "sourceHeaders", "excludedPublicHeaders")) {
         $property = $raw.PSObject.Properties[$propertyName]
         if ($null -eq $property) {
             continue
         }
         foreach ($header in @($property.Value)) {
+            # Excluded implementation/detail headers without a hash are
+            # explicitly optional in the catalog's source-evidence contract.
+            if ($propertyName -ceq 'excludedPublicHeaders' -and $null -eq $header.PSObject.Properties['sha256']) { continue }
             Add-RequiredFile -Path ([string]$header.path) -Sha256 ([string]$header.sha256)
         }
     }
