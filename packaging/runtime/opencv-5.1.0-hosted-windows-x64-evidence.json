@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "hosted-windows-x64-5.1-source-package-consumers",
+  "status": "verified-hosted-preview-only",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "rid": "win-x64",
+  "hosted": true,
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "executedSourceCommit": "f20353448bdf764f198a61bb187187ee657ae5cd",
+  "artifactDirectory": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd",
+  "sourceInputs": [
+    {
+      "path": ".github/workflows/windows-x64-51-preview.yml",
+      "bytes": 3378,
+      "sha256": "49a6ce9f2ccd26362c6dbfad33e7a4f4ae86205a9569322fa21957fda6e46839"
+    },
+    {
+      "path": "Directory.Build.props",
+      "bytes": 1663,
+      "sha256": "3b553c0cc47ccd1d439e56bee88874c92db1d93646933bd0b13d3f60271e0de2"
+    },
+    {
+      "path": "packaging/runtime/JYPPX.OpenCV.runtime/JYPPX.OpenCV.runtime.csproj",
+      "bytes": 2369,
+      "sha256": "19a1c4cdf614457e2ca3f81d34947d2926de2f0e7055ff2063582c791dfa7455"
+    },
+    {
+      "path": "packaging/runtime/runtime-package-matrix.json",
+      "bytes": 12799,
+      "sha256": "d624176b7deb204276300cd73b8eab086960bc1853f00b4fdbbbd035cc42d90d"
+    },
+    {
+      "path": "packaging/runtime/runtime-windows-x64-51-preview.json",
+      "bytes": 1219,
+      "sha256": "927b9149a97bf7bd4a3b2227fdba386786d5b41a09183a6bf0fbcf08dea14e10"
+    },
+    {
+      "path": "packaging/runtime/runtime-windows-x64-51-preview.schema.json",
+      "bytes": 2800,
+      "sha256": "636119aa593d9c7d3b9ec2fe7ee39ba0ce84dcee19ff4ff529100217181a962e"
+    },
+    {
+      "path": "scripts/Apply-OpenCvSourcePatches.ps1",
+      "bytes": 2479,
+      "sha256": "9d16a28cdd6d8c9a36bebd9bb9c1ecb56aefe205dde144ddd504c71ff8cf89a4"
+    },
+    {
+      "path": "scripts/Build-Native.ps1",
+      "bytes": 2713,
+      "sha256": "26a0084fa4eccedff709b3fb4c7e69b8eaab1400e0735db7603fea894f248107"
+    },
+    {
+      "path": "scripts/Build-OpenCV.ps1",
+      "bytes": 20503,
+      "sha256": "fbb098b3f347d06bb0c4b608f0beef72d07b6c843d7281b97c42b34dc4d75a67"
+    },
+    {
+      "path": "scripts/HostedWindowsX6451.ps1",
+      "bytes": 27311,
+      "sha256": "d2044212f371d85556e05820f484d4b41044fdf5b0169a3ec61239c35f800e25"
+    },
+    {
+      "path": "scripts/Normalize-NuGetPackageDeterminism.ps1",
+      "bytes": 4909,
+      "sha256": "7e74c9411d1a8a8bd778e06f80415eb4b813a41249707736545b17e894c76c61"
+    },
+    {
+      "path": "scripts/Pack-Managed.ps1",
+      "bytes": 9259,
+      "sha256": "92a08ed56c3f7f915f640272cf11d272e72dda713f31c1bf046a862209f3c9d5"
+    },
+    {
+      "path": "scripts/Pack-Runtime.ps1",
+      "bytes": 11779,
+      "sha256": "8aacd01b624edf5197c2826f7df0f17afb42a5ced97a7bca46c0ef9f32949955"
+    },
+    {
+      "path": "scripts/PackageVersion.ps1",
+      "bytes": 2839,
+      "sha256": "160fe54349d1c0c19eb69e9b8f15570b4a461199618d75bf8cad4326134da4c1"
+    },
+    {
+      "path": "scripts/Stage-Runtime.ps1",
+      "bytes": 24812,
+      "sha256": "8ca0cebede1a80c65ae4e40c68d9fdec85eed799ca7e490c9591c078d1151957"
+    },
+    {
+      "path": "scripts/Test-WindowsRuntimePeClosure.ps1",
+      "bytes": 13848,
+      "sha256": "5371f4340a5e25fe5df3f42991c0f885d699c0d10c8e5bba437b8830f82c5962"
+    },
+    {
+      "path": "scripts/Test-WindowsX6451PreviewWorkflow.ps1",
+      "bytes": 12061,
+      "sha256": "fdc93732292973a851607dc3e47af92f4464b0dd3a2cd100945741534a3c4a30"
+    },
+    {
+      "path": "tools/HostedWindowsX64PackageSmoke/Program.cs",
+      "bytes": 9480,
+      "sha256": "4bc2e92aa48f4644f6523bd70d85845f33a45d3cf45b2b78533e7c1b4e277fc8"
+    },
+    {
+      "path": "tools/HostedWindowsX64PackageSmoke/consumer.csproj.in",
+      "bytes": 1065,
+      "sha256": "b7eb087d9ca2f2296a14f76142a5c149bcf719ca97bc3d0d1df9c09cbc5db440"
+    }
+  ],
+  "run": {
+    "id": 46475269463,
+    "sourceCommit": "f20353448bdf764f198a61bb187187ee657ae5cd",
+    "url": "https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/46475269463",
+    "workflow": ".github/workflows/windows-x64-51-preview.yml",
+    "conclusion": "success",
+    "artifacts": [
+      {
+        "id": 15407445900,
+        "name": "windows-x64-51-consumer-full",
+        "archiveBytes": 64785357,
+        "sha256": "0959ab73baa0f017b0f41d13fc2856c323c00ee1a4920529d8270823c608060f",
+        "githubDigest": "sha256:0959ab73baa0f017b0f41d13fc2856c323c00ee1a4920529d8270823c608060f"
+      },
+      {
+        "id": 15406519826,
+        "name": "windows-x64-51-consumer-mini",
+        "archiveBytes": 35193419,
+        "sha256": "da0bbe92b00aa747d993c38b16fd0592eaf163afc50bd4a8f68b59356744b48f",
+        "githubDigest": "sha256:da0bbe92b00aa747d993c38b16fd0592eaf163afc50bd4a8f68b59356744b48f"
+      },
+      {
+        "id": 15407540410,
+        "name": "windows-x64-51-producer-full",
+        "archiveBytes": 32443221,
+        "sha256": "ae61b1f96b1851076529208e666cdcb2c667a3320d2e8f6a198d4ad20a3b1b4f",
+        "githubDigest": "sha256:ae61b1f96b1851076529208e666cdcb2c667a3320d2e8f6a198d4ad20a3b1b4f"
+      },
+      {
+        "id": 15406286816,
+        "name": "windows-x64-51-producer-mini",
+        "archiveBytes": 22518447,
+        "sha256": "5b7e2338b67a37c7b1fc7229111b1d9fbeae959256ecef6706c88c2c7acc1b03",
+        "githubDigest": "sha256:5b7e2338b67a37c7b1fc7229111b1d9fbeae959256ecef6706c88c2c7acc1b03"
+      }
+    ],
+    "metadata": [
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/runs/46475269463/run.json",
+        "bytes": 12953,
+        "sha256": "64c429c017c4685865bf6e194ac69f6860fffbd1de1e7735cb4e0f189377e4c7"
+      },
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/runs/46475269463/jobs.json",
+        "bytes": 12603,
+        "sha256": "a87f9f948bb8d96de53d7ce45fbd08bbddd024cf03c140597dc6931c65d852c6"
+      },
+      {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/runs/46475269463/artifacts.json",
+        "bytes": 2912,
+        "sha256": "43cccad9fd40c966912b9fe56037b75c2df556c891ee66393e195dac284b8a81"
+      }
+    ],
+    "logs": {
+      "path": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd/complete-job-logs.txt",
+      "bytes": 446301,
+      "sha256": "ac6f2992a5542880d21bbbd7c9076a75d16eb87551849218242c9908e6f1e1b4"
+    }
+  },
+  "variants": [
+    {
+      "profile": "full",
+      "packages": [
+        {
+          "path": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd/artifacts/windows-x64-51-producer-full/packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+          "bytes": 11924253,
+          "sha256": "e8014bf5b2d5e4ea43aaa83da04009e788e0c099ccb2d7007852d9bdecb70c5e"
+        },
+        {
+          "path": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd/artifacts/windows-x64-51-producer-full/packages/JYPPX.OpenCV.runtime.win-x64.5.1.0.nupkg",
+          "bytes": 20425079,
+          "sha256": "dc4f227952b20daf977accbbb6773f27cdb59d51fb86ab706d8e1b3118a16f23"
+        }
+      ],
+      "producerInputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/inputs.json",
+        "bytes": 4497,
+        "sha256": "f0d2cfb7230818dbb138f0e3524052b4721d1737b2cf8b4268a20fbfa827d833"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/producer.json",
+        "bytes": 4053,
+        "sha256": "b38af96ff70c9478303f7f5aea83cb6c459a97f23252a2158d5e33458d62119a"
+      },
+      "producerLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/build-plan.stdout.log",
+          "bytes": 3275,
+          "sha256": "f25afafa45b08d058188976a2e4deb2f5dc8c2fbb8342135f6e848b7ca53c8f2"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/wrapper-build.stdout.log",
+          "bytes": 4924,
+          "sha256": "47866dd4dca26e669a4ee7b78509060534d5f02effd4f920c703f3c8c2257db7"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/wrapper-build.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/pe-audit.stdout.log",
+          "bytes": 183,
+          "sha256": "94eec1cb188a189373fab9574530a7c7f13de58850d645604522f57cc998618f"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/pe-audit.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/opencv-revision.stdout.log",
+          "bytes": 41,
+          "sha256": "90584aa6d013044c1223ac2bcf63e070cdd74c3d2002af875c95bccb1ade591e"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/opencv-CMakeCXXCompiler.cmake",
+          "bytes": 6637,
+          "sha256": "cd9fbec8022691c2a56e0498f6812514b11ae1444f8b8ca46bcb4e8a4d2f9cc3"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/wrapper-CMakeCXXCompiler.cmake",
+          "bytes": 6637,
+          "sha256": "cd9fbec8022691c2a56e0498f6812514b11ae1444f8b8ca46bcb4e8a4d2f9cc3"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/opencv-CMakeCache.txt",
+          "bytes": 311649,
+          "sha256": "51d256cac8fa3445bf8fa872d4363287c9220522c555d6ce927f1d7d36fad350"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/wrapper-CMakeCache.txt",
+          "bytes": 15979,
+          "sha256": "ac023e0203c78f74cb409b052d0699919a3445d6530084be4121aa1c9e065bd7"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/producer/opencv_contrib-revision.stdout.log",
+          "bytes": 41,
+          "sha256": "928fddd40bf481445cc09ddf0c3564d41542b11c27cb3a11fb04577175bc0cea"
+        }
+      ],
+      "consumerInputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/inputs.json",
+        "bytes": 4497,
+        "sha256": "f1c30b136e8ed7ae24d1566f8071a2ad074ccc56ffea885a1c2f95e0edc1f006"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/execution.json",
+        "bytes": 509,
+        "sha256": "1e9b443cf7800e52b5f87d0337817dc2a69d87cb853be11ff06f2de903730802"
+      },
+      "consumers": [
+        {
+          "mode": "net8.0",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/consumer.json",
+            "bytes": 8181,
+            "sha256": "a1f2f304ead58001b3b9fdc9a2a72453040a31951ccd0476a577b192ece1336e"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/restore.stdout.log",
+              "bytes": 125,
+              "sha256": "afd80ea09969cf04510244048c3db2320e086692a578ca17fb89d761a4e51a98"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/publish.stdout.log",
+              "bytes": 178,
+              "sha256": "f3e693535d60dc55bbfa94b72de92f3fc2bf605cd124b814fd49f815d44171d9"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/execute.stdout.log",
+              "bytes": 2176,
+              "sha256": "63f260ba8c1b80fceef44932f8dd15d41cd73f01e6afc4745c66f180bbfa8f56"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/execute.stderr.log",
+              "bytes": 127,
+              "sha256": "f757c8c935825bf43290e5bc566b51a88c2962259e0116e99253f3d80f5d357e"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "full",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "8.0.34",
+            "mode": "managed",
+            "dynamicCodeSupported": "true",
+            "dynamicCodeCompiled": "true",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "OpenCV-CPU-identity-values-exact",
+            "dnnInferenceCount": "2",
+            "externalClrLoaded": "true"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_calib510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_dnn510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_features510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_highgui510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_ml510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_objdetect510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_photo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_ptcloud510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_stereo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_stitching510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_video510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/Consumer.csproj",
+              "bytes": 1065,
+              "sha256": "bce7461deaeb242e37da80ebc9c86e9099bbc44216d24738e30a39c74cbe25e1"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/global.json",
+              "bytes": 74,
+              "sha256": "6e8f02eb6ba6cf5ac63eb1622d9064558c55e182f6f3c07738d784878888df50"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/project.assets.json",
+              "bytes": 11972,
+              "sha256": "d8ef9be3c94f159d5d5c6d75ee998b770a34fb34e30408414e4cdbbda579c9e8"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/sdk-version.stdout.log",
+              "bytes": 9,
+              "sha256": "70ec4cc548877bf3c7f1258c67d15d57e69e464f013bfa39b457ba0b566e6d08"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net8.0/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        },
+        {
+          "mode": "net10.0",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/consumer.json",
+            "bytes": 8186,
+            "sha256": "bebe51cecf85bdeddcbd9dbbbb4d8a3c2d255174f505dbafdea721a5d0848303"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/restore.stdout.log",
+              "bytes": 124,
+              "sha256": "d8712ad374874d8969b04d8a4b02fab32ce32040e5ed46e48bbeefd9333474be"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/publish.stdout.log",
+              "bytes": 181,
+              "sha256": "3e4096349d44e6ddbf6cb7a6b4f1dcdb0938cb36b87a3691303a97eeac011bf3"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/execute.stdout.log",
+              "bytes": 2195,
+              "sha256": "479ada01b9534a2c0a9e643d85a5d34a92353e84fded19c583dbc8e8e796f43e"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/execute.stderr.log",
+              "bytes": 127,
+              "sha256": "970aeed33e3c5d7cb232120c345db7f1d9177f34cbc4be68cdb19e7828df1a8e"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "full",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "10.0.15",
+            "mode": "managed",
+            "dynamicCodeSupported": "true",
+            "dynamicCodeCompiled": "true",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "OpenCV-CPU-identity-values-exact",
+            "dnnInferenceCount": "2",
+            "externalClrLoaded": "true"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_calib510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_dnn510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_features510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_highgui510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_ml510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_objdetect510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_photo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_ptcloud510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_stereo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_stitching510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_video510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/Consumer.csproj",
+              "bytes": 1066,
+              "sha256": "560b9e35cd2f6505f8214f4e555ddaa647f347648d1b93b15f2bd6f519d4dd9e"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/global.json",
+              "bytes": 75,
+              "sha256": "8793bba2dde089d6a560b3f596ebca80af051db195011fd5f38ca94965702185"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/project.assets.json",
+              "bytes": 30890,
+              "sha256": "c779f2f10d1d25c40d7b3b22e4d0681b58bdbc27cec1d80af6e6d0d7489aacaf"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/sdk-version.stdout.log",
+              "bytes": 10,
+              "sha256": "3db6bca4b50618b2e0d2d55d23b3d0541fe039ab6f731df0e9c47317b400ce52"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/net10.0/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        },
+        {
+          "mode": "aot",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/consumer.json",
+            "bytes": 9154,
+            "sha256": "a47433187ff54a8a44c8f2567b8b16b88127ffb27074267f2891f40b6480e6be"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/restore.stdout.log",
+              "bytes": 122,
+              "sha256": "7d5e22c70f8a47eca61f1824677e8ca4230a8bb5e43fd41450f6801c3692aacd"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/publish.stdout.log",
+              "bytes": 199,
+              "sha256": "871a38c4becaab2465585b2b036aa9173293ef5a601709839d3c0ada9a30ac1f"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/execute.stdout.log",
+              "bytes": 2122,
+              "sha256": "0beaabb07532423f63f482192952a62328d7c7befc97cbc71560e8e994b2897a"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/execute.stderr.log",
+              "bytes": 127,
+              "sha256": "7285275519044cd69ae810b7eff20cab9b41007b2fe245f1a701f9144e887317"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "full",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "10.0.15",
+            "mode": "aot",
+            "dynamicCodeSupported": "false",
+            "dynamicCodeCompiled": "false",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "OpenCV-CPU-identity-values-exact",
+            "dnnInferenceCount": "2",
+            "externalClrLoaded": "false"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_calib510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_dnn510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_features510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_highgui510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_ml510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_objdetect510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_photo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_ptcloud510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_stereo510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_stitching510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_video510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/Consumer.csproj",
+              "bytes": 1062,
+              "sha256": "7305de4e4760c5e92583a6956eadf8ae10d81a43c7273d17e6557f0d99828b33"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/global.json",
+              "bytes": 75,
+              "sha256": "8793bba2dde089d6a560b3f596ebca80af051db195011fd5f38ca94965702185"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/project.assets.json",
+              "bytes": 37423,
+              "sha256": "72c82bbd2549ce4f597b5535a3111637dde45e234d8a589206a528a55e046e2d"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/sdk-version.stdout.log",
+              "bytes": 10,
+              "sha256": "3db6bca4b50618b2e0d2d55d23b3d0541fe039ab6f731df0e9c47317b400ce52"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "mini",
+      "packages": [
+        {
+          "path": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd/artifacts/windows-x64-51-producer-mini/packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+          "bytes": 11924253,
+          "sha256": "e8014bf5b2d5e4ea43aaa83da04009e788e0c099ccb2d7007852d9bdecb70c5e"
+        },
+        {
+          "path": "artifacts/opencv-5.1.0-hosted-windows-x64/f20353448bdf764f198a61bb187187ee657ae5cd/artifacts/windows-x64-51-producer-mini/packages/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.nupkg",
+          "bytes": 10523775,
+          "sha256": "00946aa42bdbd6f3da5fc2e3e0dd9cc964f2674b7c4c7cbb3cf9f0d97b9ac117"
+        }
+      ],
+      "producerInputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/inputs.json",
+        "bytes": 4497,
+        "sha256": "78f115a923fffa3b7e6a2df2d6e79fc2864266f24e8e17e3f6f19fe7d60038c9"
+      },
+      "producer": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/producer.json",
+        "bytes": 2166,
+        "sha256": "bad90b4e175dfdcca2e740bcb3b130267db74785f3feae742dc770b4a876a233"
+      },
+      "producerLogs": [
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/build-plan.stdout.log",
+          "bytes": 3007,
+          "sha256": "2c8e5eed2d4854582c6102a904e6c0594ecc7e9607c364edc13f241974112f05"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/wrapper-build.stdout.log",
+          "bytes": 1856,
+          "sha256": "38644005d23835317adb9560e78443d36d43b1c2a6e72fc53560770b0e553841"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/wrapper-build.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/pe-audit.stdout.log",
+          "bytes": 179,
+          "sha256": "789eda4ca360afd7b831a9b5e6d06ec40715a880cef128b81a3c8c6929d283ce"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/pe-audit.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/opencv-revision.stdout.log",
+          "bytes": 41,
+          "sha256": "90584aa6d013044c1223ac2bcf63e070cdd74c3d2002af875c95bccb1ade591e"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/opencv-CMakeCXXCompiler.cmake",
+          "bytes": 6637,
+          "sha256": "cd9fbec8022691c2a56e0498f6812514b11ae1444f8b8ca46bcb4e8a4d2f9cc3"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/wrapper-CMakeCXXCompiler.cmake",
+          "bytes": 6637,
+          "sha256": "cd9fbec8022691c2a56e0498f6812514b11ae1444f8b8ca46bcb4e8a4d2f9cc3"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/opencv-CMakeCache.txt",
+          "bytes": 156523,
+          "sha256": "27d8ceff3439dfded2e52af6d5be463f7d4561abae613b7a113a390499792fe7"
+        },
+        {
+          "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/producer/wrapper-CMakeCache.txt",
+          "bytes": 15565,
+          "sha256": "8e6676b8dca0dd90f41c74043af88414ab02ea78cae73eaedbf4b34dbdbfbad9"
+        }
+      ],
+      "consumerInputs": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/inputs.json",
+        "bytes": 4497,
+        "sha256": "78f115a923fffa3b7e6a2df2d6e79fc2864266f24e8e17e3f6f19fe7d60038c9"
+      },
+      "execution": {
+        "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/execution.json",
+        "bytes": 509,
+        "sha256": "48c387436d19b2c173085ce0a531850d07740a8745801af490922afddc6e73a3"
+      },
+      "consumers": [
+        {
+          "mode": "net8.0",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/consumer.json",
+            "bytes": 4713,
+            "sha256": "3b57b8eb7cfc0ee8c438f4f3d53148e0114b9895bd2b67b839d255e1419b092f"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/restore.stdout.log",
+              "bytes": 125,
+              "sha256": "ec1cdbde60d6138247b201cfc837dd65f7eab5255fb78007178b8386fef19aa3"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/publish.stdout.log",
+              "bytes": 178,
+              "sha256": "f3e693535d60dc55bbfa94b72de92f3fc2bf605cd124b814fd49f815d44171d9"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/execute.stdout.log",
+              "bytes": 1259,
+              "sha256": "ada854578a6e6bd5bce0eb5375b704ce07e5b28f5bea08532792be42f4d0c4fa"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/execute.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "mini",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "8.0.34",
+            "mode": "managed",
+            "dynamicCodeSupported": "true",
+            "dynamicCodeCompiled": "true",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "entrypoint-absent",
+            "dnnInferenceCount": "0",
+            "externalClrLoaded": "true"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net8.0\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/Consumer.csproj",
+              "bytes": 1070,
+              "sha256": "e759c7524a80ba5a43f0f2629ebfda406afdc80749db778b67548b9ed7fd6a16"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/global.json",
+              "bytes": 74,
+              "sha256": "6e8f02eb6ba6cf5ac63eb1622d9064558c55e182f6f3c07738d784878888df50"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/project.assets.json",
+              "bytes": 8974,
+              "sha256": "6925db90056dcdba48885b00ccee8c93ab6061786570f4373e8443b8f77669f5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/sdk-version.stdout.log",
+              "bytes": 9,
+              "sha256": "70ec4cc548877bf3c7f1258c67d15d57e69e464f013bfa39b457ba0b566e6d08"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        },
+        {
+          "mode": "net10.0",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/consumer.json",
+            "bytes": 4718,
+            "sha256": "e749582f266ee0fb9e15ff9725694f2785ea947e8484e5e2d3820e80553e69c4"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/restore.stdout.log",
+              "bytes": 124,
+              "sha256": "cbf19a1d0ba6a253bb2b275942b65027b6cafe2115a7fa229eb7b4ba058842c5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/publish.stdout.log",
+              "bytes": 181,
+              "sha256": "3e4096349d44e6ddbf6cb7a6b4f1dcdb0938cb36b87a3691303a97eeac011bf3"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/execute.stdout.log",
+              "bytes": 1267,
+              "sha256": "f5ecb25edc177cdb1ab67a78bbe62fc7d7791c69c776fab48f218171891d4edc"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/execute.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "mini",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "10.0.15",
+            "mode": "managed",
+            "dynamicCodeSupported": "true",
+            "dynamicCodeCompiled": "true",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "entrypoint-absent",
+            "dnnInferenceCount": "0",
+            "externalClrLoaded": "true"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\net10.0\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/Consumer.csproj",
+              "bytes": 1071,
+              "sha256": "a39a1b3d2c8cc6579fbb55e1601a35fbeb399b3ca8f13e9dca17900ded457c3c"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/global.json",
+              "bytes": 75,
+              "sha256": "8793bba2dde089d6a560b3f596ebca80af051db195011fd5f38ca94965702185"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/project.assets.json",
+              "bytes": 27892,
+              "sha256": "f2312e9ae10213e78cf2ed7b8e6d2a3560f2476c42bce54e09f4406f59d4e7e5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/sdk-version.stdout.log",
+              "bytes": 10,
+              "sha256": "3db6bca4b50618b2e0d2d55d23b3d0541fe039ab6f731df0e9c47317b400ce52"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        },
+        {
+          "mode": "aot",
+          "evidence": {
+            "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/consumer.json",
+            "bytes": 5686,
+            "sha256": "0fcc4ae18c15b16ed5e18144f20a03b50deaa842a832a372612758077c853943"
+          },
+          "logs": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/restore.stdout.log",
+              "bytes": 122,
+              "sha256": "93298c6fccd2aef2b1f830c06a45ab23e4b94680ffe8c6b7e0c82f8f052a6552"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/restore.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/publish.stdout.log",
+              "bytes": 199,
+              "sha256": "871a38c4becaab2465585b2b036aa9173293ef5a601709839d3c0ada9a30ac1f"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/publish.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/execute.stdout.log",
+              "bytes": 1238,
+              "sha256": "24e154a9a899c79b1f93104576a6d7fcc21f295fb217cd17b4ac4a61d79dff83"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/execute.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "results": {
+            "architecture": "X64",
+            "profile": "mini",
+            "openCvVersion": "5.1.0",
+            "managedPackageVersion": "5.1.0",
+            "nativeAbi": "1",
+            "runtimeVersion": "10.0.15",
+            "mode": "aot",
+            "dynamicCodeSupported": "false",
+            "dynamicCodeCompiled": "false",
+            "pngBytes": "71",
+            "pngSha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5",
+            "pngPixelsExact": "true",
+            "videoBackend": "CV_MJPEG",
+            "videoFrames": "3",
+            "videoChecksum": "527760",
+            "videoMaxError": "2",
+            "videoEof": "true",
+            "videoSha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449",
+            "modelSha256": "326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744",
+            "dnn": "entrypoint-absent",
+            "dnnInferenceCount": "0",
+            "externalClrLoaded": "false"
+          },
+          "nativeLoaded": [
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\JYPPX.OpenCV.Native.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_core510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_flann510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_geometry510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_imgcodecs510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_imgproc510.dll",
+            "D:\\a\\_temp\\windows-x64-consumer\\aot\\publish\\opencv_videoio510.dll"
+          ],
+          "projectFiles": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/Consumer.csproj",
+              "bytes": 1067,
+              "sha256": "7a0e58d205f6fa258d9adaa468d83e0b53212355dedca83731360fda6b240a0d"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/global.json",
+              "bytes": 75,
+              "sha256": "8793bba2dde089d6a560b3f596ebca80af051db195011fd5f38ca94965702185"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/project.assets.json",
+              "bytes": 34425,
+              "sha256": "08c162b867fddfde2dcaa96dcb181e486e54aa310c8e023076ef4ccb2c5acc58"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/sdk-version.stdout.log",
+              "bytes": 10,
+              "sha256": "3db6bca4b50618b2e0d2d55d23b3d0541fe039ab6f731df0e9c47317b400ce52"
+            }
+          ],
+          "media": [
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/two-pixels.png",
+              "bytes": 71,
+              "sha256": "e62349c3276dddb6c0fb3717badb2b37866ad6e92b8b8556bf0de86917da74a5"
+            },
+            {
+              "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/three-frames.avi",
+              "bytes": 6288,
+              "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "nativeUpstreamBuilds": 2,
+    "nativeCtestPassed": 6,
+    "managedFrameworks": 15,
+    "managedExecutions": 4,
+    "nativeAotPublishes": 2,
+    "nativeAotExecutions": 2,
+    "publishWarnings": 0,
+    "crossCompilation": false,
+    "legacyMlasPatchApplied": false,
+    "packageWideAotCompatibility": false,
+    "consumersWithoutInstalledSdk": false,
+    "arbitraryModelsValidated": false,
+    "cameraNetworkValidated": false,
+    "completeThirdPartyReview": false,
+    "finalReleaseSetComplete": false
+  },
+  "independentAudit": {
+    "path": "packaging/runtime/opencv-5.1.0-hosted-windows-x64/independent-artifact-audit.json",
+    "bytes": 1157,
+    "sha256": "e624fd953af1bd3bdfa69104b08c3ca5cf87fba05431c9da7ea0442f8c6f743c"
+  }
+}

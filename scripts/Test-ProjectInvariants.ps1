@@ -451,6 +451,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Windows x64 5.1 hosted evidence"
+        Script = Join-Path $repo "scripts/Test-WindowsX6451Evidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "OpenCV 5.1 native Windows ARM64 source package and AOT evidence"
         Script = Join-Path $repo "scripts/Test-WindowsArm6451Evidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)
