@@ -1748,6 +1748,41 @@ function Get-Record {
         "tools/Windows51ThirdPartyPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-security-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-security-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/cve-2022-1941-fix.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/github-advisories-request.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/github-advisories.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/osv-java-request.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/osv-java.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/osv-python-request.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/osv-python.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/upstream-3.19.5-compare.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/api/upstream-message-set-fix.patch",
+        "packaging/release/opencv-5.1.0-protobuf-security/control-build.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/compile.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/compile.stdout.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/probe.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/probe.stdout.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/run.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-original/compile.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-original/compile.stdout.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-original/probe.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-original/probe.stdout.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/linux-original/run.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/probe-binaries.zip",
+        "packaging/release/opencv-5.1.0-protobuf-security/probe-source.cpp",
+        "packaging/release/opencv-5.1.0-protobuf-security/source-review.zip",
+        "packaging/release/opencv-5.1.0-protobuf-security/windows-original/compile.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/windows-original/compile.stdout.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/windows-original/probe.stderr.log",
+        "packaging/release/opencv-5.1.0-protobuf-security/windows-original/probe.stdout.json",
+        "packaging/release/opencv-5.1.0-protobuf-security/windows-original/run.json",
+        "scripts/Invoke-ProtobufMessageSetProbe.py",
+        "scripts/Measure-Protobuf51SecurityEvidence.py",
+        "scripts/Test-Protobuf51SecurityEvidence.ps1",
+        "scripts/Test-Protobuf51SecurityEvidence.py",
+        "tools/ProtobufMessageSetProbe/Program.cpp",
         "packaging/release/opencv-5.1.0-windows-thirdparty/execution.json",
         "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/Consumer.csproj",
         "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/NuGet.Config",
@@ -2379,6 +2414,7 @@ function Get-Record {
         [ordered]@{ Id = "api-gap-implementation"; Status = "open-local-follow-up"; Evidence = "The structured ImgProc, ImgCodecs, VideoIO, Calib3D, Core, DNN, Features, ObjDetect, main CPU Photo, and main Video slices are closed at zero missing callable declarations. Repository-wide upstream parity and prioritized ownership/marshalling work remain open." },
         [ordered]@{ Id = "macos-support-decision"; Status = "decision-deferred"; Evidence = "macOS is outside the declared matrix until an explicit decision and native/consumer evidence exist." },
         [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64/ARM64 Full/Mini and x86 Full hosted packages/consumers, eight original Windows package-bound SPDX inventories, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
+        [ordered]@{ Id = "protobuf-cve-2022-1941"; Status = "remediation-and-rebuild-required"; Evidence = "Retained Windows/Linux Protobuf 3.19.1 static libraries reproduce CVE-2022-1941 MessageSet memory amplification (8 fixed-behavior failures each). An isolated Linux upstream-patch control passes 18 cases. Apply the reviewed fix and rebuild affected runtime packages, rerun security probes and consumers, and refresh source/package-bound evidence. OpenCV ONNX/managed exploitability has not been demonstrated." },
         [ordered]@{ Id = "publication-authorization"; Status = "not-authorized"; Evidence = "No publish, tag, release, or mutable feed operation is authorized in the current quota state." },
         [ordered]@{ Id = "release-approval"; Status = "candidate-token-required"; Evidence = "OpenCV 5.1.0 requires new candidate review and authorization; the stable 5.0.0 exception does not apply to this version." },
         [ordered]@{ Id = "repository-signing-verification"; Status = "post-publication-required"; Evidence = "NuGet.org must add a Repository primary signature and pass exact payload comparison; GitHub Packages must be public, repository-linked, and byte-identical to the reviewed candidate." },
@@ -2432,6 +2468,9 @@ function Get-Record {
             CurrentWindows51NoticeSupplementEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json"
             CurrentWindows51NoticeSupplementConsumersValidated = $true
             CurrentWindows51NoticeSupplementReleaseApproved = $false
+            CurrentProtobuf51SecurityReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-protobuf-security-evidence.json"
+            CurrentProtobuf51OriginalCandidateRemediated = $false
+            CurrentProtobuf51ManagedExploitabilityDemonstrated = $false
             CurrentLocalLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json"
             CurrentLocalLinux51HeadlessCandidatesValidated = $true
             CurrentLocalLinux51ThirdPartyEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json"

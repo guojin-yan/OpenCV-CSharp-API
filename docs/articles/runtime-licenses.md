@@ -94,6 +94,20 @@ Generate candidates with `scripts/New-Windows51ThirdPartyCandidates.py`, then us
 
 Windows x64 Full/Mini 新候选包补齐实际输入对应的原始声明，25 个 DLL 字节保持一致。两份包独立重生成一致，net8/net10 四组真实包还原、发布与运行通过；包内保留父级 provenance，并单独标识新版本。该补充不代表完整源码级许可证或漏洞审核、云端重现与正式发布已完成。
 
+## Protobuf 3.19.1 security review for OpenCV 5.1
+
+The [build-bound security review](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-protobuf-security-evidence.json) confirms **CVE-2022-1941 / GHSA-8gq9-2x98-w8hf** in the retained Windows and Linux Full build's Protobuf 3.19.1 static libraries. A bounded 32,902-byte MessageSet input produces 64 unknown payload fields containing 2,097,152 payload bytes through the dynamic parsing route. Each original library has eight failures against the upstream fixed behavior across 18 cases. These negative observations are evidence of the issue, rather than passing security results for the candidates.
+
+An isolated Linux control rebuild applies the three production-file changes from upstream commit `0299c03005fbfe086d8394fb7a873a8a21fe327f`, included in Protobuf 3.19.5. All 18 control cases match the fixed behavior; the amplification case retains one 32,768-byte payload. The control uses a separate source/build directory and is not a runtime package. Original source caches, original libraries and previously produced packages retain their unremediated bytes.
+
+The review retains seven primary repository advisories, Java/Python OSV query snapshots, request metadata, the selected upstream patch, reviewed sources, actual probe binaries, compiler/library/header hashes and raw logs. Their union contains ten distinct CVEs. Language-specific advisories are assessed against the actual C++ build. CVE-2024-2410's primary description places its C++ JSON parser introduction at 4.22.0; this 3.19.1 source predates it, and the JSON utility parser is absent from the measured compilation inputs. This snapshot does not complete the review of Protobuf or other bundled components.
+
+Run `scripts/Test-Protobuf51SecurityEvidence.ps1` to verify the retained review and rejection fixtures; add `-RequireArtifacts` to verify all three actual static-library artifacts. `scripts/Invoke-ProtobufMessageSetProbe.py` compiles the bounded reproducer against an explicitly selected library. Linux probe children have a 512 MiB address-space limit and 10-second CPU limit; all probes have a 15-second timeout. Windows uses bounded inputs and a timeout, without a claimed OS memory limit.
+
+**Release blocker `protobuf-cve-2022-1941` remains open.** Apply a reviewed fix, rebuild affected runtime packages, rerun the security probes and package consumers, and refresh the source/package-bound evidence before clearance. Library-level behavior is demonstrated; reachability through OpenCV ONNX or managed entry points has not been demonstrated. Archive/link-input evidence alone does not prove final selected-member reachability. Notice supplementation and previous consumer smoke results do not remediate this issue.
+
+保留的 Windows/Linux Protobuf 3.19.1 静态库均复现 CVE-2022-1941；独立补丁对照库 18 项通过，现有候选包尚未修复。必须修复并重新构建相关运行时、复测和刷新证据后，才能解除此发布阻断；当前没有证明 ONNX 或托管入口可利用。
+
 ## OpenCV 5.1 Linux candidate supplements
 
 The retained Ubuntu 22.04 build's Ninja graph, valid compiler dependency records and actual static archive members identify 15 third-party components across the 17 upstream modules. The new [local supplement evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json) records eight archives, 1,201 compiled objects, 3,079 observed input files and 2,054 checked official Git blobs. It also preserves 1,920 leading source notices. ADE is excluded because no linked archive or compiler input uses it in this build. System shared libraries remain distribution dependencies.

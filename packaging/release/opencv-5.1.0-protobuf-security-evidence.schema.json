@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Build-bound Protobuf review and unresolved remediation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "protobufVersion",
+    "createdUtc",
+    "reviewBaseCommit",
+    "upstreamOpenCvCommit",
+    "worktreeChangesIncluded",
+    "sourceInputs",
+    "references",
+    "retainedFiles",
+    "runs",
+    "finding",
+    "advisories",
+    "limits"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-protobuf-security-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "library-vulnerability-confirmed-remediation-required"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "protobufVersion": {
+      "const": "3.19.1"
+    },
+    "createdUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewBaseCommit": {
+      "const": "867f5426c71ec9d87dd2ed04b906b1826e1c8e68"
+    },
+    "upstreamOpenCvCommit": {
+      "const": "e4f78fbcf1a773fbed69e14500e8b734963eb585"
+    },
+    "worktreeChangesIncluded": {
+      "const": true
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "retainedFiles": {
+      "type": "array",
+      "minItems": 28,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "record",
+          "library",
+          "expected",
+          "fixedBehaviorFailures"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "windows-original",
+              "linux-original",
+              "linux-fixed-control"
+            ]
+          },
+          "record": {
+            "type": "string"
+          },
+          "library": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "expected": {
+            "enum": [
+              "unfixed",
+              "fixed"
+            ]
+          },
+          "fixedBehaviorFailures": {
+            "enum": [
+              0,
+              8
+            ]
+          }
+        }
+      }
+    },
+    "finding": {
+      "const": {
+        "cve": "CVE-2022-1941",
+        "ghsa": "GHSA-8gq9-2x98-w8hf",
+        "severity": "medium",
+        "status": "confirmed-in-retained-libraries",
+        "fixedVersionIn319Branch": "3.19.5",
+        "upstreamFixCommit": "0299c03005fbfe086d8394fb7a873a8a21fe327f",
+        "releaseBlocker": "protobuf-cve-2022-1941",
+        "requiredAction": "Apply reviewed upstream fix, rebuild affected runtimes and packages, rerun consumers and security probes, and refresh package-bound evidence."
+      }
+    },
+    "advisories": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cve",
+          "assessment"
+        ],
+        "properties": {
+          "cve": {
+            "type": "string",
+            "pattern": "^CVE-[0-9]{4}-[0-9]+$"
+          },
+          "assessment": {
+            "enum": [
+              "confirmed-cpp-library-behavior",
+              "language-specific-advisory-not-this-cpp-build",
+              "predates-cpp-introduction-4.22.0-and-json-parser-not-built"
+            ]
+          }
+        }
+      }
+    },
+    "limits": {
+      "const": {
+        "originalCandidateRemediated": false,
+        "productionSourcePatched": false,
+        "fullVulnerabilityReviewComplete": false,
+        "managedExploitabilityDemonstrated": false,
+        "onnxExploitabilityDemonstrated": false,
+        "releaseApproved": false,
+        "publicationAllowed": false,
+        "positiveControlIsRuntimeCandidate": false,
+        "scope": "Two retained C++ static libraries and one isolated patched Linux control; advisory snapshots are not exhaustive."
+      }
+    }
+  }
+}

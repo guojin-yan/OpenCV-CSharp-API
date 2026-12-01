@@ -1,0 +1,300 @@
+{
+  "$schema": "opencv-5.1.0-protobuf-security-evidence.schema.json",
+  "schemaVersion": 1,
+  "status": "library-vulnerability-confirmed-remediation-required",
+  "openCvVersion": "5.1.0",
+  "protobufVersion": "3.19.1",
+  "createdUtc": "2026-12-01T03:14:29Z",
+  "reviewBaseCommit": "867f5426c71ec9d87dd2ed04b906b1826e1c8e68",
+  "upstreamOpenCvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+  "worktreeChangesIncluded": true,
+  "sourceInputs": [
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security-evidence.schema.json",
+      "bytes": 6039,
+      "sha256": "2faa6925b9bec9241c3bab0396a56feaab58500c6d9e43bacb535f131499cda2"
+    },
+    {
+      "path": "scripts/Invoke-ProtobufMessageSetProbe.py",
+      "bytes": 5039,
+      "sha256": "73a4bb4996ae29563c46fbbab5c4d7a3e50203029bda982b46ccd32872364e40"
+    },
+    {
+      "path": "scripts/Measure-Protobuf51SecurityEvidence.py",
+      "bytes": 5893,
+      "sha256": "04c3b0dbf9de5b8ff07ea3bd724b05e46ee3695a36577c4f9d05a1f7064347a6"
+    },
+    {
+      "path": "scripts/Test-Protobuf51SecurityEvidence.ps1",
+      "bytes": 1483,
+      "sha256": "2c373b9b884734c961c469d4f7a18e2696ae42fd3cd962c38e4ef156bea37f46"
+    },
+    {
+      "path": "scripts/Test-Protobuf51SecurityEvidence.py",
+      "bytes": 18447,
+      "sha256": "7b2d1c06a0760c9172b98cdb0ae632ef3183df1c66e1a1060e7df66d08fefbe4"
+    },
+    {
+      "path": "tools/ProtobufMessageSetProbe/Program.cpp",
+      "bytes": 5615,
+      "sha256": "1855b153f9f504dbdb7fcb9de45a712efb130e3da5d33d423f0e5180ce1d2ebc"
+    }
+  ],
+  "references": [
+    {
+      "path": "packaging/release/opencv-5.1.0-windows-components-evidence.json",
+      "bytes": 411996,
+      "sha256": "820949675f7744d0a47aa63c501ea2dbbc5cc41f93f779b5dbcff3f3318d8424"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json",
+      "bytes": 28400,
+      "sha256": "3a96d030b53d8481a4c1466249f097a12dc343a68748faaa2f8b7098327d8042"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json",
+      "bytes": 6614883,
+      "sha256": "8e66c3afb16931a8a74d39327e2a6cbbc0e51a73fd9016a0be6133ed3e59aadb"
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/cve-2022-1941-fix.json",
+      "bytes": 19195,
+      "sha256": "ec909014c2d898dd70714453a0eadba8130a7b69b0e39aaa0295ef6b92dee8fa"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/github-advisories-request.json",
+      "bytes": 1796,
+      "sha256": "b92b8c96c66d67569de895cabeda54f740063a35dfc1aaaf9613a0622c87f56a"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/github-advisories.json",
+      "bytes": 27391,
+      "sha256": "3bf828ea6680053d96fe0d59e7efcd056f97403a0ccc737b9542eed05cd03d5e"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/osv-java-request.json",
+      "bytes": 827,
+      "sha256": "ffc8291053d9c4a176b9045487a661bd1a1d9ad4003753c7096b40eaa31a439b"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/osv-java.json",
+      "bytes": 49566,
+      "sha256": "3fda7750c66cbb0a7460ea9126c16ba02d37fa9062ed08ab130f9d3b960b7aec"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/osv-python-request.json",
+      "bytes": 801,
+      "sha256": "77a41bf290c5992fa414a89bc66617d8dbbb5b5b9765a7860cc28b4895284768"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/osv-python.json",
+      "bytes": 29817,
+      "sha256": "c7026438d63663d354da21580cf5538f28574e98762830783df63dc4d41ffb88"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/upstream-3.19.5-compare.json",
+      "bytes": 144693,
+      "sha256": "ce9cb9bd0033b1423311e52e471bf4387ba8a37ce7777fee72b3440a44170958"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/api/upstream-message-set-fix.patch",
+      "bytes": 8014,
+      "sha256": "db231c523bea3fa5e79e8739a796d78fb42ed4b60a1ae60ed483f63229cf41f2"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/control-build.json",
+      "bytes": 98996,
+      "sha256": "a566d807ac99e0783bbb813641d00246e6edd885f33ae8e7cc54c1ba1f9641bd"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/probe.stdout.json",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/run.json",
+      "bytes": 25500,
+      "sha256": "3f9c20939c186ea30db28b1f5095bc086cf177f4eb617090ec54c54c93abae65"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/probe.stdout.json",
+      "bytes": 3454,
+      "sha256": "30936696c8e932b1db01d9e5dd542bc16b167c3316b5ba43127aa58bcfab3e5d"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/run.json",
+      "bytes": 24844,
+      "sha256": "89c3514f5ac5c8e419a59d7233b0e36a1fafb63dd711cee2cbd091125f8bf6d0"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/probe-binaries.zip",
+      "bytes": 1783946,
+      "sha256": "305d0382c91ff57a5cdde264e6fd296956a7a4e5442fccbaea5db811a3f16e97"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/probe-source.cpp",
+      "bytes": 5615,
+      "sha256": "1855b153f9f504dbdb7fcb9de45a712efb130e3da5d33d423f0e5180ce1d2ebc"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/source-review.zip",
+      "bytes": 64952,
+      "sha256": "481bbc9286d2846da45bd6a4044db99b30941c8004f6bbaf1c697075a0f2b184"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/compile.stdout.log",
+      "bytes": 13,
+      "sha256": "e3097fc6852e465472f39ba3dc95bf1dc7de429d167ad4c8cc83ffe8e7ad551b"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/probe.stdout.json",
+      "bytes": 3455,
+      "sha256": "917775015c4eebef238977ce3ae13f4dde18b4c2c335d96e9d7a7cac6b75b38a"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/run.json",
+      "bytes": 28823,
+      "sha256": "43250977bcfa60556ba9dd05e1f93e5ac0c2195c5843a1b382df2e7dabbd4400"
+    }
+  ],
+  "runs": [
+    {
+      "id": "windows-original",
+      "record": "packaging/release/opencv-5.1.0-protobuf-security/windows-original/run.json",
+      "library": {
+        "path": "artifacts/opencv-5.1.0-protobuf-security/867f542/libraries/windows-original.lib",
+        "bytes": 25331658,
+        "sha256": "fb9c83d6f22f159162af7d93e48b001314c48ee300e175a185423ecd844c4d0f"
+      },
+      "expected": "unfixed",
+      "fixedBehaviorFailures": 8
+    },
+    {
+      "id": "linux-original",
+      "record": "packaging/release/opencv-5.1.0-protobuf-security/linux-original/run.json",
+      "library": {
+        "path": "artifacts/opencv-5.1.0-protobuf-security/867f542/libraries/linux-original.a",
+        "bytes": 5014238,
+        "sha256": "1113fa60ca3949ab815971f3e2bf65069bb1b5897df136b38d0ea87f3058ee5b"
+      },
+      "expected": "unfixed",
+      "fixedBehaviorFailures": 8
+    },
+    {
+      "id": "linux-fixed-control",
+      "record": "packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/run.json",
+      "library": {
+        "path": "artifacts/opencv-5.1.0-protobuf-security/867f542/libraries/linux-fixed-control.a",
+        "bytes": 5016054,
+        "sha256": "cf0feaef78785a77f44c9acad622b45847a51bd7eab0b5215a916122f2362f68"
+      },
+      "expected": "fixed",
+      "fixedBehaviorFailures": 0
+    }
+  ],
+  "finding": {
+    "cve": "CVE-2022-1941",
+    "ghsa": "GHSA-8gq9-2x98-w8hf",
+    "severity": "medium",
+    "status": "confirmed-in-retained-libraries",
+    "fixedVersionIn319Branch": "3.19.5",
+    "upstreamFixCommit": "0299c03005fbfe086d8394fb7a873a8a21fe327f",
+    "releaseBlocker": "protobuf-cve-2022-1941",
+    "requiredAction": "Apply reviewed upstream fix, rebuild affected runtimes and packages, rerun consumers and security probes, and refresh package-bound evidence."
+  },
+  "advisories": [
+    {
+      "cve": "CVE-2021-22569",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2022-1941",
+      "assessment": "confirmed-cpp-library-behavior"
+    },
+    {
+      "cve": "CVE-2022-3171",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2022-3509",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2022-3510",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2024-2410",
+      "assessment": "predates-cpp-introduction-4.22.0-and-json-parser-not-built"
+    },
+    {
+      "cve": "CVE-2024-7254",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2025-4565",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2026-0994",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    },
+    {
+      "cve": "CVE-2026-6409",
+      "assessment": "language-specific-advisory-not-this-cpp-build"
+    }
+  ],
+  "limits": {
+    "originalCandidateRemediated": false,
+    "productionSourcePatched": false,
+    "fullVulnerabilityReviewComplete": false,
+    "managedExploitabilityDemonstrated": false,
+    "onnxExploitabilityDemonstrated": false,
+    "releaseApproved": false,
+    "publicationAllowed": false,
+    "positiveControlIsRuntimeCandidate": false,
+    "scope": "Two retained C++ static libraries and one isolated patched Linux control; advisory snapshots are not exhaustive."
+  }
+}
