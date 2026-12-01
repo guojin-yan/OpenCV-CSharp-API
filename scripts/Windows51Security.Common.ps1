@@ -9,6 +9,13 @@ function Get-Windows51SecurityHash([string]$Path) {
     (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
+function Read-Windows51SecurityTrackingLog([byte[]]$Bytes) {
+    # MSBuild creates zero-byte placeholder read/write logs for unused tasks.
+    # Retain those bytes, but only nonempty BOM-bearing logs establish inputs.
+    if ($Bytes.Length -eq 0) { return @() }
+    Read-WindowsBuildTrackingLog $Bytes
+}
+
 function Get-Windows51SecurityFile([string]$Path, [string]$Name) {
     [ordered]@{ path = $Name; bytes = (Get-Item -LiteralPath $Path).Length; sha256 = Get-Windows51SecurityHash $Path }
 }
@@ -129,7 +136,7 @@ function Read-Windows51SecuritySnapshot([string]$Directory) {
         Assert-Windows51Security ($dnn.Count -eq 1) 'Missing exact DNN native output binding.'
         foreach ($name in $files.Keys) {
             if ($name -notlike 'tracking/*') { continue }
-            $groups = @(Read-WindowsBuildTrackingLog $files[$name])
+            $groups = @(Read-Windows51SecurityTrackingLog $files[$name])
             foreach ($group in $groups) {
                 if ($name -match '(?i)libprotobuf\.tlog/CL\.read\.1\.tlog$') {
                     foreach ($path in @($group.primaries) + @($group.files)) { [void]$sourceSeen.Add($path) }

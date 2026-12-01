@@ -51,6 +51,11 @@ foreach ($fixture in @(
     $workflow.Replace('path: ${{ runner.temp }}/windows-security-input', "run-id: 123`n          path: `${{ runner.temp }}/windows-security-input")
 )) { Reject { Assert-Workflow $fixture } }
 $fixed = Get-Content (Join-Path $repo 'packaging/release/opencv-5.1.0-protobuf-security/linux-fixed-control/probe.stdout.json') -Raw | ConvertFrom-Json
+Assert-Windows51Security (@(Read-Windows51SecurityTrackingLog ([byte[]]@())).Count -eq 0) 'An empty MSBuild task log must not establish an input.'
+$tracking = [Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes("^D:\source\wire_format.cc`r`nD:\source\wire_format_lite.h`r`n")
+Assert-Windows51Security (@(Read-Windows51SecurityTrackingLog $tracking).Count -eq 1) 'Original nonempty tracking must still parse.'
+Reject { Read-Windows51SecurityTrackingLog ([Text.Encoding]::UTF8.GetBytes('not a UTF-16LE tracking log')) }
+Reject { Read-Windows51SecurityTrackingLog ([byte[]]@(255)) }
 Assert-Windows51FixedProbe $fixed
 foreach ($change in @(
     {param($r) $r.protobufVersion = 3019000},

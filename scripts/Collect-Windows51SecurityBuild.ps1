@@ -66,7 +66,8 @@ if ($producer.profile -ceq 'full') {
     })
     Assert-Windows51Security ($logs.Count -ge 5) 'Missing original Protobuf/DNN tracking logs.'
     foreach ($file in $logs) {
-        $null = Read-WindowsBuildTrackingLog ([IO.File]::ReadAllBytes($file.FullName))
+        try { $null = Read-Windows51SecurityTrackingLog ([IO.File]::ReadAllBytes($file.FullName)) }
+        catch { throw "Invalid retained tracking log '$($file.FullName)': $_" }
         Retain $file.FullName ('tracking/' + [IO.Path]::GetRelativePath($plan.BuildDir, $file.FullName).Replace('\', '/'))
     }
     $compiler = [string]$inputs.host.compiler
