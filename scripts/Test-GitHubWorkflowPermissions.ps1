@@ -192,6 +192,15 @@ $expectations = [ordered]@{
             "consume" = @("-Phase Consume", "Test-WindowsBuildInputSnapshot", "actions/download-artifact@")
         }
     }
+    ".github/workflows/linux-51-security-rebuild.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "produce" = @("HostedLinux51Security.py host-produce", "actions/upload-artifact@")
+            "consume" = @("HostedLinux51Security.py host-consume", "actions/download-artifact@")
+        }
+    }
     ".github/workflows/windows-51-security-rebuild.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}

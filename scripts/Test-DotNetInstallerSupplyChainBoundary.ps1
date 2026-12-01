@@ -27,6 +27,7 @@ $expectedWorkflowPaths = @(
     ".github/workflows/windows-x64-51-preview.yml",
     ".github/workflows/windows-x64-51-build-inputs.yml",
     ".github/workflows/windows-51-security-rebuild.yml",
+    ".github/workflows/linux-51-security-rebuild.yml",
     ".github/workflows/windows-x86-51-preview.yml"
 )
 
