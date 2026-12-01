@@ -1641,6 +1641,11 @@ function Get-ExpectedEvidencePaths {
         "scripts/Initialize-HostedLinux51Security.sh",
         "scripts/Test-HostedLinux51SecurityWorkflow.py",
         "scripts/Test-HostedLinux51SecurityWorkflow.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
+        "scripts/Test-HostedLinux51SecurityEvidence.py",
+        "scripts/Test-HostedLinux51SecurityEvidence.ps1",
         "packaging/release/opencv-5.1.0-windows-security-evidence.json",
         "packaging/release/opencv-5.1.0-windows-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-security/evidence.zip",
@@ -2617,7 +2622,7 @@ function Test-Record {
         Assert-True -List $List -Condition (-not [string]::IsNullOrWhiteSpace([string]$blocker.Status) -and -not [string]::IsNullOrWhiteSpace([string]$blocker.Evidence)) -Issue "Final closeout blocker lacks status/evidence" -Text $blocker.Id
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
-    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. Linux security-candidate NativeAOT, other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"
@@ -2627,6 +2632,8 @@ function Test-Record {
     $defaultFlowHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-default-patch-flow-evidence.json")).Sha256
     $windowsSecurityHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-windows-security-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedWindowsArm64X86Validated -eq $true -and $revision.CurrentProtobuf51HostedWindowsArm64X86Evidence.Path -ceq "packaging/release/opencv-5.1.0-windows-security-evidence.json" -and $revision.CurrentProtobuf51HostedWindowsArm64X86Evidence.Sha256 -ceq $windowsSecurityHash) -Issue "Final closeout ARM64/x86 security evidence binding drifted"
+    $linuxSecurityHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json")).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxX64Validated -eq $true -and $revision.CurrentProtobuf51HostedLinuxX64Evidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxX64Evidence.Sha256 -ceq $linuxSecurityHash -and $revision.CurrentProtobuf51HostedLinuxSecurityAotValidated -eq $false) -Issue "Final closeout Linux x64 security evidence and AOT boundary drifted"
     $hostedSecurityHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51DefaultBuildFlowEvidence.Path -ceq "packaging/release/opencv-5.1.0-default-patch-flow-evidence.json" -and $revision.CurrentProtobuf51DefaultBuildFlowEvidence.Sha256 -ceq $defaultFlowHash -and $revision.CurrentProtobuf51HostedWindowsX64Validated -eq $true -and $revision.CurrentProtobuf51HostedWindowsX64Evidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json" -and $revision.CurrentProtobuf51HostedWindowsX64Evidence.Sha256 -ceq $hostedSecurityHash) -Issue "Final closeout hosted security/default-flow evidence binding drifted"
     Assert-True -List $List -Condition ($androidBlocker.Count -eq 1 -and $androidBlocker[0].Status -eq "android-evidence-pending" -and $androidBlocker[0].Evidence -match "x64/x86 Full and Mini" -and $androidBlocker[0].Evidence -match "single-loader emulator loading evidence" -and $androidBlocker[0].Evidence -match "ARM/ARM64" -and $androidBlocker[0].Evidence -match "device loading evidence") -Issue "Final closeout Android blocker must distinguish verified x64/x86 emulators from pending ARM device evidence"
@@ -2856,6 +2863,19 @@ Assert-FixtureRejected -Name "premature Windows notice supplement approval" -Exp
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentWindows51NoticeSupplementReleaseApproved = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "hosted Linux security evidence hash drift" -ExpectedIssue "Linux x64 security evidence and AOT boundary" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxX64Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "false Linux security candidate AOT validation" -ExpectedIssue "Linux x64 security evidence and AOT boundary" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxSecurityAotValidated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

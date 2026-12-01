@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/b6a6125fbefca47c",
-  "SourceIdentity": "sha256:b6a6125fbefca47ca460373053f9de29b234dd6eaebf53c085c450f8cbd97d73",
+  "CandidateId": "local-closeout/sha256/3c5830558d3daa6c",
+  "SourceIdentity": "sha256:3c5830558d3daa6cb85f69750a8ac7c48578bd13fdf4ebb58d6188344be22de1",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -138,6 +138,13 @@
       "Length": 32401
     },
     "CurrentProtobuf51HostedWindowsArm64X86Validated": true,
+    "CurrentProtobuf51HostedLinuxX64Validated": true,
+    "CurrentProtobuf51HostedLinuxX64Evidence": {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
+      "Sha256": "9c74df7a94315e7657ac01dba49e39e2b962da7216dc75e7d1e9d96fa62d0212",
+      "Length": 102290
+    },
+    "CurrentProtobuf51HostedLinuxSecurityAotValidated": false,
     "CurrentProtobuf51HostedWindowsX64Validated": true,
     "CurrentProtobuf51HostedWindowsX64Evidence": {
       "Path": "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json",
@@ -212,8 +219,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3815,
-    "Sha256": "b6a6125fbefca47ca460373053f9de29b234dd6eaebf53c085c450f8cbd97d73",
+    "FileCount": 3820,
+    "Sha256": "3c5830558d3daa6cb85f69750a8ac7c48578bd13fdf4ebb58d6188344be22de1",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5410,8 +5417,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "419eb6b8d7b2857a907761f4d9f014a7fc6e59fe368f56a36136e18321c52b5c",
-      "Length": 183688
+      "Sha256": "361e6b586957c060357bd458baf991dd1f8666e24d41725c3df8958c35655625",
+      "Length": 184570
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6050,8 +6057,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "0c6181b1d964c4e151fbff4bb07b65be3ee4a37b42da932c05bb01e36a61ce21",
-      "Length": 29263
+      "Sha256": "8b870e6efac7d6a657083f42bbc6075cf038d142f111be6f0630e4b3f9c880fe",
+      "Length": 31394
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6522,6 +6529,21 @@
       "Path": "packaging/release/opencv-5.1.0-default-patch-flow/windows.log",
       "Sha256": "3106e3ff7fe65d32f726bbe4c9ddfa08019d382c18277922018398b166d06667",
       "Length": 9042
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
+      "Sha256": "9c74df7a94315e7657ac01dba49e39e2b962da7216dc75e7d1e9d96fa62d0212",
+      "Length": 102290
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
+      "Sha256": "39f5cc88558b06eedaf0ee45aead185f5eee7530dcfd4eeae9c4cfbc697d1643",
+      "Length": 3992
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
+      "Sha256": "ec6092beb14c8d5ee78293febdafdad8c9cb838c2cbf8bb18a14e851fa150ce2",
+      "Length": 16075837
     },
     {
       "Path": "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json",
@@ -10110,8 +10132,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "72c14d2eedef3e81b1060eb32fc7d4ac71d3dfe6d49a2db6e4e970f3188053b2",
-      "Length": 290978
+      "Sha256": "e38024e6691f7cf1f53cb5fe6fe206b833a905efa3fa4f86f8c53c99b2d63b41",
+      "Length": 291870
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -10437,6 +10459,16 @@
       "Path": "scripts/Test-HostedLinux51AotWorkflow.ps1",
       "Sha256": "0baa16c9b54d22537d82cefd69728a0642468b9a2fc1cfb336ec6246880e52b8",
       "Length": 6375
+    },
+    {
+      "Path": "scripts/Test-HostedLinux51SecurityEvidence.ps1",
+      "Sha256": "b54ee5073e3bbb718773928afba3c6a2736b480cf9271698681ab64532251b78",
+      "Length": 1259
+    },
+    {
+      "Path": "scripts/Test-HostedLinux51SecurityEvidence.py",
+      "Sha256": "c910887a1f52361b862a1a334fd383ad0886a920282e08db2f99934cebce35f9",
+      "Length": 22864
     },
     {
       "Path": "scripts/Test-HostedLinux51SecurityWorkflow.ps1",
@@ -10770,8 +10802,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "d9d9b8edc59e1bbdb070dc85bce36e1ca4e0ddb3c51ebe20c1925aabef102485",
-      "Length": 283591
+      "Sha256": "16ef77eee856ea778c8b1811250939af057f3ac7e6cea88562d63ae5c89dd69c",
+      "Length": 285643
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12876,7 +12908,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 143,
+    "InvariantGuardCount": 144,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
@@ -12968,7 +13000,7 @@
     {
       "Id": "protobuf-cve-2022-1941",
       "Status": "remediation-and-rebuild-required",
-      "Evidence": "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated."
+      "Evidence": "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. Linux security-candidate NativeAOT, other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated."
     },
     {
       "Id": "publication-authorization",

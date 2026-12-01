@@ -1,0 +1,192 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "runId",
+    "executedSourceCommit",
+    "openCvVersion",
+    "packageVersion",
+    "upstreamBuildProfile",
+    "separateMinimalUpstreamBuild",
+    "coverage",
+    "limits",
+    "invariantsPassed",
+    "sourceInputs",
+    "artifactRoot",
+    "artifacts",
+    "evidenceArchive",
+    "retainedFiles"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-hosted-linux-security-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-linux-x64-security-rebuild"
+    },
+    "runId": {
+      "const": 46623865731
+    },
+    "executedSourceCommit": {
+      "const": "7ffe66c5d5c6093cebabdeeb42cbf1a8123e1ce2"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "upstreamBuildProfile": {
+      "const": "full"
+    },
+    "separateMinimalUpstreamBuild": {
+      "const": false
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeCtests",
+        "packageConsumers",
+        "producerProbeCases",
+        "freshProbeCases",
+        "runtimeNativeEntries",
+        "managedFrameworks",
+        "aotConsumers"
+      ],
+      "properties": {
+        "nativeCtests": {
+          "const": 6
+        },
+        "packageConsumers": {
+          "const": 12
+        },
+        "producerProbeCases": {
+          "const": 18
+        },
+        "freshProbeCases": {
+          "const": 54
+        },
+        "runtimeNativeEntries": {
+          "const": 71
+        },
+        "managedFrameworks": {
+          "const": 15
+        },
+        "aotConsumers": {
+          "const": 0
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicationAllowed",
+        "activeIdentityPromoted",
+        "allRidsRemediated",
+        "completeThirdPartyReview",
+        "finalReleaseSbomApproved"
+      ],
+      "properties": {
+        "publicationAllowed": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "allRidsRemediated": {
+          "const": false
+        },
+        "completeThirdPartyReview": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        }
+      }
+    },
+    "invariantsPassed": {
+      "const": 143
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "maxItems": 4
+    },
+    "artifactRoot": {
+      "type": "string",
+      "pattern": "^artifacts/"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "archive"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "archive": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      },
+      "maxItems": 4
+    },
+    "evidenceArchive": {
+      "$ref": "#/$defs/file"
+    },
+    "retainedFiles": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}
