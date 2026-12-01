@@ -20,7 +20,48 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+function Get-GenericLinuxPreviewSourceCommit {
+    param([Parameter(Mandatory)][string]$RepositoryRoot)
+    $commit = @(& git -C $RepositoryRoot rev-parse --verify 'HEAD^{commit}' 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $commit.Count -ne 1 -or $commit[0] -cnotmatch '^[0-9a-f]{40}$') {
+        throw 'Generic Linux preview packaging requires a resolved Git source commit.'
+    }
+    return [string]$commit[0]
+}
+
+function Assert-GenericLinuxPreviewPackageRepository {
+    param(
+        [Parameter(Mandatory)][string]$PackagePath,
+        [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit
+    )
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($PackagePath)
+    try {
+        $nuspec = @($archive.Entries | Where-Object { $_.FullName.EndsWith('.nuspec', [StringComparison]::OrdinalIgnoreCase) })
+        if ($nuspec.Count -ne 1 -or $nuspec[0].Length -gt 1MB) { throw 'Generic Linux preview package requires one bounded nuspec.' }
+        $settings = [Xml.XmlReaderSettings]::new()
+        $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+        $settings.XmlResolver = $null
+        $stream = $nuspec[0].Open()
+        try {
+            $reader = [Xml.XmlReader]::Create($stream, $settings)
+            try {
+                $document = [Xml.XmlDocument]::new()
+                $document.XmlResolver = $null
+                $document.Load($reader)
+            } finally { $reader.Dispose() }
+        } finally { $stream.Dispose() }
+        $repository = $document.SelectNodes("/*[local-name()='package']/*[local-name()='metadata']/*[local-name()='repository']")
+        if ($repository.Count -ne 1 -or $repository[0].GetAttribute('type') -cne 'git' -or
+            $repository[0].GetAttribute('url') -cne 'https://github.com/guojin-yan/OpenCV-CSharp-API' -or
+            $repository[0].GetAttribute('commit') -cne $SourceCommit) {
+            throw 'Generic Linux preview nuspec must retain the authoritative repository and exact source commit.'
+        }
+    } finally { $archive.Dispose() }
+}
+
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+$sourceCommit = Get-GenericLinuxPreviewSourceCommit -RepositoryRoot $repo
 $packageVersionScript = Join-Path $repo 'scripts/PackageVersion.ps1'
 . $packageVersionScript
 $matrixRelativePath = $PreviewMatrixPath.Replace('\\', '/')
@@ -135,7 +176,9 @@ try {
         -p:RuntimePackageProfile=$RuntimeProfile `
         -p:Version=$PackageVersion `
         -p:PackageVersion=$PackageVersion `
-        -p:PackageId=$previewPackageId
+        -p:PackageId=$previewPackageId `
+        -p:RepositoryCommit=$sourceCommit `
+        -p:SourceRevisionId=$sourceCommit
     if ($LASTEXITCODE -ne 0) {
         throw 'dotnet pack failed while creating the generic Linux preview package.'
     }
@@ -145,6 +188,7 @@ try {
         throw "Generic Linux preview package output was not unique: $($produced.Count)"
     }
     & (Join-Path $repo 'scripts/Normalize-NuGetPackageDeterminism.ps1') -PackagePath $produced[0].FullName
+    Assert-GenericLinuxPreviewPackageRepository -PackagePath $produced[0].FullName -SourceCommit $sourceCommit
     Copy-Item -LiteralPath $produced[0].FullName -Destination $packagePath -Force
 
     if ($null -eq $pwsh) {
@@ -174,6 +218,8 @@ try {
         PackageVersion = $PackageVersion
         ArtifactName = $artifactName
         ProducerSourceRid = $expectedSourceRid
+        SourceCommit = $sourceCommit
+        RepositoryCommitVerified = $true
         ProducerInputProvenanceSha256 = (Get-FileHash -LiteralPath $provenancePath -Algorithm SHA256).Hash.ToLowerInvariant()
         PreviewMatrixSha256 = (Get-FileHash -LiteralPath $matrixPath -Algorithm SHA256).Hash.ToLowerInvariant()
         PackageSha256 = (Get-FileHash -LiteralPath $packagePath -Algorithm SHA256).Hash.ToLowerInvariant()

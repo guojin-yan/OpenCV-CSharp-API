@@ -5,6 +5,8 @@ import json
 import re
 import struct
 import zipfile
+import subprocess
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 CONTRACT = 'packaging/runtime/runtime-hosted-linux-security-preview.json'
@@ -135,6 +137,35 @@ def source_rows(repo):
     return [row((repo/p).read_bytes().replace(b'\r\n', b'\n'), p) for p in sorted(TOOLS)]
 
 
+@lru_cache(maxsize=1024)
+def _git_source_bytes(root, commit, path):
+    return subprocess.check_output(['git', 'show', commit+':'+path], cwd=root)
+
+
+class _GitSourceFile:
+    def __init__(self, root, commit, path):
+        self.root, self.commit, self.path = root, commit, path
+
+    def read_bytes(self):
+        return _git_source_bytes(self.root, self.commit, self.path)
+
+
+class _GitSourceRepository:
+    def __init__(self, root, commit):
+        self.root, self.commit = str(root.resolve()), commit
+
+    def __truediv__(self, path):
+        require(isinstance(path, str) and path and not re.search(r'[:\\]|(?:^|/)\.\.?(?:/|$)', path)
+                and not path.startswith('/') and PurePosixPath(path).as_posix() == path, 'Unsafe Git source path')
+        return _GitSourceFile(self.root, self.commit, path)
+
+
+def repository_at_commit(repo, commit):
+    """Read executed inputs from Git objects, independently of later working-tree edits."""
+    require(isinstance(commit, str) and re.fullmatch(r'[a-f0-9]{40}', commit), 'Exact Git source commit required')
+    return _GitSourceRepository(repo, commit)
+
+
 def validate_contract(contract):
     require(contract['schemaVersion'] == 1 and contract['status'] == 'hosted-security-preview-only'
             and contract['architecture'] == 'x64' and contract['openCvVersion'] == contract['packageVersion'] == '5.1.0'
@@ -190,6 +221,7 @@ def validate_snapshot(build, data, repo):
 
 
 def validate_producer(root, repo, context):
+    repo = repository_at_commit(repo, context['sourceCommit'])
     producer = read(root/'producer.json')
     contract = read(repo/CONTRACT)
     validate_contract(contract)

@@ -1533,6 +1533,7 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-GenericLinuxPreviewMatrix.ps1",
         "scripts/New-GenericLinuxPreviewPackage.ps1",
         "scripts/Test-GenericLinuxPreviewPackageSurface.ps1",
+        "scripts/Test-GenericLinuxPreviewRepositoryProvenance.ps1",
         "scripts/Test-GenericLinuxPreviewConsumer.ps1",
         "scripts/Test-GenericLinuxHosted51Consumer.ps1",
         "scripts/Test-GenericLinuxArm64PreviewMatrix.ps1",

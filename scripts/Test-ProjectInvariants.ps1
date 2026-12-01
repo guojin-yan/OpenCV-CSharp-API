@@ -266,6 +266,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Generic Linux preview repository provenance"
+        Script = Join-Path $repo "scripts/Test-GenericLinuxPreviewRepositoryProvenance.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Generic Linux ARM64 preview matrix"
         Script = Join-Path $repo "scripts/Test-GenericLinuxArm64PreviewMatrix.ps1"
         Arguments = @("-RepositoryRoot", $repo)

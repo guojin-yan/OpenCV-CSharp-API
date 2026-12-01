@@ -48,6 +48,9 @@ foreach ($token in @(
         'runtime-generic-linux-preview-matrix.json',
         'runtime-input.provenance.json',
         'Directory.Build.props',
+        '-p:RepositoryCommit=$sourceCommit',
+        '-p:SourceRevisionId=$sourceCommit',
+        'Assert-GenericLinuxPreviewPackageRepository',
         '[IO.Path]::IsPathRooted($OutputDir)',
         'SyntheticRuntimeInputs',
         'Test-RuntimeReleaseCandidatePreflight.ps1',
@@ -100,8 +103,8 @@ foreach ($forbidden in @('dotnet nuget push', 'gh release', 'publish_github_pack
     }
 }
 
-if ([regex]::Matches($packageText, '\$LASTEXITCODE\s+-ne\s+0').Count -ne 2) {
-    throw "$packageScriptRelativePath must inspect LASTEXITCODE only after its dotnet and child-pwsh process calls; in-process PowerShell staging propagates terminating errors directly."
+if ([regex]::Matches($packageText, '\$LASTEXITCODE\s+-ne\s+0').Count -ne 3) {
+    throw "$packageScriptRelativePath must inspect LASTEXITCODE after Git source resolution, dotnet packing and child-pwsh validation; in-process PowerShell staging propagates terminating errors directly."
 }
 
 foreach ($token in @(

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baselineCommit": "578fd39d0e2f5089462f5b53b5b75d9b020c3929",
-  "purpose": "Review exact default 5.1 source-patch-flow evolution while preserving historical executed build inputs and original vulnerable artifacts.",
+  "purpose": "Review exact default 5.1 source-patch-flow and Linux package provenance evolution while preserving historical executed inputs and original artifacts.",
   "historicalBinariesRemediated": false,
   "freshHostedBuildClaimed": false,
   "changedInputs": [
@@ -39,6 +39,11 @@
       "path": "scripts/HostedWindowsX8651.ps1",
       "baselineCanonicalSha256": "e4a1d6838f9f4e23042b311dcede72f68565f7617e8ae42dd1105d98a8c17f8f",
       "currentCanonicalSha256": "967642efa52c30ce06bd7e55f4a7ab72e0854f91116d2419760132c0a61288ee"
+    },
+    {
+      "path": "scripts/New-GenericLinuxPreviewPackage.ps1",
+      "baselineCanonicalSha256": "13e3a23633b2b5c266745a0b6af989f26e32a6f7e8deda4cd9b38dd4da3deae4",
+      "currentCanonicalSha256": "2ed0bd5c5ebaec3c545c0d5a4a8c3284827c822e95c30ccc119ea6f401dc48e3"
     },
     {
       "path": "scripts/New-RuntimeInputArtifact.ps1",

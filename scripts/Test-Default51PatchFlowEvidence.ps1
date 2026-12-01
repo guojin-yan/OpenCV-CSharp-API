@@ -13,6 +13,7 @@ Require (Test-Json -LiteralPath (Join-Path $repo $evidencePath) -SchemaFile (Joi
 Require ($record.transitionManifest.path -ceq $manifestPath -and (Get-Item (Join-Path $repo $manifestPath)).Length -eq $record.transitionManifest.bytes -and
     (Get-FileHash (Join-Path $repo $manifestPath)).Hash.ToLowerInvariant() -ceq $record.transitionManifest.sha256) 'Reviewed transition manifest bytes drifted.'
 $expected = @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInputArtifact.ps1',
+    'scripts/New-GenericLinuxPreviewPackage.ps1',
     'scripts/Build-LocalLinux51Preview.ps1', 'scripts/Build-LocalFedora51Candidate.py',
     'scripts/HostedWindowsArm6451.ps1', 'scripts/HostedWindowsX6451.ps1', 'scripts/HostedWindowsX8651.ps1',
     'scripts/Test-V510ChangeLedger.ps1', 'scripts/Test-LocalLinux51Evidence.ps1', 'scripts/Test-LocalFedora51Evidence.ps1',

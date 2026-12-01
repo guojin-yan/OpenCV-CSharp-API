@@ -15,6 +15,8 @@ import Linux51Security as s
 
 RUN = 46623865731
 COMMIT = '7ffe66c5d5c6093cebabdeeb42cbf1a8123e1ce2'
+# These are the original collector inputs, retained unchanged by later verifier fixes.
+VERIFIER_COMMIT = 'bb66f00a901406a4bcbb56ddfa4a201d6880be00'
 PREFIX = 'packaging/release/opencv-5.1.0-hosted-linux-security'
 RECORD = PREFIX+'-evidence.json'
 SCHEMA = PREFIX+'-evidence.schema.json'
@@ -24,6 +26,7 @@ COVERAGE = dict(nativeCtests=6, packageConsumers=12, producerProbeCases=18, fres
 
 
 def own_sources(repo):
+    repo = s.repository_at_commit(repo, VERIFIER_COMMIT)
     return [s.row((repo/p).read_bytes().replace(b'\r\n',b'\n'),p) for p in TOOLS]
 
 
@@ -83,14 +86,15 @@ def validate(record, repo, data, require_artifacts=False):
         s.require(original['id']==a['id'] and original['size_in_bytes']==a['archive']['bytes']
                   and original['digest']=='sha256:'+a['archive']['sha256'] and original['workflow_run']['id']==RUN
                   and original['workflow_run']['head_sha']==COMMIT, 'GitHub original artifact binding differs')
-    contract=s.read(repo/s.CONTRACT);s.validate_contract(contract)
+    executed_repo=s.repository_at_commit(repo,COMMIT)
+    contract=s.read(executed_repo/s.CONTRACT);s.validate_contract(contract)
     container_identity(files,'producer/',contract,True)
     producer=read('producer/producer.json');build=read('producer/security/build.json')
     s.require(producer['sourceCommit']==build['sourceCommit']==COMMIT and producer['runId']==build['runId']==str(RUN)
               and producer['limits']==s.LIMITS and producer['nativeCtests']==6 and producer['fixedProbeCases']==18
               and producer['upstreamBuildProfile']=='full' and producer['separateMinimalUpstreamBuild'] is False
-              and producer['sourceInputs']==s.source_rows(repo), 'Producer source/scope differs')
-    snapshot=s.validate_snapshot(build,files['producer/security/inputs.zip'],repo)
+              and producer['sourceInputs']==s.source_rows(executed_repo), 'Producer source/scope differs')
+    snapshot=s.validate_snapshot(build,files['producer/security/inputs.zip'],executed_repo)
     s.require(producer['securityBuild']==s.row(files['producer/security/build.json'],'security/build.json'), 'Security build receipt binding differs')
     local=read('producer/build/build.json')
     s.require(local['upstreamCommit']=='e4f78fbcf1a773fbed69e14500e8b734963eb585' and local['contribCommit']=='b67a855188a3d683813731010f6d39ac614733a4'
@@ -99,7 +103,7 @@ def validate(record, repo, data, require_artifacts=False):
     executed=s.unzip(files['producer/build/executed-inputs.zip']);inputs=read('producer/build/executed-inputs.json')
     s.require(sorted(inputs,key=lambda r:r['path'])==[s.row(b,p) for p,b in sorted(executed.items())]
               and any(p.startswith('src/OpenCvSharp.Native/') for p in executed)
-              and all(b==(repo/p).read_bytes().replace(b'\r\n',b'\n') for p,b in executed.items()), 'Retained actual builder/native source closure differs')
+              and all(b==(executed_repo/p).read_bytes().replace(b'\r\n',b'\n') for p,b in executed.items()), 'Retained actual builder/native source closure differs')
     for profile in ['full','mini']:
         text=files[f'producer/build/{profile}-ctest.stdout.log'].decode('utf-8-sig')
         s.require(re.findall(r'(?m)^([1-3])/3 Test #\1: (JYPPX\.OpenCV\.\S+)[ \t]+\.+[ \t]+Passed[ \t]+[0-9.]+ sec[ \t]*\r?$',text)==
@@ -244,13 +248,17 @@ def main():
         try:validate(altered,repo,changed)
         except ValueError:rejected+=1
         else:raise ValueError('Forged inner hosted Linux result accepted')
-    for kind in ['old-source','foreign-object','missing-compiler-dependency','installed-code-change']:
+    for kind in ['old-source','foreign-object','missing-compiler-dependency','installed-code-change','executed-tool-change']:
         files=s.unzip(data);build=json.loads(files['producer/security/build.json']);snapshot=s.unzip(files['producer/security/inputs.zip'])
         if kind=='old-source':snapshot['source/wire_format.cc']=b'original vulnerable source'
         elif kind=='foreign-object':
             raw=bytearray(snapshot['library/liblibprotobuf.a']);offset=raw.index(b'\x7fELF')
             __import__('struct').pack_into('<H',raw,offset+18,183);snapshot['library/liblibprotobuf.a']=bytes(raw)
         elif kind=='missing-compiler-dependency':snapshot[build['fixedSourceCompiles'][0]['dependenciesPath']]=b'wrong source'
+        elif kind=='executed-tool-change':
+            path='scripts/New-GenericLinuxPreviewPackage.ps1'
+            snapshot['executed/'+path]=b'forged packer with rehashed evidence'
+            build['sourceInputs']=[s.row(snapshot['executed/'+r['path']],r['path']) if r['path']==path else r for r in build['sourceInputs']]
         else:
             raw=bytearray(snapshot['dnn/installed.so']);text=s.elf_sections(raw)['.text'];offset=raw.index(text);raw[offset]^=1
             snapshot['dnn/installed.so']=bytes(raw);build['installedDnnSha256']=s.sha(raw)
@@ -258,6 +266,7 @@ def main():
         build['files']=[s.row(b,p) for p,b in sorted(snapshot.items())]
         files['producer/security/inputs.zip']=changed_snapshot;files['producer/security/build.json']=(json.dumps(build)+'\n').encode()
         producer=json.loads(files['producer/producer.json']);producer['securityBuild']=s.row(files['producer/security/build.json'],'security/build.json')
+        if kind=='executed-tool-change':producer['sourceInputs']=build['sourceInputs']
         files['producer/producer.json']=(json.dumps(producer)+'\n').encode()
         for distro in DISTROS:
             name='consumers/'+distro+'/execution.json';execution=json.loads(files[name]);execution['producerSha256']=s.sha(files['producer/producer.json']);files[name]=json.dumps(execution).encode()
