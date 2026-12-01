@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/cd36b81d7a28c8c5",
-  "SourceIdentity": "sha256:cd36b81d7a28c8c5b711c0e2677ba50e66e7c797405b28937870eeaa1b2902d3",
+  "CandidateId": "local-closeout/sha256/c4df55b5b059ad18",
+  "SourceIdentity": "sha256:c4df55b5b059ad18ce97f5970131e4cccddd39bdbdd8d3236b7afec092bf0fce",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -206,8 +206,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3798,
-    "Sha256": "cd36b81d7a28c8c5b711c0e2677ba50e66e7c797405b28937870eeaa1b2902d3",
+    "FileCount": 3803,
+    "Sha256": "c4df55b5b059ad18ce97f5970131e4cccddd39bdbdd8d3236b7afec092bf0fce",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1631,6 +1631,11 @@
       "Path": ".github/workflows/runtime-input.yml",
       "Sha256": "1fcd168010a949a8a6b8166b95188d4837b10a779afff7d91d6b3fd545ee3657",
       "Length": 216591
+    },
+    {
+      "Path": ".github/workflows/windows-51-security-rebuild.yml",
+      "Sha256": "f2f863edebc48771f1cc9f0a542f0f1cc4d7e408938353aebcd4e5379b3e0b5c",
+      "Length": 4886
     },
     {
       "Path": ".github/workflows/windows-arm64-51-preview.yml",
@@ -5394,8 +5399,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "963be92a4d7bf2fa8ca9ffeece36581e02b49494c8ec0093658fe591f6a648cc",
-      "Length": 180930
+      "Sha256": "a48146503dde81dfc1dc1bff1b3c3a5fb5dc2d2c87bf89c3c5dab906c3e3a8c4",
+      "Length": 181940
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -9298,6 +9303,11 @@
       "Length": 23181
     },
     {
+      "Path": "scripts/Collect-Windows51SecurityBuild.ps1",
+      "Sha256": "1b765c2aedf54e1bb17f9965ee0749aa50642c8dff255682e9c0a206bf60ae60",
+      "Length": 9987
+    },
+    {
       "Path": "scripts/Generate-AlphaMatUpstreamMap.ps1",
       "Sha256": "a07796b5d3642fe8e5f2796defa21772e200c7170313c59e295259b997639986",
       "Length": 302
@@ -10054,8 +10064,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "67f3cccc39895c3bf3d6d77e8f2a23e9840381c6f12ed3fb8cd83b825731be75",
-      "Length": 289534
+      "Sha256": "917fb47e54eee4f80e0c2dbadedb9fade696c56d646c83794ece7e92bd6db62e",
+      "Length": 289802
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -10704,8 +10714,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "1d26d28722db1412055444e958c171023b090a1062c44d27b2c8c55bdebdf307",
-      "Length": 281815
+      "Sha256": "ae949de367ea4aeaf963df9f8c4b9767bf356678ec5a8b5d2f9067b4a244d14d",
+      "Length": 282083
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -10898,6 +10908,16 @@
       "Length": 22583
     },
     {
+      "Path": "scripts/Test-Windows51SecurityBuild.ps1",
+      "Sha256": "d9dc3f1a09102f0a2ed4167a7abaccfbdaa7ac5d833e99363ed62e838b337c21",
+      "Length": 3486
+    },
+    {
+      "Path": "scripts/Test-Windows51SecurityWorkflow.ps1",
+      "Sha256": "3fa012990542dcd7bd4727c562d311c15e6479a887c18ee923d2b194a7e34f74",
+      "Length": 11193
+    },
+    {
       "Path": "scripts/Test-Windows51ThirdPartyEvidence.ps1",
       "Sha256": "2da97e55d2706ea0b22295749974bfd84b3089239f2a5f6e7050ea2e99992529",
       "Length": 1502
@@ -10971,6 +10991,11 @@
       "Path": "scripts/Test-XStereoUpstreamMap.ps1",
       "Sha256": "50d76ae186c8fd0f1543561a73cbf90483978a8a929c3d82c16fabede9773e02",
       "Length": 2695
+    },
+    {
+      "Path": "scripts/Windows51Security.Common.ps1",
+      "Sha256": "905d38ecdf6f28ae3230abe8b975a2d993f40efc24e5f4643a815c8fbd26d705",
+      "Length": 11894
     },
     {
       "Path": "scripts/WindowsBuildInputRetention.Common.ps1",
@@ -12785,7 +12810,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 140,
+    "InvariantGuardCount": 141,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

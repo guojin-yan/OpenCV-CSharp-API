@@ -104,6 +104,7 @@ $expectedWorkflowNames = @(
     "windows-arm64-51-preview.yml",
     "windows-x64-51-preview.yml",
     "windows-x64-51-build-inputs.yml",
+    "windows-51-security-rebuild.yml",
     "windows-x86-51-preview.yml"
 )
 $workflowFiles = @(

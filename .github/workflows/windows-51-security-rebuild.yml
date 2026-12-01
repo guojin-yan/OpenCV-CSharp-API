@@ -1,0 +1,124 @@
+name: windows-51-security-rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Validate current sources and all invariants
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }
+          pwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }
+
+  produce:
+    name: produce (${{ matrix.rid }}, ${{ matrix.profile }})
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-arm64
+            profile: full
+            runner: windows-11-vs2026-arm
+            script: HostedWindowsArm6451.ps1
+          - rid: win-arm64
+            profile: mini
+            runner: windows-11-vs2026-arm
+            script: HostedWindowsArm6451.ps1
+          - rid: win-x86
+            profile: full
+            runner: windows-latest
+            script: HostedWindowsX8651.ps1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Build official 5.1 and retain the actual security library and probe
+        shell: pwsh
+        run: |
+          & "./scripts/${{ matrix.script }}" -Phase Produce -Profile '${{ matrix.profile }}' -OutputRoot "$env:RUNNER_TEMP/windows-security-producer"
+          ./scripts/Collect-Windows51SecurityBuild.ps1 -ProducerRoot "$env:RUNNER_TEMP/windows-security-producer"
+      - name: Retain original producer packages, sources and security execution
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: windows-51-security-producer-${{ matrix.rid }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/windows-security-producer
+          if-no-files-found: error
+
+  consume:
+    name: consume (${{ matrix.rid }}, ${{ matrix.profile }})
+    needs: [validate, produce]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-arm64
+            profile: full
+            runner: windows-11-vs2026-arm
+            script: HostedWindowsArm6451.ps1
+          - rid: win-arm64
+            profile: mini
+            runner: windows-11-vs2026-arm
+            script: HostedWindowsArm6451.ps1
+          - rid: win-x86
+            profile: full
+            runner: windows-latest
+            script: HostedWindowsX8651.ps1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: windows-51-security-producer-${{ matrix.rid }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/windows-security-input
+      - name: Verify security inputs and execute fresh package consumers
+        shell: pwsh
+        run: |
+          ./scripts/Test-Windows51SecurityBuild.ps1 -ProducerRoot "$env:RUNNER_TEMP/windows-security-input" -OutputRoot "$env:RUNNER_TEMP/windows-security-replay"
+          & "./scripts/${{ matrix.script }}" -Phase Consume -Profile '${{ matrix.profile }}' -InputRoot "$env:RUNNER_TEMP/windows-security-input" -OutputRoot "$env:RUNNER_TEMP/windows-security-consumer"
+          Copy-Item -LiteralPath "$env:RUNNER_TEMP/windows-security-replay" -Destination "$env:RUNNER_TEMP/windows-security-consumer/security" -Recurse
+      - name: Retain fresh package and security consumers
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: windows-51-security-consumer-${{ matrix.rid }}-${{ matrix.profile }}
+          path: |
+            ${{ runner.temp }}/windows-security-consumer
+            ${{ runner.temp }}/windows-security-replay
+          if-no-files-found: error
