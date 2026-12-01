@@ -36,6 +36,17 @@ def ps(repo, script, args, log, timeout=600):
     return invoke(['pwsh', '-NoProfile', '-File', repo/'scripts'/script, *args], log, cwd=repo, timeout=timeout)
 
 
+def package_arguments(repo, version='5.1.0.0', log=None):
+    security.require(re.fullmatch(r'[0-9.]+', version), 'Numeric package input version required')
+    command = ". ./scripts/PackageVersion.ps1; Assert-OpenCvCSharpPackageVersion -Version '"+version+"' -OpenCvVersion '5.1.0' -PackageRevision 0 | ConvertTo-Json -Compress"
+    try:
+        actual = json.loads(invoke(['pwsh', '-NoProfile', '-Command', command], log, cwd=repo))
+    except RuntimeError as error:
+        raise ValueError('Package version failed the actual repository parser') from error
+    security.require(actual['InputVersion'] == version and actual['NuGetVersion'] == '5.1.0', 'Normalized package identity differs')
+    return ['-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-PackageVersion', version]
+
+
 def install(repo):
     contract = security.read(repo/security.CONTRACT)
     security.validate_contract(contract)
@@ -151,6 +162,7 @@ def produce(repo, output):
     context = security.read(output/'context.json')
     retained = output/'retained'; retained.mkdir(exist_ok=True)
     shutil.copy2('/opt/linux-security-toolchain.json', retained/'toolchain.json')
+    package_args = package_arguments(repo, log=retained/'package-version-preflight')
     sources = output/'sources'; sources.mkdir()
     contract = security.read(repo/security.CONTRACT)
     security.validate_contract(contract)
@@ -169,8 +181,7 @@ def produce(repo, output):
             for p in local.iterdir():
                 if p.is_file():shutil.copy2(p, logs/p.name)
     receipt, security_record = collect_security(repo, output, context)
-    ps(repo, 'Pack-Managed.ps1', ['-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-PackageVersion', '5.1.0',
-        '-OutputDir', retained/'packages'], retained/'managed-pack', timeout=600)
+    ps(repo, 'Pack-Managed.ps1', [*package_args, '-OutputDir', retained/'packages'], retained/'managed-pack', timeout=600)
     packages = []; profiles = []
     local = output/'build/security-output'
     for profile in receipt['profiles']:
@@ -188,7 +199,7 @@ def produce(repo, output):
         ps(repo, 'New-RuntimeInputArtifact.ps1', args, retained/(name+'-input'))
         package_output = output/(name+'-packages')
         ps(repo, 'New-GenericLinuxPreviewPackage.ps1', ['-RuntimeInputRoot', output/f'runtime-inputs/ubuntu.22.04-x64-{name}',
-            '-RuntimeProfile', name, '-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-PackageVersion', '5.1.0',
+            '-RuntimeProfile', name, *package_args,
             '-OutputDir', package_output], retained/(name+'-pack'))
         matches = list(package_output.rglob('*.nupkg')); security.require(len(matches) == 1, 'One runtime package per profile required')
         target = retained/'packages'/matches[0].name; shutil.copy2(matches[0], target)

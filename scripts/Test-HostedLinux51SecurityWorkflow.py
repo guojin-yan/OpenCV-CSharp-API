@@ -6,6 +6,7 @@ import re
 import struct
 from pathlib import Path
 import Linux51Security as s
+import HostedLinux51Security as hosted
 
 
 def workflow(text):
@@ -96,6 +97,9 @@ def main():
         try:action()
         except ValueError:rejected+=1
         else:raise ValueError('Invalid workflow/security snapshot accepted')
+    s.require(hosted.package_arguments(repo) == ['-OpenCvVersion','5.1.0','-PackageRevision','0','-PackageVersion','5.1.0.0'], 'Actual package parser must preserve four-part input and normalized 5.1.0 identity')
+    for version in ['5.1.0','5.0.0.0']:
+        reject(lambda version=version:hosted.package_arguments(repo,version))
     for changed in [shell.replace('git config --global --add safe.directory "$security_repo"','true'),
                     shell.replace('git config --global --add safe.directory "$security_repo"','git config --global --add safe.directory "*"')]:
         reject(lambda changed=changed:initialization(changed))
