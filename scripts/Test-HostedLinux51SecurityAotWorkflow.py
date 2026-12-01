@@ -35,6 +35,18 @@ def workflow(text):
                      'Source initialization or scoped API read token differs')
 
 
+def bootstrap(text):
+    for token in ['__AOT_CA_BUNDLE_BASE64__', 'base64 --decode',
+                  "s|http://archive.ubuntu.com/ubuntu|https://azure.archive.ubuntu.com/ubuntu|g",
+                  "s|http://security.ubuntu.com/ubuntu|https://azure.archive.ubuntu.com/ubuntu|g",
+                  'https://deb.debian.org/debian', 'https://security.debian.org/debian-security',
+                  'Acquire::https::CaInfo "/tmp/opencv-aot-runner-ca.pem";',
+                  'APT::Update::Error-Mode "any";', 'HOSTED_LINUX_AOT_HTTPS_BOOTSTRAP ca_sha256=']:
+        security.require(token in text, 'Required authenticated HTTPS bootstrap boundary missing: ' + token)
+    security.require(not re.search(r'(?i)verify-(?:peer|host)|trusted\s*=\s*yes|allow-unauthenticated|allowinsecurerepositories|--insecure', text),
+                     'HTTPS or APT authentication cannot be disabled')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository-root', type=Path, default=Path(__file__).resolve().parents[1])
@@ -47,10 +59,15 @@ def main():
     refresh_record = hosted.validate_security_evidence(repo, 'refreshed')
     text = (repo / hosted.WORKFLOW).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
     workflow(text)
+    bootstrap_text = (repo / hosted.HTTPS_BOOTSTRAP).read_text(encoding='utf-8-sig')
+    bootstrap(bootstrap_text)
+    security.require(hosted.HTTPS_BOOTSTRAP in hosted.REFRESH_SOURCES and hosted.HTTPS_BOOTSTRAP not in hosted.SOURCES,
+                     'Refreshed bootstrap must retain a separate source snapshot')
     implementation = (repo / 'scripts/HostedLinux51SecurityAot.py').read_text(encoding='utf-8')
     for token in ['validate_api(record, run, artifacts)', 'extract_verified(archive, source',
                   'security.validate_producer(', 'verifier.validate(', 'aot.host(args)',
-                  "inputs['hosted']", 'source-inputs.zip', "nativeFiles=[dict(name=r['path']"]:
+                  "inputs['hosted']", 'source-inputs.zip', "nativeFiles=[dict(name=r['path']",
+                  'render_bootstrap(repo, ca_bytes, origin)', 'source-bootstrap.zip', "inputs['bootstrapTrust']"]:
         security.require(token in implementation, 'Security AOT input/execution binding removed: ' + token)
     rejected = 0
 
@@ -96,6 +113,27 @@ def main():
         reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
     changed = copy.deepcopy(refreshed); changed['securityArtifact']['archive']['sha256'] = '0' * 64
     reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
+    for key, value in [('scheme', 'http'), ('caSource', 'inline-untrusted'), ('ubuntuMirror', 'https://untrusted.invalid/ubuntu'),
+                       ('aptSignatureValidationRequired', False), ('allIndicesRequired', False)]:
+        changed = copy.deepcopy(refreshed); changed['aptBootstrap'][key] = value
+        reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
+    for before, after in [('https://azure.archive.ubuntu.com/ubuntu', 'http://azure.archive.ubuntu.com/ubuntu'),
+                          ('https://azure.archive.ubuntu.com/ubuntu', 'https://untrusted.invalid/ubuntu'),
+                          ('https://deb.debian.org/debian', 'http://deb.debian.org/debian'),
+                          ('https://security.debian.org/debian-security', 'https://untrusted.invalid/debian-security'),
+                          ('APT::Update::Error-Mode "any";', ''),
+                          ('Acquire::https::CaInfo "/tmp/opencv-aot-runner-ca.pem";', ''),
+                          ('__AOT_CA_BUNDLE_BASE64__', '')]:
+        reject(lambda: bootstrap(bootstrap_text.replace(before, after)))
+    for addition in ['Acquire::https::Verify-Peer "false";', 'trusted=yes', '--allow-unauthenticated', '--insecure']:
+        reject(lambda: bootstrap(bootstrap_text + '\n' + addition))
+    ca_bytes, origin = hosted.system_ca_bundle()
+    payload, trust = hosted.render_bootstrap(repo, ca_bytes, origin)
+    security.require(trust == dict(origin=origin, files=[security.row(b, p) for p, b in sorted(payload.items())])
+                     and payload['runner-ca-certificates.pem'] == ca_bytes
+                     and b'__AOT_CA_BUNDLE_BASE64__' not in payload['Initialize-HostedLinux51Aot.sh'], 'Rendered HTTPS bootstrap differs')
+    reject(lambda: hosted.render_bootstrap(repo, b'not a certificate bundle', origin))
+    reject(lambda: hosted.render_bootstrap(repo, ca_bytes, dict(kind='downloaded', path='https://untrusted.invalid/ca.pem')))
     for before, after in [('contents: read', 'contents: write'), ('profile: [full, mini]', 'profile: [full]'),
                           ('runs-on: ubuntu-24.04', 'runs-on: ubuntu-24.04-arm'),
                           ('  workflow_dispatch:', '  push:\n  workflow_dispatch:'),

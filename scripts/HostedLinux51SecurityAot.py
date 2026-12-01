@@ -1,9 +1,11 @@
 """Publish and execute NativeAOT against the verified Linux security packages."""
 import argparse
+import base64
 import copy
 import importlib.util
 import os
 import shutil
+import ssl
 import sys
 from pathlib import Path
 
@@ -16,6 +18,7 @@ WORKFLOW = '.github/workflows/linux-51-security-aot-preview.yml'
 SECURITY_RECORD = 'packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json'
 REFRESH_CONTRACT = 'packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.json'
 REFRESH_RECORD = 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json'
+HTTPS_BOOTSTRAP = 'scripts/Initialize-HostedLinux51SecurityAot.sh'
 SOURCES = sorted([
     CONTRACT, SCHEMA, WORKFLOW, 'scripts/HostedLinux51SecurityAot.py',
     'scripts/Test-HostedLinux51SecurityAotWorkflow.py', 'scripts/Test-HostedLinux51SecurityAotWorkflow.ps1',
@@ -29,6 +32,7 @@ REFRESH_SOURCES = sorted((set(SOURCES) - {CONTRACT, SCHEMA}) | {
     'scripts/Test-HostedLinux51SecurityRefreshEvidence.py',
     'scripts/Test-HostedLinux51SecurityRefreshEvidence.ps1',
     'scripts/Test-HostedLinux51SecurityEvidence.py', 'scripts/Linux51Security.py',
+    HTTPS_BOOTSTRAP,
 })
 
 
@@ -49,6 +53,10 @@ def expected_contract(repo, package_set='original'):
     artifact = next(a for a in receipt['artifacts'] if a['name'] == 'linux-51-security-producer-x64')
     contract['securityArtifact'] = artifact
     contract['limits'].update(security.LIMITS)
+    if package_set == 'refreshed':
+        contract['aptBootstrap'] = dict(scheme='https', caSource='runner-system-root-store',
+                                        ubuntuMirror='https://azure.archive.ubuntu.com/ubuntu',
+                                        aptSignatureValidationRequired=True, allIndicesRequired=True)
     return contract
 
 
@@ -101,6 +109,34 @@ def validate_security_evidence(repo, package_set='original'):
     return record
 
 
+def system_ca_bundle():
+    if os.name == 'nt':
+        certificates = [ssl.DER_cert_to_PEM_cert(raw) for raw, encoding, _ in ssl.enum_certificates('ROOT') if encoding == 'x509_asn']
+        return ''.join(certificates).encode('ascii'), dict(kind='windows-system-root-store', path='ROOT')
+    path = Path('/etc/ssl/certs/ca-certificates.crt')
+    security.require(path.is_file(), 'Runner system CA bundle is required for verified HTTPS bootstrap')
+    return path.read_bytes(), dict(kind='linux-system-ca-bundle', path=str(path))
+
+
+def render_bootstrap(repo, ca_bytes, origin):
+    security.require(origin in [dict(kind='windows-system-root-store', path='ROOT'),
+                                dict(kind='linux-system-ca-bundle', path='/etc/ssl/certs/ca-certificates.crt')],
+                     'Only the measured system root store may bootstrap AOT containers')
+    try:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.load_verify_locations(cadata=ca_bytes.decode('ascii'))
+        security.require(context.cert_store_stats()['x509_ca'] > 0, 'No CA roots in bootstrap bundle')
+    except (ssl.SSLError, UnicodeError) as error:
+        raise ValueError('Invalid system root bundle') from error
+    template = (repo / HTTPS_BOOTSTRAP).read_bytes().replace(b'\r\n', b'\n')
+    marker = b'__AOT_CA_BUNDLE_BASE64__'
+    security.require(template.count(marker) == 1, 'HTTPS bootstrap template marker differs')
+    original = (repo / 'scripts/Initialize-HostedLinux51Aot.sh').read_bytes().replace(b'\r\n', b'\n')
+    rendered = template.replace(marker, base64.b64encode(ca_bytes)) + b'\n' + original
+    files = {'runner-ca-certificates.pem': ca_bytes, 'Initialize-HostedLinux51Aot.sh': rendered}
+    return files, dict(origin=origin, files=[security.row(b, p) for p, b in sorted(files.items())])
+
+
 def prepare(args):
     repo = Path(args.repository).resolve()
     output = Path(args.output).resolve()
@@ -115,6 +151,11 @@ def prepare(args):
     if hosted:
         security.require(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_REPOSITORY') == aot.REPOSITORY
                          and os.environ.get('GITHUB_SHA') == commit, 'Authoritative hosted checkout required')
+    bootstrap_files, bootstrap_trust = ({}, None)
+    if package_set == 'refreshed':
+        ca_bytes, origin = system_ca_bundle()
+        security.require(not hosted or origin['kind'] == 'linux-system-ca-bundle', 'Hosted Linux runner root store required')
+        bootstrap_files, bootstrap_trust = render_bootstrap(repo, ca_bytes, origin)
     output.mkdir(parents=True)
     artifact = contract['securityArtifact']
     archive = output / 'source-security-producer.zip'
@@ -143,6 +184,10 @@ def prepare(args):
                        ('tools/HostedLinuxAotPackageSmoke/Program.cs', 'Program.cs'),
                        ('tools/HostedLinuxAotPackageSmoke/consumer.csproj.in', 'consumer.csproj.in')]:
         shutil.copyfile(repo / path, kit / name)
+    if bootstrap_trust is not None:
+        (kit / 'Initialize-HostedLinux51Aot.sh').write_bytes(bootstrap_files['Initialize-HostedLinux51Aot.sh'])
+        (output / 'source-bootstrap.zip').write_bytes(security.zip_bytes(bootstrap_files))
+        security.save(output / 'source-bootstrap.json', bootstrap_trust)
     security.save(kit / 'contract.json', contract)
     source_files = {p: (repo / p).read_bytes().replace(b'\r\n', b'\n') for p in sources}
     (output / 'source-inputs.zip').write_bytes(security.zip_bytes(source_files))
@@ -156,6 +201,8 @@ def prepare(args):
                   nativeFiles=[dict(name=r['path'], bytes=r['bytes'], sha256=r['sha256']) for r in native],
                   artifactDownloads=[artifact], sourceInputs=[security.row(b, p) for p, b in sorted(source_files.items())],
                   limits=contract['limits'])
+    if bootstrap_trust is not None:
+        inputs['bootstrapTrust'] = bootstrap_trust
     security.save(output / 'inputs.json', inputs)
     security.save(kit / 'inputs.json', inputs)
     print(f"SECURITY_AOT_INPUTS_OK profile={args.profile} package_run={record['runId']} hosted={str(hosted).lower()}")
@@ -167,12 +214,15 @@ def host(args):
     security.require(inputs['hosted'] and os.environ.get('GITHUB_SHA') == inputs['sourceCommit']
                      and os.environ.get('GITHUB_RUN_ID') == inputs['runId'], 'Same hosted AOT source/run required')
     aot.host(args)
-    security.save(root / 'security-aot.json', dict(status='verified-hosted-linux-x64-security-aot-preview',
+    receipt = dict(status='verified-hosted-linux-x64-security-aot-preview',
         sourceCommit=inputs['sourceCommit'], runId=inputs['runId'], profile=inputs['profile'],
         packageRunId=inputs['packageRunId'], packageSourceCommit=inputs['packageSourceCommit'],
         securityEvidence=inputs['packageEvidence'], sourceInputs=inputs['sourceInputs'], limits=inputs['limits'],
         producer=security.file_row(root / 'build/producer.json', root),
-        execution=security.file_row(root / 'execution.json', root)))
+        execution=security.file_row(root / 'execution.json', root))
+    if 'bootstrapTrust' in inputs:
+        receipt['bootstrapTrust'] = inputs['bootstrapTrust']
+    security.save(root / 'security-aot.json', receipt)
 
 
 def main():

@@ -1669,6 +1669,7 @@ function Get-ExpectedEvidencePaths {
         "packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.json",
         "packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.schema.json",
         "scripts/HostedLinux51SecurityAot.py",
+        "scripts/Initialize-HostedLinux51SecurityAot.sh",
         "scripts/Test-HostedLinux51SecurityAotWorkflow.py",
         "scripts/Test-HostedLinux51SecurityAotWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json",
