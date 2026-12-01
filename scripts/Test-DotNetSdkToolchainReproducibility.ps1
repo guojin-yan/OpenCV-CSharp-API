@@ -91,8 +91,8 @@ function Test-ExactSequence {
 
 $violations = [System.Collections.Generic.List[object]]::new()
 $globalJsonPath = Join-Path $repo $globalJsonRelativePath
-# Immutable same-run consumer snapshots are evidence, outside the active build tree.
-# Their original bytes are checked by the ARM64, x86 and x64 hosted Windows evidence guards.
+# Immutable consumer snapshots are evidence, outside the active build tree.
+# Their original bytes are checked by the hosted Windows and notice-supplement evidence guards.
 $archivedConsumerSdkPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net8.0/global.json',
     'packaging/runtime/opencv-5.1.0-hosted-windows-arm64/full/consumer/net10.0/global.json',
@@ -107,7 +107,11 @@ $archivedConsumerSdkPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-x64/full/consumer/aot/global.json',
     'packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net8.0/global.json',
     'packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/net10.0/global.json',
-    'packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/global.json'
+    'packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/global.json',
+    'packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/global.json',
+    'packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/global.json',
+    'packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/global.json',
+    'packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/global.json'
 )
 $globalJsonFiles = @(
     Get-ChildItem -LiteralPath $repo -Recurse -File -Filter "global.json" |

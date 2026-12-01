@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "createdUtc", "openCvVersion", "rid", "repackagingBaseCommit", "worktreeChangesIncluded", "nativeBuildSourceCommit", "nativeBuildRunId", "sourceInputs", "references", "managed", "packages", "execution", "consumers", "retainedFiles", "limits"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-windows-thirdparty-evidence.schema.json"},
+    "schemaVersion": {"const": 1}, "status": {"const": "verified-local-windows-x64-notice-supplement"},
+    "createdUtc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "openCvVersion": {"const": "5.1.0"}, "rid": {"const": "win-x64"},
+    "repackagingBaseCommit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "worktreeChangesIncluded": {"const": true},
+    "nativeBuildSourceCommit": {"const": "854ad54d70d2f22764c4b9a1f9f491dc22be1dbf"}, "nativeBuildRunId": {"const": 46502898256},
+    "sourceInputs": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/file"}},
+    "references": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "managed": {"$ref": "#/$defs/file"}, "execution": {"$ref": "#/$defs/file"},
+    "packages": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+    "consumers": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "object"}},
+    "retainedFiles": {"type": "array", "minItems": 65, "items": {"$ref": "#/$defs/file"}},
+    "limits": {"type": "object", "additionalProperties": false,
+      "required": ["hostedSupplementValidated", "componentAttributionComplete", "licenseReviewComplete", "vulnerabilityReviewComplete", "finalReleaseSbomApproved", "publicationAllowed", "activeIdentityPromoted"],
+      "properties": {"hostedSupplementValidated": {"const": false}, "componentAttributionComplete": {"const": false}, "licenseReviewComplete": {"const": false}, "vulnerabilityReviewComplete": {"const": false}, "finalReleaseSbomApproved": {"const": false}, "publicationAllowed": {"const": false}, "activeIdentityPromoted": {"const": false}}}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[^:\\\\]+$"},
+    "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+}

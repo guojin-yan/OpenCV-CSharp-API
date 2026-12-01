@@ -1611,6 +1611,87 @@ function Get-ExpectedEvidencePaths {
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
         "scripts/Test-WindowsBuildInputRetention.ps1",
+        "scripts/New-Windows51ThirdPartyCandidates.py",
+        "scripts/Invoke-Windows51ThirdPartyConsumer.ps1",
+        "scripts/Measure-Windows51ThirdPartyEvidence.py",
+        "scripts/Test-Windows51ThirdPartyEvidence.py",
+        "scripts/Test-Windows51ThirdPartyEvidence.ps1",
+        "tools/Windows51ThirdPartyPackageSmoke/consumer.csproj.in",
+        "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/execution.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/Consumer.csproj",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/NuGet.Config",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/Program.cs",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/global.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/obj/project.assets.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/publish.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/publish.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/restore.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/restore.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/results/three-frames.avi",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/results/two-pixels.png",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/sdk.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net10.0/sdk.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/Consumer.csproj",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/NuGet.Config",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/Program.cs",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/global.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/obj/project.assets.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/publish.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/publish.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/restore.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/restore.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/results/three-frames.avi",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/results/two-pixels.png",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/sdk.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full-net8.0/sdk.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full/additions.zip",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full/candidate.spdx.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full/metadata.zip",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/full/original-metadata.zip",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/Consumer.csproj",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/NuGet.Config",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/Program.cs",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/global.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/obj/project.assets.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/publish.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/publish.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/restore.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/restore.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/results/three-frames.avi",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/results/two-pixels.png",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/sdk.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net10.0/sdk.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/Consumer.csproj",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/NuGet.Config",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/Program.cs",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/consumer.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/execute.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/execute.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/global.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/obj/project.assets.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/publish.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/publish.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/restore.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/restore.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/results/three-frames.avi",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/results/two-pixels.png",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/sdk.stderr.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini-net8.0/sdk.stdout.log",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini/additions.zip",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini/candidate.spdx.json",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini/metadata.zip",
+        "packaging/release/opencv-5.1.0-windows-thirdparty/mini/original-metadata.zip",
         "scripts/Collect-Windows51ComponentGraph.py",
         "scripts/Reproduce-Windows51NasmInputs.py",
         "scripts/Measure-Windows51ComponentEvidence.py",
@@ -2404,6 +2485,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentWindows51ComponentInputEvidence.Path -ceq 'packaging/release/opencv-5.1.0-windows-components-evidence.json' -and
         $revision.CurrentWindows51ComponentInputEvidence.Sha256 -ceq $windowsComponentInputHash -and $revision.CurrentWindows51ComponentInputsValidated -and
         -not $revision.CurrentWindows51FinalComponentAttributionComplete) -Issue 'Final closeout component input graph cannot imply selected member attribution'
+    $windowsNoticeHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentWindows51NoticeSupplementEvidence.Path -ceq 'packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json' -and
+        $revision.CurrentWindows51NoticeSupplementEvidence.Sha256 -ceq $windowsNoticeHash -and $revision.CurrentWindows51NoticeSupplementConsumersValidated -and
+        -not $revision.CurrentWindows51NoticeSupplementReleaseApproved) -Issue 'Final closeout Windows notice supplements cannot imply release approval'
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessEvidence.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json' -and
         $revision.CurrentLocalLinux51HeadlessEvidence.Sha256 -ceq $currentHeadlessHash -and $revision.CurrentLocalLinux51HeadlessCandidatesValidated -and
         -not $revision.CurrentHeadlessActiveIdentityPromoted -and -not $revision.CurrentLinux51ThreeDistroGateComplete) -Issue 'Final closeout headless candidates must retain the pending active-identity/hosted/release gates'
@@ -2634,6 +2719,13 @@ Assert-FixtureRejected -Name "premature Windows selected member attribution" -Ex
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentWindows51FinalComponentAttributionComplete = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "premature Windows notice supplement approval" -ExpectedIssue "notice supplements cannot imply release approval" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentWindows51NoticeSupplementReleaseApproved = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

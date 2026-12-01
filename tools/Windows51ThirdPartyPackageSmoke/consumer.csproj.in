@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Windows51ThirdPartyConsumer</AssemblyName>
+    <TargetFramework>__TFM__</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>__RUNTIME__</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
+    <SelfContained>false</SelfContained>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>true</NuGetAudit>
+    <WarningsAsErrors>NU1903</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JYPPX.OpenCV.CSharp.API" Version="5.1.0" />
+    <PackageReference Include="__PACKAGE__" Version="__VERSION__" />
+  </ItemGroup>
+</Project>

@@ -84,6 +84,16 @@ Each profile has 27 JPEG assembly objects built by custom NASM rules. A local bu
 
 The graph records archive membership and inputs observed by the linker. It does not identify archive members or sections selected into the final DLL. Full component attribution, source-level license review, vulnerability assessment and final SBOM approval remain open. Reproduce with `Reproduce-Windows51NasmInputs.py`, `Collect-Windows51ComponentGraph.py` and `Measure-Windows51ComponentEvidence.py`; verify with `Test-Windows51ComponentEvidence.ps1 -RequireArtifacts` to rederive both graphs from original hosted archives.
 
+## OpenCV 5.1 Windows candidate notice supplements
+
+The original x64 hosted packages do not include every notice required by their observed build inputs. Separate Full/Mini candidates, version `5.1.0-licenses.cbfd80e`, add the original WebP, FLANN and fdlibm notices alongside the complete measured component notice set, project/OpenCV/contrib licenses and the JPEG acknowledgement. The package license points to the bundled `THIRD_PARTY_NOTICES.txt`. The original runtime provenance is retained verbatim and the current provenance identifies the new version and notice files.
+
+The [Windows notice evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json) binds the two supplemented archives, independent byte-identical regeneration, SPDX-2.3 documents and four local net8/net10 package-only consumers. Every original native DLL keeps its bytes; only package metadata and the added notices change. The consumers restore all added notices and execute PNG pixels, three-frame MJPG and Full ONNX/Mini negative smoke from application-owned DLLs. This is local execution on a Windows machine with SDKs installed.
+
+Generate candidates with `scripts/New-Windows51ThirdPartyCandidates.py`, then use `scripts/Invoke-Windows51ThirdPartyConsumer.ps1` with a fresh consumer directory outside the repository. `scripts/Test-Windows51ThirdPartyEvidence.ps1 -RequireArtifacts` checks original and supplemented archives as well as retained evidence. The embedded source notices conservatively cover both profiles. Observed inputs, ITT alternative declarations and TIFF `NOASSERTION` retain their measured scope; final member/section attribution, complete source-level license and vulnerability review, hosted reproduction and final release approval remain open.
+
+Windows x64 Full/Mini 新候选包补齐实际输入对应的原始声明，25 个 DLL 字节保持一致。两份包独立重生成一致，net8/net10 四组真实包还原、发布与运行通过；包内保留父级 provenance，并单独标识新版本。该补充不代表完整源码级许可证或漏洞审核、云端重现与正式发布已完成。
+
 ## OpenCV 5.1 Linux candidate supplements
 
 The retained Ubuntu 22.04 build's Ninja graph, valid compiler dependency records and actual static archive members identify 15 third-party components across the 17 upstream modules. The new [local supplement evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json) records eight archives, 1,201 compiled objects, 3,079 observed input files and 2,054 checked official Git blobs. It also preserves 1,920 leading source notices. ADE is excluded because no linked archive or compiler input uses it in this build. System shared libraries remain distribution dependencies.
