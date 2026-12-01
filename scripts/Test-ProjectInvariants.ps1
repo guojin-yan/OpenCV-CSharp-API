@@ -641,6 +641,16 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Linux 5.1 refreshed hosted package provenance evidence"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityRefreshEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
+        Name = "Linux 5.1 hosted security package SPDX inventory"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityPackageSbom.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Linux 5.1 hosted x64 security workflow"
         Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityWorkflow.ps1"
         Arguments = @("-RepositoryRoot", $repo)

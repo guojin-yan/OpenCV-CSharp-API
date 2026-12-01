@@ -1,0 +1,919 @@
+{
+  "$schema": "opencv-5.1.0-hosted-linux-security-sbom-evidence.schema.json",
+  "schemaVersion": 1,
+  "status": "verified-hosted-linux-security-package-inventory",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "created": "2026-12-01T13:54:00Z",
+  "generatorInputs": [
+    {
+      "path": "scripts/New-ReleasePackageSbom.ps1",
+      "bytes": 20244,
+      "sha256": "b3525d86ef215f4f3a6ac5dbf1c7261170f576dae79cd546c1e7ef388855cad3"
+    },
+    {
+      "path": "scripts/PackageVersion.ps1",
+      "bytes": 2839,
+      "sha256": "160fe54349d1c0c19eb69e9b8f15570b4a461199618d75bf8cad4326134da4c1"
+    },
+    {
+      "path": "scripts/ModernApi51Evidence.Common.ps1",
+      "bytes": 10569,
+      "sha256": "c52eec7c2505efac2f873f7836c7ae6a5e4e24d1f1134cf9f1b592a19d11764a"
+    },
+    {
+      "path": "scripts/LocalPackageSbom51.Common.ps1",
+      "bytes": 10713,
+      "sha256": "c40e9069afe2237e56faea5a88dd1714e02bf241b32ca9ae721fdee990a4ead2"
+    },
+    {
+      "path": "scripts/HostedLinux51SecuritySbom.Common.ps1",
+      "bytes": 11537,
+      "sha256": "b1909e954e16a93334b01d37ac9e32e89c34ec8f08b9a8614be0ffb8b5a3936d"
+    },
+    {
+      "path": "scripts/New-HostedLinux51SecurityPackageSbom.ps1",
+      "bytes": 4195,
+      "sha256": "c4f93517cf9011c90243c71952c74a57098e11fc47db211793573f0c8052554b"
+    },
+    {
+      "path": "scripts/Test-HostedLinux51SecurityPackageSbom.ps1",
+      "bytes": 7293,
+      "sha256": "8fcceced2af824905f10a1542054c56cc15b17c4c1a63f24c5ddbe1599bb9fa3"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.schema.json",
+      "bytes": 6418,
+      "sha256": "a396b7618fa3140d0f489920a6b59d97779a7daf3f3d169acc5994d310f54d4e"
+    }
+  ],
+  "sources": [
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json",
+      "bytes": 103040,
+      "sha256": "390cb4e900c959cb0810577b98408cfa0e092cb7335514139a53b0b2c30c05a1"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-security-refresh/evidence.zip",
+      "bytes": 16084632,
+      "sha256": "7e769765c56fbac883dc549a7ed8451ebcd49ee24c265484c8f06b8e022629de"
+    }
+  ],
+  "originalProducerArtifact": {
+    "id": 15491134168,
+    "name": "linux-51-security-producer-x64",
+    "archive": {
+      "path": "artifacts/opencv-5.1.0-linux-security-refresh/46653336105/linux-51-security-producer-x64.zip",
+      "bytes": 115192279,
+      "sha256": "a236641c3f088abed15fbf4ea25c9f9c77912db4ce67762364955bbdc3b59b22"
+    }
+  },
+  "packages": [
+    {
+      "rid": "linux-x64",
+      "role": "managed",
+      "sourceCommit": "99be0301e0addaff5cc7e0997e5df2a40bed5645",
+      "hostedRunId": 46653336105,
+      "packageId": "JYPPX.OpenCV.CSharp.API",
+      "fileName": "JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "artifactCopies": [
+        "artifacts/opencv-5.1.0-linux-security-refresh/46653336105/artifacts/linux-51-security-producer-x64/packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg"
+      ],
+      "bytes": 11806970,
+      "sha256": "810e1c86f2f602bfe1b428bd14493a1264ba3ca6412222c1f50fad42e782f35c",
+      "entries": [
+        {
+          "path": "JYPPX.OpenCV.CSharp.API.nuspec",
+          "bytes": 1607,
+          "sha1": "4edfcd8b585d319234639ab194ca4fb58b60b36d",
+          "sha256": "4778b24e6dad2a3e8b673c9226cbf54fa8614dd6df0885e2ff3d7092e4dddd46"
+        },
+        {
+          "path": "README.md",
+          "bytes": 39558,
+          "sha1": "433fafdfdbfe30a53bc6ecf0c46ed5d82ea48ae0",
+          "sha256": "5877cdf0ae87562c5890e62fabcfaf51b55938ed9448988ef0c56e18fbe3c529"
+        },
+        {
+          "path": "[Content_Types].xml",
+          "bytes": 644,
+          "sha1": "87602bf17dc3ce7bd7c3f8d588724a66562b0ca5",
+          "sha256": "3f5eae68be306de84a215cc498b9517aea5338d37525ee8150742377e82ded2d"
+        },
+        {
+          "path": "_rels/.rels",
+          "bytes": 467,
+          "sha1": "37fa50b60be69e1b3c5a81d9a2ad5d4e357ef84e",
+          "sha256": "aa8305846493eb7bfd8c657f6a4e6701a7526ab1e38ce66b427cca09533df558"
+        },
+        {
+          "path": "lib/net10.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 2324992,
+          "sha1": "231eb230ca26966ed3ec34c488969e647142d714",
+          "sha256": "f067bc76f45691220e0ab628a0a46aafb80900708dcd9a138bfe6c2a8a098705"
+        },
+        {
+          "path": "lib/net10.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/net46/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "f99bdf90af333c8fb904b434783f49f9925542f4",
+          "sha256": "168b191f5a5d7d4dad61bcce496294d273794a4b2982bcbd63de832259e27733"
+        },
+        {
+          "path": "lib/net46/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net461/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1594368,
+          "sha1": "f7d79e70dade505d96291c446b6084b14c5be596",
+          "sha256": "0fffeca3a34ea6ae59ce6a811772267fc623809bad76ab64ff8e2dc651270f8b"
+        },
+        {
+          "path": "lib/net461/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net462/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1594368,
+          "sha1": "33b5b95f21e95f38c3a4e31bd9d13abf230b6333",
+          "sha256": "081106e076cb88259c3fb2bbf7ff4dce6baea7282fc72537e7cf37f7b243f003"
+        },
+        {
+          "path": "lib/net462/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net47/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "4c79d80e49a5f8715dea7386b427ab59bc5e8a10",
+          "sha256": "01f0af867675b8f558e9f8d8396b587601c07c2dd7acf03447c554800cb9c170"
+        },
+        {
+          "path": "lib/net47/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net471/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "101ff622a69159e163b49df6b5007d01f0d63693",
+          "sha256": "fbb2ac62be9a708baaf4635c900929c5448af23aa56e69e12be3cdb431bf96c1"
+        },
+        {
+          "path": "lib/net471/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net472/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "ae7433d9a6f9799f9338efb3020646316721e6a8",
+          "sha256": "871b0da6b82680366cc81ae67e767db8982fad9709d4416bdca948c620bc951c"
+        },
+        {
+          "path": "lib/net472/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net48/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "e1fb8cde35a27c87498278eb576eb7f1279aea16",
+          "sha256": "08f34150d842719d4dcce006403406f4e76c17f71e55c247ab9389ef22bbb8df"
+        },
+        {
+          "path": "lib/net48/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net481/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1593856,
+          "sha1": "f0019a3b4f8209a5c2904c71d1a646badad012ce",
+          "sha256": "3cfb0f079e2fa7c3794ff286e9629d3f3eb4fdde166fac8e2af4caedf9cece03"
+        },
+        {
+          "path": "lib/net481/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 1929887,
+          "sha1": "9c264ea2f34d62af38b7b0d14536efb8a249a81b",
+          "sha256": "aaf66493095df3527226c23a31025e0c7491ded2fcd65fc5940e279ef92c2c50"
+        },
+        {
+          "path": "lib/net5.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1707520,
+          "sha1": "6520ccb8c0e0aafda39b8347b2f89194d85a2eb4",
+          "sha256": "7382d3631385d72d29d6014c6f2ffe1c73938665eb3ba15fa14a84c6c0f1b3ad"
+        },
+        {
+          "path": "lib/net5.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/net6.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1709568,
+          "sha1": "741055057d7f348d4128632159c4064824d6982f",
+          "sha256": "24dc55e0b7a76dd86d798f33adf7f5b576dbe591cac3516309a2d4def2d6d9a1"
+        },
+        {
+          "path": "lib/net6.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/net7.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 2293248,
+          "sha1": "fc4f18d720ac4bae0126573489b9ae9972f06f52",
+          "sha256": "6313c2a58796bb9e7e5228ea36a1f3e1fd3313d91760191e7141f31bc7ee3158"
+        },
+        {
+          "path": "lib/net7.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/net8.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 2327040,
+          "sha1": "9c0ddf0aa5fc7135828196c8f20e100b9ac94c7b",
+          "sha256": "ec1ddb123ea0c1b7cc0b144b14db7754ae105ce5e3490e7689bfbb9a7ec50114"
+        },
+        {
+          "path": "lib/net8.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/net9.0/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 2326016,
+          "sha1": "e234339319efaf87b48a44859779edff2a149e62",
+          "sha256": "c5447e95227c4602f648a29b6db26b200d7bb9f8f2492642298114bf227440c9"
+        },
+        {
+          "path": "lib/net9.0/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "lib/netcoreapp3.1/JYPPX.OpenCV.CSharp.API.dll",
+          "bytes": 1707520,
+          "sha1": "2daa644e1affc57a91a89f0b36a9376b1045f97e",
+          "sha256": "c65a954d74ac5f0672a7c22fc958d6725191a78ef1861e2f7731be038c3aabff"
+        },
+        {
+          "path": "lib/netcoreapp3.1/JYPPX.OpenCV.CSharp.API.xml",
+          "bytes": 2033930,
+          "sha1": "afff43757157a15171573b1bf6ab3d1031a0d4e0",
+          "sha256": "d7b1e7fe39396fa7d40a8ce97d7537f7da962d6bdbdc382e8f3286a1e427adde"
+        },
+        {
+          "path": "logo.jpg",
+          "bytes": 77499,
+          "sha1": "9e4824760a10cf1a2925118a09631b484a5e8184",
+          "sha256": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0"
+        },
+        {
+          "path": "package/services/metadata/core-properties/core-properties.psmdcp",
+          "bytes": 709,
+          "sha1": "d182dae02458f6c9735b96a05c4c7196699196b7",
+          "sha256": "c2b8f99c0fe9ad04abde73eaac2e6a1dc56c27b9902722d73817b909ae07c57e"
+        }
+      ],
+      "entryCount": 36,
+      "sbom": {
+        "path": "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "bytes": 29114,
+        "sha256": "8d499b4161fcce613948dc61751b6c612bef621d8883e87d72bfbb595d346314",
+        "regenerationIdentical": true,
+        "checkPassed": true
+      }
+    },
+    {
+      "rid": "linux-x64",
+      "role": "full",
+      "sourceCommit": "99be0301e0addaff5cc7e0997e5df2a40bed5645",
+      "hostedRunId": 46653336105,
+      "packageId": "JYPPX.OpenCV.runtime.linux-x64.preview",
+      "fileName": "JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0.nupkg",
+      "artifactCopies": [
+        "artifacts/opencv-5.1.0-linux-security-refresh/46653336105/artifacts/linux-51-security-producer-x64/packages/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0.nupkg"
+      ],
+      "bytes": 58092395,
+      "sha256": "5039d5ef1821287731258a0eb912c61fd37ca8596f56a28ddff21bf05ee6d3c6",
+      "entries": [
+        {
+          "path": "JYPPX.OpenCV.runtime.linux-x64.preview.nuspec",
+          "bytes": 943,
+          "sha1": "8d8d53b9cd7cf18a558a9489a7a8933dfb0eeb98",
+          "sha256": "673e2c624fcd089921a4df7e9243315e1a1085ccb51b54a24fc591bb5a715e3d"
+        },
+        {
+          "path": "README.md",
+          "bytes": 39558,
+          "sha1": "433fafdfdbfe30a53bc6ecf0c46ed5d82ea48ae0",
+          "sha256": "5877cdf0ae87562c5890e62fabcfaf51b55938ed9448988ef0c56e18fbe3c529"
+        },
+        {
+          "path": "[Content_Types].xml",
+          "bytes": 933,
+          "sha1": "54771d0d4c327f16472421363adce75dbca3824f",
+          "sha256": "513e5a007618edceb6e402056432b50ca8ed4aa71a4b00c4d39f8827ac1d146e"
+        },
+        {
+          "path": "_rels/.rels",
+          "bytes": 482,
+          "sha1": "377e564baf9f61c5649e0f665035676a62a08212",
+          "sha256": "1c49f93ab1c5829f82b99aa820a1417c28350d50afd7bef4d37300417aa4415a"
+        },
+        {
+          "path": "build/JYPPX.OpenCV.runtime.provenance.json",
+          "bytes": 10937,
+          "sha1": "49a63bb723fecc249d399e424234f45cb403ffc6",
+          "sha256": "23503940f02b25dd4863b98aaa53994eeb2536f24457db8135ac7f35454ffa9a"
+        },
+        {
+          "path": "build/runtime-distro-rid-graph.json",
+          "bytes": 1282,
+          "sha1": "fe7a4f18c8548ec32d5f6716fd64f87ab41bc939",
+          "sha256": "9dfc32941de2daebdee2f8a9bdebd9723627aaec07960bd82fd85939650af8de"
+        },
+        {
+          "path": "licenses/LICENSE",
+          "bytes": 11358,
+          "sha1": "2b8b815229aa8a61e483fb4ba0588b8b6c491890",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/opencv_contrib-LICENSE",
+          "bytes": 11358,
+          "sha1": "2b8b815229aa8a61e483fb4ba0588b8b6c491890",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "logo.jpg",
+          "bytes": 77499,
+          "sha1": "9e4824760a10cf1a2925118a09631b484a5e8184",
+          "sha256": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0"
+        },
+        {
+          "path": "package/services/metadata/core-properties/core-properties.psmdcp",
+          "bytes": 718,
+          "sha1": "fe8d100e01bb37c29da180fc7c1f625195c490d1",
+          "sha256": "fec29e4e21faec83f5696f5d49da497176878a264bccecb514e63d7503b3f38d"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libJYPPX.OpenCV.Native.so",
+          "bytes": 2418504,
+          "sha1": "05c37c8f0f9af5d1aa258265485170d2c4dcc9bc",
+          "sha256": "8853ec0f0616d2c1f0cfda0a29832ac25a6c7a2f5a2a07cdc6c4650aa940c551"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_calib.so",
+          "bytes": 578384,
+          "sha1": "6e8ffba72f11d7f24b831cfe721ed30c7643a106",
+          "sha256": "2499409c492e6bd6b69ff85aed156e8d1b42631a29515952de1ff5cde26c4f8f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_calib.so.5.1.0",
+          "bytes": 578384,
+          "sha1": "6e8ffba72f11d7f24b831cfe721ed30c7643a106",
+          "sha256": "2499409c492e6bd6b69ff85aed156e8d1b42631a29515952de1ff5cde26c4f8f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_calib.so.501",
+          "bytes": 578384,
+          "sha1": "6e8ffba72f11d7f24b831cfe721ed30c7643a106",
+          "sha256": "2499409c492e6bd6b69ff85aed156e8d1b42631a29515952de1ff5cde26c4f8f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so.5.1.0",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so.501",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_dnn.so",
+          "bytes": 16214072,
+          "sha1": "1433828a880e417f045e25559bfc01cb5bd1e9d5",
+          "sha256": "90a020a2a82da826aeaa2b154da80ab05931b4e8a0047058c3c2d8fa94310bd4"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_dnn.so.5.1.0",
+          "bytes": 16214072,
+          "sha1": "1433828a880e417f045e25559bfc01cb5bd1e9d5",
+          "sha256": "90a020a2a82da826aeaa2b154da80ab05931b4e8a0047058c3c2d8fa94310bd4"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_dnn.so.501",
+          "bytes": 16214072,
+          "sha1": "1433828a880e417f045e25559bfc01cb5bd1e9d5",
+          "sha256": "90a020a2a82da826aeaa2b154da80ab05931b4e8a0047058c3c2d8fa94310bd4"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_features.so",
+          "bytes": 963504,
+          "sha1": "453c797e4714206f8bfebe4af53e83d4bdf19eed",
+          "sha256": "be3bf147cfb2239bb79eceee05a5a0b31827182f7f8f2950571a0b42cb10d4f6"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_features.so.5.1.0",
+          "bytes": 963504,
+          "sha1": "453c797e4714206f8bfebe4af53e83d4bdf19eed",
+          "sha256": "be3bf147cfb2239bb79eceee05a5a0b31827182f7f8f2950571a0b42cb10d4f6"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_features.so.501",
+          "bytes": 963504,
+          "sha1": "453c797e4714206f8bfebe4af53e83d4bdf19eed",
+          "sha256": "be3bf147cfb2239bb79eceee05a5a0b31827182f7f8f2950571a0b42cb10d4f6"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so.5.1.0",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so.501",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so.5.1.0",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so.501",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_highgui.so",
+          "bytes": 252768,
+          "sha1": "e35e4fb024ce4052fcee26d66e1962ea517db583",
+          "sha256": "495c9da33de2d080b6709333513066d10940de9619b7b841d3ddec84f05ec9d5"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_highgui.so.5.1.0",
+          "bytes": 252768,
+          "sha1": "e35e4fb024ce4052fcee26d66e1962ea517db583",
+          "sha256": "495c9da33de2d080b6709333513066d10940de9619b7b841d3ddec84f05ec9d5"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_highgui.so.501",
+          "bytes": 252768,
+          "sha1": "e35e4fb024ce4052fcee26d66e1962ea517db583",
+          "sha256": "495c9da33de2d080b6709333513066d10940de9619b7b841d3ddec84f05ec9d5"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so.5.1.0",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so.501",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so.5.1.0",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so.501",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ml.so",
+          "bytes": 708328,
+          "sha1": "833e99d601ad5952e5caa82d444dfbb111fda386",
+          "sha256": "e128f44bb685d428436db43606d8c201f24b6be8d89a65d628c45bb5d24ff08f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ml.so.5.1.0",
+          "bytes": 708328,
+          "sha1": "833e99d601ad5952e5caa82d444dfbb111fda386",
+          "sha256": "e128f44bb685d428436db43606d8c201f24b6be8d89a65d628c45bb5d24ff08f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ml.so.501",
+          "bytes": 708328,
+          "sha1": "833e99d601ad5952e5caa82d444dfbb111fda386",
+          "sha256": "e128f44bb685d428436db43606d8c201f24b6be8d89a65d628c45bb5d24ff08f"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_objdetect.so",
+          "bytes": 1916008,
+          "sha1": "a115520a617d6676af94083b0d41cf06d05e14d0",
+          "sha256": "e90ae13a807b286d89ca799db16a41540ed78efbb440bd3a76d4574f8fd9401d"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_objdetect.so.5.1.0",
+          "bytes": 1916008,
+          "sha1": "a115520a617d6676af94083b0d41cf06d05e14d0",
+          "sha256": "e90ae13a807b286d89ca799db16a41540ed78efbb440bd3a76d4574f8fd9401d"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_objdetect.so.501",
+          "bytes": 1916008,
+          "sha1": "a115520a617d6676af94083b0d41cf06d05e14d0",
+          "sha256": "e90ae13a807b286d89ca799db16a41540ed78efbb440bd3a76d4574f8fd9401d"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_photo.so",
+          "bytes": 1293960,
+          "sha1": "fffb6510d58394d46d39844aef4cde533c334d99",
+          "sha256": "7abb0a9fb4a7c80b3ed593134921c934a217a61aed5e0553d696ab57e49cdfca"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_photo.so.5.1.0",
+          "bytes": 1293960,
+          "sha1": "fffb6510d58394d46d39844aef4cde533c334d99",
+          "sha256": "7abb0a9fb4a7c80b3ed593134921c934a217a61aed5e0553d696ab57e49cdfca"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_photo.so.501",
+          "bytes": 1293960,
+          "sha1": "fffb6510d58394d46d39844aef4cde533c334d99",
+          "sha256": "7abb0a9fb4a7c80b3ed593134921c934a217a61aed5e0553d696ab57e49cdfca"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ptcloud.so",
+          "bytes": 1393760,
+          "sha1": "87e4388e102cf29a22cf52185fc07bfa1882aff3",
+          "sha256": "cdeee5ef47a3b2099c99764d939caaf0b695467900a57b866ac39a65a152feda"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ptcloud.so.5.1.0",
+          "bytes": 1393760,
+          "sha1": "87e4388e102cf29a22cf52185fc07bfa1882aff3",
+          "sha256": "cdeee5ef47a3b2099c99764d939caaf0b695467900a57b866ac39a65a152feda"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_ptcloud.so.501",
+          "bytes": 1393760,
+          "sha1": "87e4388e102cf29a22cf52185fc07bfa1882aff3",
+          "sha256": "cdeee5ef47a3b2099c99764d939caaf0b695467900a57b866ac39a65a152feda"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stereo.so",
+          "bytes": 243832,
+          "sha1": "c7fd0ead1c75322e71d00aa52f1c56eac229d47b",
+          "sha256": "f5c1540e8b1960d2a216afecbc5710e71d9f5c8e304ae6f33f03dc4283a941cb"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stereo.so.5.1.0",
+          "bytes": 243832,
+          "sha1": "c7fd0ead1c75322e71d00aa52f1c56eac229d47b",
+          "sha256": "f5c1540e8b1960d2a216afecbc5710e71d9f5c8e304ae6f33f03dc4283a941cb"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stereo.so.501",
+          "bytes": 243832,
+          "sha1": "c7fd0ead1c75322e71d00aa52f1c56eac229d47b",
+          "sha256": "f5c1540e8b1960d2a216afecbc5710e71d9f5c8e304ae6f33f03dc4283a941cb"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stitching.so",
+          "bytes": 816480,
+          "sha1": "b0fa48f8604e8312fece56f279d6b05540be353b",
+          "sha256": "597c52d0d6cd35f658fe603412c6ee6ab01bb065c7ee33142905c4cafe18b1c1"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stitching.so.5.1.0",
+          "bytes": 816480,
+          "sha1": "b0fa48f8604e8312fece56f279d6b05540be353b",
+          "sha256": "597c52d0d6cd35f658fe603412c6ee6ab01bb065c7ee33142905c4cafe18b1c1"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_stitching.so.501",
+          "bytes": 816480,
+          "sha1": "b0fa48f8604e8312fece56f279d6b05540be353b",
+          "sha256": "597c52d0d6cd35f658fe603412c6ee6ab01bb065c7ee33142905c4cafe18b1c1"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_video.so",
+          "bytes": 703440,
+          "sha1": "ca7cce4f5d345991f503458e4ab3b79578eae965",
+          "sha256": "6d9d4423052d330b73263663fbddb864662429e705050ce4dce345544d85c172"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_video.so.5.1.0",
+          "bytes": 703440,
+          "sha1": "ca7cce4f5d345991f503458e4ab3b79578eae965",
+          "sha256": "6d9d4423052d330b73263663fbddb864662429e705050ce4dce345544d85c172"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_video.so.501",
+          "bytes": 703440,
+          "sha1": "ca7cce4f5d345991f503458e4ab3b79578eae965",
+          "sha256": "6d9d4423052d330b73263663fbddb864662429e705050ce4dce345544d85c172"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so.5.1.0",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so.501",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        }
+      ],
+      "entryCount": 62,
+      "sbom": {
+        "path": "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0.spdx.json",
+        "bytes": 49704,
+        "sha256": "0c409dab2d2aa051ea0204ddd3737ed745453c6142564e89d1d64036b60eefac",
+        "regenerationIdentical": true,
+        "checkPassed": true
+      }
+    },
+    {
+      "rid": "linux-x64",
+      "role": "mini",
+      "sourceCommit": "99be0301e0addaff5cc7e0997e5df2a40bed5645",
+      "hostedRunId": 46653336105,
+      "packageId": "JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "fileName": "JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.nupkg",
+      "artifactCopies": [
+        "artifacts/opencv-5.1.0-linux-security-refresh/46653336105/artifacts/linux-51-security-producer-x64/packages/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.nupkg"
+      ],
+      "bytes": 33151301,
+      "sha256": "b4502868d297f46d6cf5360a4caebac544c3b98d3d62d939da5817501c5fab43",
+      "entries": [
+        {
+          "path": "JYPPX.OpenCV.runtime.linux-x64.preview.mini.nuspec",
+          "bytes": 948,
+          "sha1": "3f75edb84d51e6608aca7d14f4872f2cbee66442",
+          "sha256": "65b3cac34f9665e0b5e1764e8f9b906da03ea833b58dd68bc12a0b5aca152ea0"
+        },
+        {
+          "path": "README.md",
+          "bytes": 39558,
+          "sha1": "433fafdfdbfe30a53bc6ecf0c46ed5d82ea48ae0",
+          "sha256": "5877cdf0ae87562c5890e62fabcfaf51b55938ed9448988ef0c56e18fbe3c529"
+        },
+        {
+          "path": "[Content_Types].xml",
+          "bytes": 933,
+          "sha1": "54771d0d4c327f16472421363adce75dbca3824f",
+          "sha256": "513e5a007618edceb6e402056432b50ca8ed4aa71a4b00c4d39f8827ac1d146e"
+        },
+        {
+          "path": "_rels/.rels",
+          "bytes": 487,
+          "sha1": "344b1a9516117f49fd115d0317ebf8440ad8f04a",
+          "sha256": "a421e812bcd43401d92fb847618377f7335484600cf78ebb68c8b1132db87cdf"
+        },
+        {
+          "path": "build/JYPPX.OpenCV.runtime.provenance.json",
+          "bytes": 5068,
+          "sha1": "8e265b59ef3839886e3bef34dc370d0e95fa6a72",
+          "sha256": "654cce4042815838e0295f4029bc48c1ecec716710aeb01b792db3b3f504e621"
+        },
+        {
+          "path": "build/runtime-distro-rid-graph.json",
+          "bytes": 1282,
+          "sha1": "fe7a4f18c8548ec32d5f6716fd64f87ab41bc939",
+          "sha256": "9dfc32941de2daebdee2f8a9bdebd9723627aaec07960bd82fd85939650af8de"
+        },
+        {
+          "path": "licenses/LICENSE",
+          "bytes": 11358,
+          "sha1": "2b8b815229aa8a61e483fb4ba0588b8b6c491890",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/opencv_contrib-LICENSE",
+          "bytes": 11358,
+          "sha1": "2b8b815229aa8a61e483fb4ba0588b8b6c491890",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "logo.jpg",
+          "bytes": 77499,
+          "sha1": "9e4824760a10cf1a2925118a09631b484a5e8184",
+          "sha256": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0"
+        },
+        {
+          "path": "package/services/metadata/core-properties/core-properties.psmdcp",
+          "bytes": 723,
+          "sha1": "40e001a1f6b30ab7cc5f9315a9b80b67f28e2c49",
+          "sha256": "d583f11bcfd2ca2a698ca675c23dc62a28ec322e790a39fe91242fb61c7258e3"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libJYPPX.OpenCV.Native.so",
+          "bytes": 600752,
+          "sha1": "439f561a35407d9534b67d321b1146d9b1561b6c",
+          "sha256": "b6c6f9ffaa23d8fc22e2404199a15e255b3af8f921d984a62104240d0c162fc3"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so.5.1.0",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_core.so.501",
+          "bytes": 11540896,
+          "sha1": "c13e0a3bab60ef7dec877598a08c73f00e75b730",
+          "sha256": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so.5.1.0",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_flann.so.501",
+          "bytes": 687456,
+          "sha1": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83",
+          "sha256": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so.5.1.0",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_geometry.so.501",
+          "bytes": 2490104,
+          "sha1": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a",
+          "sha256": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so.5.1.0",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgcodecs.so.501",
+          "bytes": 3620512,
+          "sha1": "5e2f573e50a85749014e00f3ebb26f48a65fd825",
+          "sha256": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so.5.1.0",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_imgproc.so.501",
+          "bytes": 11509720,
+          "sha1": "cc989845b18262434675e62fc78f06bc60b15bb8",
+          "sha256": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so.5.1.0",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        },
+        {
+          "path": "runtimes/linux-x64/native/libopencv_videoio.so.501",
+          "bytes": 485832,
+          "sha1": "2f52de384aadb3e9d87879332d06d8db3c46df13",
+          "sha256": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        }
+      ],
+      "entryCount": 29,
+      "sbom": {
+        "path": "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.spdx.json",
+        "bytes": 25012,
+        "sha256": "beaa3f30799e5bcb3e60517d2351c586863e06e1cceac59324d3e0feeb9cc4db",
+        "regenerationIdentical": true,
+        "checkPassed": true
+      }
+    }
+  ],
+  "limits": {
+    "published": false,
+    "signed": false,
+    "approved": false,
+    "finalReleaseSetComplete": false,
+    "activeIdentityPromoted": false,
+    "transitiveComponentInventoryComplete": false,
+    "vulnerabilityReviewComplete": false,
+    "allRidsRemediated": false
+  },
+  "limitations": [
+    "Three original unsigned managed/Full/Mini archives from Linux x64 security rebuild 46653336105, with their original source commit and package hashes.",
+    "Documents cover archive entries, source provenance, packaged OpenCV/contrib licenses and the OpenCV dependency. Runtime archives each contain exactly two license entries; this is not complete third-party attribution.",
+    "Transitive component/license and vulnerability review, other-RID security rebuilds, final release-set approval, signing, active support promotion and publication remain pending."
+  ]
+}

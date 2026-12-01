@@ -1,0 +1,777 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "JYPPX.OpenCV.runtime.linux-x64.preview.mini-5.1.0-sbom",
+  "documentNamespace": "https://github.com/guojin-yan/OpenCV-CSharp-API/sbom/JYPPX.OpenCV.runtime.linux-x64.preview.mini/5.1.0/b4502868d297f46d6cf5360a4caebac544c3b98d3d62d939da5817501c5fab43",
+  "creationInfo": {
+    "created": "2026-12-01T13:54:00Z",
+    "creators": [
+      "Tool: OpenCV-CSharp-API/scripts/New-ReleasePackageSbom.ps1@1.0.0"
+    ],
+    "comment": "Deterministic release SBOM for normalized package SHA256 b4502868d297f46d6cf5360a4caebac544c3b98d3d62d939da5817501c5fab43 at source commit 99be0301e0addaff5cc7e0997e5df2a40bed5645."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "name": "JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "versionInfo": "5.1.0",
+      "packageFileName": "JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.nupkg",
+      "supplier": "Person: guojin-yan",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "111fe8f349ab1483b2b3cdebcbb0bacb871962a4"
+      },
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b4502868d297f46d6cf5360a4caebac544c3b98d3d62d939da5817501c5fab43"
+        }
+      ],
+      "homepage": "https://github.com/guojin-yan/OpenCV-CSharp-API",
+      "sourceInfo": "https://github.com/guojin-yan/OpenCV-CSharp-API commit 99be0301e0addaff5cc7e0997e5df2a40bed5645; OpenCV 5.1.0.",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright (c) 2026 guojin-yan",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/JYPPX.OpenCV.runtime.linux-x64.preview.mini@5.1.0"
+        }
+      ],
+      "comment": "Runtime RID/profile: linux-x64/mini; strict source package version: 5.1.0.0; OpenCV modules: core,flann,geometry,imgcodecs,imgproc,videoio; synthetic inputs: false."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-OpenCV",
+      "name": "OpenCV",
+      "versionInfo": "5.1.0",
+      "supplier": "Organization: OpenCV",
+      "downloadLocation": "https://github.com/opencv/opencv/archive/refs/tags/5.1.0.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:github/opencv/opencv@5.1.0"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-0001-65b3cac34f96",
+      "fileName": "./JYPPX.OpenCV.runtime.linux-x64.preview.mini.nuspec",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3f75edb84d51e6608aca7d14f4872f2cbee66442"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "65b3cac34f9665e0b5e1764e8f9b906da03ea833b58dd68bc12a0b5aca152ea0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0002-5877cdf0ae87",
+      "fileName": "./README.md",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "433fafdfdbfe30a53bc6ecf0c46ed5d82ea48ae0"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5877cdf0ae87562c5890e62fabcfaf51b55938ed9448988ef0c56e18fbe3c529"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0003-513e5a007618",
+      "fileName": "./[Content_Types].xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "54771d0d4c327f16472421363adce75dbca3824f"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "513e5a007618edceb6e402056432b50ca8ed4aa71a4b00c4d39f8827ac1d146e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0004-a421e812bcd4",
+      "fileName": "./_rels/.rels",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "344b1a9516117f49fd115d0317ebf8440ad8f04a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a421e812bcd43401d92fb847618377f7335484600cf78ebb68c8b1132db87cdf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0005-654cce404281",
+      "fileName": "./build/JYPPX.OpenCV.runtime.provenance.json",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8e265b59ef3839886e3bef34dc370d0e95fa6a72"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "654cce4042815838e0295f4029bc48c1ecec716710aeb01b792db3b3f504e621"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0006-9dfc32941de2",
+      "fileName": "./build/runtime-distro-rid-graph.json",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fe7a4f18c8548ec32d5f6716fd64f87ab41bc939"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9dfc32941de2daebdee2f8a9bdebd9723627aaec07960bd82fd85939650af8de"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0007-cfc7749b96f6",
+      "fileName": "./licenses/LICENSE",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2b8b815229aa8a61e483fb4ba0588b8b6c491890"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0008-cfc7749b96f6",
+      "fileName": "./licenses/opencv_contrib-LICENSE",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2b8b815229aa8a61e483fb4ba0588b8b6c491890"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0009-f85de97828d9",
+      "fileName": "./logo.jpg",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9e4824760a10cf1a2925118a09631b484a5e8184"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0010-d583f11bcfd2",
+      "fileName": "./package/services/metadata/core-properties/core-properties.psmdcp",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "40e001a1f6b30ab7cc5f9315a9b80b67f28e2c49"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d583f11bcfd2ca2a698ca675c23dc62a28ec322e790a39fe91242fb61c7258e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0011-b6c6f9ffaa23",
+      "fileName": "./runtimes/linux-x64/native/libJYPPX.OpenCV.Native.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "439f561a35407d9534b67d321b1146d9b1561b6c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b6c6f9ffaa23d8fc22e2404199a15e255b3af8f921d984a62104240d0c162fc3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0012-08144e56c034",
+      "fileName": "./runtimes/linux-x64/native/libopencv_core.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c13e0a3bab60ef7dec877598a08c73f00e75b730"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0013-08144e56c034",
+      "fileName": "./runtimes/linux-x64/native/libopencv_core.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c13e0a3bab60ef7dec877598a08c73f00e75b730"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0014-08144e56c034",
+      "fileName": "./runtimes/linux-x64/native/libopencv_core.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c13e0a3bab60ef7dec877598a08c73f00e75b730"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08144e56c034b49d032d5a818001ad314a9dabd6e53cca6814d5d5817bbd779a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0015-608be57f9779",
+      "fileName": "./runtimes/linux-x64/native/libopencv_flann.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0016-608be57f9779",
+      "fileName": "./runtimes/linux-x64/native/libopencv_flann.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0017-608be57f9779",
+      "fileName": "./runtimes/linux-x64/native/libopencv_flann.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f8363ea0b2ee5a95e0dd4a4c286076dd8a862a83"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "608be57f9779e4dd5d86cdcaf1b287b3468bf44adebfc4839b7e15990d4b6209"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0018-03e73d152e25",
+      "fileName": "./runtimes/linux-x64/native/libopencv_geometry.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0019-03e73d152e25",
+      "fileName": "./runtimes/linux-x64/native/libopencv_geometry.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0020-03e73d152e25",
+      "fileName": "./runtimes/linux-x64/native/libopencv_geometry.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "71c9cd09278c230d4010b4f5f7830ec5c2aaeb0a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03e73d152e250e4b790522200abb553ea2669c4224edb8a5916d07807bb0de98"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0021-b67deba3b1f5",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgcodecs.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5e2f573e50a85749014e00f3ebb26f48a65fd825"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0022-b67deba3b1f5",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgcodecs.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5e2f573e50a85749014e00f3ebb26f48a65fd825"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0023-b67deba3b1f5",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgcodecs.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5e2f573e50a85749014e00f3ebb26f48a65fd825"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b67deba3b1f50a5ba626dcc1fd695f175669fa65e6c8a80c67c075510f930392"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0024-37eb60eeb463",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgproc.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cc989845b18262434675e62fc78f06bc60b15bb8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0025-37eb60eeb463",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgproc.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cc989845b18262434675e62fc78f06bc60b15bb8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0026-37eb60eeb463",
+      "fileName": "./runtimes/linux-x64/native/libopencv_imgproc.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cc989845b18262434675e62fc78f06bc60b15bb8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "37eb60eeb4632fcae6f6d4c31fca3614ca950df3c2416e19d08d82e90c4b35d7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0027-82510eec3edc",
+      "fileName": "./runtimes/linux-x64/native/libopencv_videoio.so",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2f52de384aadb3e9d87879332d06d8db3c46df13"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0028-82510eec3edc",
+      "fileName": "./runtimes/linux-x64/native/libopencv_videoio.so.5.1.0",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2f52de384aadb3e9d87879332d06d8db3c46df13"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0029-82510eec3edc",
+      "fileName": "./runtimes/linux-x64/native/libopencv_videoio.so.501",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2f52de384aadb3e9d87879332d06d8db3c46df13"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82510eec3edc8c65b7c030b3bc977f90d602cf330d829c5751164c198eeb6f9a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OpenCV"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0001-65b3cac34f96"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0002-5877cdf0ae87"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0003-513e5a007618"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0004-a421e812bcd4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0005-654cce404281"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0006-9dfc32941de2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0007-cfc7749b96f6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0008-cfc7749b96f6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0009-f85de97828d9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0010-d583f11bcfd2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0011-b6c6f9ffaa23"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0012-08144e56c034"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0013-08144e56c034"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0014-08144e56c034"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0015-608be57f9779"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0016-608be57f9779"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0017-608be57f9779"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0018-03e73d152e25"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0019-03e73d152e25"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0020-03e73d152e25"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0021-b67deba3b1f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0022-b67deba3b1f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0023-b67deba3b1f5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0024-37eb60eeb463"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0025-37eb60eeb463"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0026-37eb60eeb463"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0027-82510eec3edc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0028-82510eec3edc"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0029-82510eec3edc"
+    }
+  ]
+}

@@ -1779,6 +1779,19 @@ function Get-Record {
         "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
         "scripts/Test-HostedLinux51SecurityEvidence.py",
         "scripts/Test-HostedLinux51SecurityEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh/evidence.zip",
+        "scripts/Test-HostedLinux51SecurityRefreshEvidence.py",
+        "scripts/Test-HostedLinux51SecurityRefreshEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.spdx.json",
+        "scripts/HostedLinux51SecuritySbom.Common.ps1",
+        "scripts/New-HostedLinux51SecurityPackageSbom.ps1",
+        "scripts/Test-HostedLinux51SecurityPackageSbom.ps1",
         ".github/workflows/linux-51-security-aot-preview.yml",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.json",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.schema.json",
@@ -2548,6 +2561,12 @@ function Get-Record {
             CurrentProtobuf51HostedLinuxX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json"
             CurrentProtobuf51HostedLinuxSecurityAotValidated = $true
             CurrentProtobuf51HostedLinuxSecurityAotEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json"
+            CurrentHostedLinux51SecurityRefreshEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json"
+            CurrentHostedLinux51SecurityRefreshValidated = $true
+            CurrentHostedLinux51SecurityRefreshAotValidated = $false
+            CurrentHostedLinux51SecuritySbomEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json"
+            CurrentHostedLinux51SecurityPackageInventoryValidated = $true
+            CurrentHostedLinux51SecurityFinalSbomApproved = $false
             CurrentProtobuf51HostedWindowsX64Validated = $true
             CurrentProtobuf51HostedWindowsX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json"
             CurrentProtobuf51AllRidsRemediated = $false

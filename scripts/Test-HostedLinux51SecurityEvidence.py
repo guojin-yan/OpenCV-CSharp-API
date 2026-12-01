@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts') if Path(__file__).parent.name != 'scripts' else str(Path(__file__).parent))
 import Linux51Security as s
@@ -25,9 +26,23 @@ DISTROS = ['ubuntu', 'debian', 'fedora']
 COVERAGE = dict(nativeCtests=6, packageConsumers=12, producerProbeCases=18, freshProbeCases=54, runtimeNativeEntries=71, managedFrameworks=15, aotConsumers=0)
 
 
-def own_sources(repo):
-    repo = s.repository_at_commit(repo, VERIFIER_COMMIT)
-    return [s.row((repo/p).read_bytes().replace(b'\r\n',b'\n'),p) for p in TOOLS]
+@dataclass(frozen=True)
+class EvidenceScope:
+    run: int = RUN
+    commit: str = COMMIT
+    invariants: int = 143
+    prefix: str = PREFIX
+    verifier_commit: str | None = VERIFIER_COMMIT
+    verifier_inputs: tuple = tuple(TOOLS)
+
+
+HISTORICAL = EvidenceScope()
+
+
+def own_sources(repo, scope=HISTORICAL):
+    if scope.verifier_commit is not None:
+        repo = s.repository_at_commit(repo, scope.verifier_commit)
+    return [s.row((repo/p).read_bytes().replace(b'\r\n',b'\n'),p) for p in scope.verifier_inputs]
 
 
 def read_actual(path):
@@ -41,7 +56,8 @@ def archive_row(path, root):
     return dict(path=path.relative_to(root).as_posix(),bytes=path.stat().st_size,sha256=digest.hexdigest())
 
 
-def container_identity(files, prefix, contract, producer=False):
+def container_identity(files, prefix, contract, producer=False, scope=HISTORICAL):
+    RUN, COMMIT = scope.run, scope.commit
     context=json.loads(files[prefix+'context.json'])
     image=json.loads(files[prefix+'image.json'])
     expected=contract['producerImage'] if producer else contract['consumerImages'][context['distro']]
@@ -58,12 +74,13 @@ def container_identity(files, prefix, contract, producer=False):
               and all(t['bytes']>10000000 for t in tools), 'Actual verified toolchain download receipt differs')
 
 
-def validate(record, repo, data, require_artifacts=False):
+def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
+    RUN, COMMIT, PREFIX = scope.run, scope.commit, scope.prefix
     s.require(record['schemaVersion']==1 and record['status']=='verified-hosted-linux-x64-security-rebuild'
               and record['runId']==RUN and record['executedSourceCommit']==COMMIT and record['openCvVersion']==record['packageVersion']=='5.1.0'
               and record['limits']==s.LIMITS and record['coverage']==COVERAGE and record['upstreamBuildProfile']=='full'
               and record['separateMinimalUpstreamBuild'] is False, 'Hosted Linux security scope differs')
-    s.require(record['sourceInputs']==own_sources(repo) and record['evidenceArchive']==s.row(data,PREFIX+'/evidence.zip'), 'Verifier/archive binding differs')
+    s.require(record['sourceInputs']==own_sources(repo,scope) and record['evidenceArchive']==s.row(data,PREFIX+'/evidence.zip'), 'Verifier/archive binding differs')
     files=s.unzip(data)
     s.require(record['retainedFiles']==[s.row(b,p) for p,b in sorted(files.items())], 'Retained inventory differs')
     read=lambda p:json.loads(files[p])
@@ -76,8 +93,8 @@ def validate(record, repo, data, require_artifacts=False):
               and all(j['status']=='completed' and j['conclusion']=='success' and j['run_id']==RUN and j['head_sha']==COMMIT for j in jobs['jobs']), 'All five hosted jobs must pass')
     declared=re.findall(r'^\s+Name = "([^"\n]+)"\s*$', files['executed/scripts/Test-ProjectInvariants.ps1'].decode('utf-8-sig'),re.M)
     log=files['logs/validate.log'].decode('utf-8-sig')
-    s.require(len(declared)==record['invariantsPassed']==143 and re.findall(r'Z ==> ([^\r\n]+)',log)==re.findall(r'Z <== ([^\r\n]+) passed',log)==declared
-              and 'Project invariant guard suite passed. Guards run: 143.' in log, 'Complete ordered hosted invariant execution differs')
+    s.require(len(declared)==record['invariantsPassed']==scope.invariants and re.findall(r'Z ==> ([^\r\n]+)',log)==re.findall(r'Z <== ([^\r\n]+) passed',log)==declared
+              and f'Project invariant guard suite passed. Guards run: {scope.invariants}.' in log, 'Complete ordered hosted invariant execution differs')
     expected={'linux-51-security-producer-x64'}|{f'linux-51-security-consumer-x64-{d}' for d in DISTROS}
     s.require(artifacts['total_count']==len(artifacts['artifacts'])==len(record['artifacts'])==4 and
               {a['name'] for a in artifacts['artifacts']}=={a['name'] for a in record['artifacts']}==expected, 'Original artifact closure differs')
@@ -88,7 +105,7 @@ def validate(record, repo, data, require_artifacts=False):
                   and original['workflow_run']['head_sha']==COMMIT, 'GitHub original artifact binding differs')
     executed_repo=s.repository_at_commit(repo,COMMIT)
     contract=s.read(executed_repo/s.CONTRACT);s.validate_contract(contract)
-    container_identity(files,'producer/',contract,True)
+    container_identity(files,'producer/',contract,True,scope)
     producer=read('producer/producer.json');build=read('producer/security/build.json')
     s.require(producer['sourceCommit']==build['sourceCommit']==COMMIT and producer['runId']==build['runId']==str(RUN)
               and producer['limits']==s.LIMITS and producer['nativeCtests']==6 and producer['fixedProbeCases']==18
@@ -113,7 +130,7 @@ def validate(record, repo, data, require_artifacts=False):
     s.require(set(native)=={'full','mini'} and len(native['full'])==52 and len(native['mini'])==19, 'Full/Mini native closure differs')
     for distro in DISTROS:
         base='consumers/'+distro+'/'
-        container_identity(files,base,contract)
+        container_identity(files,base,contract,scope=scope)
         execution=read(base+'execution.json');context=read(base+'context.json')
         s.require(execution['status']=='verified-fresh-hosted-linux-security-consumer' and execution['sourceCommit']==context['sourceCommit']==COMMIT
                   and execution['runId']==context['runId']==str(RUN) and execution['distro']==context['distro']==distro
@@ -164,10 +181,11 @@ def validate(record, repo, data, require_artifacts=False):
                 s.require(len(hits)==1 and hits[0]['retainedArchive']['sha256']==package['sha256'] and hits[0]['retainedArchive']['bytes']==package['bytes'], 'Actual restored package binding differs')
                 package_id=Path(package['path']).name.removesuffix('.5.1.0.nupkg')
                 s.require(any(k.casefold()==(package_id+'/5.1.0').casefold() for k in assets['libraries']), 'Actual restore graph package absent')
-    if require_artifacts:audit_originals(record,repo,files)
+    if require_artifacts:audit_originals(record,repo,files,scope)
 
 
-def audit_originals(record,repo,files):
+def audit_originals(record,repo,files,scope=HISTORICAL):
+    RUN, COMMIT = scope.run, scope.commit
     root=repo/record['artifactRoot']
     for a in record['artifacts']:
         path=repo/a['archive']['path']
@@ -203,7 +221,8 @@ def audit_originals(record,repo,files):
                 s.require(s.sha(assembly)==result['managedAssemblySha256'], 'Executed managed DLL differs from actual package')
 
 
-def collect(repo,root):
+def collect(repo,root,scope=HISTORICAL,extra_files=None):
+    RUN, COMMIT, PREFIX = scope.run, scope.commit, scope.prefix
     files={p+'.json':(root/(p+'.json')).read_bytes() for p in ['run','jobs','artifacts']}
     for j in json.loads(files['jobs.json'])['jobs']:
         files['logs/'+j['name']+'.log']=(root/f"{j['id']}-job.log").read_bytes()
@@ -220,14 +239,17 @@ def collect(repo,root):
     artifacts=[]
     for a in json.loads(files['artifacts.json'])['artifacts']:
         p=root/(a['name']+'.zip');artifacts.append(dict(id=a['id'],name=a['name'],archive=archive_row(p,repo)))
+    if extra_files:
+        s.require(not set(files).intersection(extra_files), 'Extra evidence path collides with retained source')
+        files.update(extra_files)
     data=s.zip_bytes(files)
     record=dict(schemaVersion=1,status='verified-hosted-linux-x64-security-rebuild',runId=RUN,executedSourceCommit=COMMIT,
                 openCvVersion='5.1.0',packageVersion='5.1.0',upstreamBuildProfile='full',separateMinimalUpstreamBuild=False,
-                coverage=COVERAGE,limits=s.LIMITS,invariantsPassed=143,sourceInputs=own_sources(repo),artifactRoot=root.relative_to(repo).as_posix(),
+                coverage=COVERAGE,limits=s.LIMITS,invariantsPassed=scope.invariants,sourceInputs=own_sources(repo,scope),artifactRoot=root.relative_to(repo).as_posix(),
                 artifacts=artifacts,evidenceArchive=s.row(data,PREFIX+'/evidence.zip'),retainedFiles=[s.row(b,p) for p,b in sorted(files.items())])
-    record['$schema']='opencv-5.1.0-hosted-linux-security-evidence.schema.json'
-    validate(record,repo,data,True)
-    (repo/PREFIX).mkdir(parents=True,exist_ok=True);(repo/PREFIX/'evidence.zip').write_bytes(data);s.save(repo/RECORD,record)
+    record['$schema']=Path(PREFIX).name+'-evidence.schema.json'
+    validate(record,repo,data,True,scope)
+    (repo/PREFIX).mkdir(parents=True,exist_ok=True);(repo/PREFIX/'evidence.zip').write_bytes(data);s.save(repo/(PREFIX+'-evidence.json'),record)
 
 
 def main():

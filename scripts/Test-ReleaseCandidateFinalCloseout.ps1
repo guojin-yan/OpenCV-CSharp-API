@@ -1650,6 +1650,19 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
         "scripts/Test-HostedLinux51SecurityEvidence.py",
         "scripts/Test-HostedLinux51SecurityEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh/evidence.zip",
+        "scripts/Test-HostedLinux51SecurityRefreshEvidence.py",
+        "scripts/Test-HostedLinux51SecurityRefreshEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-sbom/linux-x64/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0.spdx.json",
+        "scripts/HostedLinux51SecuritySbom.Common.ps1",
+        "scripts/New-HostedLinux51SecurityPackageSbom.ps1",
+        "scripts/Test-HostedLinux51SecurityPackageSbom.ps1",
         ".github/workflows/linux-51-security-aot-preview.yml",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.json",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.schema.json",
@@ -2651,6 +2664,14 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxX64Validated -eq $true -and $revision.CurrentProtobuf51HostedLinuxX64Evidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxX64Evidence.Sha256 -ceq $linuxSecurityHash -and $revision.CurrentProtobuf51HostedLinuxSecurityAotValidated -eq $true) -Issue "Final closeout Linux x64 security evidence and AOT boundary drifted"
     $linuxSecurityAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Sha256 -ceq $linuxSecurityAotHash) -Issue "Final closeout Linux security AOT evidence hash drifted"
+    $linuxRefreshHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json')).Sha256
+    $linuxSbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecurityRefreshEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json' -and
+        $revision.CurrentHostedLinux51SecurityRefreshEvidence.Sha256 -ceq $linuxRefreshHash -and $revision.CurrentHostedLinux51SecurityRefreshValidated -and
+        -not $revision.CurrentHostedLinux51SecurityRefreshAotValidated) -Issue 'Final closeout refreshed Linux packages require their own evidence and AOT boundary'
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecuritySbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json' -and
+        $revision.CurrentHostedLinux51SecuritySbomEvidence.Sha256 -ceq $linuxSbomHash -and $revision.CurrentHostedLinux51SecurityPackageInventoryValidated -and
+        -not $revision.CurrentHostedLinux51SecurityFinalSbomApproved) -Issue 'Final closeout Linux SPDX inventory cannot imply final SBOM approval'
     $hostedSecurityHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51DefaultBuildFlowEvidence.Path -ceq "packaging/release/opencv-5.1.0-default-patch-flow-evidence.json" -and $revision.CurrentProtobuf51DefaultBuildFlowEvidence.Sha256 -ceq $defaultFlowHash -and $revision.CurrentProtobuf51HostedWindowsX64Validated -eq $true -and $revision.CurrentProtobuf51HostedWindowsX64Evidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json" -and $revision.CurrentProtobuf51HostedWindowsX64Evidence.Sha256 -ceq $hostedSecurityHash) -Issue "Final closeout hosted security/default-flow evidence binding drifted"
     Assert-True -List $List -Condition ($androidBlocker.Count -eq 1 -and $androidBlocker[0].Status -eq "android-evidence-pending" -and $androidBlocker[0].Evidence -match "x64/x86 Full and Mini" -and $androidBlocker[0].Evidence -match "single-loader emulator loading evidence" -and $androidBlocker[0].Evidence -match "ARM/ARM64" -and $androidBlocker[0].Evidence -match "device loading evidence") -Issue "Final closeout Android blocker must distinguish verified x64/x86 emulators from pending ARM device evidence"
@@ -2907,6 +2928,31 @@ if ($violations.Count -gt 0) {
     Write-Host "Final release closeout guard failed with $($violations.Count) violation(s)."
     $violations | Sort-Object Issue, Text | Format-Table Path, Issue, Text -AutoSize
     exit 1
+}
+
+Assert-FixtureRejected -Name "refreshed Linux source receipt drift" -ExpectedIssue "refreshed Linux packages" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "unexecuted refreshed Linux NativeAOT" -ExpectedIssue "refreshed Linux packages" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshAotValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Linux SPDX source receipt drift" -ExpectedIssue "Linux SPDX inventory" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51SecuritySbomEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "premature Linux final SPDX approval" -ExpectedIssue "Linux SPDX inventory" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51SecurityFinalSbomApproved = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
 Write-Host "RELEASE_CANDIDATE_FINAL_CLOSEOUT_OK candidate=$($record.CandidateId) blockers=$(@($record.ExternalBlockers).Count) evidence=$(@($record.EvidenceReferences).Count) source_files=$($record.SourceSet.FileCount)"
