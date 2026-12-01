@@ -14,19 +14,20 @@ $record = ConvertFrom-LocalPackageSbom51Json -Json $recordJson
 $expectedSource = Get-LocalPackageSbom51SourceSet -RepositoryRoot $repo
 # This immutable Windows measurement used the consumer verifier at sourceCommit.
 # The verifier can evolve for Linux SONAMEs without changing any package bytes.
-# Reconstruct that one historical input from its real Git object; all production
-# and packaging inputs must still match the measured commit.
+# Reconstruct that verifier and the later byte-array memory fix from their real
+# Git objects. Original package/SPDX bytes remain independently bound below.
 $historicalConsumer = 'scripts/Test-GitHubPackConsumerRestoreSurface.ps1'
+$historicalInputs = @($historicalConsumer, 'scripts/New-ReleasePackageSbom.ps1')
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
-if (($changedInputs -join '|') -ceq $historicalConsumer) {
-    $historicalLines = @(& git -C $repo show "$($record.sourceCommit):$historicalConsumer")
-    if ($LASTEXITCODE -ne 0) { throw 'Cannot read historical Windows consumer verifier.' }
+if (@($changedInputs | Where-Object { $_ -cnotin $historicalInputs }).Count -eq 0) {
     $paths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-standard -- @($expectedSource.paths))
     if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate measured SBOM source inputs.' }
     [Array]::Sort($paths, [StringComparer]::Ordinal)
     $rows = foreach ($inputPath in $paths) {
-        $inputBytes = if ($inputPath -ceq $historicalConsumer) {
+        $inputBytes = if ($inputPath -cin $historicalInputs) {
+            $historicalLines = @(& git -C $repo show "$($record.sourceCommit):$inputPath")
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot read historical Windows SBOM input.' }
             [Text.Encoding]::UTF8.GetBytes((($historicalLines -join "`n").TrimEnd()) + "`n")
         } elseif ([IO.Path]::GetExtension($inputPath) -ceq '.jpg') { [IO.File]::ReadAllBytes((Join-Path $repo $inputPath)) }
         else { [Text.Encoding]::UTF8.GetBytes((([IO.File]::ReadAllText((Join-Path $repo $inputPath)) -replace "`r`n", "`n") -replace "`r", "`n").TrimEnd() + "`n") }
@@ -46,7 +47,7 @@ function Assert-LocalSbomRecord {
     if (-not (Test-Json -Json ($Record | ConvertTo-Json -Depth 25) -SchemaFile $schemaPath -ErrorAction Stop)) { throw 'Local package SBOM evidence schema failed.' }
     & git -C $repo merge-base --is-ancestor ([string]$Record.sourceCommit) HEAD 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Local SBOM source is not an ancestor of HEAD.' }
-    & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($expectedSource.paths) ":(exclude)$historicalConsumer"
+    & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($expectedSource.paths) @($historicalInputs | ForEach-Object { ":(exclude)$_" })
     if ($LASTEXITCODE -ne 0) { throw 'Local SBOM source inputs differ from the measured commit.' }
     if (($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($expectedSource | ConvertTo-Json -Depth 5 -Compress) -or
         ($Record.nativePackageConsumerEvidence | ConvertTo-Json -Compress) -cne ($bindings.reference | ConvertTo-Json -Compress)) { throw 'Local SBOM source inputs/native evidence binding drifted.' }

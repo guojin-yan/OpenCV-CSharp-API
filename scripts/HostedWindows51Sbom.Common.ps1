@@ -76,8 +76,19 @@ function Assert-HostedWindows51SbomRecord {
     foreach ($name in @('published', 'signed', 'approved', 'finalReleaseSetComplete', 'activeIdentityPromoted', 'transitiveComponentInventoryComplete', 'vulnerabilityReviewComplete')) {
         if ($Record.limits.$name -isnot [bool] -or $Record.limits.$name) { throw "Hosted Windows SBOM cannot promote $name." }
     }
+    $currentInputs = @(Get-HostedWindows51SbomInputs -RepositoryRoot $RepositoryRoot)
+    # Original inventories retain the exact collector inputs from this immutable
+    # baseline. New collections bind current inputs; neither rewrites old receipts.
+    $historicalInputs = foreach ($inputFile in $currentInputs) {
+        $lines = @(& git -C $RepositoryRoot show "2b6fe46d3a31f5aad172945508d22b24bce2c742:$($inputFile.path)")
+        if ($LASTEXITCODE -ne 0) { throw 'Original hosted Windows SBOM collector input is missing.' }
+        $bytes = [Text.Encoding]::UTF8.GetBytes((($lines -join "`n").TrimEnd()) + "`n")
+        [ordered]@{ path = $inputFile.path; bytes = $bytes.Length; sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
+    }
+    $recordedInputs = $Record.generatorInputs | ConvertTo-Json -Depth 6 -Compress
     if (($Record.sources | ConvertTo-Json -Depth 6 -Compress) -cne ($Bindings.sources | ConvertTo-Json -Depth 6 -Compress) -or
-        ($Record.generatorInputs | ConvertTo-Json -Depth 6 -Compress) -cne ((@(Get-HostedWindows51SbomInputs -RepositoryRoot $RepositoryRoot)) | ConvertTo-Json -Depth 6 -Compress)) { throw 'Hosted Windows SBOM source or generator binding drifted.' }
+        ($recordedInputs -cne ($currentInputs | ConvertTo-Json -Depth 6 -Compress) -and
+         $recordedInputs -cne ($historicalInputs | ConvertTo-Json -Depth 6 -Compress))) { throw 'Hosted Windows SBOM source or generator binding drifted.' }
     for ($index = 0; $index -lt 8; $index++) {
         $package = $Record.packages[$index]
         $expected = $Bindings.packages[$index]

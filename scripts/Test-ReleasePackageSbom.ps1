@@ -214,6 +214,28 @@ try {
     $sbomTwo = Join-Path $temporaryRoot 'sbom/two.spdx.json'
     New-FixturePackage -Path $validPackage
 
+    # Invoke the production reader itself: callers must receive one byte[] value
+    # even for empty/binary entries, without allocating a boxed object per byte.
+    $ast = [Management.Automation.Language.Parser]::ParseFile($generatorPath, [ref]$null, [ref]$null)
+    $readerFunction = $ast.Find({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Get-EntryBytes' }, $true)
+    Set-Item -Path function:Get-EntryBytes -Value $readerFunction.Body.GetScriptBlock()
+    $binaryPackage = Join-Path $temporaryRoot 'binary-reader.zip'
+    $writer = [IO.Compression.ZipFile]::Open($binaryPackage, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($length in @(0, 1, 1048576)) {
+            $stream = $writer.CreateEntry("$length.bin").Open()
+            try { $buffer = [byte[]]::new($length); if ($length) { $buffer[$length-1] = 255 }; $stream.Write($buffer, 0, $buffer.Length) } finally { $stream.Dispose() }
+        }
+    } finally { $writer.Dispose() }
+    $reader = [IO.Compression.ZipFile]::OpenRead($binaryPackage)
+    try {
+        foreach ($entry in $reader.Entries) {
+            $binary = Get-EntryBytes -Entry $entry
+            Assert-True -List $violations -Condition ($binary -is [byte[]] -and $binary.Length -eq $entry.Length -and
+                ($entry.Length -eq 0 -or $binary[-1] -eq 255)) -Path $generatorPath -Issue 'ZIP reader must preserve one byte array without pipeline enumeration'
+        }
+    } finally { $reader.Dispose() }
+
     $first = Invoke-SbomGenerator -Package $validPackage -Output $sbomOne
     $second = Invoke-SbomGenerator -Package $validPackage -Output $sbomTwo
     Assert-True -List $violations -Condition ($first.ExitCode -eq 0) -Path $generatorPath -Issue 'Positive SBOM generation failed' -Text $first.Output

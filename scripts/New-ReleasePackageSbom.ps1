@@ -55,7 +55,7 @@ function Get-EntryBytes {
         $memory = [IO.MemoryStream]::new()
         try {
             $stream.CopyTo($memory)
-            return $memory.ToArray()
+            return ,$memory.ToArray()
         }
         finally {
             $memory.Dispose()
