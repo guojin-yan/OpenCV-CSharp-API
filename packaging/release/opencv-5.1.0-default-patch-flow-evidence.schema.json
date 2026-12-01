@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "openCvVersion",
+    "status",
+    "defaultIntegrationComplete",
+    "newOpenCvBinaryBuild",
+    "historicalBinariesRemediated",
+    "remainingRidsRemediated",
+    "hostedSecurityRebuildComplete",
+    "publicationAllowed",
+    "transitionManifest",
+    "executions",
+    "limits"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "status": {
+      "const": "verified-default-source-patch-flow"
+    },
+    "defaultIntegrationComplete": {
+      "const": true
+    },
+    "newOpenCvBinaryBuild": {
+      "const": false
+    },
+    "historicalBinariesRemediated": {
+      "const": false
+    },
+    "remainingRidsRemediated": {
+      "const": false
+    },
+    "hostedSecurityRebuildComplete": {
+      "const": false
+    },
+    "publicationAllowed": {
+      "const": false
+    },
+    "transitionManifest": {
+      "$ref": "#/$defs/file"
+    },
+    "executions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "report",
+          "log"
+        ],
+        "properties": {
+          "platform": {
+            "enum": [
+              "windows",
+              "linux"
+            ]
+          },
+          "report": {
+            "$ref": "#/$defs/file"
+          },
+          "log": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

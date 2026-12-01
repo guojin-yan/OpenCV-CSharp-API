@@ -125,7 +125,8 @@ $sourcePaths = [string[]]@('.github/workflows/windows-x86-51-preview.yml', 'pack
     'packaging/runtime/runtime-windows-x86-51-preview.schema.json', 'scripts/HostedWindowsX8651.ps1', 'scripts/Test-WindowsX8651PreviewWorkflow.ps1',
     'tools/HostedWindowsX86PackageSmoke/Program.cs', 'tools/HostedWindowsX86PackageSmoke/consumer.csproj.in', 'scripts/Build-OpenCV.ps1',
     'scripts/Build-Native.ps1', 'scripts/Stage-Runtime.ps1', 'scripts/Pack-Runtime.ps1', 'scripts/Pack-Managed.ps1', 'scripts/PackageVersion.ps1',
-    'scripts/Normalize-NuGetPackageDeterminism.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Test-WindowsRuntimePeClosure.ps1',
+    'scripts/Normalize-NuGetPackageDeterminism.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Apply-Protobuf51SecurityPatch.ps1',
+    'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch', 'scripts/Test-WindowsRuntimePeClosure.ps1',
     'packaging/runtime/runtime-package-matrix.json', 'packaging/runtime/JYPPX.OpenCV.runtime/JYPPX.OpenCV.runtime.csproj', 'Directory.Build.props')
 [Array]::Sort($sourcePaths, [StringComparer]::Ordinal)
 $sourceInputs = @($sourcePaths | ForEach-Object { File-Record (Join-Path $repo $_) $repo })

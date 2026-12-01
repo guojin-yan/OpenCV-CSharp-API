@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "578fd39d0e2f5089462f5b53b5b75d9b020c3929",
+  "purpose": "Review exact default 5.1 source-patch-flow evolution while preserving historical executed build inputs and original vulnerable artifacts.",
+  "historicalBinariesRemediated": false,
+  "freshHostedBuildClaimed": false,
+  "changedInputs": [
+    {
+      "path": "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch",
+      "baselineCanonicalSha256": "db231c523bea3fa5e79e8739a796d78fb42ed4b60a1ae60ed483f63229cf41f2",
+      "currentCanonicalSha256": "db231c523bea3fa5e79e8739a796d78fb42ed4b60a1ae60ed483f63229cf41f2"
+    },
+    {
+      "path": "scripts/Apply-OpenCvSourcePatches.ps1",
+      "baselineCanonicalSha256": "9d16a28cdd6d8c9a36bebd9bb9c1ecb56aefe205dde144ddd504c71ff8cf89a4",
+      "currentCanonicalSha256": "8e396c9e8e16fc50e92b8f62522c05fcf86b4e387f60068cbb6ff57d5eb1bc87"
+    },
+    {
+      "path": "scripts/Build-LocalFedora51Candidate.py",
+      "baselineCanonicalSha256": "87292d39fc384e2f5097f4d56481dca8f9701b061822abb3ba1274bf3a9d2dcd",
+      "currentCanonicalSha256": "e261029b54c72b197b3795dcd4aaa8f37ce1268d94341ca7c2d863f5ef1315de"
+    },
+    {
+      "path": "scripts/Build-LocalLinux51Preview.ps1",
+      "baselineCanonicalSha256": "d9a522bf0fb4ab14915cb56f5ba3adaa1e2db3674a95d0b26aa8a55507d700f6",
+      "currentCanonicalSha256": "a0447882b2ebcf6a6d2c1e272bf19f1eec33659835ff9ce62de5be0d7804483b"
+    },
+    {
+      "path": "scripts/HostedWindowsArm6451.ps1",
+      "baselineCanonicalSha256": "f7a13a11b3f86a6e8149c044e4922b89f8396c64f37feaa29a0d7734f73eed01",
+      "currentCanonicalSha256": "81296e87cc7d834b7951d2184870e08119c382fad6c0f6a6945b749090f55732"
+    },
+    {
+      "path": "scripts/HostedWindowsX6451.ps1",
+      "baselineCanonicalSha256": "d2044212f371d85556e05820f484d4b41044fdf5b0169a3ec61239c35f800e25",
+      "currentCanonicalSha256": "04b8ff929ce276052529c6a628ed1912e002e1c25dbbbb4ce99499a189dd2c63"
+    },
+    {
+      "path": "scripts/HostedWindowsX8651.ps1",
+      "baselineCanonicalSha256": "e4a1d6838f9f4e23042b311dcede72f68565f7617e8ae42dd1105d98a8c17f8f",
+      "currentCanonicalSha256": "967642efa52c30ce06bd7e55f4a7ab72e0854f91116d2419760132c0a61288ee"
+    },
+    {
+      "path": "scripts/New-RuntimeInputArtifact.ps1",
+      "baselineCanonicalSha256": "1de04069109365b807c80785fcb03acdadadc9a0e7decee438a3a65dd5c30d99",
+      "currentCanonicalSha256": "ac37b92b82013534fa895c738ac408f73f08fc7ce2eff1508f8be5cbf87cc941"
+    },
+    {
+      "path": "scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1",
+      "baselineCanonicalSha256": "767baccdab91fbad4a1443cdaa84474114779109a66c0138139fdc8cbf7b4220",
+      "currentCanonicalSha256": "b9fce46833ea354fd2486163f0156feebc2c818aac3365ba78381c3b3b7c5aca"
+    },
+    {
+      "path": "scripts/Test-GenericLinuxHosted51Evidence.ps1",
+      "baselineCanonicalSha256": "0ea23a8c9b1bd7a8f0793fd48abb39b33babd1b133f197f50a98f92d5ea82593",
+      "currentCanonicalSha256": "fcc0f872e0e7d272288803c8f3982bb2689eae9fd9412b3048ccef6f57fa790d"
+    },
+    {
+      "path": "scripts/Test-LifecycleRefreshHosted51Evidence.ps1",
+      "baselineCanonicalSha256": "01f300ed2237558be69a7011c1ab9a9b17ae6dd967ca1fd61871b5dc0f9f9bf7",
+      "currentCanonicalSha256": "543f9198179d45acc643244f8aacb7b9773cbe5ca82f41cc77a57fa750bab1cf"
+    },
+    {
+      "path": "scripts/Test-LocalFedora51Evidence.ps1",
+      "baselineCanonicalSha256": "3a4db01ee766b1961f1aeb3c3715fc4a375695cd266fd9380383f9e468f31647",
+      "currentCanonicalSha256": "d17261b71721d1da0ee63f4d1dc57d1ccbeac2fc4b67dacd96514876598fd544"
+    },
+    {
+      "path": "scripts/Test-LocalLinux51Evidence.ps1",
+      "baselineCanonicalSha256": "474c823ec242d889f090b2966cf2f93ec93a52de7e189e5dbef738f95a1afda2",
+      "currentCanonicalSha256": "47753e298f12b853a04316ba615b8d03c1b0f79665d34098542424c6e94b0951"
+    },
+    {
+      "path": "scripts/Test-V510ChangeLedger.ps1",
+      "baselineCanonicalSha256": "3cf60bf44653d4216f86156eb266068e00e6d70a1b19fc3f7b24495c8859cde5",
+      "currentCanonicalSha256": "c1b4ffc515d9ff8c23c4d1c9bf6276e6da8b33db216e401d36b4f5a493981b82"
+    },
+    {
+      "path": "scripts/Test-Windows51BuildInputEvidence.ps1",
+      "baselineCanonicalSha256": "b88e4019b934f3f0b18d2d7a03b6bd60d070bd09548b71787a06622ce762a882",
+      "currentCanonicalSha256": "507f283b66f515f3df9a34a4a5a0a3c49c050ed6b48bf0ce0f3b3b7cf631c0bd"
+    },
+    {
+      "path": "scripts/Test-WindowsArm6451Evidence.ps1",
+      "baselineCanonicalSha256": "28219f330fee7ff3ef1f38c66aecfa429bf5897e5d36f128d498ef74ba8f87f9",
+      "currentCanonicalSha256": "2aeeccd11dd7c7befb7ef2040fd4e00862cff92df4ce2c7fa81a0f84085eab87"
+    },
+    {
+      "path": "scripts/Test-WindowsX6451Evidence.ps1",
+      "baselineCanonicalSha256": "dbb9fc3fd8eefc7c49342a09dccbbf8201a3ab143f6f71e500dc101004a08b98",
+      "currentCanonicalSha256": "daad1ab90ebb89ce8d5d792e87633d4afe8f97cdb4574bd912802eae4f5cf811"
+    },
+    {
+      "path": "scripts/Test-WindowsX8651Evidence.ps1",
+      "baselineCanonicalSha256": "243b02ab87d43489bb6c74be949b796eff0aeeb5ecc17cae5b8ab3d4281e8c19",
+      "currentCanonicalSha256": "3ebd1b66bc8b96bae6e5b0922865253b84ca01c367b84a2fe850399703a115ef"
+    }
+  ]
+}

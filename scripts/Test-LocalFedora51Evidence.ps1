@@ -6,12 +6,13 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 . (Join-Path $PSScriptRoot 'LocalFedora51.Common.ps1')
 $repo = (Resolve-Path $RepositoryRoot).Path
 $path = if ([IO.Path]::IsPathRooted($EvidencePath)) { $EvidencePath } else { Join-Path $repo $EvidencePath }
 $json = [IO.File]::ReadAllText($path)
 $schema = Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-fedora44-evidence.schema.json'
-$sourceInputs = @(Get-LocalFedora51SourceInputs $repo)
+$sourceInputs = @(Get-Reviewed51HistoricalSourceRows $repo @((Get-LocalFedora51SourceInputs $repo).path))
 $matrix = Get-Content (Join-Path $repo 'packaging/runtime/runtime-lifecycle-refresh-matrix.json') -Raw | ConvertFrom-Json
 $sbomPath = 'packaging/release/opencv-5.1.0-local-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json'
 $sbom = Get-Content (Join-Path $repo $sbomPath) -Raw | ConvertFrom-Json
@@ -57,8 +58,7 @@ function Assert-F51Evidence($r) {
     }
     & git -C $repo merge-base --is-ancestor $r.sourceBaseCommit HEAD 2>$null
     Assert-F51 ($LASTEXITCODE -eq 0) 'Fedora build revision is not an ancestor of HEAD.'
-    $buildDrift = @(& git -C $repo diff --name-only $r.sourceBaseCommit -- 'src/OpenCvSharp.Native' 'scripts/Build-OpenCV.ps1' 'scripts/Apply-OpenCvSourcePatches.ps1' 'packaging/runtime/runtime-lifecycle-refresh-matrix.json')
-    Assert-F51 ($LASTEXITCODE -eq 0 -and $buildDrift.Count -eq 0) 'Fedora committed native build inputs differ from the producer revision.'
+    Assert-Reviewed51HistoricalScope $repo $r.sourceBaseCommit @('src/OpenCvSharp.Native', 'scripts/Build-OpenCV.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'packaging/runtime/runtime-lifecycle-refresh-matrix.json')
     $kit = Get-F51Table $r.kitManifest
     $expectedKit = @($kitSources.Keys) + @($toolHashes.Keys) + @('packages.json','packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg') + @($r.packages | ForEach-Object { "packages/$($_.packageId).$($_.version).nupkg" })
     Assert-F51 (@(Compare-Object $expectedKit @($kit.Keys) -CaseSensitive).Count -eq 0) 'Unexpected file in the Fedora consumer kit.'

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "openCvVersion": "5.1.0",
+  "status": "verified-default-source-patch-flow",
+  "defaultIntegrationComplete": true,
+  "newOpenCvBinaryBuild": false,
+  "historicalBinariesRemediated": false,
+  "remainingRidsRemediated": false,
+  "hostedSecurityRebuildComplete": false,
+  "publicationAllowed": false,
+  "transitionManifest": {
+    "path": "packaging/release/opencv-5.1.0-default-patch-flow-evolution.json",
+    "bytes": 5220,
+    "sha256": "21fe64aa3fd421d2a25ccd65dcd64de0a14fd26e864aa872baa1f8c9a6e6ab97"
+  },
+  "executions": [
+    {
+      "platform": "windows",
+      "report": {
+        "path": "packaging/release/opencv-5.1.0-default-patch-flow/windows.json",
+        "bytes": 1886,
+        "sha256": "5f7f309ca646da7b96c0652775046fbcef6d7253fe5a77d926c2d5ec578b8023"
+      },
+      "log": {
+        "path": "packaging/release/opencv-5.1.0-default-patch-flow/windows.log",
+        "bytes": 9042,
+        "sha256": "3106e3ff7fe65d32f726bbe4c9ddfa08019d382c18277922018398b166d06667"
+      }
+    },
+    {
+      "platform": "linux",
+      "report": {
+        "path": "packaging/release/opencv-5.1.0-default-patch-flow/linux.json",
+        "bytes": 1827,
+        "sha256": "32905429f382e51de01b96a6bae97ad51f881aa278f7ec6cb7856fafaa971e0f"
+      },
+      "log": {
+        "path": "packaging/release/opencv-5.1.0-default-patch-flow/linux.log",
+        "bytes": 7122,
+        "sha256": "de8eda755a3210bd423ff3eb9be5413b9578a9ba5b8dc8e36e724665fac2ddea"
+      }
+    }
+  ],
+  "limits": [
+    "CMake fixture checks patch-before-configure/build/install ordering; it is not a new OpenCV binary build.",
+    "Runtime artifact fixtures validate source checks and provenance; their DLL contents are synthetic and never loaded.",
+    "Previously rebuilt local x64 security candidates remain bound to their original dedicated execution evidence.",
+    "Other RIDs and hosted security rebuilds remain pending; the global CVE blocker remains open."
+  ]
+}

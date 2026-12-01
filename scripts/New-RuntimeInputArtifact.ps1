@@ -327,6 +327,15 @@ if ($OpenCvVersion -in @("5.0.0", "5.1.0")) {
     })
 }
 
+$protobufSourcePatch = if ($OpenCvVersion -eq '5.1.0') {
+    # Validate before creating/removing artifact directories. This records source
+    # state; it does not by itself prove an existing binary was rebuilt from it.
+    & (Join-Path $PSScriptRoot 'Apply-Protobuf51SecurityPatch.ps1') `
+        -OpenCvSourceDir $openCvSourcePath -OpenCvVersion $OpenCvVersion -CheckOnly | ConvertFrom-Json
+}
+else { $null }
+if ($null -ne $protobufSourcePatch) { $auditedSourcePatches.Add($protobufSourcePatch) }
+
 $outputRootCandidate = if ([System.IO.Path]::IsPathRooted($OutputRoot)) {
     $OutputRoot
 }
@@ -512,6 +521,13 @@ $manifest = [ordered]@{
     OpenCvExtraCMakeArgs = $OpenCvExtraCMakeArgs
     OpenCvSourcePatchEvidence = $OpenCvSourcePatchEvidence
     OpenCvSourcePatches = @($auditedSourcePatches)
+    OpenCvSourcePatchTools = @(if ($OpenCvVersion -eq '5.1.0') {
+        foreach ($tool in @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Apply-Protobuf51SecurityPatch.ps1')) {
+            $toolText = [IO.File]::ReadAllText((Join-Path $repoRoot $tool)).Replace("`r`n", "`n")
+            [ordered]@{ Path = $tool; CanonicalBytes = [Text.Encoding]::UTF8.GetByteCount($toolText);
+                CanonicalSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($toolText))).ToLowerInvariant() }
+        }
+    })
     RuntimeProfile = $RuntimeProfile
     RuntimeProfilePackageIdSuffix = Get-OptionalStringProperty -InputObject $profileDefinition -Name "packageIdSuffix"
     BuildList = Get-OptionalStringProperty -InputObject $profileDefinition -Name "buildList"

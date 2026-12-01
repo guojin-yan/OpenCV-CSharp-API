@@ -1619,6 +1619,16 @@ function Get-ExpectedEvidencePaths {
         "tools/Windows51ThirdPartyPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow-evidence.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow-evolution.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow/linux.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow/linux.log",
+        "packaging/release/opencv-5.1.0-default-patch-flow/windows.json",
+        "packaging/release/opencv-5.1.0-default-patch-flow/windows.log",
+        "scripts/HistoricalBuild51.Common.ps1",
+        "scripts/Test-Default51PatchFlowEvidence.ps1",
+        "scripts/Test-Default51SourcePatchFlow.ps1",
         "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json",
         "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.schema.json",
         "packaging/release/opencv-5.1.0-protobuf-remediation/windows-build.zip",
@@ -2585,7 +2595,7 @@ function Test-Record {
         Assert-True -List $List -Condition (-not [string]::IsNullOrWhiteSpace([string]$blocker.Status) -and -not [string]::IsNullOrWhiteSpace([string]$blocker.Evidence)) -Issue "Final closeout blocker lacks status/evidence" -Text $blocker.Id
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
-    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production build integration, remaining RIDs and hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Remaining RIDs and hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"

@@ -33,6 +33,18 @@ def output(*args):
     return subprocess.check_output(args, text=True)
 
 
+def validated_source_changes(repo, source):
+    output("pwsh", "-NoProfile", "-File", str(repo / "scripts/Apply-Protobuf51SecurityPatch.ps1"),
+           "-OpenCvSourceDir", str(source), "-CheckOnly")
+    modified = sorted(output("git", "-C", str(source), "diff", "--name-only").splitlines())
+    expected = sorted(["modules/photo/src/ccm/ccm.cpp"] + [
+        "3rdparty/protobuf/src/google/protobuf/" + name
+        for name in ("extension_set_inl.h", "wire_format.cc", "wire_format_lite.h")])
+    if modified != expected:
+        raise RuntimeError("Unexpected OpenCV modification")
+    return modified
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=Path("/workspace"))
@@ -113,15 +125,14 @@ def main():
         print("FEDORA_51_PROFILE_OK profile=" + name, flush=True)
     source = work / "opencv-source/opencv-5.1.0"
     contrib = work / "opencv-source/opencv_contrib-5.1.0"
-    if output("git", "-C", str(source), "diff", "--name-only").splitlines() != ["modules/photo/src/ccm/ccm.cpp"]:
-        raise RuntimeError("Unexpected OpenCV modification")
+    modified_source = validated_source_changes(repo, source)
     if output("git", "-C", str(contrib), "diff", "--name-only").strip():
         raise RuntimeError("Contrib source changed")
     subprocess.run(["git", "-C", str(source), "apply", "--reverse", "--check", str(repo / "packaging/runtime/patches/opencv-5.1.0-photo-ccm-instance-color-space.patch")], check=True)
     write_json(destination / "producer.json", {"schemaVersion": 1, "sourceBaseCommit": revision, "openCvVersion": "5.1.0",
         "rid": "fedora.44-x64", "execution": "local-docker", "candidateOnly": True, "publicationAllowed": False,
         "hostedValidated": False, "activeIdentityPromoted": False, "upstreamCommit": output("git", "-C", str(source), "rev-parse", "HEAD").strip(),
-        "contribCommit": output("git", "-C", str(contrib), "rev-parse", "HEAD").strip(), "modifiedOpenCvFiles": ["modules/photo/src/ccm/ccm.cpp"],
+        "contribCommit": output("git", "-C", str(contrib), "rev-parse", "HEAD").strip(), "modifiedOpenCvFiles": modified_source,
         "compiler": output("g++", "--version"), "compilerTarget": output("g++", "-dumpmachine").strip(),
         "glibc": output("getconf", "GNU_LIBC_VERSION").strip(), "cmake": output("cmake", "--version"),
         "ninja": output("ninja", "--version").strip(), "powerShell": output("pwsh", "-NoProfile", "-Command", "$PSVersionTable.PSVersion.ToString()").strip(),

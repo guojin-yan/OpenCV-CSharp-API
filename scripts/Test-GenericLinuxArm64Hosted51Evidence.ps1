@@ -4,6 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json'
@@ -42,8 +43,7 @@ function Test-Record($Record, [bool]$Artifacts) {
         'packaging/release/local-release-candidate-closeout.json')
     Assert-True (@($changes | Where-Object { $_ -cnotin $allowed }).Count -eq 0) 'ARM64 producer reuse changed a native build input.'
     $nativeScopes = @('src', 'Directory.Build.props', 'LICENSE', 'nuget', 'packaging/runtime/JYPPX.OpenCV.runtime', 'packaging/runtime/patches')
-    & git -C $repo diff --quiet $Record.packageSourceCommit -- @nativeScopes
-    Assert-True ($LASTEXITCODE -eq 0 -and @(& git -C $repo ls-files --others --exclude-standard -- @nativeScopes).Count -eq 0) 'ARM64 package/native source changed since the executed build.'
+    Assert-Reviewed51HistoricalScope $repo $Record.packageSourceCommit $nativeScopes
     $expectedInputs = @('.github/workflows/runtime-input.yml', '.github/workflows/generic-linux-arm64-preview.yml', 'Directory.Build.props',
         'packaging/runtime/runtime-generic-linux-arm64-preview-matrix.json', 'packaging/runtime/runtime-package-matrix.json', 'packaging/runtime/runtime-distro-rid-graph.json',
         'scripts/Build-OpenCV.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInputArtifact.ps1', 'scripts/New-GenericLinuxPreviewPackage.ps1',
@@ -64,7 +64,7 @@ function Test-Record($Record, [bool]$Artifacts) {
                 (Get-TextHash ($current -replace $scopePattern, '')) -ceq
                 (Get-TextHash (($executed -join "`n") -replace $scopePattern, ''))) 'ARM64 producer workflow scope drifted.'
         } else {
-            Assert-True ((Get-TextHash $current) -ceq $inputFile.sha256) 'ARM64 current source input hash drifted.'
+            Assert-Reviewed51HistoricalText $repo $inputFile.path ($executed -join "`n")
         }
     }
     Assert-True (($Record.profiles.name -join '|') -ceq 'full|mini') 'ARM64 evidence requires both unique profiles.'

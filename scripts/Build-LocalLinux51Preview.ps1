@@ -8,6 +8,13 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+function Get-LocalLinux51PatchedSourceChanges([string]$RepositoryRoot, [string]$Source) {
+    $security = & (Join-Path $RepositoryRoot 'scripts/Apply-Protobuf51SecurityPatch.ps1') -OpenCvSourceDir $Source -CheckOnly | ConvertFrom-Json
+    $expected = @(@($security.Targets.Path) + 'modules/photo/src/ccm/ccm.cpp' | Sort-Object -CaseSensitive)
+    $modified = @(& git -C $Source diff --name-only | Sort-Object -CaseSensitive)
+    if ($LASTEXITCODE -ne 0 -or ($modified -join '|') -cne ($expected -join '|')) { throw "Unexpected OpenCV source changes: actual=$($modified -join '|') expected=$($expected -join '|')" }
+    $modified
+}
 $repo = (Resolve-Path $RepositoryRoot).Path
 $work = (Resolve-Path $WorkspaceRoot).Path
 if (-not $IsLinux -or (& uname -m) -cne 'x86_64' -or (& getconf GNU_LIBC_VERSION) -cne 'glibc 2.35') {
@@ -101,7 +108,7 @@ foreach ($profile in $matrix.profiles) {
         NativeWrapperSources = ($wrapperSources -join ';'); NativeWrapperSourceCount = [string]$wrapperSources.Count
         NativeAbiFunctionCount = [string]$audit.exportCount
         ElfAuditEvidence = "LOCAL_LINUX_51_ELF_OK profile=$name modules=$($profile.modules.Count) canonical=$($audit.files.Count) exports=$($audit.exportCount) missing_dependencies=0 producer_paths=0"
-        OpenCvSourcePatchEvidence = 'Repository-owned OpenCV 5.1 photo CCM per-instance color-space patch applied and audited.'
+        OpenCvSourcePatchEvidence = 'Repository-owned OpenCV 5.1 photo CCM and Protobuf CVE-2022-1941 source patches applied and audited.'
     }
     & (Join-Path $repo 'scripts/New-RuntimeInputArtifact.ps1') @provenanceArgs *> (Join-Path $out "$name-input.log")
     $inputRoot = Join-Path $out "runtime-inputs/ubuntu.22.04-x64-$name"
@@ -117,8 +124,7 @@ foreach ($profile in $matrix.profiles) {
         elf = $audit; ctestOutput = [IO.File]::ReadAllText((Join-Path $out "$name-ctest.log"))
     }
 }
-$modifiedSource = @(& git -C $opencv diff --name-only)
-if (($modifiedSource -join '|') -cne 'modules/photo/src/ccm/ccm.cpp') { throw 'Unexpected OpenCV source changes.' }
+$modifiedSource = @(Get-LocalLinux51PatchedSourceChanges $repo $opencv)
 & git -C $contrib diff --quiet
 if ($LASTEXITCODE -ne 0) { throw 'Contrib source is modified.' }
 Write-LocalJson (Join-Path $out 'producer.json') ([ordered]@{

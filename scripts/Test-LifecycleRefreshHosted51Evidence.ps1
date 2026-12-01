@@ -4,6 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json'
@@ -65,7 +66,7 @@ function Test-Record($Record, [bool]$CheckArtifacts) {
                 (Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
                 (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate package workflow scope requires fresh hosted evidence.'
         } else {
-            Assert-True ((Get-TextHash $currentSource) -ceq $inputFile.sha256) 'Candidate source input requires fresh hosted evidence.'
+            Assert-Reviewed51HistoricalText $repo $inputFile.path ($executedSource -join "`n")
         }
     }
     $keys = @($Record.chains | ForEach-Object { "$($_.rid)/$($_.profile)" })

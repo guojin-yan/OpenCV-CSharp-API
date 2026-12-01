@@ -31,14 +31,26 @@ $originalCount = ([regex]::Matches($text, [regex]::Escape($original))).Count
 $patchedCount = ([regex]::Matches($text, [regex]::Escape($patched))).Count
 
 if ($originalCount -eq 1 -and $patchedCount -eq 0) {
-    $text = $text.Replace($original, $patched)
-    [System.IO.File]::WriteAllText($targetPath, $text, [System.Text.UTF8Encoding]::new($false))
+    $applyPhoto = $true
 }
 elseif ($originalCount -eq 0 -and $patchedCount -eq 1) {
     # Idempotent for a source tree reused by a local build or a workflow retry.
+    $applyPhoto = $false
 }
 else {
     throw "OpenCV photo CCM source patch precondition failed: original=$originalCount patched=$patchedCount."
+}
+
+# Validate the photo precondition first. The security helper rejects unexpected
+# Protobuf bytes before mutation, so either invalid input leaves the photo intact.
+$securityEvidence = $null
+if ($OpenCvVersion -eq '5.1.0') {
+    $securityEvidence = & (Join-Path $PSScriptRoot 'Apply-Protobuf51SecurityPatch.ps1') `
+        -OpenCvSourceDir $sourceDir -OpenCvVersion $OpenCvVersion | ConvertFrom-Json
+}
+if ($applyPhoto) {
+    $text = $text.Replace($original, $patched)
+    [System.IO.File]::WriteAllText($targetPath, $text, [System.Text.UTF8Encoding]::new($false))
 }
 
 $finalText = [System.IO.File]::ReadAllText($targetPath)
@@ -54,6 +66,11 @@ $evidence = [ordered]@{
     Target = $targetRelativePath
     Reason = "keep ColorCorrectionModel color-space state per instance"
 }
-$evidenceJson = $evidence | ConvertTo-Json -Compress
-Write-Output $evidenceJson
 Write-Host "OPENCV_SOURCE_PATCH_OK path=$patchRelativePath sha256=$patchSha256 target=$targetRelativePath"
+# Emit one JSON value last for both PowerShell pipelines and shell tail -n 1.
+if ($null -ne $securityEvidence) {
+    ConvertTo-Json -InputObject @($evidence, $securityEvidence) -Depth 8 -Compress
+}
+else {
+    $evidence | ConvertTo-Json -Compress
+}

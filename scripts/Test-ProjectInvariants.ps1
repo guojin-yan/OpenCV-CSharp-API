@@ -626,6 +626,16 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "OpenCV 5.1 default source patch flow"
+        Script = Join-Path $repo "scripts/Test-Default51SourcePatchFlow.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
+        Name = "OpenCV 5.1 default patch flow evidence"
+        Script = Join-Path $repo "scripts/Test-Default51PatchFlowEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Release signing boundary"
         Script = Join-Path $repo "scripts/Test-ReleaseSigningBoundary.ps1"
         Arguments = @("-RepositoryRoot", $repo)

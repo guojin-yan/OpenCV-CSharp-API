@@ -118,7 +118,7 @@ Use `scripts/Apply-Protobuf51SecurityPatch.ps1` and `scripts/Build-Protobuf51Rem
 
 **The global release blocker remains open.** Default build-flow integration, other RIDs, hosted security rebuilds, complete component review and final release approval remain pending. Original source caches, libraries and packages keep their recorded vulnerable bytes. No OpenCV ONNX/managed exploitability is asserted.
 
-Windows/Linux x64 四份新候选已实际应用补丁并重编，36 项库级安全回归、12 项原生测试和 8 组真实 NuGet 消费者通过。默认生产构建流程、其他 RID 与云端安全重编仍待完成；原始包没有被改写，也尚未解除整体发布阻断。
+Windows/Linux x64 四份新候选已实际应用补丁并重编，36 项库级安全回归、12 项原生测试和 8 组真实 NuGet 消费者通过。默认生产构建补丁与打包前源码检查已整合并完成 Windows/Linux 验证；其他 RID 与云端安全重编仍待完成；原始包没有被改写，也尚未解除整体发布阻断。
 
 ## OpenCV 5.1 Linux candidate supplements
 
@@ -133,3 +133,7 @@ Reproduce collection with `Collect-Linux51ThirdPartyBuild.py` against the retain
 Ubuntu 22.04, Ubuntu 24.04 and Debian 12 complete 24 package-only executions over net8.0/net10.0, preview/headless and Full/Mini. PNG pixels, three-frame MJPG files, Full ONNX inference, Mini importer omission and headless GUI-failure recovery pass. The candidate versions are `5.1.0-licenses.53a4b3d` and `5.1.0-headless-licenses.53a4b3d`, using the existing preview package IDs. These local supplements do not update the active package matrix. Complete source-level license review, vulnerability assessment, final release SBOM promotion, hosted reproduction and publication remain open.
 
 本轮根据实际编译与链接输入补齐四份 Linux 候选包的第三方原文、JPEG 致谢及 Eigen 对应源，原生库字节保持不变。三发行版 24 组真实还原、编译与运行全部通过；该证据不代表完整源码许可证审查、漏洞审查或正式发布已经完成。
+
+The [default build-flow evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-default-patch-flow-evidence.json) now verifies automatic application through `Build-OpenCV.ps1` and the shared container patch entrypoint. `New-RuntimeInputArtifact.ps1` requires all three fixed Protobuf source hashes before touching an existing artifact directory and records both patches plus their tool hashes. Windows/Linux tests exercise LF/CRLF, retries, 5.0 compatibility, Full/Mini provenance, ten rejected inputs and real CMake configure/build/install ordering. These ordering and artifact fixtures do not constitute another OpenCV binary rebuild. Historical evidence retains its original inputs and artifacts; only exact reviewed producer changes are accepted, with eleven forged-input controls. Other RIDs and hosted security rebuilds remain required.
+
+The Ubuntu and Fedora local producers also validate the exact photo-plus-three-Protobuf modified-file inventory and reject unrelated source changes. Both actual validator implementations are exercised with original, fixed and unrelated-edit fixtures; this adds four producer rejection controls without claiming new distribution builds.

@@ -15,6 +15,8 @@ packaging/release/opencv-5.1.0-windows-components/** -text
 packaging/release/opencv-5.1.0-windows-thirdparty/** -text
 packaging/release/opencv-5.1.0-protobuf-security/** -text
 packaging/release/opencv-5.1.0-protobuf-remediation/** -text
+# Retain the original fixture stdout, including CRLF and MSBuild whitespace.
+packaging/release/opencv-5.1.0-default-patch-flow/** -text -whitespace
 
 # Preserve reviewed upstream patch context, including blank context lines.
 packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch -whitespace

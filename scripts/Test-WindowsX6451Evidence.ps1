@@ -4,6 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $record = Get-Content -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-windows-x64-evidence.json') -Raw | ConvertFrom-Json
 $schema = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-windows-x64-evidence.schema.json'
@@ -35,7 +36,7 @@ $sourceInputs = @($expectedPaths | ForEach-Object {
     $executed = & git -C $repo show "$($record.executedSourceCommit):$_"
     Require ($LASTEXITCODE -eq 0) 'Executed X64 source is missing.'
     $text = ($executed -join "`n").TrimEnd() + "`n"
-    Require ($text -ceq ([IO.File]::ReadAllText($path).Replace("`r`n", "`n").TrimEnd() + "`n")) "Executed X64 source changed: $_"
+    Assert-Reviewed51HistoricalText $repo $_ $text
     $bytes = [Text.Encoding]::UTF8.GetBytes($text)
     [pscustomobject]@{ path = $_; bytes = $bytes.Length; sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
 })

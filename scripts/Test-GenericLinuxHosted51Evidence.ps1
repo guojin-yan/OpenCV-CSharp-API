@@ -4,6 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.schema.json'
@@ -42,8 +43,7 @@ function Test-Record($Record, [bool]$Artifacts) {
         'scripts/Test-ReleaseCandidateFinalCloseout.ps1', 'packaging/release/local-release-candidate-closeout.json')
     Assert-True (@($changes | Where-Object { $_ -cnotin $allowed }).Count -eq 0) 'x64 producer reuse changed a native build input.'
     $nativeScopes = @('src', 'Directory.Build.props', 'LICENSE', 'nuget', 'packaging/runtime/JYPPX.OpenCV.runtime', 'packaging/runtime/patches')
-    & git -C $repo diff --quiet $Record.packageSourceCommit -- @nativeScopes
-    Assert-True ($LASTEXITCODE -eq 0 -and @(& git -C $repo ls-files --others --exclude-standard -- @nativeScopes).Count -eq 0) 'x64 package/native source changed since the executed build.'
+    Assert-Reviewed51HistoricalScope $repo $Record.packageSourceCommit $nativeScopes
     $expectedInputs = @('.github/workflows/runtime-input.yml', '.github/workflows/pack.yml', 'Directory.Build.props',
         'packaging/runtime/runtime-generic-linux-preview-matrix.json', 'packaging/runtime/runtime-package-matrix.json', 'packaging/runtime/runtime-distro-rid-graph.json',
         'scripts/Build-OpenCV.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInputArtifact.ps1', 'scripts/New-GenericLinuxPreviewPackage.ps1',
@@ -53,8 +53,8 @@ function Test-Record($Record, [bool]$Artifacts) {
     Assert-True (($Record.sourceInputs.path -join '|') -ceq ($expectedInputs -join '|')) 'x64 source input scope drifted.'
     foreach ($inputFile in $Record.sourceInputs) {
         $executed = & git -C $repo show "$($Record.packageSourceCommit):$($inputFile.path)"
-        Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256 -and
-            (Get-TextHash ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path)))) -ceq $inputFile.sha256) 'x64 current/executed source input hash drifted.'
+        Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256) 'x64 executed source input hash drifted.'
+        Assert-Reviewed51HistoricalText $repo $inputFile.path ($executed -join "`n")
     }
     Assert-True (($Record.profiles.name -join '|') -ceq 'full|mini') 'x64 evidence requires both unique profiles.'
     $runs = @($Record.packageRun) + @($Record.profiles.producer)

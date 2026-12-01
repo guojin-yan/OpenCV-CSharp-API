@@ -6,13 +6,19 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 . (Join-Path $PSScriptRoot 'LocalLinux51.Common.ps1')
 $repo = (Resolve-Path $RepositoryRoot).Path
 $path = if ([IO.Path]::IsPathRooted($EvidencePath)) { $EvidencePath } else { Join-Path $repo $EvidencePath }
 $json = [IO.File]::ReadAllText($path)
 $record = $json | ConvertFrom-Json
 if (-not (Test-Json -Json $json -SchemaFile (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.schema.json') -ErrorAction Stop)) { throw 'Linux evidence schema failed.' }
-$source = Get-LocalLinux51SourceSet $repo
+$currentSource = Get-LocalLinux51SourceSet $repo
+$historicalPaths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-standard -- @($currentSource.paths))
+if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate historical Linux inputs.' }
+$historicalRows = @(Get-Reviewed51HistoricalSourceRows $repo $historicalPaths)
+$source = [ordered]@{ paths = $currentSource.paths; fileCount = $historicalRows.Count;
+    sha256 = Get-LocalLinux51TextHash ((@($historicalRows | ForEach-Object { "$($_.path)|$($_.bytes)|$($_.sha256)" }) -join "`n") + "`n") }
 $matrix = Get-Content (Join-Path $repo 'packaging/runtime/runtime-generic-linux-preview-matrix.json') -Raw | ConvertFrom-Json
 $consumerAst = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $repo 'scripts/Test-GitHubPackConsumerRestoreSurface.ps1'), [ref]$null, [ref]$null)
 $nameFunction = $consumerAst.Find({ param($a) $a -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $a.Name -ceq 'Get-NativeFileNames' }, $true)

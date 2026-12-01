@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "openCvVersion": "5.1.0",
+  "status": "passed",
+  "platform": "linux",
+  "lineEndings": 2,
+  "idempotence": true,
+  "legacy50Compatible": true,
+  "runtimeProfiles": [
+    "full",
+    "mini"
+  ],
+  "rejectedInputs": 10,
+  "rejectedInputsPreserveSourceAndOutput": true,
+  "describeOnlyPreservesSource": true,
+  "realBuildEntrypoint": true,
+  "realCMakeOrderingFixture": true,
+  "freshOpenCvBuild": false,
+  "binariesValidatedByThisFixture": false,
+  "sourceInputs": [
+    {
+      "path": "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch",
+      "bytes": 8014,
+      "sha256": "db231c523bea3fa5e79e8739a796d78fb42ed4b60a1ae60ed483f63229cf41f2"
+    },
+    {
+      "path": "scripts/Apply-OpenCvSourcePatches.ps1",
+      "bytes": 3118,
+      "sha256": "8e396c9e8e16fc50e92b8f62522c05fcf86b4e387f60068cbb6ff57d5eb1bc87"
+    },
+    {
+      "path": "scripts/Apply-Protobuf51SecurityPatch.ps1",
+      "bytes": 5403,
+      "sha256": "30d21735a3dc6b3f047f0304c3628866809ea62f38ba7a8c90d6a778d72b88ad"
+    },
+    {
+      "path": "scripts/Build-OpenCV.ps1",
+      "bytes": 20503,
+      "sha256": "fbb098b3f347d06bb0c4b608f0beef72d07b6c843d7281b97c42b34dc4d75a67"
+    },
+    {
+      "path": "scripts/HistoricalBuild51.Common.ps1",
+      "bytes": 5792,
+      "sha256": "6970859b221bb5ff1184a6cded0f1ad431556d0b678e97bb356fb70c951e7c61"
+    },
+    {
+      "path": "scripts/New-RuntimeInputArtifact.ps1",
+      "bytes": 23107,
+      "sha256": "ac37b92b82013534fa895c738ac408f73f08fc7ce2eff1508f8be5cbf87cc941"
+    },
+    {
+      "path": "scripts/Test-Default51SourcePatchFlow.ps1",
+      "bytes": 11892,
+      "sha256": "0e3a70384639ccd0795e552a4870ce408fe6f3d9ae9b319863ab31019d74762f"
+    }
+  ],
+  "fixtureSourceArchiveSha256": "481bbc9286d2846da45bd6a4044db99b30941c8004f6bbaf1c697075a0f2b184"
+}

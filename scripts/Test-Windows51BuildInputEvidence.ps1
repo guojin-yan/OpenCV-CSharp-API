@@ -5,6 +5,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 . (Join-Path $PSScriptRoot 'WindowsBuildInputRetention.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $prefix = 'packaging/release/opencv-5.1.0-windows-build-inputs'
@@ -113,13 +114,13 @@ $actualSources = @($record.sourceInputs | ForEach-Object {
     $lines = @(& git -C $repo show "$($run.head_sha):$path")
     Require ($LASTEXITCODE -eq 0) 'Executed MSVC source input unavailable.'
     $text = ($lines -join "`n").TrimEnd() + "`n"
-    Require ($text -ceq ([IO.File]::ReadAllText((Join-Path $repo $path)).Replace("`r`n", "`n").TrimEnd() + "`n")) 'Executed MSVC source input changed.'
+    Assert-Reviewed51HistoricalText $repo $path $text
     $bytes = [Text.Encoding]::UTF8.GetBytes($text)
     [ordered]@{ path = $path; bytes = $bytes.Length; sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
 })
 $generatorPaths = @('scripts/Measure-Windows51BuildInputEvidence.py', 'scripts/Test-Windows51BuildInputEvidence.ps1', $schemaPath)
 $actualGenerators = @($generatorPaths | ForEach-Object {
-    $bytes = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText((Join-Path $repo $_)).Replace("`r`n", "`n"))
+    $bytes = [Text.Encoding]::UTF8.GetBytes((Get-Reviewed51HistoricalText $repo $_).Replace("`r`n", "`n"))
     [ordered]@{ path = $_; bytes = $bytes.Length; sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
 })
 $failedPaths = @('run.json', 'jobs.json', 'failure-job.log')

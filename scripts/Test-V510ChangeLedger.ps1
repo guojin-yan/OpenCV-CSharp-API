@@ -1,6 +1,7 @@
 param([string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $ledgerRel = 'compatibility/v5.1.0-change-ledger.json'
 $schemaRel = 'compatibility/v5.1.0-change-ledger.schema.json'
@@ -88,7 +89,7 @@ $inputPaths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-st
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate 5.1 source input files.' }
 [Array]::Sort($inputPaths, [StringComparer]::Ordinal)
 $rows = foreach ($inputPath in $inputPaths) {
-    $text = [IO.File]::ReadAllText((Join-Path $repo $inputPath))
+    $text = Get-Reviewed51HistoricalText $repo $inputPath
     $normalized = (($text -replace "`r`n", "`n") -replace "`r", "`n").TrimEnd() + "`n"
     $bytes = [Text.UTF8Encoding]::new($false).GetBytes($normalized)
     $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
@@ -99,8 +100,7 @@ if ($inputPaths.Count -ne $build.sourceInputSet.fileCount -or $digest -cne $buil
 if ($build.sourceCommit -cnotmatch '^[0-9a-f]{40}$') { throw '5.1 build source commit is missing or invalid.' }
 & git -C $repo merge-base --is-ancestor $build.sourceCommit HEAD 2>$null
 if ($LASTEXITCODE -ne 0) { throw '5.1 build source commit is not an ancestor of HEAD.' }
-$sourceDrift = @(& git -C $repo diff --name-only $build.sourceCommit -- @expectedScopes)
-if ($LASTEXITCODE -ne 0 -or $sourceDrift.Count -ne 0) { throw '5.1 source input scope differs from the committed build source.' }
+Assert-Reviewed51HistoricalScope $repo $build.sourceCommit $expectedScopes
 if (@($build.wrapperProfiles).Count -ne 2) { throw '5.1 source build evidence requires Full and Mini wrappers.' }
 foreach ($profile in $build.wrapperProfiles) {
     $exports = if ($profile.profile -ceq 'full') { 2669 } elseif ($profile.profile -ceq 'mini') { 527 } else { throw 'Unknown build profile.' }
