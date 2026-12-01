@@ -38,6 +38,11 @@ $retained = [Collections.Generic.Dictionary[string, string]]::new([StringCompare
 function Retain([string]$Path, [string]$Name) {
     Assert-Windows51Security ((Test-Path -LiteralPath $Path -PathType Leaf) -and -not $retained.ContainsKey($Name)) ('Missing or duplicate security file: ' + $Name)
     $retained.Add($Name, $Path)
+    # Preserve each original input immediately, including an incomplete run.
+    # A later compiler/probe/parser failure must leave inspectable raw bytes.
+    $copy = Join-Path $output ('retained-inputs/' + $Name)
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($copy))
+    Copy-Item -LiteralPath $Path -Destination $copy
 }
 $sourceInputs = foreach ($name in @('.github/workflows/windows-51-security-rebuild.yml', 'scripts/Collect-Windows51SecurityBuild.ps1',
     'scripts/Windows51Security.Common.ps1', 'scripts/WindowsBuildInputRetention.Common.ps1', 'scripts/Test-Windows51SecurityBuild.ps1',
@@ -66,9 +71,11 @@ if ($producer.profile -ceq 'full') {
     })
     Assert-Windows51Security ($logs.Count -ge 5) 'Missing original Protobuf/DNN tracking logs.'
     foreach ($file in $logs) {
-        try { $null = Read-Windows51SecurityTrackingLog ([IO.File]::ReadAllBytes($file.FullName)) }
-        catch { throw "Invalid retained tracking log '$($file.FullName)': $_" }
         Retain $file.FullName ('tracking/' + [IO.Path]::GetRelativePath($plan.BuildDir, $file.FullName).Replace('\', '/'))
+        if (Test-Windows51SecurityDependencyLog $file.Name) {
+            try { $null = Read-Windows51SecurityTrackingLog ([IO.File]::ReadAllBytes($file.FullName)) }
+            catch { throw "Invalid retained tracking log '$($file.FullName)': $_" }
+        }
     }
     $compiler = [string]$inputs.host.compiler
     $compilerSuffix = if ($arm64) { '[\\/]Hostarm64[\\/]arm64[\\/]cl\.exe$' } else { '[\\/]Hostx64[\\/]x86[\\/]cl\.exe$' }

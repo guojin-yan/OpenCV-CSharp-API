@@ -16,6 +16,12 @@ function Read-Windows51SecurityTrackingLog([byte[]]$Bytes) {
     Read-WindowsBuildTrackingLog $Bytes
 }
 
+function Test-Windows51SecurityDependencyLog([string]$Name) {
+    # CustomBuild logs have a task-specific format and do not establish the
+    # C++ compiler/archive/linker chain. Keep them as opaque original bytes.
+    return $Name -match '(?i)(?:^|[\\/])(?:CL|Lib-link|link)\.(?:read|write)\.\d+\.tlog$'
+}
+
 function Get-Windows51SecurityFile([string]$Path, [string]$Name) {
     [ordered]@{ path = $Name; bytes = (Get-Item -LiteralPath $Path).Length; sha256 = Get-Windows51SecurityHash $Path }
 }
@@ -135,7 +141,7 @@ function Read-Windows51SecuritySnapshot([string]$Directory) {
         $dnn = @($record.nativeBindings | Where-Object { $_.buildPath -match '[\\/]opencv_dnn510\.dll$' })
         Assert-Windows51Security ($dnn.Count -eq 1) 'Missing exact DNN native output binding.'
         foreach ($name in $files.Keys) {
-            if ($name -notlike 'tracking/*') { continue }
+            if ($name -notlike 'tracking/*' -or -not (Test-Windows51SecurityDependencyLog $name)) { continue }
             $groups = @(Read-Windows51SecurityTrackingLog $files[$name])
             foreach ($group in $groups) {
                 if ($name -match '(?i)libprotobuf\.tlog/CL\.read\.1\.tlog$') {

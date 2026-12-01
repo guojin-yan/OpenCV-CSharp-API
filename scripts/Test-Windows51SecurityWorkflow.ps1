@@ -54,6 +54,12 @@ $fixed = Get-Content (Join-Path $repo 'packaging/release/opencv-5.1.0-protobuf-s
 Assert-Windows51Security (@(Read-Windows51SecurityTrackingLog ([byte[]]@())).Count -eq 0) 'An empty MSBuild task log must not establish an input.'
 $tracking = [Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes("^D:\source\wire_format.cc`r`nD:\source\wire_format_lite.h`r`n")
 Assert-Windows51Security (@(Read-Windows51SecurityTrackingLog $tracking).Count -eq 1) 'Original nonempty tracking must still parse.'
+foreach ($name in @('CL.read.1.tlog', 'Lib-link.write.1.tlog', 'opencv_dnn.tlog/link.read.1.tlog')) {
+    Assert-Windows51Security (Test-Windows51SecurityDependencyLog $name) 'Required compiler/archive/linker log was omitted.'
+}
+foreach ($name in @('CustomBuild.read.1.tlog', 'CustomBuild.write.1.tlog', 'CL.command.1.tlog', 'CL.read.1.tlog.forged')) {
+    Assert-Windows51Security (-not (Test-Windows51SecurityDependencyLog $name)) 'A non-dependency log must not establish the compile/link chain.'
+}
 Reject { Read-Windows51SecurityTrackingLog ([Text.Encoding]::UTF8.GetBytes('not a UTF-16LE tracking log')) }
 Reject { Read-Windows51SecurityTrackingLog ([byte[]]@(255)) }
 Assert-Windows51FixedProbe $fixed
