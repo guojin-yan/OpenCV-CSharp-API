@@ -1740,6 +1740,19 @@ function Get-Record {
         "scripts/HostedWindows51Sbom.Common.ps1",
         "scripts/New-HostedWindows51PackageSbom.ps1",
         "scripts/Test-HostedWindows51PackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.schema.json",
+        "scripts/HostedWindows51SecuritySbom.Common.ps1",
+        "scripts/New-HostedWindows51SecurityPackageSbom.ps1",
+        "scripts/Test-HostedWindows51SecurityPackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x86/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x86/JYPPX.OpenCV.runtime.win-x86.5.1.0.spdx.json",
         ".github/workflows/windows-x64-51-build-inputs.yml",
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
@@ -2547,6 +2560,9 @@ function Get-Record {
             CurrentHostedWindows51SbomEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json"
             CurrentHostedWindows51PackageInventoryValidated = $true
             CurrentHostedWindows51FinalSbomApproved = $false
+            CurrentHostedWindows51SecuritySbomEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.json"
+            CurrentHostedWindows51SecurityPackageInventoryValidated = $true
+            CurrentHostedWindows51SecurityFinalSbomApproved = $false
             CurrentHostedWindows51BuildInputEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json"
             CurrentHostedWindows51BuildInputsValidated = $true
             CurrentHostedWindows51ComponentAttributionComplete = $false

@@ -1,0 +1,945 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "JYPPX.OpenCV.CSharp.API-5.1.0-sbom",
+  "documentNamespace": "https://github.com/guojin-yan/OpenCV-CSharp-API/sbom/JYPPX.OpenCV.CSharp.API/5.1.0/4699270c39d5c1460a103f767e0b270951e32a78bf7b055d957dbd6c12a0933c",
+  "creationInfo": {
+    "created": "2026-12-01T15:32:42Z",
+    "creators": [
+      "Tool: OpenCV-CSharp-API/scripts/New-ReleasePackageSbom.ps1@1.0.0"
+    ],
+    "comment": "Deterministic release SBOM for normalized package SHA256 4699270c39d5c1460a103f767e0b270951e32a78bf7b055d957dbd6c12a0933c at source commit 3c559bf6ff20caec301545167e65c03d13079d1f."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "name": "JYPPX.OpenCV.CSharp.API",
+      "versionInfo": "5.1.0",
+      "packageFileName": "JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "supplier": "Person: guojin-yan",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "c5bcb6e9486219c3b5e0e253306819be728aa39f"
+      },
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4699270c39d5c1460a103f767e0b270951e32a78bf7b055d957dbd6c12a0933c"
+        }
+      ],
+      "homepage": "https://github.com/guojin-yan/OpenCV-CSharp-API",
+      "sourceInfo": "https://github.com/guojin-yan/OpenCV-CSharp-API commit 3c559bf6ff20caec301545167e65c03d13079d1f; OpenCV 5.1.0.",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright (c) 2026 guojin-yan",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:nuget/JYPPX.OpenCV.CSharp.API@5.1.0"
+        }
+      ],
+      "comment": "Managed OpenCV CSharp API binding; a matching RID/profile runtime package supplies the native OpenCV 5.1.0 implementation."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-OpenCV",
+      "name": "OpenCV",
+      "versionInfo": "5.1.0",
+      "supplier": "Organization: OpenCV",
+      "downloadLocation": "https://github.com/opencv/opencv/archive/refs/tags/5.1.0.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:github/opencv/opencv@5.1.0"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-0001-a7d458a6a829",
+      "fileName": "./JYPPX.OpenCV.CSharp.API.nuspec",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "27cd44a70ba139428423bf44838490310fd81828"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a7d458a6a8292500acc71dc203c62a14e65e4edfa0a4fe72f6854d374927d451"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0002-5877cdf0ae87",
+      "fileName": "./README.md",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "433fafdfdbfe30a53bc6ecf0c46ed5d82ea48ae0"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5877cdf0ae87562c5890e62fabcfaf51b55938ed9448988ef0c56e18fbe3c529"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0003-6bf8419acc82",
+      "fileName": "./[Content_Types].xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4374852164930e0a0f3bee8dcaeda6e083783820"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6bf8419acc82f6b4c0289a729853fdb7db82f0383b07edc1429451dcb69266fb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0004-aa8305846493",
+      "fileName": "./_rels/.rels",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "37fa50b60be69e1b3c5a81d9a2ad5d4e357ef84e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa8305846493eb7bfd8c657f6a4e6701a7526ab1e38ce66b427cca09533df558"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0005-625afc2cba7e",
+      "fileName": "./lib/net10.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "aa02f3d696a7f0eadd76a4863ad7d01e1bced1b6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "625afc2cba7e5c4b8f96a7854016c15b47bf20d6afa37bcc238739814a1b12e9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0006-ff4d70df4ee3",
+      "fileName": "./lib/net10.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0007-43425e116c66",
+      "fileName": "./lib/net46/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d5bcea09733a1b63c20b4fdb4683a927ca2ae20d"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43425e116c6660a8ca4fb9e2c7041bf03ee5eab6664e9f004b0a68d36d82d74d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0008-f79a8fe72356",
+      "fileName": "./lib/net46/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0009-6c23e23d55fb",
+      "fileName": "./lib/net461/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a9c2754d396fcd1afc7efcadbfac8ada9e17d87c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6c23e23d55fb28226db0225dd7cc56a0e404b39b144487e29557cb965ac0140f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0010-f79a8fe72356",
+      "fileName": "./lib/net461/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0011-7d0180c17c64",
+      "fileName": "./lib/net462/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0aa1c53097a3bfea01ff79cfd91de5cc3a64e07c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7d0180c17c6409a9a352c69b0421bc879a93b6d4df9b211977445c9f390dfb1f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0012-f79a8fe72356",
+      "fileName": "./lib/net462/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0013-0f8abaf21282",
+      "fileName": "./lib/net47/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d863e33214a48fc0de2ba4cc28e672138d47a905"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0f8abaf212821eab761fe265376214027e972109868e5bc339d035ad171f7bdc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0014-f79a8fe72356",
+      "fileName": "./lib/net47/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0015-4d7a05d7b55e",
+      "fileName": "./lib/net471/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1d2d335f2ab1afa9cca6b46d971f86f8be32504b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4d7a05d7b55e56dca113755029a670ade257f07e201b05e056c6950edb821645"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0016-f79a8fe72356",
+      "fileName": "./lib/net471/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0017-e7a881f642a7",
+      "fileName": "./lib/net472/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "30d703c60dfa6db417ca5c9f6dd4d75ec5a5a4c2"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e7a881f642a72e659ee6119fc04e1d8053c33420d7ef76a3121345e552400910"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0018-f79a8fe72356",
+      "fileName": "./lib/net472/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0019-288c75e730ee",
+      "fileName": "./lib/net48/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5e1470f79724148d6d1151b5d84c7be44c24feea"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "288c75e730ee1ae32f48eed5608f54a7350faa0cbd80baba192e3833a601c254"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0020-f79a8fe72356",
+      "fileName": "./lib/net48/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0021-b97a60281e56",
+      "fileName": "./lib/net481/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3b55eef33766f767c913c52fb1c35274d9e7c276"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b97a60281e563913198a311ad2179c570218cbcbca4d26d51e504621342e21b6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0022-f79a8fe72356",
+      "fileName": "./lib/net481/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fb0b9145d632f863a672712aea3e43ab90b99d16"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79a8fe72356df90152a1652c08d3247193a40b05686e8a598a39c5e14d36139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0023-a7a4afb05291",
+      "fileName": "./lib/net5.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1384dcf2fd6ceef3b931b52644ee7f131b1bbc3e"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a7a4afb05291bc0777f768ac2e6126ebebbe92069671ffc5f9f81c4426efd1d5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0024-ff4d70df4ee3",
+      "fileName": "./lib/net5.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0025-80a5cfea6822",
+      "fileName": "./lib/net6.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "719e29f58195b6c61408e1e51a10edc4b91eda57"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "80a5cfea68220a2576db222905f8fe1de9a15b0d146940fe7ec9e3486cbc338a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0026-ff4d70df4ee3",
+      "fileName": "./lib/net6.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0027-0b0c30b56401",
+      "fileName": "./lib/net7.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "33858d7fdc0aaee5c473b82163daae0e38ffdcfe"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0b0c30b56401bcb3ee8b596711ea76a76c6b2fb7490cad4e7bb37f71d342d7a6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0028-ff4d70df4ee3",
+      "fileName": "./lib/net7.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0029-245d00e8af6a",
+      "fileName": "./lib/net8.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e687f7b42341d6df209e17367a55d8f28938a2ed"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "245d00e8af6a81bf4d8650dcc377cce6dce2134e4d1b118858983fb42228b8e0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0030-ff4d70df4ee3",
+      "fileName": "./lib/net8.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0031-fa7ce82d9de3",
+      "fileName": "./lib/net9.0/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "de5821d634d8448bc6d3ddc8d2d4e4d4db767cc6"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa7ce82d9de388db97a07d4225c6801fd60eb907c50cb32818fa207cb4eb44e8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0032-ff4d70df4ee3",
+      "fileName": "./lib/net9.0/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0033-9fd3ed222e30",
+      "fileName": "./lib/netcoreapp3.1/JYPPX.OpenCV.CSharp.API.dll",
+      "fileTypes": [
+        "BINARY"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "88fa9c8b3b0b39084ff6b0faa742eacfe92fa8cb"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9fd3ed222e3057182adc18f1270df6f9d2248a5858da517b56045882c5d55c3f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0034-ff4d70df4ee3",
+      "fileName": "./lib/netcoreapp3.1/JYPPX.OpenCV.CSharp.API.xml",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0c82f0b61c0cb632828a7f781981c101f1a774f1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ff4d70df4ee3345d64373050fd3fa8f3fbb8705fa028fa57c8275de38f49ba51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0035-f85de97828d9",
+      "fileName": "./logo.jpg",
+      "fileTypes": [
+        "OTHER"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9e4824760a10cf1a2925118a09631b484a5e8184"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-0036-ca57ce51f09b",
+      "fileName": "./package/services/metadata/core-properties/core-properties.psmdcp",
+      "fileTypes": [
+        "TEXT"
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dd49cab1e3948f5b889a90c58c0c6a77d469291a"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ca57ce51f09b0182ccbe31c5239003b136a1b2f9eb5590d458dc66a40e819205"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OpenCV"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0001-a7d458a6a829"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0002-5877cdf0ae87"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0003-6bf8419acc82"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0004-aa8305846493"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0005-625afc2cba7e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0006-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0007-43425e116c66"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0008-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0009-6c23e23d55fb"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0010-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0011-7d0180c17c64"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0012-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0013-0f8abaf21282"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0014-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0015-4d7a05d7b55e"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0016-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0017-e7a881f642a7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0018-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0019-288c75e730ee"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0020-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0021-b97a60281e56"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0022-f79a8fe72356"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0023-a7a4afb05291"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0024-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0025-80a5cfea6822"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0026-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0027-0b0c30b56401"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0028-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0029-245d00e8af6a"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0030-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0031-fa7ce82d9de3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0032-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0033-9fd3ed222e30"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0034-ff4d70df4ee3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0035-f85de97828d9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-JYPPX.OpenCV.CSharp.API",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-0036-ca57ce51f09b"
+    }
+  ]
+}

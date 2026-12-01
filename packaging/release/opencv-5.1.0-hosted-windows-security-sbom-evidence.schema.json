@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenCV 5.1.0 original hosted Windows security package-bound SPDX inventories",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "created",
+    "generatorInputs",
+    "sources",
+    "packages",
+    "limits",
+    "limitations",
+    "originalProducerArtifacts"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-hosted-windows-security-sbom-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-windows-security-package-inventory"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "generatorInputs": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/package"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "published",
+        "signed",
+        "approved",
+        "finalReleaseSetComplete",
+        "activeIdentityPromoted",
+        "transitiveComponentInventoryComplete",
+        "vulnerabilityReviewComplete",
+        "allRidsRemediated"
+      ],
+      "properties": {
+        "published": {
+          "const": false
+        },
+        "signed": {
+          "const": false
+        },
+        "approved": {
+          "const": false
+        },
+        "finalReleaseSetComplete": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "transitiveComponentInventoryComplete": {
+          "const": false
+        },
+        "vulnerabilityReviewComplete": {
+          "const": false
+        },
+        "allRidsRemediated": {
+          "const": false
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "originalProducerArtifacts": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "archive"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archive": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha1",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha1": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rid",
+        "role",
+        "sourceCommit",
+        "hostedRunId",
+        "packageId",
+        "fileName",
+        "artifactCopies",
+        "bytes",
+        "sha256",
+        "entries",
+        "entryCount",
+        "sbom"
+      ],
+      "properties": {
+        "rid": {
+          "enum": [
+            "win-x64",
+            "win-arm64",
+            "win-x86"
+          ]
+        },
+        "role": {
+          "enum": [
+            "managed",
+            "full",
+            "mini"
+          ]
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "hostedRunId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "packageId": {
+          "type": "string",
+          "pattern": "^JYPPX\\.OpenCV\\."
+        },
+        "fileName": {
+          "type": "string",
+          "pattern": "\\.5\\.1\\.0\\.nupkg$"
+        },
+        "artifactCopies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^artifacts/"
+          }
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "entryCount": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "sbom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "regenerationIdentical",
+            "checkPassed"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^packaging/release/opencv-5\\.1\\.0-hosted-windows-security-sbom/"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "regenerationIdentical": {
+              "const": true
+            },
+            "checkPassed": {
+              "const": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

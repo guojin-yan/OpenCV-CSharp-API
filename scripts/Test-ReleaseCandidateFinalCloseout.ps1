@@ -1611,6 +1611,19 @@ function Get-ExpectedEvidencePaths {
         "scripts/HostedWindows51Sbom.Common.ps1",
         "scripts/New-HostedWindows51PackageSbom.ps1",
         "scripts/Test-HostedWindows51PackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.schema.json",
+        "scripts/HostedWindows51SecuritySbom.Common.ps1",
+        "scripts/New-HostedWindows51SecurityPackageSbom.ps1",
+        "scripts/Test-HostedWindows51SecurityPackageSbom.ps1",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x64/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-arm64/JYPPX.OpenCV.runtime.win-arm64.mini.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x86/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-windows-security-sbom/win-x86/JYPPX.OpenCV.runtime.win-x86.5.1.0.spdx.json",
         ".github/workflows/windows-x64-51-build-inputs.yml",
         "scripts/WindowsBuildInputRetention.Common.ps1",
         "scripts/Collect-Windows51BuildInputs.ps1",
@@ -2599,6 +2612,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentHostedWindows51SbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json' -and
         $revision.CurrentHostedWindows51SbomEvidence.Sha256 -ceq $hostedWindowsSbomHash -and $revision.CurrentHostedWindows51PackageInventoryValidated -and
         -not $revision.CurrentHostedWindows51FinalSbomApproved) -Issue 'Final closeout hosted Windows SPDX inventory cannot imply final SBOM approval'
+    $hostedWindowsSecuritySbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedWindows51SecuritySbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-windows-security-sbom-evidence.json' -and
+        $revision.CurrentHostedWindows51SecuritySbomEvidence.Sha256 -ceq $hostedWindowsSecuritySbomHash -and $revision.CurrentHostedWindows51SecurityPackageInventoryValidated -and
+        -not $revision.CurrentHostedWindows51SecurityFinalSbomApproved) -Issue 'Final closeout Windows security SPDX binding and final approval boundary drifted'
     $hostedWindowsBuildInputHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentHostedWindows51BuildInputEvidence.Path -ceq 'packaging/release/opencv-5.1.0-windows-build-inputs-evidence.json' -and
         $revision.CurrentHostedWindows51BuildInputEvidence.Sha256 -ceq $hostedWindowsBuildInputHash -and $revision.CurrentHostedWindows51BuildInputsValidated -and
@@ -2938,6 +2955,25 @@ Assert-FixtureRejected -Name "refreshed Linux AOT receipt hash drift" -ExpectedI
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshAotEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "Windows security SPDX receipt hash" -ExpectedIssue "Windows security SPDX binding" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedWindows51SecuritySbomEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Windows security SPDX missing inventory" -ExpectedIssue "Windows security SPDX binding" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedWindows51SecurityPackageInventoryValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Windows security SPDX premature final approval" -ExpectedIssue "Windows security SPDX binding" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedWindows51SecurityFinalSbomApproved = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

@@ -596,6 +596,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "OpenCV 5.1 hosted Windows security package SPDX inventory"
+        Script = Join-Path $repo "scripts/Test-HostedWindows51SecurityPackageSbom.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Windows MSVC build input retention"
         Script = Join-Path $repo "scripts/Test-WindowsBuildInputRetention.ps1"
         Arguments = @("-RepositoryRoot", $repo)
