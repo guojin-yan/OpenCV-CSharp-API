@@ -1619,6 +1619,21 @@ function Get-ExpectedEvidencePaths {
         "tools/Windows51ThirdPartyPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/windows-build.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/windows-consumers.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/linux-build.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/linux-consumers.zip",
+        "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch",
+        "scripts/Apply-Protobuf51SecurityPatch.ps1",
+        "scripts/Build-Protobuf51RemediatedCandidate.ps1",
+        "scripts/Test-Protobuf51SecurityPatch.ps1",
+        "scripts/New-Protobuf51SecurityCandidates.py",
+        "scripts/Invoke-Protobuf51LinuxConsumer.ps1",
+        "scripts/Measure-Protobuf51RemediationEvidence.py",
+        "scripts/Test-Protobuf51RemediationEvidence.ps1",
+        "scripts/Test-Protobuf51RemediationEvidence.py",
         "packaging/release/opencv-5.1.0-protobuf-security-evidence.json",
         "packaging/release/opencv-5.1.0-protobuf-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-protobuf-security/api/cve-2022-1941-fix.json",
@@ -2570,11 +2585,13 @@ function Test-Record {
         Assert-True -List $List -Condition (-not [string]::IsNullOrWhiteSpace([string]$blocker.Status) -and -not [string]::IsNullOrWhiteSpace([string]$blocker.Evidence)) -Issue "Final closeout blocker lacks status/evidence" -Text $blocker.Id
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
-    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Retained Windows/Linux Protobuf 3.19.1 static libraries reproduce CVE-2022-1941 MessageSet memory amplification (8 fixed-behavior failures each). An isolated Linux upstream-patch control passes 18 cases. Apply the reviewed fix and rebuild affected runtime packages, rerun security probes and consumers, and refresh source/package-bound evidence. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production build integration, remaining RIDs and hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"
     $androidBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "android-arm-device-evidence" })
+    $remediationHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json")).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentProtobuf51RemediationEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json" -and $revision.CurrentProtobuf51RemediationEvidence.Sha256 -ceq $remediationHash -and $revision.CurrentProtobuf51DedicatedX64CandidatesValidated -eq $true -and $revision.CurrentProtobuf51DefaultBuildFlowRemediated -eq $false -and $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue "Final closeout dedicated security rebuild cannot imply default-flow or all-RID remediation"
     Assert-True -List $List -Condition ($androidBlocker.Count -eq 1 -and $androidBlocker[0].Status -eq "android-evidence-pending" -and $androidBlocker[0].Evidence -match "x64/x86 Full and Mini" -and $androidBlocker[0].Evidence -match "single-loader emulator loading evidence" -and $androidBlocker[0].Evidence -match "ARM/ARM64" -and $androidBlocker[0].Evidence -match "device loading evidence") -Issue "Final closeout Android blocker must distinguish verified x64/x86 emulators from pending ARM device evidence"
 }
 
@@ -2631,6 +2648,18 @@ Assert-FixtureRejected -Name "source hash drift" -ExpectedIssue "source-set dige
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.SourceSet.Sha256 = "0" * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Protobuf default build falsely remediated" -ExpectedIssue "dedicated security rebuild" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51DefaultBuildFlowRemediated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Protobuf all RIDs falsely remediated" -ExpectedIssue "dedicated security rebuild" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51AllRidsRemediated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "historical evidence promoted to 5.1" -ExpectedIssue "5.1 revision evidence boundary" -Action {

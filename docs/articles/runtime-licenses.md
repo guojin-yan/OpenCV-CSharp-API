@@ -108,6 +108,18 @@ Run `scripts/Test-Protobuf51SecurityEvidence.ps1` to verify the retained review 
 
 保留的 Windows/Linux Protobuf 3.19.1 静态库均复现 CVE-2022-1941；独立补丁对照库 18 项通过，现有候选包尚未修复。必须修复并重新构建相关运行时、复测和刷新证据后，才能解除此发布阻断；当前没有证明 ONNX 或托管入口可利用。
 
+## Dedicated Protobuf security rebuild candidates
+
+The [remediation evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json) records new local Windows/Linux x64 Full/Mini candidates, version `5.1.0-security.e69f804`. A dedicated builder applies the reviewed three-file upstream fix to fresh official OpenCV/contrib 5.1.0 checkouts. Both actual rebuilt Protobuf libraries pass all 18 fixed-behavior cases, including one 32,768-byte payload for the 32,902-byte amplification input. The backport retains the upstream 3.19.1 version macro. Both profiles share a Full upstream build; a separate minimal upstream build is not claimed.
+
+Twelve native CTests pass across both systems. PE/ELF checks bind the new runtime bytes and dependency closure. Eight fresh NuGet consumers cover Full/Mini on .NET 8 and .NET 10, with zero restore/publish warnings, exact PNG pixels, three MJPG frames and EOF, Full ONNX numerical inference and Mini importer omission. Windows uses installed SDKs without producer-isolation claims; the Ubuntu 22.04 container has no compiler or producer mounts. The candidates retain the parent notice/source-license bytes and archive historical provenance verbatim under `build/pre-security-metadata.zip`; their new provenance identifies the actual security rebuild.
+
+Use `scripts/Apply-Protobuf51SecurityPatch.ps1` and `scripts/Build-Protobuf51RemediatedCandidate.ps1` for this dedicated path. The patch helper rejects source/version/partial-patch drift before changing source files, supports LF/CRLF inputs and is idempotent. `scripts/Test-Protobuf51RemediationEvidence.ps1 -RequireArtifacts` verifies retained build inputs, raw logs, actual-library probes, candidate bytes and consumers. Both systems resumed after successful upstream compilation because the original driver counted forwarding/build-tree CMake configurations alongside the installed target configuration; original logs/input snapshots and both continuation implementations are retained separately.
+
+**The global release blocker remains open.** Default build-flow integration, other RIDs, hosted security rebuilds, complete component review and final release approval remain pending. Original source caches, libraries and packages keep their recorded vulnerable bytes. No OpenCV ONNX/managed exploitability is asserted.
+
+Windows/Linux x64 四份新候选已实际应用补丁并重编，36 项库级安全回归、12 项原生测试和 8 组真实 NuGet 消费者通过。默认生产构建流程、其他 RID 与云端安全重编仍待完成；原始包没有被改写，也尚未解除整体发布阻断。
+
 ## OpenCV 5.1 Linux candidate supplements
 
 The retained Ubuntu 22.04 build's Ninja graph, valid compiler dependency records and actual static archive members identify 15 third-party components across the 17 upstream modules. The new [local supplement evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json) records eight archives, 1,201 compiled objects, 3,079 observed input files and 2,054 checked official Git blobs. It also preserves 1,920 leading source notices. ADE is excluded because no linked archive or compiler input uses it in this build. System shared libraries remain distribution dependencies.

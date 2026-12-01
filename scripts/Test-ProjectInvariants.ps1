@@ -616,6 +616,16 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Protobuf 5.1 reviewed security patch"
+        Script = Join-Path $repo "scripts/Test-Protobuf51SecurityPatch.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
+        Name = "Protobuf 5.1 rebuilt security candidates"
+        Script = Join-Path $repo "scripts/Test-Protobuf51RemediationEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Release signing boundary"
         Script = Join-Path $repo "scripts/Test-ReleaseSigningBoundary.ps1"
         Arguments = @("-RepositoryRoot", $repo)

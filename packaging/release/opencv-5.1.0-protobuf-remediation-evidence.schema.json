@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dedicated OpenCV 5.1 Protobuf remediation candidate evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "openCvVersion", "cve", "createdUtc", "limits", "sourceInputs", "references", "retainedFiles", "platforms"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-protobuf-remediation-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-local-security-rebuild-candidates"},
+    "openCvVersion": {"const": "5.1.0"},
+    "cve": {"const": "CVE-2022-1941"},
+    "createdUtc": {"type": "string", "format": "date-time"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publicationAllowed", "hostedValidated", "activeIdentityPromoted", "completeVulnerabilityReview", "allRidsRemediated", "defaultBuildFlowRemediated", "originalCandidatesRemediated", "onnxExploitabilityDemonstrated", "scope"],
+      "properties": {
+        "publicationAllowed": {"const": false},
+        "hostedValidated": {"const": false},
+        "activeIdentityPromoted": {"const": false},
+        "completeVulnerabilityReview": {"const": false},
+        "allRidsRemediated": {"const": false},
+        "defaultBuildFlowRemediated": {"const": false},
+        "originalCandidatesRemediated": {"const": false},
+        "onnxExploitabilityDemonstrated": {"const": false},
+        "scope": {"type": "string", "minLength": 1}
+      }
+    },
+    "sourceInputs": {"type": "array", "minItems": 10, "items": {"$ref": "#/$defs/file"}},
+    "references": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/file"}},
+    "retainedFiles": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "platforms": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/platform"}}
+  },
+  "$defs": {
+    "file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^[^:/\\\\]+(?:/[^:/\\\\]+)*$"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "platform": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "rid", "buildArchive", "consumerArchive", "manifest", "buildArtifactRoot", "consumerRuns", "nativeCtestPassed", "fixedProbeCases"],
+      "properties": {
+        "id": {"enum": ["windows", "linux"]},
+        "rid": {"enum": ["win-x64", "ubuntu.22.04-x64"]},
+        "buildArchive": {"type": "string", "pattern": "^packaging/release/opencv-5.1.0-protobuf-remediation/(windows|linux)-build\\.zip$"},
+        "consumerArchive": {"type": "string", "pattern": "^packaging/release/opencv-5.1.0-protobuf-remediation/(windows|linux)-consumers\\.zip$"},
+        "manifest": {
+          "type": "object", "additionalProperties": false,
+          "required": ["schemaVersion", "execution", "build", "managed", "packages", "publicationAllowed", "completeVulnerabilityReview"],
+          "properties": {
+            "schemaVersion": {"const": 1},
+            "execution": {"const": "local-security-rebuild"},
+            "build": {"$ref": "#/$defs/file"},
+            "managed": {"type": "object"},
+            "packages": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+            "publicationAllowed": {"const": false},
+            "completeVulnerabilityReview": {"const": false}
+          }
+        },
+        "buildArtifactRoot": {"type": "string", "pattern": "^artifacts/"},
+        "consumerRuns": {"const": 4},
+        "nativeCtestPassed": {"const": 6},
+        "fixedProbeCases": {"const": 18}
+      }
+    }
+  }
+}

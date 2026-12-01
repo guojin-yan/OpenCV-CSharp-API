@@ -1748,6 +1748,21 @@ function Get-Record {
         "tools/Windows51ThirdPartyPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-thirdparty-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/windows-build.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/windows-consumers.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/linux-build.zip",
+        "packaging/release/opencv-5.1.0-protobuf-remediation/linux-consumers.zip",
+        "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch",
+        "scripts/Apply-Protobuf51SecurityPatch.ps1",
+        "scripts/Build-Protobuf51RemediatedCandidate.ps1",
+        "scripts/Test-Protobuf51SecurityPatch.ps1",
+        "scripts/New-Protobuf51SecurityCandidates.py",
+        "scripts/Invoke-Protobuf51LinuxConsumer.ps1",
+        "scripts/Measure-Protobuf51RemediationEvidence.py",
+        "scripts/Test-Protobuf51RemediationEvidence.ps1",
+        "scripts/Test-Protobuf51RemediationEvidence.py",
         "packaging/release/opencv-5.1.0-protobuf-security-evidence.json",
         "packaging/release/opencv-5.1.0-protobuf-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-protobuf-security/api/cve-2022-1941-fix.json",
@@ -2414,7 +2429,7 @@ function Get-Record {
         [ordered]@{ Id = "api-gap-implementation"; Status = "open-local-follow-up"; Evidence = "The structured ImgProc, ImgCodecs, VideoIO, Calib3D, Core, DNN, Features, ObjDetect, main CPU Photo, and main Video slices are closed at zero missing callable declarations. Repository-wide upstream parity and prioritized ownership/marshalling work remain open." },
         [ordered]@{ Id = "macos-support-decision"; Status = "decision-deferred"; Evidence = "macOS is outside the declared matrix until an explicit decision and native/consumer evidence exist." },
         [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64/ARM64 Full/Mini and x86 Full hosted packages/consumers, eight original Windows package-bound SPDX inventories, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
-        [ordered]@{ Id = "protobuf-cve-2022-1941"; Status = "remediation-and-rebuild-required"; Evidence = "Retained Windows/Linux Protobuf 3.19.1 static libraries reproduce CVE-2022-1941 MessageSet memory amplification (8 fixed-behavior failures each). An isolated Linux upstream-patch control passes 18 cases. Apply the reviewed fix and rebuild affected runtime packages, rerun security probes and consumers, and refresh source/package-bound evidence. OpenCV ONNX/managed exploitability has not been demonstrated." },
+        [ordered]@{ Id = "protobuf-cve-2022-1941"; Status = "remediation-and-rebuild-required"; Evidence = "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production build integration, remaining RIDs and hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated." },
         [ordered]@{ Id = "publication-authorization"; Status = "not-authorized"; Evidence = "No publish, tag, release, or mutable feed operation is authorized in the current quota state." },
         [ordered]@{ Id = "release-approval"; Status = "candidate-token-required"; Evidence = "OpenCV 5.1.0 requires new candidate review and authorization; the stable 5.0.0 exception does not apply to this version." },
         [ordered]@{ Id = "repository-signing-verification"; Status = "post-publication-required"; Evidence = "NuGet.org must add a Repository primary signature and pass exact payload comparison; GitHub Packages must be public, repository-linked, and byte-identical to the reviewed candidate." },
@@ -2471,6 +2486,10 @@ function Get-Record {
             CurrentProtobuf51SecurityReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-protobuf-security-evidence.json"
             CurrentProtobuf51OriginalCandidateRemediated = $false
             CurrentProtobuf51ManagedExploitabilityDemonstrated = $false
+            CurrentProtobuf51RemediationEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-protobuf-remediation-evidence.json"
+            CurrentProtobuf51DedicatedX64CandidatesValidated = $true
+            CurrentProtobuf51DefaultBuildFlowRemediated = $false
+            CurrentProtobuf51AllRidsRemediated = $false
             CurrentLocalLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-headless-evidence.json"
             CurrentLocalLinux51HeadlessCandidatesValidated = $true
             CurrentLocalLinux51ThirdPartyEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json"
