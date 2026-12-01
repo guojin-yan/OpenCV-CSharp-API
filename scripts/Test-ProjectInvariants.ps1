@@ -621,6 +621,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Protobuf 5.1 hosted Windows x64 security rebuild"
+        Script = Join-Path $repo "scripts/Test-HostedProtobuf51Evidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Protobuf 5.1 rebuilt security candidates"
         Script = Join-Path $repo "scripts/Test-Protobuf51RemediationEvidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)

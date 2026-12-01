@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "runId",
+    "executedSourceCommit",
+    "artifactRoot",
+    "artifacts",
+    "profiles",
+    "invariantsPassed",
+    "protobufLibrary",
+    "miniProtobufBuilt",
+    "fixedProbeCases",
+    "probeExecution",
+    "limits",
+    "sourceInputs",
+    "evidenceArchive",
+    "retainedFiles"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-windows-x64-security-rebuild"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "win-x64"
+    },
+    "runId": {
+      "const": 46587509889
+    },
+    "executedSourceCommit": {
+      "const": "6bf8831720eb4839b47aeccb059e1fd8fd45a461"
+    },
+    "artifactRoot": {
+      "type": "string",
+      "pattern": "^artifacts/"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "archive"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "archive": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "snapshotAudit"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          },
+          "snapshotAudit": {
+            "type": "object",
+            "minProperties": 8,
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "invariantsPassed": {
+      "const": 139
+    },
+    "protobufLibrary": {
+      "type": "object",
+      "required": [
+        "path",
+        "originalPath",
+        "exists",
+        "retained",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "originalPath": {
+          "type": "string"
+        },
+        "exists": {
+          "const": true
+        },
+        "retained": {
+          "const": true
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "miniProtobufBuilt": {
+      "const": false
+    },
+    "fixedProbeCases": {
+      "const": 18
+    },
+    "probeExecution": {
+      "const": "local-windows-x64-on-retained-hosted-library"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allRidsRemediated",
+        "historicalCandidatesRemediated",
+        "completeVulnerabilityReview",
+        "finalReleaseSbomApproved",
+        "activeIdentityPromoted",
+        "publicationAllowed",
+        "onnxExploitabilityDemonstrated",
+        "finalLinkedMemberSelectionProven"
+      ],
+      "properties": {
+        "allRidsRemediated": {
+          "const": false
+        },
+        "historicalCandidatesRemediated": {
+          "const": false
+        },
+        "completeVulnerabilityReview": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        },
+        "onnxExploitabilityDemonstrated": {
+          "const": false
+        },
+        "finalLinkedMemberSelectionProven": {
+          "const": false
+        }
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "evidenceArchive": {
+      "$ref": "#/$defs/file"
+    },
+    "retainedFiles": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  }
+}
