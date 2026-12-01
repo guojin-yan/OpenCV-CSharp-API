@@ -27,9 +27,12 @@ def workflow(text):
 
 
 def initialization(text):
-    trust = 'if [ "$security_role" = produce ]; then\n  git config --global --add safe.directory "$security_repo"\nfi\n'
+    trust = '\ngit config --global --add safe.directory "$security_repo"\n'
     s.require(trust in text and text.count('safe.directory') == 1
-              and text.index(trust) < text.index('python3 "$security_repo/scripts/HostedLinux51Security.py" install'), 'Trust only the mounted producer checkout before Git operations')
+              and text.index(trust) < text.index('python3 "$security_repo/scripts/HostedLinux51Security.py" install'), 'Trust only the mounted checkout for producer and consumer Git operations')
+    for manager in ['apt-get', 'dnf']:
+        install = next(line for line in text.splitlines() if manager in line and 'install ' in line and 'python3' in line)
+        s.require(' git ' in install, 'Historical source verification requires Git in every consumer distribution')
 
 
 def fixture_elf(kind=1, sections=False):
@@ -115,6 +118,9 @@ def main():
     for changed in [shell.replace('git config --global --add safe.directory "$security_repo"','true'),
                     shell.replace('git config --global --add safe.directory "$security_repo"','git config --global --add safe.directory "*"')]:
         reject(lambda changed=changed:initialization(changed))
+    for manager in ['apt-get', 'dnf']:
+        install = next(line for line in shell.splitlines() if manager in line and 'install ' in line and 'python3' in line)
+        reject(lambda install=install:initialization(shell.replace(install, install.replace(' git ', ' '))))
     for before,after in [('contents: read','contents: write'),('  workflow_dispatch:','  push:\n  workflow_dispatch:'),
                          ('ubuntu-24.04','ubuntu-24.04-arm'),('Test-ProjectInvariants.ps1','Test-SmallSubset.ps1'),
                          ('host-produce','skip-produce'),('host-consume','skip-consume'),('if: always()','if: success()'),
