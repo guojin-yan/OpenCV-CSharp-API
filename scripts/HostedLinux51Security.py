@@ -8,7 +8,6 @@ import re
 import shlex
 import shutil
 import subprocess
-import tarfile
 import urllib.request
 from pathlib import Path
 import Linux51Security as security
@@ -47,6 +46,16 @@ def package_arguments(repo, version='5.1.0.0', log=None):
     return ['-OpenCvVersion', '5.1.0', '-PackageRevision', '0', '-PackageVersion', version]
 
 
+def extract_verified_toolchain(archive, destination, algorithm, digest):
+    actual = hashlib.new(algorithm, archive.read_bytes()).hexdigest()
+    security.require(actual == digest, 'Downloaded toolchain digest differs')
+    destination.mkdir(parents=True)
+    # Both archives have fixed vendor digests. System tar is available on every
+    # pinned image, including Debian Python builds without extraction filters.
+    invoke(['tar', '-xzf', archive, '-C', destination, '--no-same-owner'])
+    return actual
+
+
 def install(repo):
     contract = security.read(repo/security.CONTRACT)
     security.validate_contract(contract)
@@ -59,11 +68,7 @@ def install(repo):
         archive = Path(f'/tmp/linux-security-toolchain-{index}.tar.gz')
         with urllib.request.urlopen(url, timeout=120) as response, archive.open('wb') as target:
             shutil.copyfileobj(response, target)
-        actual = hashlib.new(algorithm, archive.read_bytes()).hexdigest()
-        security.require(actual == digest, 'Downloaded toolchain digest differs')
-        destination.mkdir(parents=True)
-        with tarfile.open(archive) as z:
-            z.extractall(destination, filter='data')
+        actual = extract_verified_toolchain(archive, destination, algorithm, digest)
         rows.append(dict(url=url, algorithm=algorithm, digest=actual, bytes=archive.stat().st_size))
     Path('/opt/powershell/pwsh').chmod(0o755)
     security.save(Path('/opt/linux-security-toolchain.json'), rows)
@@ -173,7 +178,7 @@ def produce(repo, output):
     (output/'build').mkdir()
     try:
         ps(repo, 'Build-Protobuf51RemediatedCandidate.ps1', ['-WorkspaceRoot', output/'build', '-OpenCvSourceRoot', sources,
-            '-PythonExecutable', shutil.which('python3'), '-Parallel', '2'], retained/'native-rebuild', timeout=5700)
+            '-PythonExecutable', shutil.which('python3'), '-Parallel', str(min(4, os.cpu_count() or 2))], retained/'native-rebuild', timeout=5700)
     finally:
         local = output/'build/security-output'
         if local.exists():

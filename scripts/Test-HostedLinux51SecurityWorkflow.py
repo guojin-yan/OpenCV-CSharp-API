@@ -1,9 +1,12 @@
 """Exercise Linux security workflow boundaries and rehashed snapshot tampering."""
 import argparse
 import copy
+import io
 import json
 import re
 import struct
+import tarfile
+import tempfile
 from pathlib import Path
 import Linux51Security as s
 import HostedLinux51Security as hosted
@@ -100,6 +103,15 @@ def main():
     s.require(hosted.package_arguments(repo) == ['-OpenCvVersion','5.1.0','-PackageRevision','0','-PackageVersion','5.1.0.0'], 'Actual package parser must preserve four-part input and normalized 5.1.0 identity')
     for version in ['5.1.0','5.0.0.0']:
         reject(lambda version=version:hosted.package_arguments(repo,version))
+    with tempfile.TemporaryDirectory(prefix='opencv-linux-security-tar-') as tmp:
+        root=Path(tmp);archive=root/'verified.tar.gz';raw=b'actual system tar extraction fixture\n'
+        with tarfile.open(archive,'w:gz') as z:
+            entry=tarfile.TarInfo('toolchain/fixture.txt');entry.size=len(raw);z.addfile(entry,io.BytesIO(raw))
+        digest=s.sha(archive.read_bytes())
+        s.require(hosted.extract_verified_toolchain(archive,root/'accepted','sha256',digest)==digest
+                  and (root/'accepted/toolchain/fixture.txt').read_bytes()==raw, 'Actual verified system tar extraction differs')
+        reject(lambda:hosted.extract_verified_toolchain(archive,root/'rejected','sha256','0'*64))
+        s.require(not (root/'rejected').exists(), 'Digest rejection must precede extraction/output creation')
     for changed in [shell.replace('git config --global --add safe.directory "$security_repo"','true'),
                     shell.replace('git config --global --add safe.directory "$security_repo"','git config --global --add safe.directory "*"')]:
         reject(lambda changed=changed:initialization(changed))
