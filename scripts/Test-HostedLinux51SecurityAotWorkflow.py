@@ -1,0 +1,121 @@
+"""Check the security-package AOT workflow and reject altered original inputs."""
+import argparse
+import copy
+import json
+import re
+import tempfile
+from pathlib import Path
+
+import HostedLinux51SecurityAot as hosted
+import Linux51Security as security
+
+
+def workflow(text):
+    security.require(re.search(r'^on:\n  workflow_dispatch:\n', text, re.M)
+                     and not re.search(r'(?m)^  (?:push|pull_request|schedule|workflow_call|workflow_run):|(?i:contents|packages|id-token):\s*write|--local-artifact|nuget\s+push|gh\s+release', text),
+                     'Manual read-only hosted AOT workflow required')
+    jobs = text.split('jobs:\n', 1)[1]
+    security.require(re.findall(r'^  ([a-z]+):$', jobs, re.M) == ['validate', 'aot']
+                     and len(re.findall(r'^    runs-on: ubuntu-24\.04$', jobs, re.M)) == 2
+                     and text.count('fetch-depth: 0') == 2
+                     and text.count("if: github.repository == 'guojin-yan/OpenCV-CSharp-API'") == 2,
+                     'Fresh native x64 validation and AOT jobs required')
+    for token in ['Initialize-UpstreamMapSourceEvidence.ps1', 'Test-ProjectInvariants.ps1',
+                  '10.0.401\n            9.0.316\n            8.0.423', 'actions: read',
+                  'profile: [full, mini]', 'fail-fast: false', 'HostedLinux51SecurityAot.py prepare',
+                  'HostedLinux51SecurityAot.py host', 'if: always()',
+                  'name: linux-51-security-aot-x64-${{ matrix.profile }}',
+                  '/source-*.zip', '/build', '/consumers', '/security-aot.json']:
+        security.require(token in text, 'Missing AOT validation, execution or retention: ' + token)
+    security.require(text.index('Initialize-UpstreamMapSourceEvidence.ps1') < text.index('Test-ProjectInvariants.ps1')
+                     and text.count('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}') == 1,
+                     'Source initialization or scoped API read token differs')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repository-root', type=Path, default=Path(__file__).resolve().parents[1])
+    repo = parser.parse_args().repository_root.resolve()
+    contract = security.read(repo / hosted.CONTRACT)
+    hosted.validate_contract(repo, contract)
+    record = hosted.validate_security_evidence(repo)
+    text = (repo / hosted.WORKFLOW).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
+    workflow(text)
+    implementation = (repo / 'scripts/HostedLinux51SecurityAot.py').read_text(encoding='utf-8')
+    for token in ['validate_api(record, run, artifacts)', 'extract_verified(archive, source',
+                  'security.validate_producer(', 'verifier.validate(', 'aot.host(args)',
+                  "inputs['hosted']", 'source-inputs.zip', "nativeFiles=[dict(name=r['path']"]:
+        security.require(token in implementation, 'Security AOT input/execution binding removed: ' + token)
+    rejected = 0
+
+    def reject(action):
+        nonlocal rejected
+        try:
+            action()
+        except ValueError:
+            rejected += 1
+        else:
+            raise ValueError('Altered security AOT boundary was accepted')
+
+    for key in ['publicationAllowed', 'activeIdentityPromoted', 'crossCompilationAllowed']:
+        changed = copy.deepcopy(contract)
+        changed[key] = True
+        reject(lambda: hosted.validate_contract(repo, changed))
+    for key in contract['limits']:
+        changed = copy.deepcopy(contract)
+        changed['limits'][key] = True
+        reject(lambda: hosted.validate_contract(repo, changed))
+    for key, value in [('securityRun', 1), ('securitySourceCommit', '0' * 40), ('executions', 2)]:
+        changed = copy.deepcopy(contract)
+        changed[key] = value
+        reject(lambda: hosted.validate_contract(repo, changed))
+    changed = copy.deepcopy(contract)
+    changed['architectures'][0]['name'] = 'arm64'
+    reject(lambda: hosted.validate_contract(repo, changed))
+    changed = copy.deepcopy(contract)
+    changed['securityArtifact']['archive']['sha256'] = '0' * 64
+    reject(lambda: hosted.validate_contract(repo, changed))
+    for before, after in [('contents: read', 'contents: write'), ('profile: [full, mini]', 'profile: [full]'),
+                          ('runs-on: ubuntu-24.04', 'runs-on: ubuntu-24.04-arm'),
+                          ('  workflow_dispatch:', '  push:\n  workflow_dispatch:'),
+                          ('Test-ProjectInvariants.ps1', 'unverified.ps1'),
+                          ('HostedLinux51SecurityAot.py prepare', 'HostedLinux51SecurityAot.py prepare --local-artifact old.zip'),
+                          ('if: always()', 'if: success()'), ('/source-*.zip', '/missing')]:
+        reject(lambda: workflow(text.replace(before, after)))
+
+    files = security.unzip((repo / record['evidenceArchive']['path']).read_bytes())
+    run = json.loads(files['run.json'])
+    artifacts = json.loads(files['artifacts.json'])
+    hosted.validate_api(record, run, artifacts)
+    for key, value in [('conclusion', 'failure'), ('head_sha', '0' * 40), ('run_attempt', 2), ('head_branch', 'other')]:
+        altered = copy.deepcopy(run)
+        altered[key] = value
+        reject(lambda: hosted.validate_api(record, altered, artifacts))
+    for kind in ['digest', 'duplicate', 'expired', 'source']:
+        altered = copy.deepcopy(artifacts)
+        if kind == 'digest': altered['artifacts'][0]['digest'] = 'sha256:' + '0' * 64
+        elif kind == 'duplicate': altered['artifacts'][0] = copy.deepcopy(altered['artifacts'][1])
+        elif kind == 'expired': altered['artifacts'][0]['expired'] = True
+        else: altered['artifacts'][0]['workflow_run']['head_sha'] = '0' * 40
+        reject(lambda: hosted.validate_api(record, run, altered))
+
+    with tempfile.TemporaryDirectory(prefix='security-aot-input-') as temporary:
+        root = Path(temporary)
+        archive = root / 'fixture.zip'
+        raw = security.zip_bytes({'verified.txt': b'fixed official input'})
+        archive.write_bytes(raw)
+        expected = security.row(raw, 'fixture.zip')
+        hosted.extract_verified(archive, root / 'good', expected)
+        security.require((root / 'good/verified.txt').read_bytes() == b'fixed official input', 'Verified extraction failed')
+        expected['sha256'] = '0' * 64
+        reject(lambda: hosted.extract_verified(archive, root / 'wrong-digest', expected))
+        security.require(not (root / 'wrong-digest').exists(), 'Wrong digest created an output directory')
+        raw = security.zip_bytes({'../escape.txt': b'untrusted'})
+        archive.write_bytes(raw)
+        reject(lambda: hosted.extract_verified(archive, root / 'unsafe', security.row(raw, 'fixture.zip')))
+        security.require(not (root / 'unsafe').exists() and not (root / 'escape.txt').exists(), 'Unsafe archive wrote output')
+    print(f'SECURITY_AOT_WORKFLOW_OK profiles=2 distributions=3 expected_executions=6 negatives={rejected} publication=false')
+
+
+if __name__ == '__main__':
+    main()

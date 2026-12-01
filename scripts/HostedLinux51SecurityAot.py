@@ -1,0 +1,172 @@
+"""Publish and execute NativeAOT against the verified Linux security packages."""
+import argparse
+import copy
+import importlib.util
+import os
+import shutil
+from pathlib import Path
+
+import HostedLinux51Aot as aot
+import Linux51Security as security
+
+CONTRACT = 'packaging/runtime/runtime-hosted-linux-security-aot-preview.json'
+SCHEMA = CONTRACT.replace('.json', '.schema.json')
+WORKFLOW = '.github/workflows/linux-51-security-aot-preview.yml'
+SECURITY_RECORD = 'packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json'
+SOURCES = sorted([
+    CONTRACT, SCHEMA, WORKFLOW, 'scripts/HostedLinux51SecurityAot.py',
+    'scripts/Test-HostedLinux51SecurityAotWorkflow.py', 'scripts/Test-HostedLinux51SecurityAotWorkflow.ps1',
+    'scripts/HostedLinux51Aot.py', 'scripts/Initialize-HostedLinux51Aot.sh',
+    'tools/HostedLinuxAotPackageSmoke/Program.cs', 'tools/HostedLinuxAotPackageSmoke/consumer.csproj.in',
+    aot.CONTRACT,
+])
+
+
+def expected_contract(repo):
+    contract = copy.deepcopy(aot.read_json(repo / aot.CONTRACT))
+    receipt = security.read(repo / SECURITY_RECORD)
+    contract.update(status='security-aot-preview-only', executions=6,
+                    securityEvidence=SECURITY_RECORD, securityRun=receipt['runId'],
+                    securitySourceCommit=receipt['executedSourceCommit'])
+    contract['architectures'] = [contract['architectures'][0]]
+    contract['architectures'][0]['packageEvidence'] = SECURITY_RECORD
+    artifact = next(a for a in receipt['artifacts'] if a['name'] == 'linux-51-security-producer-x64')
+    contract['securityArtifact'] = artifact
+    contract['limits'].update(security.LIMITS)
+    return contract
+
+
+def validate_contract(repo, contract):
+    security.require(contract == expected_contract(repo), 'Security AOT contract or exact input artifact differs')
+
+
+def validate_api(record, run, artifacts):
+    security.require(run['id'] == record['runId'] and run['head_sha'] == record['executedSourceCommit']
+                     and run['head_branch'] == 'opencv5.x' and run['event'] == 'workflow_dispatch'
+                     and run['path'] == security.WORKFLOW and run['status'] == 'completed'
+                     and run['conclusion'] == 'success' and run['run_attempt'] == 1
+                     and run['repository']['full_name'] == aot.REPOSITORY,
+                     'Actual successful security run identity differs')
+    expected = {a['id']: a for a in record['artifacts']}
+    security.require(artifacts['total_count'] == len(artifacts['artifacts']) == len(expected) == 4
+                     and {a['id'] for a in artifacts['artifacts']} == set(expected),
+                     'Original security artifact set is incomplete')
+    for item in artifacts['artifacts']:
+        bound = expected.get(item['id'])
+        security.require(bound is not None and item['name'] == bound['name'] and not item['expired']
+                         and item['digest'] == 'sha256:' + bound['archive']['sha256']
+                         and item['size_in_bytes'] == bound['archive']['bytes']
+                         and item['workflow_run']['id'] == record['runId']
+                         and item['workflow_run']['head_sha'] == record['executedSourceCommit'],
+                         'Original security artifact API binding differs')
+
+
+def extract_verified(archive, destination, expected):
+    security.require(archive.stat().st_size == expected['bytes'] and aot.digest(archive) == expected['sha256'],
+                     'Original security artifact ZIP digest differs')
+    # Validate paths/CRC before creating the extraction destination.
+    files = security.unzip(archive.read_bytes())
+    security.require(not destination.exists(), 'Fresh security input directory required')
+    for name, data in files.items():
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
+def validate_security_evidence(repo):
+    spec = importlib.util.spec_from_file_location('bound_security_evidence', repo / 'scripts/Test-HostedLinux51SecurityEvidence.py')
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    record = security.read(repo / SECURITY_RECORD)
+    verifier.validate(record, repo, (repo / record['evidenceArchive']['path']).read_bytes())
+    return record
+
+
+def prepare(args):
+    repo = Path(args.repository).resolve()
+    output = Path(args.output).resolve()
+    security.require(not output.exists(), 'A fresh AOT output directory is required')
+    record = validate_security_evidence(repo)
+    contract = security.read(repo / CONTRACT)
+    validate_contract(repo, contract)
+    commit = aot.invoke(['git', '-C', str(repo), 'rev-parse', 'HEAD'])
+    hosted = args.local_artifact is None
+    if hosted:
+        security.require(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_REPOSITORY') == aot.REPOSITORY
+                         and os.environ.get('GITHUB_SHA') == commit, 'Authoritative hosted checkout required')
+    output.mkdir(parents=True)
+    artifact = contract['securityArtifact']
+    archive = output / 'source-security-producer.zip'
+    if hosted:
+        run = aot.github(f"actions/runs/{record['runId']}")
+        artifacts = aot.github(f"actions/runs/{record['runId']}/artifacts?per_page=100")
+        validate_api(record, run, artifacts)
+        security.save(output / 'source-run.json', run)
+        security.save(output / 'source-artifacts.json', artifacts)
+        aot.github(f"actions/artifacts/{artifact['id']}/zip", archive)
+    else:
+        shutil.copyfile(args.local_artifact, archive)
+    source = output / 'security-input'
+    extract_verified(archive, source, artifact['archive'])
+    producer, _ = security.validate_producer(source, repo, dict(sourceCommit=record['executedSourceCommit'], runId=str(record['runId'])))
+    feed = output / 'feed'
+    feed.mkdir()
+    selected = [next(p for p in producer['packages'] if p['profile'] == name) for name in ['managed', args.profile]]
+    for package in selected:
+        aot.extract_package(source / package['path'], feed / Path(package['path']).name, package)
+    native = next(p['nativeFiles'] for p in producer['profiles'] if p['profile'] == args.profile)
+    kit = output / 'producer-kit'
+    kit.mkdir()
+    for path, name in [('scripts/HostedLinux51Aot.py', 'HostedLinux51Aot.py'),
+                       ('scripts/Initialize-HostedLinux51Aot.sh', 'Initialize-HostedLinux51Aot.sh'),
+                       ('tools/HostedLinuxAotPackageSmoke/Program.cs', 'Program.cs'),
+                       ('tools/HostedLinuxAotPackageSmoke/consumer.csproj.in', 'consumer.csproj.in')]:
+        shutil.copyfile(repo / path, kit / name)
+    security.save(kit / 'contract.json', contract)
+    source_files = {p: (repo / p).read_bytes().replace(b'\r\n', b'\n') for p in SOURCES}
+    (output / 'source-inputs.zip').write_bytes(security.zip_bytes(source_files))
+    inputs = dict(schemaVersion=1, architecture='x64', profile=args.profile, hosted=hosted,
+                  sourceCommit=commit, runId=os.environ.get('GITHUB_RUN_ID', 'local-preflight'),
+                  packageRunId=record['runId'], packageSourceCommit=record['executedSourceCommit'],
+                  packageEvidence=security.file_row(repo / SECURITY_RECORD, repo),
+                  runtimePackageId='JYPPX.OpenCV.runtime.linux-x64.preview' + ('.mini' if args.profile == 'mini' else ''),
+                  managedPackage={**selected[0], 'name': Path(selected[0]['path']).name},
+                  runtimePackage={**selected[1], 'name': Path(selected[1]['path']).name},
+                  nativeFiles=[dict(name=r['path'], bytes=r['bytes'], sha256=r['sha256']) for r in native],
+                  artifactDownloads=[artifact], sourceInputs=[security.row(b, p) for p, b in sorted(source_files.items())],
+                  limits=contract['limits'])
+    security.save(output / 'inputs.json', inputs)
+    security.save(kit / 'inputs.json', inputs)
+    print(f"SECURITY_AOT_INPUTS_OK profile={args.profile} package_run={record['runId']} hosted={str(hosted).lower()}")
+
+
+def host(args):
+    root = Path(args.output).resolve()
+    inputs = security.read(root / 'inputs.json')
+    security.require(inputs['hosted'] and os.environ.get('GITHUB_SHA') == inputs['sourceCommit']
+                     and os.environ.get('GITHUB_RUN_ID') == inputs['runId'], 'Same hosted AOT source/run required')
+    aot.host(args)
+    security.save(root / 'security-aot.json', dict(status='verified-hosted-linux-x64-security-aot-preview',
+        sourceCommit=inputs['sourceCommit'], runId=inputs['runId'], profile=inputs['profile'],
+        packageRunId=inputs['packageRunId'], packageSourceCommit=inputs['packageSourceCommit'],
+        securityEvidence=inputs['packageEvidence'], sourceInputs=inputs['sourceInputs'], limits=inputs['limits'],
+        producer=security.file_row(root / 'build/producer.json', root),
+        execution=security.file_row(root / 'execution.json', root)))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    prep = commands.add_parser('prepare')
+    prep.add_argument('--repository', required=True)
+    prep.add_argument('--output', required=True)
+    prep.add_argument('--profile', choices=['full', 'mini'], required=True)
+    prep.add_argument('--local-artifact', type=Path)
+    run = commands.add_parser('host')
+    run.add_argument('--output', required=True)
+    args = parser.parse_args()
+    {'prepare': prepare, 'host': host}[args.command](args)
+
+
+if __name__ == '__main__':
+    main()

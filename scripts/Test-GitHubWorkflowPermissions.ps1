@@ -192,6 +192,16 @@ $expectations = [ordered]@{
             "consume" = @("-Phase Consume", "Test-WindowsBuildInputSnapshot", "actions/download-artifact@")
         }
     }
+    ".github/workflows/linux-51-security-aot-preview.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{
+            "aot" = New-PermissionMap @{ actions = "read"; contents = "read" }
+        }
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "aot" = @("HostedLinux51SecurityAot.py prepare", "HostedLinux51SecurityAot.py host", "actions/upload-artifact@")
+        }
+    }
     ".github/workflows/linux-51-security-rebuild.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}
