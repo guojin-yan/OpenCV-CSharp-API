@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import os
 import shutil
+import sys
 from pathlib import Path
 
 import HostedLinux51Aot as aot
@@ -13,6 +14,8 @@ CONTRACT = 'packaging/runtime/runtime-hosted-linux-security-aot-preview.json'
 SCHEMA = CONTRACT.replace('.json', '.schema.json')
 WORKFLOW = '.github/workflows/linux-51-security-aot-preview.yml'
 SECURITY_RECORD = 'packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json'
+REFRESH_CONTRACT = 'packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.json'
+REFRESH_RECORD = 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json'
 SOURCES = sorted([
     CONTRACT, SCHEMA, WORKFLOW, 'scripts/HostedLinux51SecurityAot.py',
     'scripts/Test-HostedLinux51SecurityAotWorkflow.py', 'scripts/Test-HostedLinux51SecurityAotWorkflow.ps1',
@@ -20,24 +23,37 @@ SOURCES = sorted([
     'tools/HostedLinuxAotPackageSmoke/Program.cs', 'tools/HostedLinuxAotPackageSmoke/consumer.csproj.in',
     aot.CONTRACT,
 ])
+REFRESH_SOURCES = sorted((set(SOURCES) - {CONTRACT, SCHEMA}) | {
+    REFRESH_CONTRACT, REFRESH_CONTRACT.replace('.json', '.schema.json'), REFRESH_RECORD,
+    REFRESH_RECORD.replace('.json', '.schema.json'),
+    'scripts/Test-HostedLinux51SecurityRefreshEvidence.py',
+    'scripts/Test-HostedLinux51SecurityRefreshEvidence.ps1',
+    'scripts/Test-HostedLinux51SecurityEvidence.py', 'scripts/Linux51Security.py',
+})
 
 
-def expected_contract(repo):
+def package_set_paths(package_set='original'):
+    security.require(package_set in ('original', 'refreshed'), 'Unknown security package set')
+    return (REFRESH_CONTRACT, REFRESH_RECORD, REFRESH_SOURCES) if package_set == 'refreshed' else (CONTRACT, SECURITY_RECORD, SOURCES)
+
+
+def expected_contract(repo, package_set='original'):
+    _, record_path, _ = package_set_paths(package_set)
     contract = copy.deepcopy(aot.read_json(repo / aot.CONTRACT))
-    receipt = security.read(repo / SECURITY_RECORD)
+    receipt = security.read(repo / record_path)
     contract.update(status='security-aot-preview-only', executions=6,
-                    securityEvidence=SECURITY_RECORD, securityRun=receipt['runId'],
+                    securityEvidence=record_path, securityRun=receipt['runId'],
                     securitySourceCommit=receipt['executedSourceCommit'])
     contract['architectures'] = [contract['architectures'][0]]
-    contract['architectures'][0]['packageEvidence'] = SECURITY_RECORD
+    contract['architectures'][0]['packageEvidence'] = record_path
     artifact = next(a for a in receipt['artifacts'] if a['name'] == 'linux-51-security-producer-x64')
     contract['securityArtifact'] = artifact
     contract['limits'].update(security.LIMITS)
     return contract
 
 
-def validate_contract(repo, contract):
-    security.require(contract == expected_contract(repo), 'Security AOT contract or exact input artifact differs')
+def validate_contract(repo, contract, package_set='original'):
+    security.require(contract == expected_contract(repo, package_set), 'Security AOT contract or exact input artifact differs')
 
 
 def validate_api(record, run, artifacts):
@@ -73,11 +89,14 @@ def extract_verified(archive, destination, expected):
         target.write_bytes(data)
 
 
-def validate_security_evidence(repo):
-    spec = importlib.util.spec_from_file_location('bound_security_evidence', repo / 'scripts/Test-HostedLinux51SecurityEvidence.py')
+def validate_security_evidence(repo, package_set='original'):
+    _, record_path, _ = package_set_paths(package_set)
+    script = 'Test-HostedLinux51SecurityRefreshEvidence.py' if package_set == 'refreshed' else 'Test-HostedLinux51SecurityEvidence.py'
+    spec = importlib.util.spec_from_file_location('bound_security_evidence_' + package_set, repo / 'scripts' / script)
     verifier = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = verifier
     spec.loader.exec_module(verifier)
-    record = security.read(repo / SECURITY_RECORD)
+    record = security.read(repo / record_path)
     verifier.validate(record, repo, (repo / record['evidenceArchive']['path']).read_bytes())
     return record
 
@@ -86,9 +105,11 @@ def prepare(args):
     repo = Path(args.repository).resolve()
     output = Path(args.output).resolve()
     security.require(not output.exists(), 'A fresh AOT output directory is required')
-    record = validate_security_evidence(repo)
-    contract = security.read(repo / CONTRACT)
-    validate_contract(repo, contract)
+    package_set = args.package_set
+    contract_path, record_path, sources = package_set_paths(package_set)
+    record = validate_security_evidence(repo, package_set)
+    contract = security.read(repo / contract_path)
+    validate_contract(repo, contract, package_set)
     commit = aot.invoke(['git', '-C', str(repo), 'rev-parse', 'HEAD'])
     hosted = args.local_artifact is None
     if hosted:
@@ -123,12 +144,12 @@ def prepare(args):
                        ('tools/HostedLinuxAotPackageSmoke/consumer.csproj.in', 'consumer.csproj.in')]:
         shutil.copyfile(repo / path, kit / name)
     security.save(kit / 'contract.json', contract)
-    source_files = {p: (repo / p).read_bytes().replace(b'\r\n', b'\n') for p in SOURCES}
+    source_files = {p: (repo / p).read_bytes().replace(b'\r\n', b'\n') for p in sources}
     (output / 'source-inputs.zip').write_bytes(security.zip_bytes(source_files))
     inputs = dict(schemaVersion=1, architecture='x64', profile=args.profile, hosted=hosted,
                   sourceCommit=commit, runId=os.environ.get('GITHUB_RUN_ID', 'local-preflight'),
                   packageRunId=record['runId'], packageSourceCommit=record['executedSourceCommit'],
-                  packageEvidence=security.file_row(repo / SECURITY_RECORD, repo),
+                  packageEvidence=security.file_row(repo / record_path, repo),
                   runtimePackageId='JYPPX.OpenCV.runtime.linux-x64.preview' + ('.mini' if args.profile == 'mini' else ''),
                   managedPackage={**selected[0], 'name': Path(selected[0]['path']).name},
                   runtimePackage={**selected[1], 'name': Path(selected[1]['path']).name},
@@ -161,6 +182,7 @@ def main():
     prep.add_argument('--repository', required=True)
     prep.add_argument('--output', required=True)
     prep.add_argument('--profile', choices=['full', 'mini'], required=True)
+    prep.add_argument('--package-set', choices=['original', 'refreshed'], default='original')
     prep.add_argument('--local-artifact', type=Path)
     run = commands.add_parser('host')
     run.add_argument('--output', required=True)

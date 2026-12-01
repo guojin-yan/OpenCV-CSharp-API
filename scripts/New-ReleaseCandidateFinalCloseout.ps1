@@ -1795,6 +1795,8 @@ function Get-Record {
         ".github/workflows/linux-51-security-aot-preview.yml",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.json",
         "packaging/runtime/runtime-hosted-linux-security-aot-preview.schema.json",
+        "packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.json",
+        "packaging/runtime/runtime-hosted-linux-security-refresh-aot-preview.schema.json",
         "scripts/HostedLinux51SecurityAot.py",
         "scripts/Test-HostedLinux51SecurityAotWorkflow.py",
         "scripts/Test-HostedLinux51SecurityAotWorkflow.ps1",

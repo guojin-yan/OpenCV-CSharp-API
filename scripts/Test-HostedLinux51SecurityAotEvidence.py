@@ -7,6 +7,7 @@ import struct
 import subprocess
 import sys
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts') if Path(__file__).parent.name != 'scripts' else str(Path(__file__).parent))
@@ -22,8 +23,24 @@ OWN = sorted([SCHEMA, 'scripts/Test-HostedLinux51SecurityAotEvidence.py', 'scrip
 COVERAGE = dict(publishes=2, nativeExecutions=6, distributions=3, profiles=2, nativeEntries=71, publishWarnings=0, independentPngDecode=False)
 
 
-def own_sources(repo):
-    return [s.row((repo / p).read_bytes().replace(b'\r\n', b'\n'), p) for p in OWN]
+@dataclass(frozen=True)
+class EvidenceScope:
+    run: int = RUN
+    commit: str = COMMIT
+    invariants: int = 145
+    prefix: str = PREFIX
+    package_set: str = 'original'
+    verifier_commit: str | None = '0559e538a968a420f629f15e62540acbf7c049bc'
+    verifier_inputs: tuple = tuple(OWN)
+
+
+HISTORICAL = EvidenceScope()
+
+
+def own_sources(repo, scope=HISTORICAL):
+    if scope.verifier_commit is not None:
+        repo = s.repository_at_commit(repo, scope.verifier_commit)
+    return [s.row((repo / p).read_bytes().replace(b'\r\n', b'\n'), p) for p in scope.verifier_inputs]
 
 
 def file_row(path, root):
@@ -54,16 +71,18 @@ def native_elf(data):
     return dict(machine='X86-64', needed=values[1], symbolMaxima=maxima, rpaths=values[15]+values[29], sonames=values[14])
 
 
-def validate(record, repo, data, require_artifacts=False):
-    contract = s.read(repo / h.CONTRACT)
-    h.validate_contract(repo, contract)
-    original = h.validate_security_evidence(repo)
+def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
+    RUN, COMMIT, PREFIX = scope.run, scope.commit, scope.prefix
+    contract_path, record_path, _ = h.package_set_paths(scope.package_set)
+    contract = s.read(repo / contract_path)
+    h.validate_contract(repo, contract, scope.package_set)
+    h.validate_security_evidence(repo, scope.package_set)
     s.require(record['status'] == 'verified-hosted-linux-x64-security-aot-preview' and record['runId'] == RUN
               and record['executedSourceCommit'] == COMMIT and record['openCvVersion'] == record['packageVersion'] == '5.1.0'
               and record['coverage'] == COVERAGE and record['limits'] == contract['limits']
-              and record['invariantsPassed'] == 145 and record['securityEvidence'] == s.file_row(repo / h.SECURITY_RECORD, repo),
+              and record['invariantsPassed'] == scope.invariants and record['securityEvidence'] == s.file_row(repo / record_path, repo),
               'Security AOT identity, scope or original evidence differs')
-    s.require(record['sourceInputs'] == own_sources(repo) and record['evidenceArchive'] == s.row(data, PREFIX + '/evidence.zip'), 'AOT verifier/archive binding differs')
+    s.require(record['sourceInputs'] == own_sources(repo, scope) and record['evidenceArchive'] == s.row(data, PREFIX + '/evidence.zip'), 'AOT verifier/archive binding differs')
     files = s.unzip(data)
     s.require(record['retainedFiles'] == [s.row(b, p) for p, b in sorted(files.items())], 'AOT retained file inventory differs')
     read = lambda p: json.loads(files[p])
@@ -76,8 +95,8 @@ def validate(record, repo, data, require_artifacts=False):
               and all(j['run_id'] == RUN and j['head_sha'] == COMMIT and j['conclusion'] == 'success' and j['status'] == 'completed' for j in jobs['jobs']), 'Three successful AOT jobs required')
     declared = re.findall(r'^\s+Name = "([^"\n]+)"\s*$', files['executed/scripts/Test-ProjectInvariants.ps1'].decode('utf-8-sig'), re.M)
     log = files['logs/validate.log'].decode('utf-8-sig')
-    s.require(len(declared) == 145 and re.findall(r'Z ==> ([^\r\n]+)', log) == re.findall(r'Z <== ([^\r\n]+) passed', log) == declared
-              and 'Project invariant guard suite passed. Guards run: 145.' in log, 'Complete ordered AOT invariant execution differs')
+    s.require(len(declared) == scope.invariants and re.findall(r'Z ==> ([^\r\n]+)', log) == re.findall(r'Z <== ([^\r\n]+) passed', log) == declared
+              and f'Project invariant guard suite passed. Guards run: {scope.invariants}.' in log, 'Complete ordered AOT invariant execution differs')
     expected = {f'linux-51-security-aot-x64-{p}' for p in ['full', 'mini']}
     s.require(artifacts['total_count'] == len(artifacts['artifacts']) == len(record['artifacts']) == 2
               and {a['name'] for a in record['artifacts']} == {a['name'] for a in artifacts['artifacts']} == expected, 'Two original AOT artifacts required')
@@ -86,13 +105,19 @@ def validate(record, repo, data, require_artifacts=False):
         s.require(raw['name'] == a['name'] and raw['digest'] == 'sha256:' + a['archive']['sha256']
                   and raw['size_in_bytes'] == a['archive']['bytes'] and raw['workflow_run']['id'] == RUN
                   and raw['workflow_run']['head_sha'] == COMMIT, 'Original AOT artifact digest differs')
-    validate_variants(record, repo, files)
-    if require_artifacts: audit_originals(record, repo, files)
+    executed_repo = s.repository_at_commit(repo, COMMIT)
+    for path in [h.WORKFLOW, 'scripts/Test-ProjectInvariants.ps1']:
+        s.require(files['executed/' + path] == (executed_repo / path).read_bytes(), 'Retained executed AOT workflow/invariants differ from Git')
+    validate_variants(record, repo, files, scope)
+    if require_artifacts: audit_originals(record, repo, files, scope)
 
 
-def validate_variants(record, repo, files):
-    contract = s.read(repo / h.CONTRACT)
-    original = h.validate_security_evidence(repo)
+def validate_variants(record, repo, files, scope=HISTORICAL):
+    RUN, COMMIT = scope.run, scope.commit
+    contract_path, _, sources = h.package_set_paths(scope.package_set)
+    contract = s.read(repo / contract_path)
+    original = h.validate_security_evidence(repo, scope.package_set)
+    executed_repo = s.repository_at_commit(repo, COMMIT)
     read = lambda p: json.loads(files[p])
     source_evidence = s.unzip((repo / original['evidenceArchive']['path']).read_bytes())
     source_producer = json.loads(source_evidence['producer/producer.json'])
@@ -101,8 +126,8 @@ def validate_variants(record, repo, files):
         inputs, producer, execution, receipt = (read(base + p) for p in ['inputs.json', 'build/producer.json', 'execution.json', 'security-aot.json'])
         h.validate_api(original, read(base + 'source-run.json'), read(base + 'source-artifacts.json'))
         source = s.unzip(files[base + 'source-inputs.zip'])
-        s.require(list(sorted(source)) == h.SOURCES and inputs['sourceInputs'] == [s.row(b, p) for p, b in sorted(source.items())]
-                  and all(b == (repo / p).read_bytes().replace(b'\r\n', b'\n') for p, b in source.items()), 'Actual AOT source closure differs')
+        s.require(list(sorted(source)) == sources and inputs['sourceInputs'] == [s.row(b, p) for p, b in sorted(source.items())]
+                  and all(b == (executed_repo / p).read_bytes().replace(b'\r\n', b'\n') for p, b in source.items()), 'Actual AOT source closure differs')
         s.require(inputs['hosted'] is True and inputs['runId'] == execution['runId'] == receipt['runId'] == str(RUN)
                   and inputs['sourceCommit'] == producer['sourceCommit'] == execution['sourceCommit'] == receipt['sourceCommit'] == COMMIT
                   and inputs['profile'] == producer['profile'] == execution['profile'] == receipt['profile'] == profile
@@ -178,9 +203,9 @@ def validate_variants(record, repo, files):
             s.require(not stderr if profile == 'mini' else len(stderr.splitlines()) <= 1 and all(re.fullmatch(warning, line) for line in stderr.splitlines()), 'Unreviewed AOT runtime diagnostic')
 
 
-def audit_originals(record, repo, files):
+def audit_originals(record, repo, files, scope=HISTORICAL):
     root = repo / record['artifactRoot']
-    contract = s.read(repo / h.CONTRACT)
+    contract = s.read(repo / h.package_set_paths(scope.package_set)[0])
     for artifact in record['artifacts']:
         archive = repo / artifact['archive']['path']
         s.require(file_row(archive, repo) == artifact['archive'], 'Original AOT artifact ZIP differs')
@@ -211,7 +236,9 @@ def audit_originals(record, repo, files):
                 s.require(expected == dict(name=row['path'], **measured) and measured['rpaths'] == ['$ORIGIN'], 'Actual package ELF loader/symbol evidence differs')
 
 
-def collect(repo, root):
+def collect(repo, root, scope=HISTORICAL):
+    RUN, COMMIT, PREFIX = scope.run, scope.commit, scope.prefix
+    contract_path, record_path, _ = h.package_set_paths(scope.package_set)
     files = {p + '.json': (root / (p + '.json')).read_bytes() for p in ['run', 'jobs', 'artifacts']}
     for job in json.loads(files['jobs.json'])['jobs']:
         files['logs/' + job['name'] + '.log'] = (root / f"{job['id']}-job.log").read_bytes()
@@ -226,14 +253,14 @@ def collect(repo, root):
     data = s.zip_bytes(files)
     artifacts = [dict(id=a['id'], name=a['name'], archive=file_row(root / (a['name'] + '.zip'), repo)) for a in json.loads(files['artifacts.json'])['artifacts']]
     record = dict(schemaVersion=1, status='verified-hosted-linux-x64-security-aot-preview', runId=RUN, executedSourceCommit=COMMIT,
-        openCvVersion='5.1.0', packageVersion='5.1.0', coverage=COVERAGE, limits=s.read(repo / h.CONTRACT)['limits'], invariantsPassed=145,
-        securityEvidence=s.file_row(repo / h.SECURITY_RECORD, repo), sourceInputs=own_sources(repo), artifactRoot=root.relative_to(repo).as_posix(),
+        openCvVersion='5.1.0', packageVersion='5.1.0', coverage=COVERAGE, limits=s.read(repo / contract_path)['limits'], invariantsPassed=scope.invariants,
+        securityEvidence=s.file_row(repo / record_path, repo), sourceInputs=own_sources(repo, scope), artifactRoot=root.relative_to(repo).as_posix(),
         artifacts=artifacts, evidenceArchive=s.row(data, PREFIX + '/evidence.zip'), retainedFiles=[s.row(b, p) for p, b in sorted(files.items())])
-    record['$schema'] = Path(SCHEMA).name
-    validate(record, repo, data, True)
+    record['$schema'] = Path(PREFIX + '-evidence.schema.json').name
+    validate(record, repo, data, True, scope)
     (repo / PREFIX).mkdir(parents=True, exist_ok=True)
     (repo / PREFIX / 'evidence.zip').write_bytes(data)
-    s.save(repo / RECORD, record)
+    s.save(repo / (PREFIX + '-evidence.json'), record)
 
 
 def main():

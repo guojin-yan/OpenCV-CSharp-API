@@ -28,7 +28,10 @@ def workflow(text):
                   '/source-*.zip', '/build', '/consumers', '/security-aot.json']:
         security.require(token in text, 'Missing AOT validation, execution or retention: ' + token)
     security.require(text.index('Initialize-UpstreamMapSourceEvidence.ps1') < text.index('Test-ProjectInvariants.ps1')
-                     and text.count('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}') == 1,
+                     and text.count('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}') == 1
+                     and text.count('--package-set refreshed') == 1
+                     and re.search(r'HostedLinux51SecurityAot\.py prepare --package-set refreshed --repository ', text)
+                     and '--package-set original' not in text,
                      'Source initialization or scoped API read token differs')
 
 
@@ -39,6 +42,9 @@ def main():
     contract = security.read(repo / hosted.CONTRACT)
     hosted.validate_contract(repo, contract)
     record = hosted.validate_security_evidence(repo)
+    refreshed = security.read(repo / hosted.REFRESH_CONTRACT)
+    hosted.validate_contract(repo, refreshed, 'refreshed')
+    refresh_record = hosted.validate_security_evidence(repo, 'refreshed')
     text = (repo / hosted.WORKFLOW).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
     workflow(text)
     implementation = (repo / 'scripts/HostedLinux51SecurityAot.py').read_text(encoding='utf-8')
@@ -75,12 +81,30 @@ def main():
     changed = copy.deepcopy(contract)
     changed['securityArtifact']['archive']['sha256'] = '0' * 64
     reject(lambda: hosted.validate_contract(repo, changed))
+    reject(lambda: hosted.package_set_paths('latest'))
+    reject(lambda: hosted.validate_contract(repo, contract, 'refreshed'))
+    reject(lambda: hosted.validate_contract(repo, refreshed, 'original'))
+    for key in ['publicationAllowed', 'activeIdentityPromoted', 'crossCompilationAllowed']:
+        changed = copy.deepcopy(refreshed); changed[key] = True
+        reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
+    for key in refreshed['limits']:
+        changed = copy.deepcopy(refreshed); changed['limits'][key] = True
+        reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
+    for key, value in [('securityRun', record['runId']), ('securitySourceCommit', record['executedSourceCommit']),
+                       ('securityArtifact', contract['securityArtifact']), ('executions', 2)]:
+        changed = copy.deepcopy(refreshed); changed[key] = value
+        reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
+    changed = copy.deepcopy(refreshed); changed['securityArtifact']['archive']['sha256'] = '0' * 64
+    reject(lambda: hosted.validate_contract(repo, changed, 'refreshed'))
     for before, after in [('contents: read', 'contents: write'), ('profile: [full, mini]', 'profile: [full]'),
                           ('runs-on: ubuntu-24.04', 'runs-on: ubuntu-24.04-arm'),
                           ('  workflow_dispatch:', '  push:\n  workflow_dispatch:'),
                           ('Test-ProjectInvariants.ps1', 'unverified.ps1'),
                           ('HostedLinux51SecurityAot.py prepare', 'HostedLinux51SecurityAot.py prepare --local-artifact old.zip'),
-                          ('if: always()', 'if: success()'), ('/source-*.zip', '/missing')]:
+                          ('if: always()', 'if: success()'), ('/source-*.zip', '/missing'),
+                          ('--package-set refreshed', '--package-set original'),
+                          ('--package-set refreshed', ''),
+                          ('--package-set refreshed', '--package-set refreshed --package-set original')]:
         reject(lambda: workflow(text.replace(before, after)))
 
     files = security.unzip((repo / record['evidenceArchive']['path']).read_bytes())
@@ -98,6 +122,17 @@ def main():
         elif kind == 'expired': altered['artifacts'][0]['expired'] = True
         else: altered['artifacts'][0]['workflow_run']['head_sha'] = '0' * 40
         reject(lambda: hosted.validate_api(record, run, altered))
+    fresh_files = security.unzip((repo / refresh_record['evidenceArchive']['path']).read_bytes())
+    fresh_run, fresh_artifacts = (json.loads(fresh_files[p + '.json']) for p in ['run', 'artifacts'])
+    hosted.validate_api(refresh_record, fresh_run, fresh_artifacts)
+    reject(lambda: hosted.validate_api(refresh_record, run, artifacts))
+    reject(lambda: hosted.validate_api(record, fresh_run, fresh_artifacts))
+    for kind in ['digest', 'id', 'source']:
+        altered = copy.deepcopy(fresh_artifacts)
+        if kind == 'digest': altered['artifacts'][0]['digest'] = 'sha256:' + '0' * 64
+        elif kind == 'id': altered['artifacts'][0]['id'] = record['artifacts'][0]['id']
+        else: altered['artifacts'][0]['workflow_run']['head_sha'] = record['executedSourceCommit']
+        reject(lambda: hosted.validate_api(refresh_record, fresh_run, altered))
 
     with tempfile.TemporaryDirectory(prefix='security-aot-input-') as temporary:
         root = Path(temporary)

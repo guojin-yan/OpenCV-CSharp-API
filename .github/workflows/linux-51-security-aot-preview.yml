@@ -43,13 +43,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - name: Verify the original Linux security package artifact
+      - name: Verify the refreshed Linux security package artifact
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          python3 scripts/HostedLinux51SecurityAot.py prepare --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$RUNNER_TEMP/linux-security-aot"
+          python3 scripts/HostedLinux51SecurityAot.py prepare --package-set refreshed --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$RUNNER_TEMP/linux-security-aot"
       - name: Publish native AOT and run three containers without dotnet
         shell: bash
         run: |
