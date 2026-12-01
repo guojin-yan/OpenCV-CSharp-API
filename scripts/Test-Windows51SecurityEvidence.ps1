@@ -1,0 +1,23 @@
+[CmdletBinding()]
+param(
+    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [switch]$RequireArtifacts,
+    [string]$PythonExecutable = ''
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+$prefix = 'packaging/release/opencv-5.1.0-windows-security-evidence'
+if (-not (Test-Json -LiteralPath (Join-Path $repo "$prefix.json") -SchemaFile (Join-Path $repo "$prefix.schema.json") -ErrorAction Stop)) { throw 'Windows security evidence schema drifted.' }
+$python = $PythonExecutable
+if ([string]::IsNullOrWhiteSpace($python)) {
+    $command = Get-Command python3, python -CommandType Application -ErrorAction SilentlyContinue |
+        Where-Object { $_.Source -notmatch '[\\/]WindowsApps[\\/]' } | Select-Object -First 1
+    if ($null -ne $command) { $python = $command.Source }
+    elseif ($IsWindows) { $python = Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' }
+}
+if ([string]::IsNullOrWhiteSpace($python) -or -not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Python 3 is required.' }
+$arguments = @((Join-Path $repo 'scripts/Test-Windows51SecurityEvidence.py'), '--repository-root', $repo)
+if ($RequireArtifacts) { $arguments += '--require-artifacts' }
+& $python @arguments
+if ($LASTEXITCODE -ne 0) { throw 'Windows hosted security evidence verification failed.' }

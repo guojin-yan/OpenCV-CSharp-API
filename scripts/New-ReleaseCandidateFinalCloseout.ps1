@@ -1763,6 +1763,11 @@ function Get-Record {
         "scripts/Windows51Security.Common.ps1",
         "scripts/Test-Windows51SecurityBuild.ps1",
         "scripts/Test-Windows51SecurityWorkflow.ps1",
+        "packaging/release/opencv-5.1.0-windows-security-evidence.json",
+        "packaging/release/opencv-5.1.0-windows-security-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-windows-security/evidence.zip",
+        "scripts/Test-Windows51SecurityEvidence.py",
+        "scripts/Test-Windows51SecurityEvidence.ps1",
         "scripts/Test-HostedProtobuf51Evidence.py",
         "scripts/Test-HostedProtobuf51Evidence.ps1",
         "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json",
@@ -2449,7 +2454,7 @@ function Get-Record {
         [ordered]@{ Id = "api-gap-implementation"; Status = "open-local-follow-up"; Evidence = "The structured ImgProc, ImgCodecs, VideoIO, Calib3D, Core, DNN, Features, ObjDetect, main CPU Photo, and main Video slices are closed at zero missing callable declarations. Repository-wide upstream parity and prioritized ownership/marshalling work remain open." },
         [ordered]@{ Id = "macos-support-decision"; Status = "decision-deferred"; Evidence = "macOS is outside the declared matrix until an explicit decision and native/consumer evidence exist." },
         [ordered]@{ Id = "opencv-5.1-evidence-refresh"; Status = "cross-rid-and-promotion-evidence-pending"; Evidence = "OpenCV 5.1.0 Windows x64/ARM64 Full/Mini and x86 Full hosted packages/consumers, eight original Windows package-bound SPDX inventories, all 73 parser refresh scopes, Linux x64/ARM64 hosted preview chains and Alpine/Fedora hosted candidate executions are verified within their recorded scopes. Historical 5.0.0 support records retain their original revision. Remaining current-version RID evidence, active support promotion, complete third-party review, final SBOM promotion, signing and publication remain open." },
-        [ordered]@{ Id = "protobuf-cve-2022-1941"; Status = "remediation-and-rebuild-required"; Evidence = "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Remaining RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated." },
+        [ordered]@{ Id = "protobuf-cve-2022-1941"; Status = "remediation-and-rebuild-required"; Evidence = "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated." },
         [ordered]@{ Id = "publication-authorization"; Status = "not-authorized"; Evidence = "No publish, tag, release, or mutable feed operation is authorized in the current quota state." },
         [ordered]@{ Id = "release-approval"; Status = "candidate-token-required"; Evidence = "OpenCV 5.1.0 requires new candidate review and authorization; the stable 5.0.0 exception does not apply to this version." },
         [ordered]@{ Id = "repository-signing-verification"; Status = "post-publication-required"; Evidence = "NuGet.org must add a Repository primary signature and pass exact payload comparison; GitHub Packages must be public, repository-linked, and byte-identical to the reviewed candidate." },
@@ -2510,6 +2515,8 @@ function Get-Record {
             CurrentProtobuf51DedicatedX64CandidatesValidated = $true
             CurrentProtobuf51DefaultBuildFlowRemediated = $true
             CurrentProtobuf51DefaultBuildFlowEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-default-patch-flow-evidence.json"
+            CurrentProtobuf51HostedWindowsArm64X86Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-security-evidence.json"
+            CurrentProtobuf51HostedWindowsArm64X86Validated = $true
             CurrentProtobuf51HostedWindowsX64Validated = $true
             CurrentProtobuf51HostedWindowsX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-protobuf-evidence.json"
             CurrentProtobuf51AllRidsRemediated = $false

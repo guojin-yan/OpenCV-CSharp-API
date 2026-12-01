@@ -21,3 +21,6 @@ packaging/release/opencv-5.1.0-default-patch-flow/** -text -whitespace
 
 # Preserve reviewed upstream patch context, including blank context lines.
 packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch -whitespace
+
+# Preserve the separate ARM64/x86 security rebuild archive.
+packaging/release/opencv-5.1.0-windows-security/** -text

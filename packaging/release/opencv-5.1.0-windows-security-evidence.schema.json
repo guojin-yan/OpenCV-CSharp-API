@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "openCvVersion",
+    "packageVersion",
+    "runId",
+    "executedSourceCommit",
+    "artifactRoot",
+    "artifacts",
+    "invariantsPassed",
+    "sourceInputs",
+    "evidenceArchive",
+    "retainedFiles",
+    "limits",
+    "coverage",
+    "variants"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-windows-arm64-x86-security-rebuild"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "runId": {
+      "const": 46603369647
+    },
+    "executedSourceCommit": {
+      "const": "3c559bf6ff20caec301545167e65c03d13079d1f"
+    },
+    "artifactRoot": {
+      "type": "string",
+      "pattern": "^artifacts/"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "archive"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "archive": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "invariantsPassed": {
+      "const": 141
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "maxItems": 5
+    },
+    "evidenceArchive": {
+      "$ref": "#/$defs/file"
+    },
+    "retainedFiles": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allRidsRemediated",
+        "historicalCandidatesRemediated",
+        "completeThirdPartyReview",
+        "finalLinkedMemberSelectionProven",
+        "finalReleaseSbomApproved",
+        "activeIdentityPromoted",
+        "publicationAllowed"
+      ],
+      "properties": {
+        "allRidsRemediated": {
+          "const": false
+        },
+        "historicalCandidatesRemediated": {
+          "const": false
+        },
+        "completeThirdPartyReview": {
+          "const": false
+        },
+        "finalLinkedMemberSelectionProven": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeCtests",
+        "packageConsumers",
+        "producerProbeCases",
+        "freshProbeCases",
+        "nativeDlls",
+        "managedFrameworks"
+      ],
+      "properties": {
+        "nativeCtests": {
+          "const": 9
+        },
+        "packageConsumers": {
+          "const": 8
+        },
+        "producerProbeCases": {
+          "const": 36
+        },
+        "freshProbeCases": {
+          "const": 36
+        },
+        "nativeDlls": {
+          "const": 43
+        },
+        "managedFrameworks": {
+          "const": 15
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rid",
+          "profile",
+          "securitySnapshot"
+        ],
+        "properties": {
+          "rid": {
+            "enum": [
+              "win-arm64",
+              "win-x86"
+            ]
+          },
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          },
+          "securitySnapshot": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "retainedFiles",
+              "protobufObjects",
+              "probeCases"
+            ],
+            "properties": {
+              "retainedFiles": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "protobufObjects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "probeCases": {
+                "enum": [
+                  0,
+                  18
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
