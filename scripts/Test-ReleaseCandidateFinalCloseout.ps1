@@ -1677,6 +1677,11 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-hosted-linux-security-aot/evidence.zip",
         "scripts/Test-HostedLinux51SecurityAotEvidence.py",
         "scripts/Test-HostedLinux51SecurityAotEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot/evidence.zip",
+        "scripts/Test-HostedLinux51SecurityRefreshAotEvidence.py",
+        "scripts/Test-HostedLinux51SecurityRefreshAotEvidence.ps1",
         "packaging/release/opencv-5.1.0-windows-security-evidence.json",
         "packaging/release/opencv-5.1.0-windows-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-windows-security/evidence.zip",
@@ -2653,7 +2658,7 @@ function Test-Record {
         Assert-True -List $List -Condition (-not [string]::IsNullOrWhiteSpace([string]$blocker.Status) -and -not [string]::IsNullOrWhiteSpace([string]$blocker.Evidence)) -Issue "Final closeout blocker lacks status/evidence" -Text $blocker.Id
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
-    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"
@@ -2669,9 +2674,11 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Sha256 -ceq $linuxSecurityAotHash) -Issue "Final closeout Linux security AOT evidence hash drifted"
     $linuxRefreshHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json')).Sha256
     $linuxSbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json')).Sha256
+    $linuxRefreshAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json' -and $revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Sha256 -ceq $linuxRefreshAotHash) -Issue 'Final closeout refreshed Linux AOT evidence hash drifted'
     Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecurityRefreshEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json' -and
         $revision.CurrentHostedLinux51SecurityRefreshEvidence.Sha256 -ceq $linuxRefreshHash -and $revision.CurrentHostedLinux51SecurityRefreshValidated -and
-        -not $revision.CurrentHostedLinux51SecurityRefreshAotValidated) -Issue 'Final closeout refreshed Linux packages require their own evidence and AOT boundary'
+        $revision.CurrentHostedLinux51SecurityRefreshAotValidated) -Issue 'Final closeout refreshed Linux packages require their own evidence and AOT boundary'
     Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecuritySbomEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json' -and
         $revision.CurrentHostedLinux51SecuritySbomEvidence.Sha256 -ceq $linuxSbomHash -and $revision.CurrentHostedLinux51SecurityPackageInventoryValidated -and
         -not $revision.CurrentHostedLinux51SecurityFinalSbomApproved) -Issue 'Final closeout Linux SPDX inventory cannot imply final SBOM approval'
@@ -2927,6 +2934,13 @@ Assert-FixtureRejected -Name "Linux security AOT evidence hash drift" -ExpectedI
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
+Assert-FixtureRejected -Name "refreshed Linux AOT receipt hash drift" -ExpectedIssue "refreshed Linux AOT evidence hash" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshAotEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
 if ($violations.Count -gt 0) {
     Write-Host "Final release closeout guard failed with $($violations.Count) violation(s)."
     $violations | Sort-Object Issue, Text | Format-Table Path, Issue, Text -AutoSize
@@ -2939,10 +2953,10 @@ Assert-FixtureRejected -Name "refreshed Linux source receipt drift" -ExpectedIss
     $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshEvidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
-Assert-FixtureRejected -Name "unexecuted refreshed Linux NativeAOT" -ExpectedIssue "refreshed Linux packages" -Action {
+Assert-FixtureRejected -Name "missing refreshed Linux NativeAOT" -ExpectedIssue "refreshed Linux packages" -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
-    $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshAotValidated = $true
+    $fixture.RevisionValidation.CurrentHostedLinux51SecurityRefreshAotValidated = $false
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "Linux SPDX source receipt drift" -ExpectedIssue "Linux SPDX inventory" -Action {

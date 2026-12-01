@@ -626,6 +626,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Linux 5.1 refreshed security package NativeAOT execution evidence"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityRefreshAotEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Linux 5.1 security package NativeAOT execution evidence"
         Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityAotEvidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)
