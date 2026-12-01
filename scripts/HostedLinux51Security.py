@@ -90,6 +90,17 @@ def render_arm64_initialization(repo, ca_bytes):
     return template.replace(marker, base64.b64encode(ca_bytes)) + b'\n' + (repo/security.platform_spec('arm64')['initializer']).read_bytes().replace(b'\r\n', b'\n')
 
 
+def render_consumer_program(repo, architecture='x64'):
+    spec = security.platform_spec(architecture)
+    source = (repo/'tools/LinuxPackageModuleSmoke/Program.cs').read_bytes().decode('utf-8-sig').replace('\r\n', '\n')
+    marker = 'Require(OperatingSystem.IsLinux() && RuntimeInformation.ProcessArchitecture == Architecture.X64, "Expected native Linux x64.");'
+    security.require(source.count(marker) == 1 and source.count('Architecture.X64') == 1,
+                     'Exactly one explicit consumer platform assertion required')
+    if architecture == 'arm64':
+        source = source.replace(marker, marker.replace('Architecture.X64', 'Architecture.'+spec['managedArch']).replace('Linux x64.', 'Linux ARM64.'))
+    return source
+
+
 def host(repo, output, phase, input_root=None, distro=None, architecture='x64'):
     spec = security.platform_spec(architecture)
     security.require(platform.system() == 'Linux' and platform.machine() == spec['uname'], 'Matching native Linux host required')
@@ -292,7 +303,7 @@ def consume(repo, output, architecture='x64'):
             project = project.replace('<RuntimeIdentifier>linux-x64</RuntimeIdentifier>', '<RuntimeIdentifier>'+spec['rid']+'</RuntimeIdentifier>')
             project = project.replace('<SelfContained>false</SelfContained>', '<SelfContained>true</SelfContained>\n    <CheckEolTargetFramework>false</CheckEolTargetFramework>\n    <InvariantGlobalization>true</InvariantGlobalization>')
             (run/'Consumer.csproj').write_text(project, encoding='utf-8')
-            shutil.copy2(repo/'tools/LinuxPackageModuleSmoke/Program.cs', run/'Program.cs')
+            (run/'Program.cs').write_text(render_consumer_program(repo, architecture), encoding='utf-8', newline='\n')
             shutil.copy2(repo/'tests/OpenCvSharp.Tests/Dnn/Fixtures/identity-opset13.onnx.base64', run/'identity-opset13.onnx.base64')
             (run/'global.json').write_text('{"sdk":{"version":"10.0.401","rollForward":"disable"}}\n')
             (run/'NuGet.Config').write_text('<configuration><packageSources><clear/><add key="local" value="/input/packages"/><add key="nuget" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><packageSource key="local"><package pattern="JYPPX.*"/></packageSource><packageSource key="nuget"><package pattern="Microsoft.*"/><package pattern="System.*"/><package pattern="runtime.*"/></packageSource></packageSourceMapping></configuration>\n')

@@ -235,6 +235,16 @@ def main():
     s.require(b'__AOT_CA_BUNDLE_BASE64__' not in rendered and b'https://ports.ubuntu.com/ubuntu-ports' in rendered
               and b'APT::Update::Error-Mode "any"' in rendered and b'--architecture arm64' in rendered, 'Verified HTTPS bootstrap differs')
     reject(lambda: hosted.render_arm64_initialization(repo, b'not a CA root bundle'))
+    program = hosted.render_consumer_program(repo, 'arm64')
+    s.require('RuntimeInformation.ProcessArchitecture == Architecture.Arm64' in program and 'Architecture.X64' not in program,
+              'The actual consumer program must require ARM64 before native calls')
+    s.require(hosted.render_consumer_program(repo) == (repo/'tools/LinuxPackageModuleSmoke/Program.cs').read_text(encoding='utf-8-sig'),
+              'The historical x64 consumer source must retain its platform assertion')
+    with tempfile.TemporaryDirectory(prefix='opencv-arm64-consumer-source-') as directory:
+        changed = Path(directory)/'tools/LinuxPackageModuleSmoke/Program.cs'
+        changed.parent.mkdir(parents=True)
+        changed.write_text(program, encoding='utf-8')
+        reject(lambda: hosted.render_consumer_program(Path(directory), 'arm64'))
     with patch.object(hosted.platform, 'system', return_value='Linux'), patch.object(hosted.platform, 'machine', return_value='x86_64'):
         reject(lambda: hosted.host(repo, Path('/must-not-create'), 'produce', architecture='arm64'))
     with patch.object(hosted.platform, 'system', return_value='Linux'), patch.object(hosted.platform, 'machine', return_value='aarch64'), patch.dict(hosted.os.environ, {'RUNNER_ARCH': 'X64', 'RUNNER_OS': 'Linux', 'GITHUB_ACTIONS': 'true'}):
