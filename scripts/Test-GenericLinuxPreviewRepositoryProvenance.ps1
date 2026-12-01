@@ -73,6 +73,11 @@ try {
     Assert-Rejected 'empty nuspec' { Assert-GenericLinuxPreviewPackageRepository -PackagePath $empty -SourceCommit $commit }
     Assert-Rejected 'missing package' { Assert-GenericLinuxPreviewPackageRepository -PackagePath (Join-Path $temporaryRoot 'absent.nupkg') -SourceCommit $commit }
     Write-Host "GENERIC_LINUX_REPOSITORY_PROVENANCE_OK negatives=$script:rejected source_commit=$commit publication=false"
+    $python = Get-Command python3,python -CommandType Application -ErrorAction SilentlyContinue | Where-Object { $_.Source -notmatch '[\\/]WindowsApps[\\/]' } | Select-Object -First 1
+    $executable = if ($null -ne $python) { $python.Source } elseif ($IsWindows) { Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' }
+    if (-not $executable -or -not (Test-Path -LiteralPath $executable)) { throw 'Python 3 is required to verify retained real-package provenance.' }
+    & $executable (Join-Path $repo 'scripts/Test-Linux51PackageProvenanceEvidence.py') --repository-root $repo
+    if ($LASTEXITCODE -ne 0) { throw 'Real Linux package provenance evidence failed.' }
 } finally {
     $resolved = [IO.Path]::GetFullPath($temporaryRoot)
     $expectedRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
