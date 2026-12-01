@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "hosted-security-preview-only",
+  "architecture": "arm64",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "opencvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+  "contribCommit": "b67a855188a3d683813731010f6d39ac614733a4",
+  "profiles": [
+    "full",
+    "mini"
+  ],
+  "upstreamBuildProfile": "full",
+  "separateMinimalUpstreamBuild": false,
+  "producerImage": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+  "consumerImages": {
+    "ubuntu": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+    "debian": "debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc",
+    "fedora": "fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e"
+  },
+  "sdkVersion": "10.0.401",
+  "sdkSha512": "58ace73ced6b4360754689a686bdfb8a317f4da6cb8bb416dbc7d0ba9f47e43e3c09f5eb1f1a1cfaacbd10df9558da4882bf2a5e195d6ab56a02c1f9f76102ed",
+  "powerShellVersion": "7.4.17",
+  "powerShellSha256": "68f3874cdb6cd564acf404103dfc410ee85435b02f0ad648e73a958853175d6c",
+  "frameworks": {
+    "net8.0": "8.0.34",
+    "net10.0": "10.0.15"
+  },
+  "publicationAllowed": false,
+  "activeIdentityPromoted": false,
+  "allRidsRemediated": false,
+  "completeThirdPartyReview": false,
+  "finalReleaseSbomApproved": false,
+  "sourceRid": "ubuntu.22.04-arm64",
+  "targetRid": "linux-arm64",
+  "runner": "ubuntu-24.04-arm",
+  "crossCompilationAllowed": false,
+  "imageIdentities": {
+    "ubuntu": {
+      "manifestDigest": "sha256:ecd3706b6b5587d1318e1777359b8563f9db6e8e5a81841f04dc3c7edbefbdc1",
+      "configDigest": "sha256:f4849cfc95b06132c3f9d2ae5f3fe08a41143cb8da1ef5e2e4e5f5ebf3adea28",
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    "debian": {
+      "manifestDigest": "sha256:4466bf7af8c14212301aa7b61cb9504f97041992e541eaad4af4ded52308037c",
+      "configDigest": "sha256:fb4609219e61d2a3dc5ad2c041db51fc4d98551e002005ee95c361b18b3b8f0b",
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    "fedora": {
+      "manifestDigest": "sha256:4388ba9b8c96a9c1af4026220ac17ea7a577c1352cc8855409e4615b9f1843f9",
+      "configDigest": "sha256:ff918341dfc920e8694e2079a68792627b0d2b3cf883fd3bce9f409a8a1289cc",
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    }
+  }
+}

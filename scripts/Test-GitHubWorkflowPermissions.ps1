@@ -202,6 +202,15 @@ $expectations = [ordered]@{
             "aot" = @("HostedLinux51SecurityAot.py prepare", "HostedLinux51SecurityAot.py host", "actions/upload-artifact@")
         }
     }
+    ".github/workflows/linux-arm64-51-security-rebuild.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "produce" = @("HostedLinux51Security.py host-produce --architecture arm64", "actions/upload-artifact@")
+            "consume" = @("HostedLinux51Security.py host-consume --architecture arm64", "actions/download-artifact@")
+        }
+    }
     ".github/workflows/linux-51-security-rebuild.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}

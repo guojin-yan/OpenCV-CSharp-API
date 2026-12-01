@@ -6,6 +6,7 @@ import re
 import struct
 import zipfile
 import subprocess
+import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
@@ -29,6 +30,35 @@ TOOLS = [CONTRACT, WORKFLOW, 'scripts/HostedLinux51Security.py', 'scripts/Linux5
          'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch',
          'tools/ProtobufMessageSetProbe/Program.cpp', 'tools/LinuxPackageModuleSmoke/Program.cs',
          'tools/LinuxPackageModuleSmoke/consumer.csproj.in', 'tests/OpenCvSharp.Tests/Dnn/Fixtures/identity-opset13.onnx.base64']
+
+
+def platform_spec(architecture='x64'):
+    require(architecture in ('x64', 'arm64'), 'Supported Linux security architecture required')
+    arm = architecture == 'arm64'
+    return dict(architecture=architecture, machine=183 if arm else 62,
+                uname='aarch64' if arm else 'x86_64', docker='arm64' if arm else 'amd64',
+                runnerArch='ARM64' if arm else 'X64', managedArch='Arm64' if arm else 'X64',
+                sourceRid='ubuntu.22.04-arm64' if arm else 'ubuntu.22.04-x64', rid='linux-'+architecture,
+                contract='packaging/runtime/runtime-hosted-linux-arm64-security-preview.json' if arm else CONTRACT,
+                workflow='.github/workflows/linux-arm64-51-security-rebuild.yml' if arm else WORKFLOW,
+                initializer='scripts/Initialize-HostedLinux51Arm64Security.sh' if arm else 'scripts/Initialize-HostedLinux51Security.sh',
+                builder='scripts/Build-Linux51Arm64SecurityCandidate.ps1' if arm else 'scripts/Build-Protobuf51RemediatedCandidate.ps1',
+                matrix='packaging/runtime/runtime-generic-linux-arm64-preview-matrix.json' if arm else 'packaging/runtime/runtime-generic-linux-preview-matrix.json')
+
+
+def tools_for(architecture='x64'):
+    if architecture == 'x64':
+        return TOOLS
+    spec = platform_spec(architecture)
+    replaced = {CONTRACT, WORKFLOW, 'scripts/Build-Protobuf51RemediatedCandidate.ps1',
+                'scripts/Initialize-HostedLinux51Security.sh', 'scripts/Audit-Linux51Runtime.py',
+                'scripts/Test-HostedLinux51SecurityWorkflow.py', 'scripts/Test-HostedLinux51SecurityWorkflow.ps1',
+                'packaging/runtime/runtime-generic-linux-preview-matrix.json'}
+    proofs = {'packaging/runtime/linux-arm64-security-images/'+distro+suffix
+              for distro in ('ubuntu', 'debian', 'fedora') for suffix in ('-index.json', '-arm64-manifest.json')}
+    return sorted((set(TOOLS)-replaced) | proofs | {spec['contract'], spec['workflow'], spec['builder'], spec['initializer'], spec['matrix'],
+                  'scripts/Audit-Linux51Arm64Runtime.py', 'scripts/Initialize-HostedLinux51SecurityAot.sh',
+                  'scripts/Test-HostedLinux51Arm64SecurityWorkflow.py', 'scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1'})
 
 
 def require(condition, message):
@@ -75,14 +105,14 @@ def unzip(data):
         return {n: z.read(n) for n in names if not n.endswith('/')}
 
 
-def elf(data):
+def elf(data, machine=62):
     require(len(data) >= 64 and data[:6] == b'\x7fELF\x02\x01', 'Expected ELF64 little endian')
-    require(struct.unpack_from('<H', data, 18)[0] == 62, 'Expected native x86_64 ELF')
+    require(machine in (62, 183) and struct.unpack_from('<H', data, 18)[0] == machine, 'Expected matching native ELF architecture')
     return struct.unpack_from('<H', data, 16)[0]
 
 
-def elf_sections(data):
-    elf(data)
+def elf_sections(data, machine=62):
+    elf(data, machine)
     offset = struct.unpack_from('<Q', data, 40)[0]
     size, count, names_index = struct.unpack_from('<HHH', data, 58)
     require(size == 64 and 0 < names_index < count and offset + size * count <= len(data), 'Invalid ELF section table')
@@ -102,7 +132,7 @@ def elf_sections(data):
     return result
 
 
-def archive_objects(data):
+def archive_objects(data, machine=62):
     require(data.startswith(b'!<arch>\n'), 'Expected actual GNU ar archive')
     at, names, objects = 8, b'', {}
     while at < len(data):
@@ -120,7 +150,7 @@ def archive_objects(data):
             else:
                 name = name.rstrip(b'/')
             decoded = name.decode()
-            require(decoded not in objects and elf(member) == 1, 'Duplicate/non-object archive member')
+            require(decoded not in objects and elf(member, machine) == 1, 'Duplicate/non-object archive member')
             objects[decoded] = member
         at += 60+size+(size % 2)
     require(at == len(data) and len(objects) == 42, 'Expected 42 actual Protobuf ELF objects')
@@ -133,8 +163,8 @@ def fixed_probe(result):
             and result['rows'][-2]['inputBytes'] == 32902 and result['rows'][-2]['payloadBytes'] == 32768, 'Fixed MessageSet behavior differs')
 
 
-def source_rows(repo):
-    return [row((repo/p).read_bytes().replace(b'\r\n', b'\n'), p) for p in sorted(TOOLS)]
+def source_rows(repo, architecture='x64'):
+    return [row((repo/p).read_bytes().replace(b'\r\n', b'\n'), p) for p in sorted(tools_for(architecture))]
 
 
 @lru_cache(maxsize=1024)
@@ -166,9 +196,29 @@ def repository_at_commit(repo, commit):
     return _GitSourceRepository(repo, commit)
 
 
-def validate_contract(contract):
+def validate_arm64_images(contract, repo):
+    expected = {'ubuntu': 'ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982',
+                'debian': 'debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc',
+                'fedora': 'fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e'}
+    require(repo is not None and contract['consumerImages'] == expected and set(contract['imageIdentities']) == set(expected),
+            'Exact ARM64 image index provenance required')
+    for distro, image in expected.items():
+        prefix = 'packaging/runtime/linux-arm64-security-images/'+distro
+        raw = (repo/(prefix+'-index.json')).read_bytes()
+        require('sha256:'+sha(raw) == image.split('@')[1], 'Original OCI index digest differs')
+        matches = [m for m in json.loads(raw)['manifests'] if m['platform'].get('os') == 'linux' and m['platform'].get('architecture') == 'arm64']
+        require(len(matches) == 1, 'Unique native ARM64 OCI manifest required')
+        selected = matches[0]
+        raw = (repo/(prefix+'-arm64-manifest.json')).read_bytes()
+        require('sha256:'+sha(raw) == selected['digest'], 'ARM64 child manifest digest differs')
+        require(contract['imageIdentities'][distro] == dict(manifestDigest=selected['digest'], configDigest=json.loads(raw)['config']['digest'],
+                                                          platform=selected['platform']), 'ARM64 image config/platform binding differs')
+
+
+def validate_contract(contract, architecture='x64', repo=None):
+    spec = platform_spec(architecture)
     require(contract['schemaVersion'] == 1 and contract['status'] == 'hosted-security-preview-only'
-            and contract['architecture'] == 'x64' and contract['openCvVersion'] == contract['packageVersion'] == '5.1.0'
+            and contract['architecture'] == architecture and contract['openCvVersion'] == contract['packageVersion'] == '5.1.0'
             and contract['profiles'] == ['full', 'mini'] and contract['upstreamBuildProfile'] == 'full'
             and contract['separateMinimalUpstreamBuild'] is False, 'Linux security scope differs')
     require(all(contract[k] is False for k in LIMITS), 'Linux security preview cannot imply promotion/publication')
@@ -177,14 +227,24 @@ def validate_contract(contract):
     images = contract['consumerImages']
     require(set(images) == {'ubuntu', 'debian', 'fedora'} and contract['producerImage'] == images['ubuntu']
             and all(re.fullmatch(r'(?:ubuntu:22\.04|debian:12|fedora:44)@sha256:[a-f0-9]{64}', image) for image in images.values()), 'Pinned current consumer distributions required')
-    require(contract['sdkVersion'] == '10.0.401' and contract['sdkSha512'] == '51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b'
-            and contract['powerShellVersion'] == '7.4.17' and contract['powerShellSha256'] == 'dcfe6060fc86abcb859ce1f8f80843ce50bab0585396de56380ed9f25176ac6d'
+    sdk_hash = ('58ace73ced6b4360754689a686bdfb8a317f4da6cb8bb416dbc7d0ba9f47e43e3c09f5eb1f1a1cfaacbd10df9558da4882bf2a5e195d6ab56a02c1f9f76102ed' if architecture == 'arm64'
+                else '51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b')
+    ps_hash = ('68f3874cdb6cd564acf404103dfc410ee85435b02f0ad648e73a958853175d6c' if architecture == 'arm64'
+               else 'dcfe6060fc86abcb859ce1f8f80843ce50bab0585396de56380ed9f25176ac6d')
+    require(contract['sdkVersion'] == '10.0.401' and contract['sdkSha512'] == sdk_hash
+            and contract['powerShellVersion'] == '7.4.17' and contract['powerShellSha256'] == ps_hash
             and contract['frameworks'] == {'net8.0': '8.0.34', 'net10.0': '10.0.15'}, 'Pinned toolchain/frameworks differ')
+    if architecture == 'arm64':
+        require(contract['sourceRid'] == spec['sourceRid'] and contract['targetRid'] == spec['rid']
+                and contract['runner'] == 'ubuntu-24.04-arm' and contract['crossCompilationAllowed'] is False,
+                'Native ARM64 runner and preview RID required')
+        validate_arm64_images(contract, repo)
 
 
-def validate_snapshot(build, data, repo):
-    require(build['schemaVersion'] == 1 and build['status'] == 'verified-hosted-linux-x64-security-build'
-            and build['limits'] == LIMITS and build['sourceInputs'] == source_rows(repo), 'Security snapshot identity/tool drift')
+def validate_snapshot(build, data, repo, architecture='x64'):
+    machine = platform_spec(architecture)['machine']
+    require(build['schemaVersion'] == 1 and build['status'] == 'verified-hosted-linux-'+architecture+'-security-build'
+            and build['limits'] == LIMITS and build['sourceInputs'] == source_rows(repo, architecture), 'Security snapshot identity/tool drift')
     require(build['archive'] == row(data, 'security/inputs.zip'), 'Security snapshot archive drift')
     files = unzip(data)
     require(build['files'] == [row(b, p) for p, b in sorted(files.items())], 'Security snapshot inventory drift')
@@ -192,12 +252,12 @@ def validate_snapshot(build, data, repo):
         require(sha(files['source/'+name].replace(b'\r\n', b'\n')) == digest, 'Unfixed Protobuf source')
     for r in build['sourceInputs']:
         require(files['executed/'+r['path']].replace(b'\r\n', b'\n') == (repo/r['path']).read_bytes().replace(b'\r\n', b'\n'), 'Executed tool differs')
-    objects = archive_objects(files['library/liblibprotobuf.a'])
+    objects = archive_objects(files['library/liblibprotobuf.a'], machine)
     probe = json.loads(files['probe/run.json'])
     require(probe['expected'] == 'fixed' and probe['compileExitCode'] == probe['probeExitCode'] == 0
             and probe['timeoutSeconds'] == 15 and probe['addressSpaceLimitBytes'] == 512*1024**2, 'Bounded probe execution drift')
     fixed_probe(probe['probe'])
-    require(elf(files['probe/probe']) in (2, 3) and probe['binary']['sha256'] == sha(files['probe/probe'])
+    require(elf(files['probe/probe'], machine) in (2, 3) and probe['binary']['sha256'] == sha(files['probe/probe'])
             and probe['library']['sha256'] == sha(files['library/liblibprotobuf.a'])
             and json.loads(files['probe/probe.stdout.json']) == probe['probe'] and not files['probe/probe.stderr.log'], 'Actual library/probe binding drift')
     require(len(build['fixedSourceCompiles']) == 3, 'Three fixed source compiler observations required')
@@ -213,43 +273,65 @@ def validate_snapshot(build, data, repo):
     require(build['libraryBuildPath'] in files['tracking/dnn.commands.log'].decode()
             or build['libraryRelativePath'] in files['tracking/dnn.commands.log'].decode(), 'Protobuf absent from actual DNN link command')
     for name in ('built', 'installed'):
-        require(elf(files[f'dnn/{name}.so']) == 3, 'Expected actual DNN shared object')
-    built, installed = (elf_sections(files[f'dnn/{name}.so']) for name in ('built', 'installed'))
+        require(elf(files[f'dnn/{name}.so'], machine) == 3, 'Expected actual DNN shared object')
+    built, installed = (elf_sections(files[f'dnn/{name}.so'], machine) for name in ('built', 'installed'))
     require(all(built[k] and built[k] == installed[k] for k in ('.text', '.rodata', '.data')), 'Installed DNN program sections differ from linked binary')
     require(build['installedDnnSha256'] == sha(files['dnn/installed.so']), 'Installed DNN binding differs')
     return files
 
 
-def validate_producer(root, repo, context):
+def validate_producer(root, repo, context, architecture='x64'):
+    spec = platform_spec(architecture)
     repo = repository_at_commit(repo, context['sourceCommit'])
     producer = read(root/'producer.json')
-    contract = read(repo/CONTRACT)
-    validate_contract(contract)
+    contract = read(repo/spec['contract'])
+    validate_contract(contract, architecture, repo)
     require(producer['status'] == 'verified-hosted-security-preview-only' and producer['limits'] == LIMITS
             and producer['sourceCommit'] == context['sourceCommit'] and producer['runId'] == context['runId']
             and producer['openCvVersion'] == producer['packageVersion'] == '5.1.0'
             and producer['nativeCtests'] == 6 and producer['fixedProbeCases'] == 18
             and producer['upstreamBuildProfile'] == 'full' and producer['separateMinimalUpstreamBuild'] is False, 'Same-run producer boundary drift')
     require(producer['upstream'] == {k:contract[k] for k in ('opencvCommit', 'contribCommit')}, 'Producer official upstream identity differs')
+    if architecture == 'arm64':
+        require(producer['architecture'] == 'arm64' and producer['targetRid'] == 'linux-arm64'
+                and context['runnerArch'] == 'ARM64' and context['runner'] == 'Linux', 'Native ARM64 producer/context identity differs')
+        require(producer['schemaVersion'] == 1 and [r['profile'] for r in producer['packages']] == ['full', 'mini', 'managed'],
+                'ARM64 package profile closure differs')
+        require(producer['securityBuild'] == file_row(root/'security/build.json', root), 'ARM64 security receipt binding differs')
     build = read(root/'security/build.json')
-    files = validate_snapshot(build, (root/'security/inputs.zip').read_bytes(), repo)
+    files = validate_snapshot(build, (root/'security/inputs.zip').read_bytes(), repo, architecture)
     require(build['sourceCommit'] == context['sourceCommit'] and build['runId'] == context['runId'], 'Security run/source identity differs')
-    require(producer['sourceInputs'] == source_rows(repo), 'Producer executed inputs differ')
+    require(producer['sourceInputs'] == source_rows(repo, architecture), 'Producer executed inputs differ')
     require([r['profile'] for r in producer['profiles']] == ['full', 'mini'] and len(producer['packages']) == 3, 'Package/profile closure differs')
     managed = []
     for r in producer['packages']:
+        if architecture == 'arm64':
+            require(re.fullmatch(r'packages/[A-Za-z0-9_.-]+\.nupkg', r['path']), 'Package path must remain inside the producer feed')
         b = (root/r['path']).read_bytes()
         require(row(b, r['path']) == {k:r[k] for k in ('path', 'bytes', 'sha256')}, 'Producer package bytes differ')
         payload = unzip(b)
+        if architecture == 'arm64':
+            specifications = [n for n in payload if n.endswith('.nuspec')]
+            require(len(specifications) == 1, 'Exactly one package specification required')
+            metadata = ET.fromstring(payload[specifications[0]])
+            elements = {node.tag.rsplit('}', 1)[-1]: node for node in metadata.iter()}
+            expected_id = ('JYPPX.OpenCV.CSharp.API' if r['profile'] == 'managed' else 'JYPPX.OpenCV.runtime.linux-arm64.preview'+('.mini' if r['profile'] == 'mini' else ''))
+            require(elements['id'].text == expected_id and elements['version'].text == '5.1.0', 'ARM64 package identity/version differs')
+            require(elements['repository'].attrib == dict(type='git', url='https://github.com/guojin-yan/OpenCV-CSharp-API', commit=context['sourceCommit']),
+                    'ARM64 original package must retain its exact build commit')
+            all_native = [n for n in payload if n.startswith('runtimes/') and '/native/' in n]
+            require(all(n.startswith('runtimes/linux-arm64/native/') for n in all_native), 'Foreign RID native files in ARM64 package')
         if r['profile'] == 'managed':
+            if architecture == 'arm64':
+                require(not all_native, 'Managed package must not contain native runtime assets')
             require(len([p for p in payload if p.startswith('lib/') and p.endswith('.dll')]) == 15, 'Managed 15 TFM closure differs')
             managed.append(r)
         else:
             p = next(p for p in producer['profiles'] if p['profile'] == r['profile'])
-            native = {PurePosixPath(n).name: b for n,b in payload.items() if n.startswith('runtimes/linux-x64/native/')}
+            native = {PurePosixPath(n).name: b for n,b in payload.items() if n.startswith('runtimes/'+spec['rid']+'/native/')}
             require([row(b,n) for n,b in sorted(native.items())] == p['nativeFiles'], 'Native package closure differs')
             require(len(native) == (52 if r['profile'] == 'full' else 19), 'Native profile count differs')
-            require(all(elf(b) == 3 for b in native.values()), 'Packaged native architecture differs')
+            require(all(elf(b, spec['machine']) == 3 for b in native.values()), 'Packaged native architecture differs')
             if r['profile'] == 'full':require(sha(native['libopencv_dnn.so.5.1.0']) == build['installedDnnSha256'], 'Actual linked DNN differs from package')
             else:require(not any('dnn' in n or 'protobuf' in n for n in native), 'Mini package contains DNN/Protobuf')
     require(len(managed) == 1, 'One managed package required')

@@ -21,7 +21,7 @@ shared = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = shared
 spec.loader.exec_module(shared)
 SCOPE = shared.EvidenceScope(run=RUN, commit=COMMIT, invariants=147, prefix=PREFIX,
-                             verifier_commit=None, verifier_inputs=INPUTS)
+                             verifier_commit='0559e538a968a420f629f15e62540acbf7c049bc', verifier_inputs=INPUTS)
 
 
 def validate(record, repo, data, require_artifacts=False):

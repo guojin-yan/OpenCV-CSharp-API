@@ -641,6 +641,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Linux ARM64 5.1 native security rebuild workflow"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Linux 5.1 security package NativeAOT workflow"
         Script = Join-Path $repo "scripts/Test-HostedLinux51SecurityAotWorkflow.ps1"
         Arguments = @("-RepositoryRoot", $repo)

@@ -1,5 +1,6 @@
-"""Run the official Linux x64 security rebuild and isolated same-run consumers."""
+"""Run official native Linux security rebuilds and isolated same-run consumers."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import platform
 import re
 import shlex
 import shutil
+import ssl
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -56,12 +58,13 @@ def extract_verified_toolchain(archive, destination, algorithm, digest):
     return actual
 
 
-def install(repo):
-    contract = security.read(repo/security.CONTRACT)
-    security.validate_contract(contract)
+def install(repo, architecture='x64'):
+    spec = security.platform_spec(architecture)
+    contract = security.read(repo/spec['contract'])
+    security.validate_contract(contract, architecture, repo)
     archives = [
-        (f"https://builds.dotnet.microsoft.com/dotnet/Sdk/{contract['sdkVersion']}/dotnet-sdk-{contract['sdkVersion']}-linux-x64.tar.gz", 'sha512', contract['sdkSha512'], Path('/opt/dotnet')),
-        (f"https://github.com/PowerShell/PowerShell/releases/download/v{contract['powerShellVersion']}/powershell-{contract['powerShellVersion']}-linux-x64.tar.gz", 'sha256', contract['powerShellSha256'], Path('/opt/powershell')),
+        (f"https://builds.dotnet.microsoft.com/dotnet/Sdk/{contract['sdkVersion']}/dotnet-sdk-{contract['sdkVersion']}-linux-{architecture}.tar.gz", 'sha512', contract['sdkSha512'], Path('/opt/dotnet')),
+        (f"https://github.com/PowerShell/PowerShell/releases/download/v{contract['powerShellVersion']}/powershell-{contract['powerShellVersion']}-linux-{architecture}.tar.gz", 'sha256', contract['powerShellSha256'], Path('/opt/powershell')),
     ]
     rows = []
     for index, (url, algorithm, digest, destination) in enumerate(archives):
@@ -74,17 +77,37 @@ def install(repo):
     security.save(Path('/opt/linux-security-toolchain.json'), rows)
 
 
-def host(repo, output, phase, input_root=None, distro=None):
-    security.require(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'Native Linux x64 host required')
+def render_arm64_initialization(repo, ca_bytes):
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    try:
+        context.load_verify_locations(cadata=ca_bytes.decode('ascii'))
+        security.require(context.cert_store_stats()['x509_ca'] > 0, 'Runner system CA roots required')
+    except (ssl.SSLError, UnicodeError) as error:
+        raise ValueError('Invalid runner system CA roots') from error
+    template = (repo/'scripts/Initialize-HostedLinux51SecurityAot.sh').read_bytes().replace(b'\r\n', b'\n')
+    marker = b'__AOT_CA_BUNDLE_BASE64__'
+    security.require(template.count(marker) == 1, 'HTTPS bootstrap template differs')
+    return template.replace(marker, base64.b64encode(ca_bytes)) + b'\n' + (repo/security.platform_spec('arm64')['initializer']).read_bytes().replace(b'\r\n', b'\n')
+
+
+def host(repo, output, phase, input_root=None, distro=None, architecture='x64'):
+    spec = security.platform_spec(architecture)
+    security.require(platform.system() == 'Linux' and platform.machine() == spec['uname'], 'Matching native Linux host required')
+    if architecture == 'arm64':
+        security.require(os.environ.get('RUNNER_ARCH') == 'ARM64' and os.environ.get('RUNNER_OS') == 'Linux'
+                         and os.environ.get('GITHUB_ACTIONS') == 'true', 'Authoritative native ARM64 runner required')
     security.require(not output.exists(), 'A fresh host output directory is required')
     output.mkdir(parents=True)
-    contract = security.read(repo/security.CONTRACT)
-    security.validate_contract(contract)
+    contract = security.read(repo/spec['contract'])
+    security.validate_contract(contract, architecture, repo)
     image = contract['producerImage'] if phase == 'produce' else contract['consumerImages'][distro]
-    invoke(['docker', 'pull', image], output/'image-pull', timeout=600)
+    invoke(['docker', 'pull', '--platform', 'linux/'+spec['docker'], image], output/'image-pull', timeout=600)
     image_data = json.loads(invoke(['docker', 'image', 'inspect', image]))[0]
-    security.require(image_data['Architecture'] == 'amd64' and image_data['Os'] == 'linux'
+    security.require(image_data['Architecture'] == spec['docker'] and image_data['Os'] == 'linux'
                      and image.split('@')[0].split(':')[0]+'@'+image.split('@')[1] in image_data['RepoDigests'], 'Actual pinned container image differs')
+    if architecture == 'arm64':
+        identity = contract['imageIdentities']['ubuntu' if phase == 'produce' else distro]
+        security.require(image_data['Id'] == identity['configDigest'], 'Actual ARM64 image config differs from the pinned child manifest')
     context = dict(sourceCommit=invoke(['git', '-C', repo, 'rev-parse', 'HEAD']), runId=os.environ['GITHUB_RUN_ID'],
                    image=image, imageId=image_data['Id'], repoDigests=image_data['RepoDigests'], distro=distro,
                    runner=os.environ.get('RUNNER_OS'), runnerArch=os.environ.get('RUNNER_ARCH'))
@@ -92,19 +115,30 @@ def host(repo, output, phase, input_root=None, distro=None):
     security.save(output/'context.json', context)
     security.save(output/'image.json', image_data)
     if input_root:
-        security.validate_producer(input_root, repo, context)
+        security.validate_producer(input_root, repo, context, architecture)
     command = ['docker', 'run', '--rm', '-v', f'{repo}:/repository'+('' if phase == 'produce' else ':ro'), '-v', f'{output}:/work']
     if input_root:command += ['-v', f'{input_root}:/input:ro']
-    command += [image, 'bash', '/repository/scripts/Initialize-HostedLinux51Security.sh', phase, '/repository']
     retained = output/'retained' if phase == 'produce' else output
     retained.mkdir(exist_ok=True)
     for name in ['context.json', 'image.json']:
         if retained != output:shutil.copy2(output/name, retained/name)
+    if architecture == 'arm64':
+        ca_path = Path('/etc/ssl/certs/ca-certificates.crt')
+        security.require(ca_path.is_file(), 'Linux runner system CA bundle required')
+        ca = ca_path.read_bytes()
+        script = render_arm64_initialization(repo, ca)
+        (retained/'runner-ca-certificates.pem').write_bytes(ca)
+        (retained/'initialize-security.sh').write_bytes(script)
+        security.save(retained/'https-bootstrap.json', dict(origin=str(ca_path), files=[
+            security.row(ca, 'runner-ca-certificates.pem'), security.row(script, 'initialize-security.sh')]))
+        command += [image, 'bash', '/work/'+(retained/'initialize-security.sh').relative_to(output).as_posix(), phase, '/repository']
+    else:
+        command += [image, 'bash', '/repository/scripts/Initialize-HostedLinux51Security.sh', phase, '/repository']
     invoke(command, retained/'container', timeout=6300 if phase == 'produce' else 1800)
     print(f'HOSTED_LINUX_51_SECURITY_{phase.upper()}_OK output={retained}', flush=True)
 
 
-def collect_security(repo, output, context):
+def collect_security(repo, output, context, architecture='x64'):
     build_root = output/'build'
     local = output/'build/security-output'
     receipt = security.read(local/'build.json')
@@ -120,7 +154,7 @@ def collect_security(repo, output, context):
             files['headers/'+path.relative_to(opencv/'3rdparty/protobuf/src').as_posix()] = path.read_bytes()
     for name in security.FIXED:
         files['source/'+name] = (opencv/'3rdparty/protobuf/src/google/protobuf'/name).read_bytes()
-    for p in sorted(security.TOOLS):files['executed/'+p] = (repo/p).read_bytes()
+    for p in sorted(security.tools_for(architecture)):files['executed/'+p] = (repo/p).read_bytes()
     for path in (local/'protobuf-probe').iterdir():
         if path.is_file():files['probe/'+path.name] = path.read_bytes()
     for name in ['CMakeCache.txt', 'compile_commands.json', 'build.ninja', '.ninja_log', '.ninja_deps', 'install_manifest.txt']:
@@ -152,32 +186,33 @@ def collect_security(repo, output, context):
     archive = security.zip_bytes(files)
     retained = output/'retained'; (retained/'security').mkdir(parents=True)
     (retained/'security/inputs.zip').write_bytes(archive)
-    record = dict(schemaVersion=1, status='verified-hosted-linux-x64-security-build', sourceCommit=context['sourceCommit'],
-                  runId=context['runId'], sourceInputs=security.source_rows(repo), limits=security.LIMITS,
+    record = dict(schemaVersion=1, status='verified-hosted-linux-'+architecture+'-security-build', sourceCommit=context['sourceCommit'],
+                  runId=context['runId'], sourceInputs=security.source_rows(repo, architecture), limits=security.LIMITS,
                   archive=security.row(archive, 'security/inputs.zip'), files=[security.row(b,p) for p,b in sorted(files.items())],
                   fixedSourceCompiles=compiles, libraryBuildPath=str(library), libraryRelativePath=library_relative,
                   installedDnnSha256=security.sha(files['dnn/installed.so']))
-    security.validate_snapshot(record, archive, repo)
+    security.validate_snapshot(record, archive, repo, architecture)
     security.save(retained/'security/build.json', record)
     return receipt, record
 
 
-def produce(repo, output):
-    security.require(platform.machine() == 'x86_64', 'Native producer architecture required')
+def produce(repo, output, architecture='x64'):
+    spec = security.platform_spec(architecture)
+    security.require(platform.machine() == spec['uname'], 'Native producer architecture required')
     context = security.read(output/'context.json')
     retained = output/'retained'; retained.mkdir(exist_ok=True)
     shutil.copy2('/opt/linux-security-toolchain.json', retained/'toolchain.json')
     package_args = package_arguments(repo, log=retained/'package-version-preflight')
     sources = output/'sources'; sources.mkdir()
-    contract = security.read(repo/security.CONTRACT)
-    security.validate_contract(contract)
+    contract = security.read(repo/spec['contract'])
+    security.validate_contract(contract, architecture, repo)
     for name, commit in [('opencv', contract['opencvCommit']), ('opencv_contrib', contract['contribCommit'])]:
         source = sources/(name+'-5.1.0')
         invoke(['git', 'clone', '--depth', '1', '--branch', '5.1.0', f'https://github.com/opencv/{name}.git', source], retained/(name+'-clone'), timeout=600)
         security.require(invoke(['git', '-C', source, 'rev-parse', 'HEAD']) == commit, 'Official source revision drift')
     (output/'build').mkdir()
     try:
-        ps(repo, 'Build-Protobuf51RemediatedCandidate.ps1', ['-WorkspaceRoot', output/'build', '-OpenCvSourceRoot', sources,
+        ps(repo, Path(spec['builder']).name, ['-WorkspaceRoot', output/'build', '-OpenCvSourceRoot', sources,
             '-PythonExecutable', shutil.which('python3'), '-Parallel', str(min(4, os.cpu_count() or 2))], retained/'native-rebuild', timeout=5700)
     finally:
         local = output/'build/security-output'
@@ -185,27 +220,27 @@ def produce(repo, output):
             logs = retained/'build'; logs.mkdir(exist_ok=True)
             for p in local.iterdir():
                 if p.is_file():shutil.copy2(p, logs/p.name)
-    receipt, security_record = collect_security(repo, output, context)
+    receipt, security_record = collect_security(repo, output, context, architecture)
     ps(repo, 'Pack-Managed.ps1', [*package_args, '-OutputDir', retained/'packages'], retained/'managed-pack', timeout=600)
     packages = []; profiles = []
     local = output/'build/security-output'
     for profile in receipt['profiles']:
         name = profile['profile']; runtime = local/(name+'-runtime')
-        args = ['-Rid', 'ubuntu.22.04-x64', '-RuntimeProfile', name, '-OpenCvVersion', '5.1.0', '-GenericLinuxPreview',
+        args = ['-Rid', spec['sourceRid'], '-RuntimeProfile', name, '-OpenCvVersion', '5.1.0', '-GenericLinuxPreview',
                 '-NativeRuntimeDir', runtime, '-OpenCvRuntimeDir', runtime, '-OpenCvSourceDir', sources/'opencv-5.1.0',
                 '-OpenCvContribSourceDir', sources/'opencv_contrib-5.1.0', '-OpenCvInstallDir', receipt['buildPlan']['InstallRoot'],
                 '-OutputRoot', output/'runtime-inputs', '-ContainerImage', context['image'], '-ContainerImageId', context['imageId'],
                 '-ContainerImageDigest', context['image'].split('@')[1], '-ContainerDistro', 'ubuntu', '-ContainerDistroVersion', '22.04',
-                '-ContainerArchitecture', 'x86_64', '-ContainerPackageArchitecture', 'amd64', '-ContainerLibc', 'glibc 2.35',
+                '-ContainerArchitecture', spec['uname'], '-ContainerPackageArchitecture', spec['docker'], '-ContainerLibc', 'glibc 2.35',
                 '-CompilerPath', '/usr/bin/g++', '-CompilerVersion', invoke(['g++', '-dumpfullversion']), '-CMakeGenerator', 'Ninja',
                 '-CMakeVersion', invoke(['cmake', '--version']).splitlines()[0].split()[-1], '-BuildConfiguration', 'Release',
                 '-DotNetVersion', invoke(['dotnet', '--version']), '-PowerShellVersion', '7.4.17',
                 '-OpenCvSourcePatchEvidence', 'Official 5.1.0 photo CCM and reviewed Protobuf CVE-2022-1941 patches applied.']
         ps(repo, 'New-RuntimeInputArtifact.ps1', args, retained/(name+'-input'))
         package_output = output/(name+'-packages')
-        ps(repo, 'New-GenericLinuxPreviewPackage.ps1', ['-RuntimeInputRoot', output/f'runtime-inputs/ubuntu.22.04-x64-{name}',
+        ps(repo, 'New-GenericLinuxPreviewPackage.ps1', ['-RuntimeInputRoot', output/f"runtime-inputs/{spec['sourceRid']}-{name}",
             '-RuntimeProfile', name, *package_args,
-            '-OutputDir', package_output], retained/(name+'-pack'))
+            '-TargetRid', spec['rid'], '-PreviewMatrixPath', spec['matrix'], '-OutputDir', package_output], retained/(name+'-pack'))
         matches = list(package_output.rglob('*.nupkg')); security.require(len(matches) == 1, 'One runtime package per profile required')
         target = retained/'packages'/matches[0].name; shutil.copy2(matches[0], target)
         packages.append(dict(**security.file_row(target, retained), profile=name))
@@ -217,17 +252,20 @@ def produce(repo, output):
     producer = dict(schemaVersion=1, status='verified-hosted-security-preview-only', sourceCommit=context['sourceCommit'], runId=context['runId'],
                     openCvVersion='5.1.0', packageVersion='5.1.0', upstreamBuildProfile='full', separateMinimalUpstreamBuild=False,
                     upstream=dict(opencvCommit=contract['opencvCommit'], contribCommit=contract['contribCommit']),
-                    nativeCtests=6, fixedProbeCases=18, sourceInputs=security.source_rows(repo), limits=security.LIMITS,
+                    nativeCtests=6, fixedProbeCases=18, sourceInputs=security.source_rows(repo, architecture), limits=security.LIMITS,
                     profiles=profiles, packages=packages, securityBuild=security.file_row(retained/'security/build.json', retained))
+    if architecture == 'arm64':
+        producer.update(architecture='arm64', targetRid='linux-arm64')
     security.save(retained/'producer.json', producer)
-    security.validate_producer(retained, repo, context)
+    security.validate_producer(retained, repo, context, architecture)
     print('HOSTED_LINUX_51_SECURITY_PRODUCER_OK ctests=6 fixed_probe_cases=18 packages=3', flush=True)
 
 
-def consume(repo, output):
+def consume(repo, output, architecture='x64'):
+    spec = security.platform_spec(architecture)
     context = security.read(output/'context.json'); input_root = Path('/input')
-    producer, snapshot = security.validate_producer(input_root, repo, context)
-    security.require(platform.machine() == 'x86_64' and not any(shutil.which(t) for t in ['gcc', 'g++', 'clang', 'clang++', 'cc', 'c++', 'cmake', 'ninja']), 'Fresh consumer contains compiler/build tools')
+    producer, snapshot = security.validate_producer(input_root, repo, context, architecture)
+    security.require(platform.machine() == spec['uname'] and not any(shutil.which(t) for t in ['gcc', 'g++', 'clang', 'clang++', 'cc', 'c++', 'cmake', 'ninja']), 'Fresh consumer contains compiler/build tools')
     security.require(not any(os.environ.get(k) for k in ['LD_LIBRARY_PATH', 'LD_PRELOAD', 'LD_AUDIT']) and not Path('/work/build').exists(), 'Producer paths/loader overrides present')
     shutil.copy2('/opt/linux-security-toolchain.json', output/'toolchain.json')
     # Replay the exact producer binary, with the same bounded CPU/memory budget.
@@ -241,7 +279,7 @@ def consume(repo, output):
     (probe_dir/'execute.stdout.log').write_bytes(result.stdout); (probe_dir/'execute.stderr.log').write_bytes(result.stderr)
     security.require(result.returncode == 0 and not result.stderr and json.loads(result.stdout) == json.loads(snapshot['probe/probe.stdout.json']), 'Fresh exact-binary replay differs')
     security.fixed_probe(json.loads(result.stdout))
-    contract = security.read(repo/security.CONTRACT)
+    contract = security.read(repo/spec['contract'])
     runs = []
     for profile in ['full', 'mini']:
         package = next(p for p in producer['packages'] if p['profile'] == profile)
@@ -250,6 +288,8 @@ def consume(repo, output):
         for tfm, runtime in contract['frameworks'].items():
             run = output/(profile+'-'+tfm); run.mkdir()
             project = (repo/'tools/LinuxPackageModuleSmoke/consumer.csproj.in').read_text().replace('__TFM__', tfm).replace('__RUNTIME_VERSION__', runtime).replace('__RUNTIME_PACKAGE__', package_id)
+            security.require(project.count('<RuntimeIdentifier>linux-x64</RuntimeIdentifier>') == 1, 'Explicit consumer RID template required')
+            project = project.replace('<RuntimeIdentifier>linux-x64</RuntimeIdentifier>', '<RuntimeIdentifier>'+spec['rid']+'</RuntimeIdentifier>')
             project = project.replace('<SelfContained>false</SelfContained>', '<SelfContained>true</SelfContained>\n    <CheckEolTargetFramework>false</CheckEolTargetFramework>\n    <InvariantGlobalization>true</InvariantGlobalization>')
             (run/'Consumer.csproj').write_text(project, encoding='utf-8')
             shutil.copy2(repo/'tools/LinuxPackageModuleSmoke/Program.cs', run/'Program.cs')
@@ -278,7 +318,7 @@ def consume(repo, output):
             invoke([published/'Consumer', profile, results], run/'execute', cwd=published)
             observed = security.read(results/'result.json')
             security.require(observed['status'] == 'passed' and observed['runtimeVersion'] == runtime and observed['targetFramework'] == tfm
-                             and observed['architecture'] == 'X64' and len(observed['loadedOpenCvPaths']) == (18 if profile == 'full' else 7), 'Real package execution facts differ')
+                             and observed['architecture'] == spec['managedArch'] and len(observed['loadedOpenCvPaths']) == (18 if profile == 'full' else 7), 'Real package execution facts differ')
             record = dict(profile=profile, targetFramework=tfm, runtimeVersion=runtime, status='passed', warningCount=0, exitCode=0,
                           restoredPackages=restored, publishedFiles=[security.file_row(p,published) for p in sorted(published.rglob('*')) if p.is_file()],
                           result=observed, packageSha256=package['sha256'], results=[security.file_row(p,results) for p in sorted(results.iterdir())])
@@ -299,11 +339,12 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--input', type=Path)
     parser.add_argument('--distro', choices=['ubuntu', 'debian', 'fedora'])
+    parser.add_argument('--architecture', choices=['x64', 'arm64'], default='x64')
     a = parser.parse_args(); repo = a.repository.resolve()
-    if a.phase == 'install':install(repo)
-    elif a.phase.startswith('host-'):host(repo, a.output.resolve(), a.phase[5:], a.input.resolve() if a.input else None, a.distro)
-    elif a.phase == 'produce':produce(repo, a.output.resolve())
-    else:consume(repo, a.output.resolve())
+    if a.phase == 'install':install(repo, a.architecture)
+    elif a.phase.startswith('host-'):host(repo, a.output.resolve(), a.phase[5:], a.input.resolve() if a.input else None, a.distro, a.architecture)
+    elif a.phase == 'produce':produce(repo, a.output.resolve(), a.architecture)
+    else:consume(repo, a.output.resolve(), a.architecture)
 
 
 if __name__ == '__main__':

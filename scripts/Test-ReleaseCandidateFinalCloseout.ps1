@@ -1658,6 +1658,19 @@ function Get-ExpectedEvidencePaths {
         "scripts/Initialize-HostedLinux51Security.sh",
         "scripts/Test-HostedLinux51SecurityWorkflow.py",
         "scripts/Test-HostedLinux51SecurityWorkflow.ps1",
+        ".github/workflows/linux-arm64-51-security-rebuild.yml",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-preview.json",
+        "packaging/runtime/linux-arm64-security-images/ubuntu-index.json",
+        "packaging/runtime/linux-arm64-security-images/ubuntu-arm64-manifest.json",
+        "packaging/runtime/linux-arm64-security-images/debian-index.json",
+        "packaging/runtime/linux-arm64-security-images/debian-arm64-manifest.json",
+        "packaging/runtime/linux-arm64-security-images/fedora-index.json",
+        "packaging/runtime/linux-arm64-security-images/fedora-arm64-manifest.json",
+        "scripts/Build-Linux51Arm64SecurityCandidate.ps1",
+        "scripts/Audit-Linux51Arm64Runtime.py",
+        "scripts/Initialize-HostedLinux51Arm64Security.sh",
+        "scripts/Test-HostedLinux51Arm64SecurityWorkflow.py",
+        "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
@@ -2690,6 +2703,12 @@ function Test-Record {
     $linuxSecurityAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Sha256 -ceq $linuxSecurityAotHash) -Issue "Final closeout Linux security AOT evidence hash drifted"
     $linuxRefreshHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json')).Sha256
+    $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
+    Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Validated -eq $false -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Contract.Path -ceq 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json' -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Contract.Sha256 -ceq $linuxArm64ContractHash -and
+        $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue 'Final closeout ARM64 security workflow must preserve pending execution and remaining-RID boundaries'
     $linuxSbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json')).Sha256
     $linuxRefreshAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json' -and $revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Sha256 -ceq $linuxRefreshAotHash) -Issue 'Final closeout refreshed Linux AOT evidence hash drifted'
@@ -3005,6 +3024,25 @@ Assert-FixtureRejected -Name "premature Linux final SPDX approval" -ExpectedIssu
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedLinux51SecurityFinalSbomApproved = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing ARM64 security workflow' -ExpectedIssue 'ARM64 security workflow' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'ARM64 security contract hash drift' -ExpectedIssue 'ARM64 security workflow' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Contract.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'premature ARM64 security execution success' -ExpectedIssue 'ARM64 security workflow' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Validated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

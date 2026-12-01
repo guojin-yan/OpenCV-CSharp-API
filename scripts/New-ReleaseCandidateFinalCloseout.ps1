@@ -1787,6 +1787,19 @@ function Get-Record {
         "scripts/Initialize-HostedLinux51Security.sh",
         "scripts/Test-HostedLinux51SecurityWorkflow.py",
         "scripts/Test-HostedLinux51SecurityWorkflow.ps1",
+        ".github/workflows/linux-arm64-51-security-rebuild.yml",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-preview.json",
+        "packaging/runtime/linux-arm64-security-images/ubuntu-index.json",
+        "packaging/runtime/linux-arm64-security-images/ubuntu-arm64-manifest.json",
+        "packaging/runtime/linux-arm64-security-images/debian-index.json",
+        "packaging/runtime/linux-arm64-security-images/debian-arm64-manifest.json",
+        "packaging/runtime/linux-arm64-security-images/fedora-index.json",
+        "packaging/runtime/linux-arm64-security-images/fedora-arm64-manifest.json",
+        "scripts/Build-Linux51Arm64SecurityCandidate.ps1",
+        "scripts/Audit-Linux51Arm64Runtime.py",
+        "scripts/Initialize-HostedLinux51Arm64Security.sh",
+        "scripts/Test-HostedLinux51Arm64SecurityWorkflow.py",
+        "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
@@ -2582,6 +2595,9 @@ function Get-Record {
             CurrentProtobuf51HostedWindowsArm64X86Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-windows-security-evidence.json"
             CurrentProtobuf51HostedWindowsArm64X86Validated = $true
             CurrentProtobuf51HostedLinuxX64Validated = $true
+            CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned = $true
+            CurrentProtobuf51HostedLinuxArm64Validated = $false
+            CurrentProtobuf51HostedLinuxArm64Contract = Get-FileEvidence -RelativePath "packaging/runtime/runtime-hosted-linux-arm64-security-preview.json"
             CurrentProtobuf51HostedLinuxX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json"
             CurrentProtobuf51HostedLinuxSecurityAotValidated = $true
             CurrentProtobuf51HostedLinuxSecurityAotEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json"

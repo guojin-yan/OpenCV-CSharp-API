@@ -27,6 +27,7 @@ $expectedWorkflowSetupCounts = [ordered]@{
     ".github/workflows/windows-x64-51-build-inputs.yml" = 3
     ".github/workflows/windows-51-security-rebuild.yml" = 3
     ".github/workflows/linux-51-security-rebuild.yml" = 1
+    ".github/workflows/linux-arm64-51-security-rebuild.yml" = 1
     ".github/workflows/linux-51-security-aot-preview.yml" = 1
     ".github/workflows/windows-x86-51-preview.yml" = 3
 }
@@ -374,7 +375,7 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
             [void]$actualVersions.Add($candidateLine.Trim())
         }
 
-        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml', '.github/workflows/windows-x64-51-preview.yml', '.github/workflows/windows-x64-51-build-inputs.yml', '.github/workflows/windows-51-security-rebuild.yml', '.github/workflows/linux-51-security-rebuild.yml', '.github/workflows/linux-51-security-aot-preview.yml')) {
+        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml', '.github/workflows/windows-x64-51-preview.yml', '.github/workflows/windows-x64-51-build-inputs.yml', '.github/workflows/windows-51-security-rebuild.yml', '.github/workflows/linux-51-security-rebuild.yml', '.github/workflows/linux-arm64-51-security-rebuild.yml', '.github/workflows/linux-51-security-aot-preview.yml')) {
             @('10.0.401', '9.0.316', '8.0.423')
         } else { $expectedSdkVersions }
         if (-not (Test-ExactSequence -Actual @($actualVersions) -Expected $stepExpectedVersions)) {
@@ -388,11 +389,11 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
     }
 }
 
-if ($totalSetupCount -ne 54 -or $totalDotnetVersionDeclarationCount -ne 54) {
+if ($totalSetupCount -ne 55 -or $totalDotnetVersionDeclarationCount -ne 55) {
     Add-Violation `
         -Violations $violations `
         -Path ".github/workflows" `
-        -Issue "Repository workflow SDK setup surface must remain exactly 54 bound blocks" `
+        -Issue "Repository workflow SDK setup surface must remain exactly 55 bound blocks" `
         -Text "setups=$totalSetupCount declarations=$totalDotnetVersionDeclarationCount"
 }
 if ($directSdkInstallCount -ne 2) {
