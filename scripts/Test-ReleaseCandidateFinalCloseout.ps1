@@ -1671,6 +1671,11 @@ function Get-ExpectedEvidencePaths {
         "scripts/Initialize-HostedLinux51Arm64Security.sh",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.py",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1",
+        "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-arm64-security/evidence.zip",
+        "scripts/Test-HostedLinux51Arm64SecurityEvidence.py",
+        "scripts/Test-HostedLinux51Arm64SecurityEvidence.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security/evidence.zip",
@@ -2688,7 +2693,7 @@ function Test-Record {
         Assert-True -List $List -Condition (-not [string]::IsNullOrWhiteSpace([string]$blocker.Status) -and -not [string]::IsNullOrWhiteSpace([string]$blocker.Evidence)) -Issue "Final closeout blocker lacks status/evidence" -Text $blocker.Id
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
-    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Linux ARM64 security rebuild run 46708166034 separately passes all 152 ordered invariants, six Full/Mini native CTests, eighteen actual-library producer cases, fifty-four exact-binary replays and twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers. Mini shares the Full upstream installation; ARM64 security NativeAOT is not established. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"
@@ -2703,12 +2708,15 @@ function Test-Record {
     $linuxSecurityAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json")).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json" -and $revision.CurrentProtobuf51HostedLinuxSecurityAotEvidence.Sha256 -ceq $linuxSecurityAotHash) -Issue "Final closeout Linux security AOT evidence hash drifted"
     $linuxRefreshHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-evidence.json')).Sha256
+    $linuxArm64EvidenceHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json')).Sha256
     $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
-        $revision.CurrentProtobuf51HostedLinuxArm64Validated -eq $false -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Validated -eq $true -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Evidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json' -and
+        $revision.CurrentProtobuf51HostedLinuxArm64Evidence.Sha256 -ceq $linuxArm64EvidenceHash -and
         $revision.CurrentProtobuf51HostedLinuxArm64Contract.Path -ceq 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json' -and
         $revision.CurrentProtobuf51HostedLinuxArm64Contract.Sha256 -ceq $linuxArm64ContractHash -and
-        $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue 'Final closeout ARM64 security workflow must preserve pending execution and remaining-RID boundaries'
+        $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue 'Final closeout ARM64 security workflow must bind successful execution and preserve remaining-RID boundaries'
     $linuxSbomHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-sbom-evidence.json')).Sha256
     $linuxRefreshAotHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-security-refresh-aot-evidence.json' -and $revision.CurrentHostedLinux51SecurityRefreshAotEvidence.Sha256 -ceq $linuxRefreshAotHash) -Issue 'Final closeout refreshed Linux AOT evidence hash drifted'
@@ -3039,10 +3047,17 @@ Assert-FixtureRejected -Name 'ARM64 security contract hash drift' -ExpectedIssue
     $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Contract.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
-Assert-FixtureRejected -Name 'premature ARM64 security execution success' -ExpectedIssue 'ARM64 security workflow' -Action {
+Assert-FixtureRejected -Name 'missing ARM64 security execution validation' -ExpectedIssue 'ARM64 security workflow' -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
-    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Validated = $true
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Validated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'ARM64 security receipt hash drift' -ExpectedIssue 'ARM64 security workflow' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentProtobuf51HostedLinuxArm64Evidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

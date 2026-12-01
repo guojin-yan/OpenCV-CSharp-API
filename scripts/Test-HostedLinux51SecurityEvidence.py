@@ -1,4 +1,4 @@
-"""Collect and independently verify the hosted Linux x64 security rebuild."""
+"""Verify native Linux security builds, preserving historical x64 scopes."""
 import argparse
 import copy
 import fnmatch
@@ -34,6 +34,7 @@ class EvidenceScope:
     prefix: str = PREFIX
     verifier_commit: str | None = VERIFIER_COMMIT
     verifier_inputs: tuple = tuple(TOOLS)
+    architecture: str = 'x64'
 
 
 HISTORICAL = EvidenceScope()
@@ -58,25 +59,30 @@ def archive_row(path, root):
 
 def container_identity(files, prefix, contract, producer=False, scope=HISTORICAL):
     RUN, COMMIT = scope.run, scope.commit
+    platform = s.platform_spec(scope.architecture)
     context=json.loads(files[prefix+'context.json'])
     image=json.loads(files[prefix+'image.json'])
     expected=contract['producerImage'] if producer else contract['consumerImages'][context['distro']]
     s.require(context['sourceCommit']==COMMIT and context['runId']==str(RUN) and context['image']==expected
-              and context['runner']=='Linux' and context['runnerArch']=='X64' and context['imageId']==image['Id']
-              and image['Architecture']=='amd64' and image['Os']=='linux' and context['repoDigests']==image['RepoDigests']
+              and context['runner']=='Linux' and context['runnerArch']==platform['runnerArch'] and context['imageId']==image['Id']
+              and image['Architecture']==platform['docker'] and image['Os']=='linux' and context['repoDigests']==image['RepoDigests']
               and expected.split('@')[0].split(':')[0]+'@'+expected.split('@')[1] in image['RepoDigests'], 'Actual pinned container identity differs')
+    if scope.architecture == 'arm64':
+        identity=contract['imageIdentities']['ubuntu' if producer else context['distro']]
+        s.require(image['Id']==identity['configDigest'], 'Actual native ARM64 child image config differs')
     tools=json.loads(files[prefix+'toolchain.json'])
     s.require(tools==[
-        dict(url=f"https://builds.dotnet.microsoft.com/dotnet/Sdk/{contract['sdkVersion']}/dotnet-sdk-{contract['sdkVersion']}-linux-x64.tar.gz",
+        dict(url=f"https://builds.dotnet.microsoft.com/dotnet/Sdk/{contract['sdkVersion']}/dotnet-sdk-{contract['sdkVersion']}-linux-{scope.architecture}.tar.gz",
              algorithm='sha512',digest=contract['sdkSha512'],bytes=tools[0]['bytes']),
-        dict(url=f"https://github.com/PowerShell/PowerShell/releases/download/v{contract['powerShellVersion']}/powershell-{contract['powerShellVersion']}-linux-x64.tar.gz",
+        dict(url=f"https://github.com/PowerShell/PowerShell/releases/download/v{contract['powerShellVersion']}/powershell-{contract['powerShellVersion']}-linux-{scope.architecture}.tar.gz",
              algorithm='sha256',digest=contract['powerShellSha256'],bytes=tools[1]['bytes'])]
               and all(t['bytes']>10000000 for t in tools), 'Actual verified toolchain download receipt differs')
 
 
 def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
     RUN, COMMIT, PREFIX = scope.run, scope.commit, scope.prefix
-    s.require(record['schemaVersion']==1 and record['status']=='verified-hosted-linux-x64-security-rebuild'
+    platform=s.platform_spec(scope.architecture)
+    s.require(record['schemaVersion']==1 and record['status']=='verified-hosted-linux-'+scope.architecture+'-security-rebuild'
               and record['runId']==RUN and record['executedSourceCommit']==COMMIT and record['openCvVersion']==record['packageVersion']=='5.1.0'
               and record['limits']==s.LIMITS and record['coverage']==COVERAGE and record['upstreamBuildProfile']=='full'
               and record['separateMinimalUpstreamBuild'] is False, 'Hosted Linux security scope differs')
@@ -85,7 +91,7 @@ def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
     s.require(record['retainedFiles']==[s.row(b,p) for p,b in sorted(files.items())], 'Retained inventory differs')
     read=lambda p:json.loads(files[p])
     run,jobs,artifacts=(read(p+'.json') for p in ['run','jobs','artifacts'])
-    s.require(run['id']==RUN and run['head_sha']==COMMIT and run['head_branch']=='opencv5.x' and run['path']==s.WORKFLOW
+    s.require(run['id']==RUN and run['head_sha']==COMMIT and run['head_branch']=='opencv5.x' and run['path']==platform['workflow']
               and run['event']=='workflow_dispatch' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
               and run['repository']['full_name']=='guojin-yan/OpenCV-CSharp-API', 'Exact successful manual run required')
     names={'validate','produce'}|{f'consume ({d})' for d in DISTROS}
@@ -95,7 +101,7 @@ def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
     log=files['logs/validate.log'].decode('utf-8-sig')
     s.require(len(declared)==record['invariantsPassed']==scope.invariants and re.findall(r'Z ==> ([^\r\n]+)',log)==re.findall(r'Z <== ([^\r\n]+) passed',log)==declared
               and f'Project invariant guard suite passed. Guards run: {scope.invariants}.' in log, 'Complete ordered hosted invariant execution differs')
-    expected={'linux-51-security-producer-x64'}|{f'linux-51-security-consumer-x64-{d}' for d in DISTROS}
+    expected={'linux-51-security-producer-'+scope.architecture}|{f'linux-51-security-consumer-{scope.architecture}-{d}' for d in DISTROS}
     s.require(artifacts['total_count']==len(artifacts['artifacts'])==len(record['artifacts'])==4 and
               {a['name'] for a in artifacts['artifacts']}=={a['name'] for a in record['artifacts']}==expected, 'Original artifact closure differs')
     for a in record['artifacts']:
@@ -104,14 +110,16 @@ def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
                   and original['digest']=='sha256:'+a['archive']['sha256'] and original['workflow_run']['id']==RUN
                   and original['workflow_run']['head_sha']==COMMIT, 'GitHub original artifact binding differs')
     executed_repo=s.repository_at_commit(repo,COMMIT)
-    contract=s.read(executed_repo/s.CONTRACT);s.validate_contract(contract)
+    contract=s.read(executed_repo/platform['contract']);s.validate_contract(contract,scope.architecture,executed_repo)
     container_identity(files,'producer/',contract,True,scope)
     producer=read('producer/producer.json');build=read('producer/security/build.json')
     s.require(producer['sourceCommit']==build['sourceCommit']==COMMIT and producer['runId']==build['runId']==str(RUN)
               and producer['limits']==s.LIMITS and producer['nativeCtests']==6 and producer['fixedProbeCases']==18
               and producer['upstreamBuildProfile']=='full' and producer['separateMinimalUpstreamBuild'] is False
-              and producer['sourceInputs']==s.source_rows(executed_repo), 'Producer source/scope differs')
-    snapshot=s.validate_snapshot(build,files['producer/security/inputs.zip'],executed_repo)
+              and producer['sourceInputs']==s.source_rows(executed_repo,scope.architecture), 'Producer source/scope differs')
+    if scope.architecture == 'arm64':
+        s.require(producer['architecture']=='arm64' and producer['targetRid']=='linux-arm64', 'Native ARM64 producer RID differs')
+    snapshot=s.validate_snapshot(build,files['producer/security/inputs.zip'],executed_repo,scope.architecture)
     s.require(producer['securityBuild']==s.row(files['producer/security/build.json'],'security/build.json'), 'Security build receipt binding differs')
     local=read('producer/build/build.json')
     s.require(local['upstreamCommit']=='e4f78fbcf1a773fbed69e14500e8b734963eb585' and local['contribCommit']=='b67a855188a3d683813731010f6d39ac614733a4'
@@ -148,7 +156,7 @@ def validate(record, repo, data, require_artifacts=False, scope=HISTORICAL):
             s.require(c==next(r for r in execution['runs'] if (r['profile'],r['targetFramework'])==(p,tfm)) and
                       c['status']=='passed' and c['exitCode']==c['warningCount']==0 and c['result']==result
                       and c['runtimeVersion']==contract['frameworks'][tfm], 'Actual package execution differs')
-            s.require(result['status']=='passed' and result['architecture']=='X64' and result['nativeAbi']==1
+            s.require(result['status']=='passed' and result['architecture']==platform['managedArch'] and result['nativeAbi']==1
                       and result['targetFramework']==tfm and result['runtimeVersion']==contract['frameworks'][tfm]
                       and result['openCvVersion']==result['packageVersion']=='5.1.0' and result['image']['exactPixelRoundtrip'] is True
                       and result['video']['frameCount']==len(result['video']['frames'])==3 and result['video']['endOfFileVerified'] is True
@@ -205,11 +213,13 @@ def audit_originals(record,repo,files,scope=HISTORICAL):
                         s.require(local.read(len(block))==block,'Original ZIP extraction differs')
                     s.require(not local.read(1),'Original ZIP extraction has extra bytes')
     context=dict(sourceCommit=COMMIT,runId=str(RUN))
-    producer,snapshot=s.validate_producer(root/'artifacts/linux-51-security-producer-x64',repo,context)
+    if scope.architecture == 'arm64':context.update(runner='Linux',runnerArch='ARM64')
+    producer_root=root/('artifacts/linux-51-security-producer-'+scope.architecture)
+    producer,snapshot=s.validate_producer(producer_root,repo,context,scope.architecture)
     managed=next(p for p in producer['packages'] if p['profile']=='managed')
-    managed_entries=s.unzip((root/'artifacts/linux-51-security-producer-x64'/managed['path']).read_bytes())
+    managed_entries=s.unzip((producer_root/managed['path']).read_bytes())
     for distro in DISTROS:
-        cd=root/'artifacts'/f'linux-51-security-consumer-x64-{distro}'
+        cd=root/'artifacts'/f'linux-51-security-consumer-{scope.architecture}-{distro}'
         for profile in ['full','mini']:
             for tfm in ['net8.0','net10.0']:
                 folder=f'{profile}-{tfm}';c=json.loads(files[f'consumers/{distro}/{folder}/consumer.json'])
@@ -226,13 +236,13 @@ def collect(repo,root,scope=HISTORICAL,extra_files=None):
     files={p+'.json':(root/(p+'.json')).read_bytes() for p in ['run','jobs','artifacts']}
     for j in json.loads(files['jobs.json'])['jobs']:
         files['logs/'+j['name']+'.log']=(root/f"{j['id']}-job.log").read_bytes()
-    for p in ['scripts/Test-ProjectInvariants.ps1',s.WORKFLOW]:
+    for p in ['scripts/Test-ProjectInvariants.ps1',s.platform_spec(scope.architecture)['workflow']]:
         files['executed/'+p]=subprocess.check_output(['git','show',COMMIT+':'+p],cwd=repo)
-    pd=root/'artifacts/linux-51-security-producer-x64'
+    pd=root/('artifacts/linux-51-security-producer-'+scope.architecture)
     for p in pd.rglob('*'):
         if p.is_file() and 'packages' not in p.relative_to(pd).parts:files['producer/'+p.relative_to(pd).as_posix()]=read_actual(p)
     for distro in DISTROS:
-        cd=root/'artifacts'/f'linux-51-security-consumer-x64-{distro}'
+        cd=root/'artifacts'/f'linux-51-security-consumer-{scope.architecture}-{distro}'
         for p in cd.rglob('*'):
             # Original artifacts retain and audit every bin/publish/cache file.
             if p.is_file() and not {'bin','publish','restored-packages'} & set(p.relative_to(cd).parts):files['consumers/'+distro+'/'+p.relative_to(cd).as_posix()]=read_actual(p)
@@ -243,7 +253,7 @@ def collect(repo,root,scope=HISTORICAL,extra_files=None):
         s.require(not set(files).intersection(extra_files), 'Extra evidence path collides with retained source')
         files.update(extra_files)
     data=s.zip_bytes(files)
-    record=dict(schemaVersion=1,status='verified-hosted-linux-x64-security-rebuild',runId=RUN,executedSourceCommit=COMMIT,
+    record=dict(schemaVersion=1,status='verified-hosted-linux-'+scope.architecture+'-security-rebuild',runId=RUN,executedSourceCommit=COMMIT,
                 openCvVersion='5.1.0',packageVersion='5.1.0',upstreamBuildProfile='full',separateMinimalUpstreamBuild=False,
                 coverage=COVERAGE,limits=s.LIMITS,invariantsPassed=scope.invariants,sourceInputs=own_sources(repo,scope),artifactRoot=root.relative_to(repo).as_posix(),
                 artifacts=artifacts,evidenceArchive=s.row(data,PREFIX+'/evidence.zip'),retainedFiles=[s.row(b,p) for p,b in sorted(files.items())])
