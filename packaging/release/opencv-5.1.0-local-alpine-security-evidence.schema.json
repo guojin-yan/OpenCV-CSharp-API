@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Alpine 3.23 Full security build and consumers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "sourceCommit", "openCvVersion", "packageVersion", "rid", "profile", "artifactRoot", "coverage", "limits", "sourceInputs", "archive", "files", "packages"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-local-alpine-security-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-local-alpine-full-security-candidate"},
+    "sourceCommit": {"const": "0511a204b3a67bff8199732a462f02a1e7deb551"},
+    "openCvVersion": {"const": "5.1.0"},
+    "packageVersion": {"const": "5.1.0"},
+    "rid": {"const": "alpine.3.23-x64"},
+    "profile": {"const": "full"},
+    "artifactRoot": {"const": "artifacts/opencv-5.1.0-alpine-security/0511a204b3a67bff8199732a462f02a1e7deb551"},
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nativeCtests", "producerProbeCases", "freshProbeCases", "protobufObjects", "packageConsumers", "runtimeNativeFiles", "managedFrameworks"],
+      "properties": {
+        "nativeCtests": {"const": 3}, "producerProbeCases": {"const": 18}, "freshProbeCases": {"const": 18},
+        "protobufObjects": {"const": 42}, "packageConsumers": {"const": 2}, "runtimeNativeFiles": {"const": 52}, "managedFrameworks": {"const": 15}
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hostedValidated", "publicationAllowed", "miniValidated", "aotValidated", "activeIdentityPromoted", "completeThirdPartyReview", "allRidsRemediated", "onnxExploitabilityDemonstrated"],
+      "properties": {
+        "hostedValidated": {"const": false}, "publicationAllowed": {"const": false}, "miniValidated": {"const": false}, "aotValidated": {"const": false},
+        "activeIdentityPromoted": {"const": false}, "completeThirdPartyReview": {"const": false}, "allRidsRemediated": {"const": false}, "onnxExploitabilityDemonstrated": {"const": false}
+      }
+    },
+    "sourceInputs": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/file"}},
+    "archive": {"$ref": "#/$defs/file"},
+    "files": {"type": "array", "minItems": 20, "items": {"$ref": "#/$defs/file"}},
+    "packages": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/package"}}
+  },
+  "$defs": {
+    "file": {
+      "type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"],
+      "properties": {"path": {"type": "string", "pattern": "^[^:/\\\\]+(?:/[^:/\\\\]+)*$"}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+    },
+    "package": {
+      "type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256", "role", "id"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^packages/[A-Za-z0-9_.-]+[.]nupkg$"}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "role": {"enum": ["managed", "full"]}, "id": {"enum": ["JYPPX.OpenCV.CSharp.API", "JYPPX.OpenCV.runtime.alpine.3.23-x64"]}
+      }
+    }
+  }
+}
