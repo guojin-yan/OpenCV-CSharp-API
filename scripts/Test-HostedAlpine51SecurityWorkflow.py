@@ -14,7 +14,7 @@ def workflow(text):
     jobs = re.split(r'(?m)(?=^  (?:validate|produce|consume):$)', text)
     s.require(len(jobs) == 4 and all(re.search(r'(?m)^    runs-on: ubuntu-24\.04$', job) and 'fetch-depth: 0' in job and "if: github.repository == 'guojin-yan/OpenCV-CSharp-API'" in job for job in jobs[1:]), 'Three native x64 jobs with full source checkout required')
     s.require('Initialize-UpstreamMapSourceEvidence.ps1' in jobs[1] and 'Test-ProjectInvariants.ps1' in jobs[1] and jobs[1].index('Initialize-UpstreamMapSourceEvidence.ps1') < jobs[1].index('Test-ProjectInvariants.ps1'), 'Complete ordered invariant validation required')
-    s.require('host-produce' in jobs[2] and 'if: always()' in jobs[2] and 'name: alpine-51-security-producer-x64' in jobs[2] and 'dotnet-version: 10.0.401' in jobs[2], 'Actual native rebuild and failure artifacts required')
+    s.require('host-produce' in jobs[2] and 'if: always()' in jobs[2] and 'name: alpine-51-security-producer-x64' in jobs[2] and 'dotnet-version: |\n            10.0.401\n            9.0.316\n            8.0.423' in jobs[2], 'Actual native rebuild and failure artifacts required')
     s.require('needs: [validate, produce]' in jobs[3] and 'host-consume' in jobs[3] and '--input "$RUNNER_TEMP/alpine-security-input"' in jobs[3] and 'name: alpine-51-security-producer-x64' in jobs[3] and 'name: alpine-51-security-consumer-x64' in jobs[3] and 'if: always()' in jobs[3], 'Fresh same-run original-package consumer required')
     for action in re.findall(r'uses: ([^\s]+)', text):
         s.require(re.fullmatch(r'actions/(?:checkout|setup-dotnet|upload-artifact|download-artifact)@[0-9a-f]{40}', action), 'Pinned first-party actions required')
@@ -56,7 +56,7 @@ def main():
     for before, after in [('contents: read', 'contents: write'), ('  workflow_dispatch:', '  push:\n  workflow_dispatch:'), ('ubuntu-24.04', 'ubuntu-24.04-arm'),
                           ('Test-ProjectInvariants.ps1', 'Test-Subset.ps1'), ('host-produce', 'skip-produce'), ('host-consume', 'skip-consume'),
                           ('if: always()', 'if: success()'), ('needs: [validate, produce]', 'needs: produce'), ('fetch-depth: 0', 'fetch-depth: 1'),
-                          ('--input "$RUNNER_TEMP/alpine-security-input"', '--input "/old"'), ('dotnet-version: 10.0.401', 'dotnet-version: 8.0.423'),
+                          ('--input "$RUNNER_TEMP/alpine-security-input"', '--input "/old"'), ('10.0.401', '10.0.x'),
                           ('actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a', 'actions/upload-artifact@v7')]:
         reject(lambda before=before, after=after: workflow(text.replace(before, after)))
     reject(lambda: workflow(text.replace('          name: alpine-51-security-producer-x64\n          path:', '          run-id: 1\n          name: alpine-51-security-producer-x64\n          path:')))

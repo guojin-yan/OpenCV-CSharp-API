@@ -38,7 +38,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
-          dotnet-version: 10.0.401
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
       - name: Build official Alpine Full and shared-upstream Mini security packages
         shell: bash
         run: |
