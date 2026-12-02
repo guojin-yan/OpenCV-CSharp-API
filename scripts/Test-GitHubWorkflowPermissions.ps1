@@ -230,6 +230,15 @@ $expectations = [ordered]@{
             "consume" = @("HostedAlpine51Security.py host-consume", "actions/download-artifact@")
         }
     }
+    ".github/workflows/fedora-51-security-rebuild.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{
+            "validate" = @("scripts/Test-ProjectInvariants.ps1")
+            "produce" = @("HostedFedora51Security.py host-produce", "actions/upload-artifact@")
+            "consume" = @("HostedFedora51Security.py host-consume", "actions/download-artifact@")
+        }
+    }
     ".github/workflows/linux-51-security-rebuild.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}

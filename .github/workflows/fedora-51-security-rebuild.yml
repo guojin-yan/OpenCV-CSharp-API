@@ -1,0 +1,82 @@
+name: fedora-51-security-rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Validate current sources and all invariants
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }
+          pwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }
+
+  produce:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Build official Fedora Full and shared-upstream Mini security packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedFedora51Security.py host-produce --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/fedora-security-producer"
+      - name: Retain actual packages and compiled security inputs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: fedora-51-security-producer-x64
+          path: ${{ runner.temp }}/fedora-security-producer/retained
+          if-no-files-found: error
+
+  consume:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    needs: [validate, produce]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: fedora-51-security-producer-x64
+          path: ${{ runner.temp }}/fedora-security-input
+      - name: Consume original packages and replay exact programs after disconnection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedFedora51Security.py host-consume --repository "$GITHUB_WORKSPACE" --input "$RUNNER_TEMP/fedora-security-input" --output "$RUNNER_TEMP/fedora-security-consumer"
+      - name: Retain isolated package and security execution
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: fedora-51-security-consumer-x64
+          path: ${{ runner.temp }}/fedora-security-consumer
+          if-no-files-found: error

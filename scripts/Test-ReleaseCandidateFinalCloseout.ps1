@@ -1714,6 +1714,12 @@ function Get-ExpectedEvidencePaths {
         "scripts/Initialize-HostedAlpine51SecurityConsumer.sh",
         "scripts/Test-HostedAlpine51SecurityWorkflow.py",
         "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
+        ".github/workflows/fedora-51-security-rebuild.yml",
+        "scripts/HostedFedora51Security.py",
+        "scripts/Collect-HostedFedora51SecurityBuild.py",
+        "scripts/Initialize-HostedFedora51SecurityConsumer.sh",
+        "scripts/Test-HostedFedora51SecurityWorkflow.py",
+        "scripts/Test-HostedFedora51SecurityWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-alpine-security/evidence.zip",
@@ -2772,6 +2778,8 @@ function Test-Record {
         $revision.CurrentHostedAlpine51SecurityEvidence.Path -ceq "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.json" -and
         $revision.CurrentHostedAlpine51SecurityEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.json")).Sha256 -and
         $revision.CurrentHostedAlpine51SecurityAotValidated -eq $false -and
+        $revision.CurrentHostedFedora51SecurityWorkflowProvisioned -eq $true -and
+        $revision.CurrentHostedFedora51SecurityValidated -eq $false -and
         $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue 'Final closeout local Alpine Full security evidence must preserve its measured scope'
     $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
@@ -3192,6 +3200,13 @@ Assert-FixtureRejected -Name 'hosted Alpine security receipt hash drift' -Expect
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAlpine51SecurityEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'premature hosted Fedora security validation' -ExpectedIssue 'local Alpine Full security' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedFedora51SecurityValidated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
