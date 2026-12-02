@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/9fff43e0c7d17e69",
-  "SourceIdentity": "sha256:9fff43e0c7d17e69992b3a435657ad665fe98b14c6ff075d81f061cdd5d31751",
+  "CandidateId": "local-closeout/sha256/fe8dc106bd4f0e54",
+  "SourceIdentity": "sha256:fe8dc106bd4f0e54525f3bdd6df49ec77e5c07e33f37df5b283436e37d337408",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -175,6 +175,7 @@
       "Length": 19309
     },
     "CurrentProtobuf51LocalAlpineHostedValidated": false,
+    "CurrentHostedAlpine51SecurityWorkflowProvisioned": true,
     "CurrentProtobuf51HostedLinuxArm64Evidence": {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
       "Sha256": "5794b238b4eca62076a3f530d3c1ea2a8e9ecd516e76bd03259a84b9f6d657ba",
@@ -289,8 +290,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3920,
-    "Sha256": "9fff43e0c7d17e69992b3a435657ad665fe98b14c6ff075d81f061cdd5d31751",
+    "FileCount": 3926,
+    "Sha256": "fe8dc106bd4f0e54525f3bdd6df49ec77e5c07e33f37df5b283436e37d337408",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1690,6 +1691,11 @@
     "ImplementedSpanFamilyStatus": "implemented-verified"
   },
   "EvidenceReferences": [
+    {
+      "Path": ".github/workflows/alpine-51-security-rebuild.yml",
+      "Sha256": "67947c00af9184448493592c0f8ac04c564afff4c5db608ef8bafea24324c6b0",
+      "Length": 3058
+    },
     {
       "Path": ".github/workflows/generic-linux-arm64-preview.yml",
       "Sha256": "e64158520f7469459c9c7e651ca004615b8fe08ae4ecb7f171067f96d3a186ea",
@@ -5502,8 +5508,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "7a74bb85d1f26aefd6a1e9e940c4a343fa064747e2a8f1e21bade691b13687de",
-      "Length": 203877
+      "Sha256": "da41e96fd2a8929707741dc57b171c32f0f9516b107da2b96e8eeae4144d1b6a",
+      "Length": 204717
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6142,8 +6148,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "0fcf57ec5e48136f2b5e644ec288cf5cad26fcdc1a94b82c239e6a1ab80175fd",
-      "Length": 56260
+      "Sha256": "8a148a9470c9ff99c4f1f188b6725277db0090ca66b9d8cf94cf2af134f1b8e4",
+      "Length": 57523
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6382,8 +6388,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "4032b2eb2799e26d4e62ae12f07a1d254d52c27ef91d339d201296cd68d2028f",
-      "Length": 19432
+      "Sha256": "4b8381df088054401a8307e4b859692639d8bbc9292f37d2aad5516bd6dbe881",
+      "Length": 19752
     },
     {
       "Path": "docs/releases/README.md",
@@ -9716,6 +9722,11 @@
       "Length": 12354
     },
     {
+      "Path": "scripts/Collect-HostedAlpine51SecurityBuild.py",
+      "Sha256": "7ca9fcdb4489610a2a7bdd419b6186c8ed3786ba1facade45476c328e97c1837",
+      "Length": 12211
+    },
+    {
       "Path": "scripts/Collect-Linux51ThirdPartyBuild.py",
       "Sha256": "b55d991af9fc777a9622b81feca0fffc669ce0f0e22599b82028df4a064893f6",
       "Length": 20703
@@ -10121,6 +10132,11 @@
       "Length": 5792
     },
     {
+      "Path": "scripts/HostedAlpine51Security.py",
+      "Sha256": "4eedf8b2472407825e37f6c17fd078e42ecc2ca9615de8264aa54bc0424c42ca",
+      "Length": 27476
+    },
+    {
       "Path": "scripts/HostedLinux51Aot.py",
       "Sha256": "c8c1d0172852eecfb023ff5b128af509c4a50f11ca857c037955d6e2a01fd018",
       "Length": 29050
@@ -10179,6 +10195,11 @@
       "Path": "scripts/Initialize-CudevSyntaxParser.ps1",
       "Sha256": "adf4ada0e6df06dd3614da1583e537c4d0cecd7783f43a4fa2e0447a8add5ba6",
       "Length": 1490
+    },
+    {
+      "Path": "scripts/Initialize-HostedAlpine51SecurityConsumer.sh",
+      "Sha256": "b076a951238105e750db290b32f60100124ed0fe0c99f02c7ab5777bc1b4cf29",
+      "Length": 477
     },
     {
       "Path": "scripts/Initialize-HostedLinux51Aot.sh",
@@ -10567,8 +10588,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "c8688e30c10f98d5318748a67df840f5cc2da2d1a16ee44731124efea46df8ab",
-      "Length": 304299
+      "Sha256": "d0a8f1eeb9f75f21f072f1020bcdea96e1b31e689977a37f827a7f30d2678648",
+      "Length": 304712
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -10924,6 +10945,16 @@
       "Path": "scripts/Test-HighGuiUpstreamMap.ps1",
       "Sha256": "4ec0c39edade9f135303d1b7d149aad8a83a33dc573d2860d67a4a9106a085de",
       "Length": 2161
+    },
+    {
+      "Path": "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
+      "Sha256": "8f19f6007fdb0e9f0db5f144a636ddf304bc8697735de1f3488efaf1d5296e25",
+      "Length": 879
+    },
+    {
+      "Path": "scripts/Test-HostedAlpine51SecurityWorkflow.py",
+      "Sha256": "3928e503778c7d461daf24249a700137e8c6ffc894f6a8b22b5b29307c26ebe8",
+      "Length": 7303
     },
     {
       "Path": "scripts/Test-HostedLinux51AotEvidence.ps1",
@@ -11372,8 +11403,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "5b1ffe558854ced69bac5b0f6c44d59b24fa0bebe3357b52f8abc4733223b25f",
-      "Length": 309859
+      "Sha256": "7c72c139f481006f9daba163769b6bdef4d663d46fc707d605ec54a8b64bbbbc",
+      "Length": 310285
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13478,7 +13509,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 158,
+    "InvariantGuardCount": 159,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

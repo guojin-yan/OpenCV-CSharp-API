@@ -1837,6 +1837,12 @@ function Get-Record {
         "scripts/Alpine51SecurityAot.py",
         "scripts/Test-Alpine51SecurityAotEvidence.py",
         "scripts/Test-Alpine51SecurityAotEvidence.ps1",
+        ".github/workflows/alpine-51-security-rebuild.yml",
+        "scripts/HostedAlpine51Security.py",
+        "scripts/Collect-HostedAlpine51SecurityBuild.py",
+        "scripts/Initialize-HostedAlpine51SecurityConsumer.sh",
+        "scripts/Test-HostedAlpine51SecurityWorkflow.py",
+        "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
         "scripts/Repair-Alpine51HostSdkMetadata.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
@@ -2646,6 +2652,7 @@ function Get-Record {
             CurrentProtobuf51LocalAlpineAotValidated = $true
             CurrentProtobuf51LocalAlpineAotEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-local-alpine-security-aot-evidence.json"
             CurrentProtobuf51LocalAlpineHostedValidated = $false
+            CurrentHostedAlpine51SecurityWorkflowProvisioned = $true
             CurrentProtobuf51HostedLinuxArm64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json"
             CurrentProtobuf51HostedLinuxArm64Contract = Get-FileEvidence -RelativePath "packaging/runtime/runtime-hosted-linux-arm64-security-preview.json"
             CurrentProtobuf51HostedLinuxX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json"

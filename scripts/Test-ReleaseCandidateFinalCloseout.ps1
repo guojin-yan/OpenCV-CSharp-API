@@ -1708,6 +1708,12 @@ function Get-ExpectedEvidencePaths {
         "scripts/Alpine51SecurityAot.py",
         "scripts/Test-Alpine51SecurityAotEvidence.py",
         "scripts/Test-Alpine51SecurityAotEvidence.ps1",
+        ".github/workflows/alpine-51-security-rebuild.yml",
+        "scripts/HostedAlpine51Security.py",
+        "scripts/Collect-HostedAlpine51SecurityBuild.py",
+        "scripts/Initialize-HostedAlpine51SecurityConsumer.sh",
+        "scripts/Test-HostedAlpine51SecurityWorkflow.py",
+        "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
         "scripts/Repair-Alpine51HostSdkMetadata.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.schema.json",
@@ -2756,6 +2762,7 @@ function Test-Record {
         $revision.CurrentProtobuf51LocalAlpineAotEvidence.Path -ceq "packaging/release/opencv-5.1.0-local-alpine-security-aot-evidence.json" -and
         $revision.CurrentProtobuf51LocalAlpineAotEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo "packaging/release/opencv-5.1.0-local-alpine-security-aot-evidence.json")).Sha256 -and
         $revision.CurrentProtobuf51LocalAlpineHostedValidated -eq $false -and
+        $revision.CurrentHostedAlpine51SecurityWorkflowProvisioned -eq $true -and
         $revision.CurrentProtobuf51AllRidsRemediated -eq $false) -Issue 'Final closeout local Alpine Full security evidence must preserve its measured scope'
     $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
