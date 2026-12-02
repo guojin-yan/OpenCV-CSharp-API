@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Alpine Mini wrapper and isolated package security evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "sourceCommit",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "profile",
+    "artifactRoot",
+    "coverage",
+    "limits",
+    "sourceInputs",
+    "archive",
+    "files",
+    "packages",
+    "upstreamProducerCommit",
+    "parentEvidence"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-local-alpine-mini-security-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-local-alpine-mini-security-candidate"
+    },
+    "sourceCommit": {
+      "const": "a72083fc1df63ab5dca40254ec2909b3f7219ba2"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "alpine.3.23-x64"
+    },
+    "profile": {
+      "const": "mini"
+    },
+    "artifactRoot": {
+      "const": "artifacts/opencv-5.1.0-alpine-mini-security/a72083fc1df63ab5dca40254ec2909b3f7219ba2"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeCtests",
+        "wrapperSources",
+        "nativeAbiExports",
+        "sharedUpstreamFiles",
+        "runtimeNativeFiles",
+        "managedFrameworks",
+        "packageConsumers",
+        "disconnectedExecutions"
+      ],
+      "properties": {
+        "nativeCtests": {
+          "const": 3
+        },
+        "wrapperSources": {
+          "const": 9
+        },
+        "nativeAbiExports": {
+          "const": 527
+        },
+        "sharedUpstreamFiles": {
+          "const": 18
+        },
+        "runtimeNativeFiles": {
+          "const": 19
+        },
+        "managedFrameworks": {
+          "const": 15
+        },
+        "packageConsumers": {
+          "const": 2
+        },
+        "disconnectedExecutions": {
+          "const": 2
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstreamRebuilt",
+        "aotValidated",
+        "hostedValidated",
+        "activeIdentityPromoted",
+        "publicationAllowed",
+        "allRidsRemediated",
+        "completeThirdPartyReview",
+        "finalReleaseSbomApproved"
+      ],
+      "properties": {
+        "upstreamRebuilt": {
+          "const": false
+        },
+        "aotValidated": {
+          "const": false
+        },
+        "hostedValidated": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        },
+        "allRidsRemediated": {
+          "const": false
+        },
+        "completeThirdPartyReview": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        }
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/package"
+      }
+    },
+    "upstreamProducerCommit": {
+      "const": "0511a204b3a67bff8199732a462f02a1e7deb551"
+    },
+    "parentEvidence": {
+      "$ref": "#/$defs/file"
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^[^:/\\\\]+(?:/[^:/\\\\]+)*$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "role",
+        "id"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^packages/[A-Za-z0-9_.-]+[.]nupkg$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "role": {
+          "enum": [
+            "managed",
+            "mini"
+          ]
+        },
+        "id": {
+          "enum": [
+            "JYPPX.OpenCV.CSharp.API",
+            "JYPPX.OpenCV.runtime.alpine.3.23-x64.mini"
+          ]
+        }
+      }
+    }
+  }
+}

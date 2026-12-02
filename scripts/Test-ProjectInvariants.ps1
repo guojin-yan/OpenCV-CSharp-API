@@ -641,6 +641,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Local Alpine Mini 5.1 shared-upstream security package evidence"
+        Script = Join-Path $repo "scripts/Test-Alpine51MiniSecurityEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Local Alpine Full 5.1 security build and package evidence"
         Script = Join-Path $repo "scripts/Test-Alpine51SecurityEvidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)
