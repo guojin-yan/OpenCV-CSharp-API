@@ -104,9 +104,9 @@ The review retains seven primary repository advisories, Java/Python OSV query sn
 
 Run `scripts/Test-Protobuf51SecurityEvidence.ps1` to verify the retained review and rejection fixtures; add `-RequireArtifacts` to verify all three actual static-library artifacts. `scripts/Invoke-ProtobufMessageSetProbe.py` compiles the bounded reproducer against an explicitly selected library. Linux probe children have a 512 MiB address-space limit and 10-second CPU limit; all probes have a 15-second timeout. Windows uses bounded inputs and a timeout, without a claimed OS memory limit.
 
-**Release blocker `protobuf-cve-2022-1941` remains open.** Apply a reviewed fix, rebuild affected runtime packages, rerun the security probes and package consumers, and refresh the source/package-bound evidence before clearance. Library-level behavior is demonstrated; reachability through OpenCV ONNX or managed entry points has not been demonstrated. Archive/link-input evidence alone does not prove final selected-member reachability. Notice supplementation and previous consumer smoke results do not remediate this issue.
+**Release blocker `protobuf-cve-2022-1941` remains open.** The original packages measured in this review retain their vulnerable bytes. The separate local and hosted security rebuilds documented below apply the reviewed fix and pass their recorded probes and package consumers; remaining RID rebuilds and complete component review are still required before clearance. Library-level behavior is demonstrated; reachability through OpenCV ONNX or managed entry points has not been demonstrated. Archive/link-input evidence alone does not prove final selected-member reachability. Notice supplementation alone does not remediate this issue.
 
-保留的 Windows/Linux Protobuf 3.19.1 静态库均复现 CVE-2022-1941；独立补丁对照库 18 项通过，现有候选包尚未修复。必须修复并重新构建相关运行时、复测和刷新证据后，才能解除此发布阻断；当前没有证明 ONNX 或托管入口可利用。
+本次审查的原始 Windows/Linux Protobuf 3.19.1 静态库均复现 CVE-2022-1941，原始包保留未修复字节。下文独立安全重编包已应用补丁并通过各自记录的库探针和包消费者；剩余 RID 重编与完整组件审查仍待完成，整体发布阻断保持开放。当前没有证明 ONNX 或托管入口可利用。
 
 ## Dedicated Protobuf security rebuild candidates
 
@@ -116,9 +116,9 @@ Twelve native CTests pass across both systems. PE/ELF checks bind the new runtim
 
 Use `scripts/Apply-Protobuf51SecurityPatch.ps1` and `scripts/Build-Protobuf51RemediatedCandidate.ps1` for this dedicated path. The patch helper rejects source/version/partial-patch drift before changing source files, supports LF/CRLF inputs and is idempotent. `scripts/Test-Protobuf51RemediationEvidence.ps1 -RequireArtifacts` verifies retained build inputs, raw logs, actual-library probes, candidate bytes and consumers. Both systems resumed after successful upstream compilation because the original driver counted forwarding/build-tree CMake configurations alongside the installed target configuration; original logs/input snapshots and both continuation implementations are retained separately.
 
-**The global release blocker remains open.** Default build-flow integration, other RIDs, hosted security rebuilds, complete component review and final release approval remain pending. Original source caches, libraries and packages keep their recorded vulnerable bytes. No OpenCV ONNX/managed exploitability is asserted.
+**The global release blocker remains open.** Default build-flow integration is complete. The hosted receipts below record successful Windows x64/ARM64/x86 and Linux x64/ARM64 security rebuilds and package consumers. Remaining RID rebuilds, complete component review and final release approval remain pending. Original source caches, libraries and packages keep their recorded vulnerable bytes. No OpenCV ONNX/managed exploitability is asserted.
 
-Windows/Linux x64 四份新候选已实际应用补丁并重编，36 项库级安全回归、12 项原生测试和 8 组真实 NuGet 消费者通过。默认生产构建补丁与打包前源码检查已整合并完成 Windows/Linux 验证；其他 RID 与云端安全重编仍待完成；原始包没有被改写，也尚未解除整体发布阻断。
+Windows/Linux x64 四份本地新候选已实际应用补丁并重编，36 项库级安全回归、12 项原生测试和 8 组真实 NuGet 消费者通过。默认生产构建补丁与打包前源码检查已整合并完成 Windows/Linux 验证；后续 Windows x64/ARM64/x86、Linux x64/ARM64 云端安全重编及包消费者成功记录见下文。剩余 RID 重编、完整组件审查与最终发布审批继续开放；原始包没有被改写。
 
 ## OpenCV 5.1 Linux candidate supplements
 
@@ -134,7 +134,7 @@ Ubuntu 22.04, Ubuntu 24.04 and Debian 12 complete 24 package-only executions ove
 
 本轮根据实际编译与链接输入补齐四份 Linux 候选包的第三方原文、JPEG 致谢及 Eigen 对应源，原生库字节保持不变。三发行版 24 组真实还原、编译与运行全部通过；该证据不代表完整源码许可证审查、漏洞审查或正式发布已经完成。
 
-The [default build-flow evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-default-patch-flow-evidence.json) now verifies automatic application through `Build-OpenCV.ps1` and the shared container patch entrypoint. `New-RuntimeInputArtifact.ps1` requires all three fixed Protobuf source hashes before touching an existing artifact directory and records both patches plus their tool hashes. Windows/Linux tests exercise LF/CRLF, retries, 5.0 compatibility, Full/Mini provenance, ten rejected inputs and real CMake configure/build/install ordering. These ordering and artifact fixtures do not constitute another OpenCV binary rebuild. Historical evidence retains its original inputs and artifacts; only exact reviewed producer changes are accepted, with eleven forged-input controls. Other RIDs and hosted security rebuilds remain required.
+The [default build-flow evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-default-patch-flow-evidence.json) now verifies automatic application through `Build-OpenCV.ps1` and the shared container patch entrypoint. `New-RuntimeInputArtifact.ps1` requires all three fixed Protobuf source hashes before touching an existing artifact directory and records both patches plus their tool hashes. Windows/Linux tests exercise LF/CRLF, retries, 5.0 compatibility, Full/Mini provenance, ten rejected inputs and real CMake configure/build/install ordering. These ordering and artifact fixtures do not constitute another OpenCV binary rebuild. Historical evidence retains its original inputs and artifacts; only exact reviewed producer changes are accepted, with eleven forged-input controls. Successful hosted rebuilds are recorded below; remaining RIDs require separate security rebuild evidence.
 
 The Ubuntu and Fedora local producers also validate the exact photo-plus-three-Protobuf modified-file inventory and reject unrelated source changes. Both actual validator implementations are exercised with original, fixed and unrelated-edit fixtures; this adds four producer rejection controls without claiming new distribution builds.
 

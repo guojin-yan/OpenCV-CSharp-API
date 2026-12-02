@@ -2,6 +2,8 @@
 
 The current candidate is a local, deterministic preflight only. The generated record is `packaging/release/local-release-candidate-closeout.json`; `scripts/Test-ReleaseCandidateFinalCloseout.ps1` verifies its source-set digest, evidence hashes, API/ABI baselines, support contract, and fail-closed release states. Candidate identity is derived only from the normalized source-set SHA-256, so committing an already verified source set does not invalidate the record through a changing Git HEAD.
 
+The current 5.1.0 preview delivery covers Windows x64/ARM64 and Linux x64/ARM64 Full/Mini, plus Windows x86 Full. Successful hosted security rebuilds and package consumers are recorded in the [runtime security evidence](runtime-licenses.md). Each receipt retains its own executed source commit and package hashes. The nine global release blockers remain open; the historical 5.0.0 procedures and dated measurements below retain their original scope.
+
 ## OpenCV 5.1.0 Hosted Windows SPDX Evidence
 
 The [hosted Windows package inventory](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/release/opencv-5.1.0-hosted-windows-sbom-evidence.json) binds eight original unsigned archives to their successful x64, ARM64 and x86 build runs. It contains three distinct 15-TFM managed archives, x64/ARM64 Full and Mini, and x86 Full. Managed archives from different source commits retain separate hashes and SPDX namespaces. Ten retained producer archive copies are checked; same-run Full/Mini copies of a managed archive are identical.
