@@ -1671,6 +1671,12 @@ function Get-ExpectedEvidencePaths {
         "scripts/Initialize-HostedLinux51Arm64Security.sh",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.py",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-aot-preview.json",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-aot-preview.schema.json",
+        ".github/workflows/linux-arm64-51-security-aot-preview.yml",
+        "scripts/HostedLinux51Arm64SecurityAot.py",
+        "scripts/Test-HostedLinux51Arm64SecurityAotWorkflow.py",
+        "scripts/Test-HostedLinux51Arm64SecurityAotWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security/evidence.zip",
@@ -2703,6 +2709,7 @@ function Test-Record {
     }
     $protobufBlocker = @($Record.ExternalBlockers | Where-Object { $_.Id -eq "protobuf-cve-2022-1941" })
     Assert-True -List $List -Condition ($protobufBlocker.Count -eq 1 -and $protobufBlocker[0].Status -ceq "remediation-and-rebuild-required" -and $protobufBlocker[0].Evidence -ceq "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Linux ARM64 security rebuild run 46708166034 separately passes all 152 ordered invariants, six Full/Mini native CTests, eighteen actual-library producer cases, fifty-four exact-binary replays and twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers. Mini shares the Full upstream installation; ARM64 security NativeAOT is not established. A separate local native Alpine 3.23 x64 Full security rebuild passes three native CTests, eighteen actual-library producer cases, eighteen exact-binary replays and two isolated net8/net10 package consumers. Its managed package retains fifteen TFMs and the runtime retains fifty-two musl native files. Alpine Mini, NativeAOT, hosted security execution and active support promotion are not established. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated.") -Issue "Final closeout Protobuf remediation blocker drifted"
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51Arm64SecurityAotWorkflowProvisioned -eq $true -and $revision.CurrentHostedLinux51Arm64SecurityAotValidated -eq $false) -Issue "Final closeout ARM64 security AOT workflow must preserve pending execution"
     $protobufEvidence = Get-Content -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Raw | ConvertFrom-Json
     $protobufHash = (Get-FileHash -LiteralPath (Join-Path $repo "packaging/release/opencv-5.1.0-protobuf-security-evidence.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51SecurityReviewEvidence.Path -ceq "packaging/release/opencv-5.1.0-protobuf-security-evidence.json" -and $revision.CurrentProtobuf51SecurityReviewEvidence.Sha256 -ceq $protobufHash -and $revision.CurrentProtobuf51OriginalCandidateRemediated -eq $false -and $revision.CurrentProtobuf51ManagedExploitabilityDemonstrated -eq $false -and $protobufEvidence.status -ceq "library-vulnerability-confirmed-remediation-required" -and $protobufEvidence.limits.originalCandidateRemediated -eq $false) -Issue "Final closeout Protobuf review must preserve the unremediated candidate boundary"
@@ -3018,6 +3025,13 @@ Assert-FixtureRejected -Name "Windows security SPDX premature final approval" -E
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedWindows51SecurityFinalSbomApproved = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name "unexecuted ARM64 security AOT" -ExpectedIssue "ARM64 security AOT workflow" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51Arm64SecurityAotValidated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

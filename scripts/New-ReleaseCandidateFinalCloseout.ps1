@@ -1800,6 +1800,12 @@ function Get-Record {
         "scripts/Initialize-HostedLinux51Arm64Security.sh",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.py",
         "scripts/Test-HostedLinux51Arm64SecurityWorkflow.ps1",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-aot-preview.json",
+        "packaging/runtime/runtime-hosted-linux-arm64-security-aot-preview.schema.json",
+        ".github/workflows/linux-arm64-51-security-aot-preview.yml",
+        "scripts/HostedLinux51Arm64SecurityAot.py",
+        "scripts/Test-HostedLinux51Arm64SecurityAotWorkflow.py",
+        "scripts/Test-HostedLinux51Arm64SecurityAotWorkflow.ps1",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-arm64-security/evidence.zip",
@@ -2610,6 +2616,8 @@ function Get-Record {
             CurrentProtobuf51HostedWindowsArm64X86Validated = $true
             CurrentProtobuf51HostedLinuxX64Validated = $true
             CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned = $true
+            CurrentHostedLinux51Arm64SecurityAotWorkflowProvisioned = $true
+            CurrentHostedLinux51Arm64SecurityAotValidated = $false
             CurrentProtobuf51HostedLinuxArm64Validated = $true
             CurrentProtobuf51LocalAlpineFullValidated = $true
             CurrentProtobuf51LocalAlpineEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-local-alpine-security-evidence.json"

@@ -1,0 +1,72 @@
+name: linux-arm64-51-security-aot-preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Validate current sources and all invariants
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }
+          pwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }
+
+  aot:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [full, mini]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Verify the exact ARM64 security package artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedLinux51Arm64SecurityAot.py prepare --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$RUNNER_TEMP/linux-security-aot"
+      - name: Publish native AOT and run three containers without dotnet
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedLinux51Arm64SecurityAot.py host --output "$RUNNER_TEMP/linux-security-aot"
+      - name: Retain exact AOT binaries and security package bindings
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: linux-51-security-aot-arm64-${{ matrix.profile }}
+          path: |
+            ${{ runner.temp }}/linux-security-aot/inputs.json
+            ${{ runner.temp }}/linux-security-aot/source-*.json
+            ${{ runner.temp }}/linux-security-aot/source-*.zip
+            ${{ runner.temp }}/linux-security-aot/producer-*.log
+            ${{ runner.temp }}/linux-security-aot/build
+            ${{ runner.temp }}/linux-security-aot/consumers
+            ${{ runner.temp }}/linux-security-aot/execution.json
+            ${{ runner.temp }}/linux-security-aot/security-aot.json
+          if-no-files-found: error

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact native ARM64 security-package NativeAOT preview contract",
+  "const": {
+    "schemaVersion": 1,
+    "status": "security-aot-preview-only",
+    "openCvVersion": "5.1.0",
+    "packageVersion": "5.1.0",
+    "publicationAllowed": false,
+    "activeIdentityPromoted": false,
+    "crossCompilationAllowed": false,
+    "targetFramework": "net10.0",
+    "runtimeFrameworkVersion": "10.0.15",
+    "sdkVersion": "10.0.401",
+    "producerImage": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982",
+    "architectures": [
+      {
+        "name": "arm64",
+        "rid": "linux-arm64",
+        "uname": "aarch64",
+        "runnerArch": "ARM64",
+        "runner": "ubuntu-24.04-arm",
+        "dockerPlatform": "linux/arm64",
+        "packageEvidence": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
+        "sdkUrl": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-arm64.tar.gz",
+        "sdkSha512": "58ace73ced6b4360754689a686bdfb8a317f4da6cb8bb416dbc7d0ba9f47e43e3c09f5eb1f1a1cfaacbd10df9558da4882bf2a5e195d6ab56a02c1f9f76102ed"
+      }
+    ],
+    "profiles": [
+      "full",
+      "mini"
+    ],
+    "consumers": [
+      {
+        "distro": "ubuntu",
+        "version": "22.04",
+        "libc": "glibc 2.35",
+        "image": "ubuntu:22.04@sha256:0e0a0fc6d18feda9db1590da249ac93e8d5abfea8f4c3c0c849ce512b5ef8982"
+      },
+      {
+        "distro": "debian",
+        "version": "12",
+        "libc": "glibc 2.36",
+        "image": "debian:12@sha256:9344f8b8992482f80cba753f323adeaf17690076c095ccff6cc9536be98185dc"
+      },
+      {
+        "distro": "fedora",
+        "version": "44",
+        "libc": "glibc 2.43",
+        "image": "fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e"
+      }
+    ],
+    "executions": 6,
+    "requiredSymbolMaxima": {
+      "GLIBC": "2.35",
+      "GLIBCXX": "3.4.30",
+      "CXXABI": "1.3.13"
+    },
+    "limits": {
+      "completeAotCompatibilityClaimed": false,
+      "arbitraryModelsValidated": false,
+      "cameraNetworkValidated": false,
+      "completeThirdPartyReview": false,
+      "finalReleaseSetComplete": false,
+      "publicationAllowed": false,
+      "activeIdentityPromoted": false,
+      "allRidsRemediated": false,
+      "finalReleaseSbomApproved": false
+    },
+    "securityEvidence": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
+    "securityRun": 46708166034,
+    "securitySourceCommit": "245d8367dd0b8055a4e696d0a03dd2deb74978a1",
+    "imageIdentities": {
+      "ubuntu": {
+        "manifestDigest": "sha256:ecd3706b6b5587d1318e1777359b8563f9db6e8e5a81841f04dc3c7edbefbdc1",
+        "configDigest": "sha256:f4849cfc95b06132c3f9d2ae5f3fe08a41143cb8da1ef5e2e4e5f5ebf3adea28",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      },
+      "debian": {
+        "manifestDigest": "sha256:4466bf7af8c14212301aa7b61cb9504f97041992e541eaad4af4ded52308037c",
+        "configDigest": "sha256:fb4609219e61d2a3dc5ad2c041db51fc4d98551e002005ee95c361b18b3b8f0b",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      },
+      "fedora": {
+        "manifestDigest": "sha256:4388ba9b8c96a9c1af4026220ac17ea7a577c1352cc8855409e4615b9f1843f9",
+        "configDigest": "sha256:ff918341dfc920e8694e2079a68792627b0d2b3cf883fd3bce9f409a8a1289cc",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      }
+    },
+    "securityArtifact": {
+      "id": 15521261387,
+      "name": "linux-51-security-producer-arm64",
+      "archive": {
+        "path": "artifacts/opencv-5.1.0-linux-arm64-security/46708166034/linux-51-security-producer-arm64.zip",
+        "bytes": 98109306,
+        "sha256": "1b87c37c220083045c71dd6b9ab1cebca1889b2b2ca8d0f171d219688033c3fc"
+      }
+    },
+    "aptBootstrap": {
+      "scheme": "https",
+      "caSource": "runner-system-root-store",
+      "ubuntuMirror": "https://ports.ubuntu.com/ubuntu-ports",
+      "aptSignatureValidationRequired": true,
+      "allIndicesRequired": true
+    }
+  }
+}
