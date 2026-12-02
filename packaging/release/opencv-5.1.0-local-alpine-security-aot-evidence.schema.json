@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Alpine security Full and Mini native musl AOT evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "sourceCommit",
+    "openCvVersion",
+    "packageVersion",
+    "rid",
+    "packageRid",
+    "artifactRoot",
+    "parentEvidence",
+    "sourceInputs",
+    "archive",
+    "files",
+    "coverage",
+    "limits"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-local-alpine-security-aot-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-local-alpine-security-aot-preview"
+    },
+    "sourceCommit": {
+      "const": "2e47081e2b6609ad54d4273dfc2a27d424dc3293"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "rid": {
+      "const": "linux-musl-x64"
+    },
+    "packageRid": {
+      "const": "alpine.3.23-x64"
+    },
+    "artifactRoot": {
+      "const": "artifacts/opencv-5.1.0-alpine-security-aot"
+    },
+    "parentEvidence": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 60,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publishes",
+        "executions",
+        "profiles",
+        "distributions",
+        "nativeEntries",
+        "publishWarnings",
+        "independentPngDecode"
+      ],
+      "properties": {
+        "publishes": {
+          "const": 2
+        },
+        "executions": {
+          "const": 2
+        },
+        "profiles": {
+          "const": 2
+        },
+        "distributions": {
+          "const": 1
+        },
+        "nativeEntries": {
+          "const": 71
+        },
+        "publishWarnings": {
+          "const": 0
+        },
+        "independentPngDecode": {
+          "const": false
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstreamRebuilt",
+        "packagesRepacked",
+        "hostedValidated",
+        "genericMuslValidated",
+        "activeIdentityPromoted",
+        "publicationAllowed",
+        "allRidsRemediated",
+        "completeThirdPartyReview",
+        "finalReleaseSbomApproved"
+      ],
+      "properties": {
+        "upstreamRebuilt": {
+          "const": false
+        },
+        "packagesRepacked": {
+          "const": false
+        },
+        "hostedValidated": {
+          "const": false
+        },
+        "genericMuslValidated": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        },
+        "allRidsRemediated": {
+          "const": false
+        },
+        "completeThirdPartyReview": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

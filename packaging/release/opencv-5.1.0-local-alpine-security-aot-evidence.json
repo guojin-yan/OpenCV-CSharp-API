@@ -1,0 +1,582 @@
+{
+  "$schema": "opencv-5.1.0-local-alpine-security-aot-evidence.schema.json",
+  "schemaVersion": 1,
+  "status": "verified-local-alpine-security-aot-preview",
+  "sourceCommit": "2e47081e2b6609ad54d4273dfc2a27d424dc3293",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "rid": "linux-musl-x64",
+  "packageRid": "alpine.3.23-x64",
+  "artifactRoot": "artifacts/opencv-5.1.0-alpine-security-aot",
+  "coverage": {
+    "publishes": 2,
+    "executions": 2,
+    "profiles": 2,
+    "distributions": 1,
+    "nativeEntries": 71,
+    "publishWarnings": 0,
+    "independentPngDecode": false
+  },
+  "limits": {
+    "upstreamRebuilt": false,
+    "packagesRepacked": false,
+    "hostedValidated": false,
+    "genericMuslValidated": false,
+    "activeIdentityPromoted": false,
+    "publicationAllowed": false,
+    "allRidsRemediated": false,
+    "completeThirdPartyReview": false,
+    "finalReleaseSbomApproved": false
+  },
+  "parentEvidence": [
+    {
+      "path": "packaging/release/opencv-5.1.0-local-alpine-security-evidence.json",
+      "bytes": 18589,
+      "sha256": "898784b67507b774b4eb29e9ebeec4328df217c9a04dfc9fec76e655d95aa4ed"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-local-alpine-mini-security-evidence.json",
+      "bytes": 39670,
+      "sha256": "31b9c6795af2bd104cc8878227d575261338354801d9d6fb86e6b88b8afb0584"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "packaging/release/opencv-5.1.0-local-alpine-security-aot-evidence.schema.json",
+      "bytes": 3839,
+      "sha256": "75825d247855b8f27d7f4b25b901bca02de26735a789c20455aa4d6eac758a71"
+    },
+    {
+      "path": "scripts/Alpine51SecurityAot.py",
+      "bytes": 11823,
+      "sha256": "bc33a0a4c0514c18041966a7aec0951344f2611354ecf3ba20bec7c22aecc16f"
+    },
+    {
+      "path": "scripts/Test-Alpine51SecurityAotEvidence.ps1",
+      "bytes": 1291,
+      "sha256": "90b0e9847afedbc9512254ffdd87acd58e51d66340bc109fa656d53cfdb60541"
+    },
+    {
+      "path": "scripts/Test-Alpine51SecurityAotEvidence.py",
+      "bytes": 17613,
+      "sha256": "7908c9b716f97145609ab6c23a0517fbfb2f3e18ed9eaa74441723f53c59c57f"
+    }
+  ],
+  "archive": {
+    "path": "packaging/release/opencv-5.1.0-local-alpine-security-aot/evidence.zip",
+    "bytes": 8529581,
+    "sha256": "78b7782428c6d56b6319a6846e25f72297b1c0d79ee40a37b347e682b8f4bdab"
+  },
+  "files": [
+    {
+      "path": "audit/apk-indices/community-APKINDEX.tar.gz",
+      "bytes": 2383373,
+      "sha256": "5f6d80b64bed182497e51c3423115e1e9d881ca3e101056b73deba725789870e"
+    },
+    {
+      "path": "audit/apk-indices/main-APKINDEX.tar.gz",
+      "bytes": 523635,
+      "sha256": "bbafd6ac394b1a6250766a29b6d2bd8861d12f6f4ffaa1b5d695d951d232d035"
+    },
+    {
+      "path": "audit/full-consumer-apk-inventory.stderr.log",
+      "bytes": 259,
+      "sha256": "d917e3272172d49bdf4f66c950b894034ca0a1f08fd5435d17beef59b42bf434"
+    },
+    {
+      "path": "audit/full-consumer-apk-inventory.stdout.log",
+      "bytes": 732,
+      "sha256": "48720c357fef46f590a357d9e0df5e729be1b182ff8a37c73ad838c9c7aba91b"
+    },
+    {
+      "path": "audit/full-consumer-apks.json",
+      "bytes": 2937,
+      "sha256": "f3a9218ed0eb0b8fbca17e91acd1f568077ae4be3f80ce2073619539eafa22bd"
+    },
+    {
+      "path": "audit/full-consumer-install.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/full-consumer-install.stdout.log",
+      "bytes": 878,
+      "sha256": "94e763f474659746e3ae6e5aaa4bd3d479e8ea7d555a0b91da80a5bac66d1416"
+    },
+    {
+      "path": "audit/full-consumer-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/full-consumer-run.stdout.log",
+      "bytes": 67,
+      "sha256": "84f85bd0cfbd934662ee3049fbf814937dfb49fe777f0476937f81777949b3e9"
+    },
+    {
+      "path": "audit/full-consumer-solve.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/full-consumer-solve.stdout.log",
+      "bytes": 795,
+      "sha256": "603f1330fe895a77237a72a0e2979d8db474ebd0c220793c19b9b8b7bd519db4"
+    },
+    {
+      "path": "audit/full-container-after.json",
+      "bytes": 8960,
+      "sha256": "a129c545d1fa5a6cf418616a4995b964400a007cc12f1e3bd2654571467daf66"
+    },
+    {
+      "path": "audit/full-container-before.json",
+      "bytes": 8960,
+      "sha256": "a129c545d1fa5a6cf418616a4995b964400a007cc12f1e3bd2654571467daf66"
+    },
+    {
+      "path": "audit/independent-avi-decode.json",
+      "bytes": 1622,
+      "sha256": "5c5a2545777d9b3d9958a6a77878375f23f4064daddebe1171a59fc4a3b344dc"
+    },
+    {
+      "path": "audit/independent-elf-audit.json",
+      "bytes": 844,
+      "sha256": "e86c10876f6506690c9d6a276372fdf06e1269a56f3e345b511cd3470c457b1e"
+    },
+    {
+      "path": "audit/mini-consumer-apk-inventory.stderr.log",
+      "bytes": 259,
+      "sha256": "d917e3272172d49bdf4f66c950b894034ca0a1f08fd5435d17beef59b42bf434"
+    },
+    {
+      "path": "audit/mini-consumer-apk-inventory.stdout.log",
+      "bytes": 732,
+      "sha256": "48720c357fef46f590a357d9e0df5e729be1b182ff8a37c73ad838c9c7aba91b"
+    },
+    {
+      "path": "audit/mini-consumer-apks.json",
+      "bytes": 2937,
+      "sha256": "f3a9218ed0eb0b8fbca17e91acd1f568077ae4be3f80ce2073619539eafa22bd"
+    },
+    {
+      "path": "audit/mini-consumer-install.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/mini-consumer-install.stdout.log",
+      "bytes": 878,
+      "sha256": "94e763f474659746e3ae6e5aaa4bd3d479e8ea7d555a0b91da80a5bac66d1416"
+    },
+    {
+      "path": "audit/mini-consumer-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/mini-consumer-run.stdout.log",
+      "bytes": 67,
+      "sha256": "17f5318cf3eddc5202026913238812cf7dc500a42cba0760098385be954630ec"
+    },
+    {
+      "path": "audit/mini-consumer-solve.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/mini-consumer-solve.stdout.log",
+      "bytes": 795,
+      "sha256": "603f1330fe895a77237a72a0e2979d8db474ebd0c220793c19b9b8b7bd519db4"
+    },
+    {
+      "path": "audit/mini-container-after.json",
+      "bytes": 8959,
+      "sha256": "6c82883875d7574ebad4237e7460e2245576552227f29e96d3ee3c05971e2e79"
+    },
+    {
+      "path": "audit/mini-container-before.json",
+      "bytes": 8959,
+      "sha256": "6c82883875d7574ebad4237e7460e2245576552227f29e96d3ee3c05971e2e79"
+    },
+    {
+      "path": "audit/producer-apks.json",
+      "bytes": 16573,
+      "sha256": "0c146cc6f10f1e3070fbc06326b18f0e0f8a3a5ac207a92612b0020f4f3294bd"
+    },
+    {
+      "path": "audit/producer-container.json",
+      "bytes": 9195,
+      "sha256": "785d05628d24c94f97c9f68db2491c83b8f031c2f26bda4adbf8fd387dab4d11"
+    },
+    {
+      "path": "audit/producer-image.json",
+      "bytes": 1454,
+      "sha256": "cd27f6a328cc2876d7552a64413cc58da87aae1de01b5e42426fd01924652ccd"
+    },
+    {
+      "path": "audit/producer-install.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/producer-install.stdout.log",
+      "bytes": 2578,
+      "sha256": "a97e9b6f63c1f4982b127d117da2b69925615fdd358ff82c390994f04a9718af"
+    },
+    {
+      "path": "audit/producer-solve.stderr.log",
+      "bytes": 4936,
+      "sha256": "ce37a19ca3b139096ece3cdc1606c944c5013147750328de7c10270ab109363d"
+    },
+    {
+      "path": "audit/producer-solve.stdout.log",
+      "bytes": 2500,
+      "sha256": "964be0e103c9d8cc3496f546cfc6a9d6ebde61a258c4700a824b9562af48875f"
+    },
+    {
+      "path": "audit/producer-toolchain.stderr.log",
+      "bytes": 259,
+      "sha256": "d917e3272172d49bdf4f66c950b894034ca0a1f08fd5435d17beef59b42bf434"
+    },
+    {
+      "path": "audit/producer-toolchain.stdout.log",
+      "bytes": 2821,
+      "sha256": "032c69a69a86cf4ac5270c51a7073bacc68baf8246bcf3e8c527c1b09c4e8a17"
+    },
+    {
+      "path": "audit/setup-failures/bootstrap-attempt1.log",
+      "bytes": 1126,
+      "sha256": "5fe9108513870b47185cea6dfe75bbe83c4331c860c60d2f2c11c1e2879ec323"
+    },
+    {
+      "path": "audit/setup-failures/full-consume-resume.log",
+      "bytes": 2884,
+      "sha256": "8dd0b1632350641a30d7de82a493c726f269e1441f97b2ee1a3fe8879ff349bb"
+    },
+    {
+      "path": "audit/setup-failures/full-consume.log",
+      "bytes": 288,
+      "sha256": "ab2353436db84f0b43672fc10bcd0de44133599e6bf4cc1e6db0815b09f78242"
+    },
+    {
+      "path": "audit/setup-failures/producer-solve-attempt1.stderr.log",
+      "bytes": 680,
+      "sha256": "3aa987270cc1bf51e4da80d91594f3fa1e0a7251a65da2b5dac39b4d9ca01c2a"
+    },
+    {
+      "path": "audit/setup-failures/producer-solve-attempt2.stderr.log",
+      "bytes": 4936,
+      "sha256": "ce37a19ca3b139096ece3cdc1606c944c5013147750328de7c10270ab109363d"
+    },
+    {
+      "path": "audit/setup/bootstrap.py",
+      "bytes": 4783,
+      "sha256": "5a238c3c9064e8fd89130f10539043584436000df0b6209fc67bdc0014c82f9e"
+    },
+    {
+      "path": "audit/setup/consume.py",
+      "bytes": 5497,
+      "sha256": "644f9b37d87e376750cb92aedf00ecc2d1192608f06d29c829240ffc77e91935"
+    },
+    {
+      "path": "audit/setup/prepare.py",
+      "bytes": 1899,
+      "sha256": "467478d878008693183e85d2bdcbc4a1ff712792b10f9e3c1b3135e0af83b51c"
+    },
+    {
+      "path": "executed/Alpine51SecurityAot.py",
+      "bytes": 11823,
+      "sha256": "bc33a0a4c0514c18041966a7aec0951344f2611354ecf3ba20bec7c22aecc16f"
+    },
+    {
+      "path": "full/build/Consumer.csproj",
+      "bytes": 1173,
+      "sha256": "6cbc99974fa985aff3515990d79d8fcb1e6fc332207ec74278cee4daecf74da2"
+    },
+    {
+      "path": "full/build/Directory.Build.targets",
+      "bytes": 705,
+      "sha256": "311696428cbdc1f749f374912b540a4b95e3540f7e94b29ab8afd50c6a130cd1"
+    },
+    {
+      "path": "full/build/HostedLinuxAotConsumer",
+      "bytes": 7402944,
+      "sha256": "3c11cb75761682e2d301ef2348d830c39d087af200da7c3efc72a01a4ce42631"
+    },
+    {
+      "path": "full/build/NuGet.Config",
+      "bytes": 437,
+      "sha256": "8ae2dbc5ac509522178a41636e52bcb477318675adec1ba9d5675c7d73a628a1"
+    },
+    {
+      "path": "full/build/Program.cs",
+      "bytes": 8976,
+      "sha256": "10d98ac86b67cae4f63309beeba7c05476f439bad0b1604d7e09203e7db3c213"
+    },
+    {
+      "path": "full/build/elf-dynamic.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/elf-dynamic.stdout.log",
+      "bytes": 1477,
+      "sha256": "8658798f971501c845d84a8a9d63338b24958644b08bf5be984b0cf2efdbaec1"
+    },
+    {
+      "path": "full/build/elf-header.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/elf-header.stdout.log",
+      "bytes": 982,
+      "sha256": "4d2acfe89ef473a1052db19708007315d486aad5fb734cc57f1c0822b97d5fc0"
+    },
+    {
+      "path": "full/build/elf-program-headers.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/elf-program-headers.stdout.log",
+      "bytes": 2249,
+      "sha256": "5e2c558d26b982a80dde2afcf3d4e6c00ed155ddce6cb31e6ffb04ab6a6b76cb"
+    },
+    {
+      "path": "full/build/elf-versions.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/elf-versions.stdout.log",
+      "bytes": 3738,
+      "sha256": "ce2eb5df8efc2bf416c4daa850c2df1976a467ca01b76ade67005b6bc033db6f"
+    },
+    {
+      "path": "full/build/global.json",
+      "bytes": 75,
+      "sha256": "0476126e13ab73a04a1fa5b46d193a4ce16c3c6eaa8868bb3328893b3e2e8a37"
+    },
+    {
+      "path": "full/build/ldd.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/ldd.stdout.log",
+      "bytes": 111,
+      "sha256": "b699c9a708cd626c898fab3eee5811436207b1d22488452ab03ed9a288f679d8"
+    },
+    {
+      "path": "full/build/producer.json",
+      "bytes": 21297,
+      "sha256": "9bdd58c432e1c20a574fffcfeb2760db2caf65b251ed20f2cae10a498b4cbe7b"
+    },
+    {
+      "path": "full/build/project.assets.json",
+      "bytes": 57167,
+      "sha256": "d2bc0b6ace596056a5216c7355a8f62da017e3f1ad57051c1bdba6b953a14c9f"
+    },
+    {
+      "path": "full/build/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/publish.stdout.log",
+      "bytes": 160,
+      "sha256": "f90d1b55a3c21339a59e5765d5f976e5ae44b29495a227bb310e4c20be32b154"
+    },
+    {
+      "path": "full/build/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/build/restore.stdout.log",
+      "bytes": 96,
+      "sha256": "20d03508dd4c06055ca572348c6260143cec1b45a4ce06a66a35fcc3e0579e7a"
+    },
+    {
+      "path": "full/build/runtime-distro-rid-graph.json",
+      "bytes": 1361,
+      "sha256": "8c27c2620adb89073ae6cdcec5a6fadf679364f9d799f8e78c52e7767100a425"
+    },
+    {
+      "path": "full/execution/consumer.json",
+      "bytes": 11488,
+      "sha256": "72f649b686b04885851e425adbcbfef3f2913a6db53aa0b9525b5ef7563dc1e5"
+    },
+    {
+      "path": "full/execution/execute.stderr.log",
+      "bytes": 126,
+      "sha256": "03f144edb50bf84677b60eb0bff312f58e5335d916019f8f288f3d530e75f9a8"
+    },
+    {
+      "path": "full/execution/execute.stdout.log",
+      "bytes": 1718,
+      "sha256": "ab65ed2c8add088d6d7a86bd83a47691d40c420e9b52cc719d46c86b3c7a6e9b"
+    },
+    {
+      "path": "full/execution/mountinfo.log",
+      "bytes": 3080,
+      "sha256": "15285da2869eb4f2e1f0af193a43d541b3f8537b68efb67308b56d584575dfc8"
+    },
+    {
+      "path": "full/execution/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "full/inputs.json",
+      "bytes": 9200,
+      "sha256": "a509456aa7cb01ce03aa8b10e5380ee8dda0a8a34655e4f5678b702cd96f0986"
+    },
+    {
+      "path": "mini/build/Consumer.csproj",
+      "bytes": 1178,
+      "sha256": "9be34dc240c1b303b2e25ecc2966d695edf7a1bb9726e53d0be715162d72387b"
+    },
+    {
+      "path": "mini/build/Directory.Build.targets",
+      "bytes": 705,
+      "sha256": "311696428cbdc1f749f374912b540a4b95e3540f7e94b29ab8afd50c6a130cd1"
+    },
+    {
+      "path": "mini/build/HostedLinuxAotConsumer",
+      "bytes": 7402944,
+      "sha256": "b2e039be7ae84bdd5e227bebf265b0e1d158f9917206be5f5a53746c946f89ac"
+    },
+    {
+      "path": "mini/build/NuGet.Config",
+      "bytes": 437,
+      "sha256": "c8bf780dea2ce3de087b9acfabe2a644c42e1f1662e9aed2377b5538d09510ca"
+    },
+    {
+      "path": "mini/build/Program.cs",
+      "bytes": 8976,
+      "sha256": "10d98ac86b67cae4f63309beeba7c05476f439bad0b1604d7e09203e7db3c213"
+    },
+    {
+      "path": "mini/build/elf-dynamic.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/elf-dynamic.stdout.log",
+      "bytes": 1477,
+      "sha256": "8658798f971501c845d84a8a9d63338b24958644b08bf5be984b0cf2efdbaec1"
+    },
+    {
+      "path": "mini/build/elf-header.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/elf-header.stdout.log",
+      "bytes": 982,
+      "sha256": "4d2acfe89ef473a1052db19708007315d486aad5fb734cc57f1c0822b97d5fc0"
+    },
+    {
+      "path": "mini/build/elf-program-headers.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/elf-program-headers.stdout.log",
+      "bytes": 2249,
+      "sha256": "5e2c558d26b982a80dde2afcf3d4e6c00ed155ddce6cb31e6ffb04ab6a6b76cb"
+    },
+    {
+      "path": "mini/build/elf-versions.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/elf-versions.stdout.log",
+      "bytes": 3738,
+      "sha256": "ce2eb5df8efc2bf416c4daa850c2df1976a467ca01b76ade67005b6bc033db6f"
+    },
+    {
+      "path": "mini/build/global.json",
+      "bytes": 75,
+      "sha256": "0476126e13ab73a04a1fa5b46d193a4ce16c3c6eaa8868bb3328893b3e2e8a37"
+    },
+    {
+      "path": "mini/build/ldd.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/ldd.stdout.log",
+      "bytes": 111,
+      "sha256": "d92a93c190a4dd70a5fcfa5e98f7b5607c9dd70aab4881c9aa03bd36ddbf5ccf"
+    },
+    {
+      "path": "mini/build/producer.json",
+      "bytes": 10769,
+      "sha256": "cb6181ec86852242e634cd83315207d0a04e33d12b77e3346217c267dd53df87"
+    },
+    {
+      "path": "mini/build/project.assets.json",
+      "bytes": 47462,
+      "sha256": "84b9b663e9591c4666b4df09c871b49294de9f782893498111779b0b694336dd"
+    },
+    {
+      "path": "mini/build/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/publish.stdout.log",
+      "bytes": 160,
+      "sha256": "273e8dfa910ee340756cf050193ba5571f61571a40487a1b3b360b8c70fb04d7"
+    },
+    {
+      "path": "mini/build/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/build/restore.stdout.log",
+      "bytes": 987,
+      "sha256": "72bd1daa9061785147677a75d0e22b54665e80538a6edb2c1ae8f98479738ebb"
+    },
+    {
+      "path": "mini/build/runtime-distro-rid-graph.json",
+      "bytes": 1361,
+      "sha256": "8c27c2620adb89073ae6cdcec5a6fadf679364f9d799f8e78c52e7767100a425"
+    },
+    {
+      "path": "mini/execution/consumer.json",
+      "bytes": 5614,
+      "sha256": "e828596f69c28d79a8691db7befdb68d54e2d19f2d3d9ac067e81eeb3fbaaf4e"
+    },
+    {
+      "path": "mini/execution/execute.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/execution/execute.stdout.log",
+      "bytes": 1054,
+      "sha256": "d77c8791efb48db4c9c2c8835645fffe9d47e7d3e294505288aed3ab948b9d6f"
+    },
+    {
+      "path": "mini/execution/mountinfo.log",
+      "bytes": 3080,
+      "sha256": "266da0d9d15bf85be905af614b25981bb30fb132b2ec4035e3b72e24e51d7d71"
+    },
+    {
+      "path": "mini/execution/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "mini/inputs.json",
+      "bytes": 3946,
+      "sha256": "b316b3ec2160a1da4be1c608a897986ef4415143b9d8864e8c04ca3a32faeac6"
+    }
+  ]
+}
