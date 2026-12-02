@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hosted Alpine x64 OpenCV 5.1 security rebuild and isolated package evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "runId",
+    "executedSourceCommit",
+    "rid",
+    "openCvVersion",
+    "packageVersion",
+    "upstreamBuildProfile",
+    "separateMinimalUpstreamBuild",
+    "artifactRoot",
+    "coverage",
+    "limits",
+    "sourceInputs",
+    "archive",
+    "files",
+    "artifacts",
+    "restoredPackages"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-hosted-alpine-security-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-alpine-x64-security-rebuild"
+    },
+    "runId": {
+      "const": 46852665017
+    },
+    "executedSourceCommit": {
+      "const": "c7066370bb94a31350cd676194a95d31cec34ec3"
+    },
+    "rid": {
+      "const": "alpine.3.23-x64"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "upstreamBuildProfile": {
+      "const": "full"
+    },
+    "separateMinimalUpstreamBuild": {
+      "const": false
+    },
+    "artifactRoot": {
+      "const": "artifacts/opencv-5.1.0-hosted-alpine-security/46852665017"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invariantsPassed",
+        "nativeCtests",
+        "protobufObjects",
+        "producerProbeCases",
+        "freshProbeCases",
+        "disconnectedProbeCases",
+        "packageConsumers",
+        "disconnectedExecutions",
+        "managedFrameworks",
+        "fullNativeFiles",
+        "miniNativeFiles",
+        "aotConsumers"
+      ],
+      "properties": {
+        "invariantsPassed": {
+          "const": 159
+        },
+        "nativeCtests": {
+          "const": 6
+        },
+        "protobufObjects": {
+          "const": 42
+        },
+        "producerProbeCases": {
+          "const": 18
+        },
+        "freshProbeCases": {
+          "const": 18
+        },
+        "disconnectedProbeCases": {
+          "const": 18
+        },
+        "packageConsumers": {
+          "const": 4
+        },
+        "disconnectedExecutions": {
+          "const": 4
+        },
+        "managedFrameworks": {
+          "const": 15
+        },
+        "fullNativeFiles": {
+          "const": 52
+        },
+        "miniNativeFiles": {
+          "const": 19
+        },
+        "aotConsumers": {
+          "const": 0
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicationAllowed",
+        "activeIdentityPromoted",
+        "allRidsRemediated",
+        "completeThirdPartyReview",
+        "finalReleaseSbomApproved",
+        "aotValidated",
+        "genericMuslValidated"
+      ],
+      "properties": {
+        "publicationAllowed": {
+          "const": false
+        },
+        "activeIdentityPromoted": {
+          "const": false
+        },
+        "allRidsRemediated": {
+          "const": false
+        },
+        "completeThirdPartyReview": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        },
+        "aotValidated": {
+          "const": false
+        },
+        "genericMuslValidated": {
+          "const": false
+        }
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 200,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "archive"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "enum": [
+              "alpine-51-security-producer-x64",
+              "alpine-51-security-consumer-x64"
+            ]
+          },
+          "archive": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    },
+    "restoredPackages": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256",
+          "profile",
+          "tfm"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          },
+          "tfm": {
+            "enum": [
+              "net8.0",
+              "net10.0"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

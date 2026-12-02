@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/dd00a75c45d332b4",
-  "SourceIdentity": "sha256:dd00a75c45d332b48aee5f0cbe6fdd9d381f661a4c55d6e55eb7bb8d54e3badf",
+  "CandidateId": "local-closeout/sha256/7681924b6306b529",
+  "SourceIdentity": "sha256:7681924b6306b529b466268b26c43b8e38d7061251ca8489391866903123fc3c",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -176,6 +176,13 @@
     },
     "CurrentProtobuf51LocalAlpineHostedValidated": false,
     "CurrentHostedAlpine51SecurityWorkflowProvisioned": true,
+    "CurrentHostedAlpine51SecurityValidated": true,
+    "CurrentHostedAlpine51SecurityEvidence": {
+      "Path": "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.json",
+      "Sha256": "6ed1eb5fc313709843b647b6e2e1cf888a1eec1fdbd6316230c64e51f1d9def4",
+      "Length": 72061
+    },
+    "CurrentHostedAlpine51SecurityAotValidated": false,
     "CurrentProtobuf51HostedLinuxArm64Evidence": {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
       "Sha256": "5794b238b4eca62076a3f530d3c1ea2a8e9ecd516e76bd03259a84b9f6d657ba",
@@ -290,8 +297,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3926,
-    "Sha256": "dd00a75c45d332b48aee5f0cbe6fdd9d381f661a4c55d6e55eb7bb8d54e3badf",
+    "FileCount": 3931,
+    "Sha256": "7681924b6306b529b466268b26c43b8e38d7061251ca8489391866903123fc3c",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5508,8 +5515,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "7fdc28a4822f38f760c11cb67e90d04073073f602d84de92fd11b230522fe09e",
-      "Length": 205043
+      "Sha256": "984a85aded88d3e6756b34ed70f961e6a3876d2ed3abc1978038d4a08147e934",
+      "Length": 205991
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6148,8 +6155,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "eefffc716ea1b24ac6e79001044708d786487acc13e12e114e6315c18464f7b2",
-      "Length": 58095
+      "Sha256": "28300e2e7169bf5da8c27037a10c422f2e2f7492e801364a1995df8a44eb7b01",
+      "Length": 60250
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6388,8 +6395,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "ee157fe448b7e79c2bb8055236694d8d6a645e6ec2fdb6280fe2964e33b38f80",
-      "Length": 20324
+      "Sha256": "152df3ce4eb6c29c976bcc969e970f102856510506fd15751863a905cfa13853",
+      "Length": 20759
     },
     {
       "Path": "docs/releases/README.md",
@@ -6620,6 +6627,21 @@
       "Path": "packaging/release/opencv-5.1.0-default-patch-flow/windows.log",
       "Sha256": "3106e3ff7fe65d32f726bbe4c9ddfa08019d382c18277922018398b166d06667",
       "Length": 9042
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.json",
+      "Sha256": "6ed1eb5fc313709843b647b6e2e1cf888a1eec1fdbd6316230c64e51f1d9def4",
+      "Length": 72061
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-alpine-security-evidence.schema.json",
+      "Sha256": "3e2e5f2751fcb88060253cfc17bf761280aa90a600961ac3de86a53fffa99ecb",
+      "Length": 5730
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-alpine-security/evidence.zip",
+      "Sha256": "56daf6848876d4986ece80056a08d64b288f4cac35f49b8e90c3c7451ccdb154",
+      "Length": 17367870
     },
     {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-aot-evidence.json",
@@ -10588,8 +10610,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "d0a8f1eeb9f75f21f072f1020bcdea96e1b31e689977a37f827a7f30d2678648",
-      "Length": 304712
+      "Sha256": "75b7027a7b89b2fb6bb0976b83fd83f8c3592a4c0b9c923fb0c733e460bff084",
+      "Length": 305843
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -10945,6 +10967,16 @@
       "Path": "scripts/Test-HighGuiUpstreamMap.ps1",
       "Sha256": "4ec0c39edade9f135303d1b7d149aad8a83a33dc573d2860d67a4a9106a085de",
       "Length": 2161
+    },
+    {
+      "Path": "scripts/Test-HostedAlpine51SecurityEvidence.ps1",
+      "Sha256": "4643414e1199a411339a19a028f1306fc169675c6626f551e93d86ac0dac0412",
+      "Length": 1280
+    },
+    {
+      "Path": "scripts/Test-HostedAlpine51SecurityEvidence.py",
+      "Sha256": "3a1e29e38784a12f30e604c84ed9e5b12ad02be9e05869dc17de48f29e0dc6fc",
+      "Length": 34718
     },
     {
       "Path": "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
@@ -11403,8 +11435,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "7c72c139f481006f9daba163769b6bdef4d663d46fc707d605ec54a8b64bbbbc",
-      "Length": 310285
+      "Sha256": "b8bcc134a0d7f2d80b826a2593af76defd99f54b5c9e8a6abe34a64444499068",
+      "Length": 312399
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13509,7 +13541,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 159,
+    "InvariantGuardCount": 160,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
@@ -13601,7 +13633,7 @@
     {
       "Id": "protobuf-cve-2022-1941",
       "Status": "remediation-and-rebuild-required",
-      "Evidence": "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Linux ARM64 security rebuild run 46708166034 separately passes all 152 ordered invariants, six Full/Mini native CTests, eighteen actual-library producer cases, fifty-four exact-binary replays and twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers. Mini shares the Full upstream installation. ARM64 security packages from run 46708166034 separately pass two warning-free native net10 NativeAOT publishes and six disconnected Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. A separate local native Alpine 3.23 x64 Full security rebuild passes three native CTests, eighteen actual-library producer cases, eighteen exact-binary replays and two isolated net8/net10 package consumers. Its managed package retains fifteen TFMs and the runtime retains fifty-two musl native files. A supplemental Alpine Mini wrapper is built from a72083f against the retained remediated Full installation from 0511a20, without rebuilding upstream. Three Mini CTests, 527 exports, nineteen native files, two isolated net8/net10 package consumers and two disconnected reexecutions pass. Mini omits DNN and Protobuf. The exact original Alpine Full/Mini security packages additionally pass two warning-free native musl net10 NativeAOT publishes and two disconnected Alpine 3.23 x64 executions without .NET, JIT, native compilers, producer paths or loader overrides. The isolated candidate RID projection does not establish generic-musl compatibility. Alpine hosted security execution and active support promotion remain unestablished. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated."
+      "Evidence": "Original Windows/Linux Protobuf 3.19.1 libraries reproduce CVE-2022-1941. Dedicated local Windows/Linux x64 Full/Mini security candidates now apply the reviewed upstream fix, pass 36 rebuilt-library cases, 12 native CTests and 8 package consumers. Default production source patching and pre-artifact source validation are integrated and verified on Windows/Linux. Windows x64 hosted Full/Mini security builds and six fresh-runner net8/net10/AOT consumers now pass; the exact hosted Full Protobuf library passes 18 fixed cases locally. Mini independently omits Protobuf. Windows ARM64 Full/Mini and x86 Full hosted security rebuilds now pass nine native CTests and eight fresh-runner package consumers; the two actual Full libraries pass 36 fixed cases on producers and 36 exact-binary replays on fresh runners. Linux x64 hosted security rebuild now passes six native CTests, twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers, eighteen actual-library producer cases and fifty-four exact-binary replays. The exact Linux x64 security packages additionally pass two warning-free net10 NativeAOT publishes and six fresh Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. The refreshed provenance-correct packages from run 46653336105 separately pass two warning-free NativeAOT publishes and six isolated executions. Linux ARM64 security rebuild run 46708166034 separately passes all 152 ordered invariants, six Full/Mini native CTests, eighteen actual-library producer cases, fifty-four exact-binary replays and twelve fresh Ubuntu 22.04/Debian 12/Fedora 44 net8/net10 package consumers. Mini shares the Full upstream installation. ARM64 security packages from run 46708166034 separately pass two warning-free native net10 NativeAOT publishes and six disconnected Ubuntu 22.04/Debian 12/Fedora 44 executions without .NET, JIT or native compilers. A separate local native Alpine 3.23 x64 Full security rebuild passes three native CTests, eighteen actual-library producer cases, eighteen exact-binary replays and two isolated net8/net10 package consumers. Its managed package retains fifteen TFMs and the runtime retains fifty-two musl native files. A supplemental Alpine Mini wrapper is built from a72083f against the retained remediated Full installation from 0511a20, without rebuilding upstream. Three Mini CTests, 527 exports, nineteen native files, two isolated net8/net10 package consumers and two disconnected reexecutions pass. Mini omits DNN and Protobuf. The exact original Alpine Full/Mini security packages additionally pass two warning-free native musl net10 NativeAOT publishes and two disconnected Alpine 3.23 x64 executions without .NET, JIT, native compilers, producer paths or loader overrides. The isolated candidate RID projection does not establish generic-musl compatibility. A separate native hosted Alpine 3.23 x64 security rebuild at run 46852665017 passes all 159 ordered invariants, six Full/Mini native CTests, eighteen actual-library producer cases, eighteen fresh-consumer replays, eighteen disconnected original-probe replays, four isolated net8/net10 package consumers and four disconnected exact-program reexecutions. The same run creates all three managed/Full/Mini packages; Mini shares the Full upstream installation. This hosted run does not establish NativeAOT or generic-musl compatibility. Active support promotion remains unestablished. Other RIDs and their hosted security rebuilds remain pending; original packages remain unremediated. OpenCV ONNX/managed exploitability has not been demonstrated."
     },
     {
       "Id": "publication-authorization",
