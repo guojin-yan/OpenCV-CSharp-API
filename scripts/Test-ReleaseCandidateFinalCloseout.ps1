@@ -1731,6 +1731,11 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-android-x64-preview/evidence.zip",
+        "scripts/Test-Android51X86PreviewEvidence.py",
+        "scripts/Test-Android51X86PreviewEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-android-x86-preview/evidence.zip",
         "scripts/RuntimeInput51History.Common.ps1",
         "scripts/Test-RuntimeInput51History.ps1",
         "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json",
@@ -2807,6 +2812,11 @@ function Test-Record {
         $revision.CurrentHostedAndroid51PreviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json')).Sha256 -and
         $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false -and
         $revision.CurrentHostedAndroid51NativeAotValidated -eq $false) -Issue 'Final closeout Android 5.1 emulator evidence must retain its measured scope'
+    Assert-True -List $List -Condition ($revision.CurrentHostedAndroid51X86PreviewValidated -eq $true -and
+        $revision.CurrentHostedAndroid51X86PreviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json' -and
+        $revision.CurrentHostedAndroid51X86PreviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json')).Sha256 -and
+        $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false -and
+        $revision.CurrentHostedAndroid51NativeAotValidated -eq $false) -Issue 'Final closeout Android x86 5.1 emulator evidence must retain its measured scope'
     $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
         $revision.CurrentProtobuf51HostedLinuxArm64Validated -eq $true -and
@@ -3261,6 +3271,20 @@ Assert-FixtureRejected -Name 'Android emulator promoted to a physical device' -E
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAndroid51PhysicalDeviceValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing Android x86 5.1 emulator execution' -ExpectedIssue 'Android x86 5.1 emulator evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51X86PreviewValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'Android x86 5.1 receipt hash drift' -ExpectedIssue 'Android x86 5.1 emulator evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51X86PreviewEvidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
