@@ -10,7 +10,7 @@ import Android51Preview as a
 def workflow(value):
     block = value.split('  produce-android:\n', 1)[1].split('\n  produce-windows:\n', 1)[0]
     a.s.require('runner.' not in block.split('    steps:', 1)[0], 'Runner context is only available after job setup')
-    for token in ['timeout-minutes: 150', '        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet',
+    for token in ['fetch-depth: 0', 'timeout-minutes: 150', '        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet',
                   "(dotnet --version).Trim() -cne '10.0.401'", a.NDK, a.OPENCV, a.CONTRIB,
                   'dotnet workload install android --skip-manifest-update',
                   'Android51Preview.py build', 'Android51Preview.py apk', 'Android51Preview.py emulator',
@@ -44,7 +44,7 @@ def main():
             raise AssertionError('Accepted an invalid Android preview fixture')
 
     for before, after in [(a.OPENCV, '0'*40), (a.CONTRIB, '0'*40), ('    steps:\n', '    env:\n      DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet\n    steps:\n'),
-                          ('10.0.401', '10.0.x'), ('Android51Preview.py apk', 'echo apk'),
+                          ('fetch-depth: 0', 'fetch-depth: 1'), ('10.0.401', '10.0.x'), ('Android51Preview.py apk', 'echo apk'),
                           ('Android51Preview.py build', 'echo build'), ('Android51Preview.py emulator', 'echo emulator'),
                           ('always() && ', ''), ('timeout 3m', 'timeout 30m'),
                           ('--skip-manifest-update', '--ignore-failed-sources')]:
