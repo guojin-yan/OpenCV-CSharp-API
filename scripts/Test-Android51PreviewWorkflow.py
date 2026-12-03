@@ -109,6 +109,15 @@ def main():
         a.s.require(a.probe_command(rid) == 'set -eu; ulimit -v '+str(spec['addressSpaceLimitKiB'])+'; ulimit -t 10; exec /data/local/tmp/opencv51-probe', 'Bounded target probe command differs')
         a.s.require(all(v is False for v in a.scope_limits(rid).values()), 'Collector must not promote pending coverage')
     reject(e.target, 'android-arm64')
+    for pattern, value in [(rb'ANDROID_PNG ([^\r\n]+)', b'pixels'),
+                           (rb'ANDROID_EVIDENCE (\{[^\r\n]+\})', b'{"sum":448}')]:
+        prefix = b'ANDROID_PNG ' if value == b'pixels' else b'ANDROID_EVIDENCE '
+        line = prefix + value + b'\n'
+        a.s.require(a.log_value(pattern, line) == a.log_value(pattern, line*2) == value,
+                    'Identical repeated Android log evidence differs')
+        reject(a.log_value, pattern, b'')
+        conflict = b'other' if value == b'pixels' else b'{"sum":447}'
+        reject(a.log_value, pattern, line + prefix + conflict + b'\n')
     print('ANDROID_51_PREVIEW_WORKFLOW_OK sdk_blocks=5 semantic_rejections=' + str(rejected) +
           ' actual_emulator_execution_required=true')
 

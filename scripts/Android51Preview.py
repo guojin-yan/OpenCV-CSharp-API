@@ -63,6 +63,12 @@ def one(paths):
     return paths[0]
 
 
+def log_value(pattern, logs):
+    values = set(re.findall(pattern, logs))
+    s.require(len(values) == 1, 'Android log evidence is missing or conflicting')
+    return values.pop()
+
+
 def build_inputs(repo, out, profile, rid='android-x64'):
     spec = e.target(rid)
     target = out / 'build-inputs'
@@ -261,14 +267,14 @@ def emulator(repo, out, profile, apk, rid='android-x64'):
             (proof / (phase + '-logcat.txt')).write_bytes(logs)
             match = re.search(rb'ANDROID_EVIDENCE (\{[^\r\n]+\})', logs)
             if match:
-                summary = json.loads(match[1])
+                summary = json.loads(log_value(rb'ANDROID_EVIDENCE (\{[^\r\n]+\})', logs))
                 summary['nativePaths'] = sorted(set(p.decode() for p in re.findall(
                     rb'ANDROID_NATIVE_PATH ([^\r\n]+)', logs)))
                 break
             s.require(b'FAIL ' not in logs, 'Android native application failed: ' + logs.decode(errors='replace'))
             time.sleep(2)
         validate_application(summary, profile, rid)
-        png = base64.b64decode(one(re.findall(rb'ANDROID_PNG ([^\r\n]+)', logs)), validate=True)
+        png = base64.b64decode(log_value(rb'ANDROID_PNG ([^\r\n]+)', logs), validate=True)
         s.require(png.startswith(b'\x89PNG\r\n\x1a\n'), 'Actual PNG evidence required')
         (proof / (phase + '.png')).write_bytes(png)
         rows.append(dict(phase=phase, result=summary))
