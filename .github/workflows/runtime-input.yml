@@ -1142,13 +1142,13 @@ jobs:
       matrix: ${{ fromJSON(needs.validate-target.outputs.target_matrix) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 150
-    env:
-      DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet
         with:
           dotnet-version: |
             10.0.401
