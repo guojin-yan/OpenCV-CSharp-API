@@ -1854,6 +1854,11 @@ function Get-Record {
         "scripts/Test-Android51PreviewWorkflow.ps1",
         "scripts/Test-Android51ToolchainSetup.ps1",
         "scripts/Test-Android51SmokeCompilation.ps1",
+        "scripts/Test-Android51PreviewEvidence.py",
+        "scripts/Test-Android51PreviewEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-android-x64-preview/evidence.zip",
         "scripts/RuntimeInput51History.Common.ps1",
         "scripts/Test-RuntimeInput51History.ps1",
         "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json",
@@ -2683,6 +2688,10 @@ function Get-Record {
             CurrentHostedFedora51SecurityValidated = $true
             CurrentHostedFedora51SecurityEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json"
             CurrentHostedFedora51SecurityAotValidated = $false
+            CurrentHostedAndroid51PreviewValidated = $true
+            CurrentHostedAndroid51PreviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json"
+            CurrentHostedAndroid51PhysicalDeviceValidated = $false
+            CurrentHostedAndroid51NativeAotValidated = $false
             CurrentProtobuf51HostedLinuxArm64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json"
             CurrentProtobuf51HostedLinuxArm64Contract = Get-FileEvidence -RelativePath "packaging/runtime/runtime-hosted-linux-arm64-security-preview.json"
             CurrentProtobuf51HostedLinuxX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-security-evidence.json"

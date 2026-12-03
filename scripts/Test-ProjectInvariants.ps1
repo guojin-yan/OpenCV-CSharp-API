@@ -651,6 +651,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Hosted Android x64 5.1 original package APK and emulator evidence"
+        Script = Join-Path $repo "scripts/Test-Android51PreviewEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Android x64 5.1 package and emulator preview boundary"
         Script = Join-Path $repo "scripts/Test-Android51PreviewWorkflow.ps1"
         Arguments = @("-RepositoryRoot", $repo)

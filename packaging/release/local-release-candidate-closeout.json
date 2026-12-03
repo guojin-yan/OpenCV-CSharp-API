@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/79d1c6db04ed944b",
-  "SourceIdentity": "sha256:79d1c6db04ed944bca453d31078eaa9ee93fde0cc9064cb65a3119672debe8c8",
+  "CandidateId": "local-closeout/sha256/93a95bc8d07d4b5c",
+  "SourceIdentity": "sha256:93a95bc8d07d4b5ce6b6e9752e5ba23bea2cc358a991c79d85c574f4cf97393d",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -191,6 +191,14 @@
       "Length": 70833
     },
     "CurrentHostedFedora51SecurityAotValidated": false,
+    "CurrentHostedAndroid51PreviewValidated": true,
+    "CurrentHostedAndroid51PreviewEvidence": {
+      "Path": "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json",
+      "Sha256": "02c289a11dc740f2448ba7d7cee70a1b42014d3373cc83b1944a762095a57bf5",
+      "Length": 43548
+    },
+    "CurrentHostedAndroid51PhysicalDeviceValidated": false,
+    "CurrentHostedAndroid51NativeAotValidated": false,
     "CurrentProtobuf51HostedLinuxArm64Evidence": {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json",
       "Sha256": "5794b238b4eca62076a3f530d3c1ea2a8e9ecd516e76bd03259a84b9f6d657ba",
@@ -305,8 +313,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3949,
-    "Sha256": "79d1c6db04ed944bca453d31078eaa9ee93fde0cc9064cb65a3119672debe8c8",
+    "FileCount": 3954,
+    "Sha256": "93a95bc8d07d4b5ce6b6e9752e5ba23bea2cc358a991c79d85c574f4cf97393d",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5528,8 +5536,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "3f56f00a9f013272cf7a8b1811f293fe69f716969e97207dae8394e975d109e3",
-      "Length": 209969
+      "Sha256": "5a19efdcd810e6c73c018b60b65fe568485dc0aeba2aa8b0a01e1e5ac80b2d5d",
+      "Length": 210890
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6168,8 +6176,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "0131dbec87dae3aa09d8c05f68bfb2bae4cc65a6bcc00944772a6292e9ce53d5",
-      "Length": 68385
+      "Sha256": "ea5583bb3bd2e150987648f586f17e30ab5f457b55b4ce13df8484d404dab89d",
+      "Length": 71265
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6408,8 +6416,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "0e710107e9e42e51d4df7767215479c2cff8e17f14da93208b72fd4db54935a9",
-      "Length": 22220
+      "Sha256": "f5392a8584108e66eec8cddc4653f8cf7c0a86ab1a4b0392c045abde3bc7f59c",
+      "Length": 22408
     },
     {
       "Path": "docs/releases/README.md",
@@ -6655,6 +6663,21 @@
       "Path": "packaging/release/opencv-5.1.0-hosted-alpine-security/evidence.zip",
       "Sha256": "56daf6848876d4986ece80056a08d64b288f4cac35f49b8e90c3c7451ccdb154",
       "Length": 17367870
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.json",
+      "Sha256": "02c289a11dc740f2448ba7d7cee70a1b42014d3373cc83b1944a762095a57bf5",
+      "Length": 43548
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-android-x64-preview-evidence.schema.json",
+      "Sha256": "d27088f3a708de0276f597c27141f377d2b33d15cbfcc37d000123c1bfd1f086",
+      "Length": 4360
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-android-x64-preview/evidence.zip",
+      "Sha256": "192d25d5bd0b0b267a4933f0ebcbf74b07b42ed17288892ac867ee4f7b1b217e",
+      "Length": 86966870
     },
     {
       "Path": "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json",
@@ -10658,8 +10681,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "9bfd1aa7572335798fb236c4e3b3405bb342866cab794a9c23fa663976ccb367",
-      "Length": 307764
+      "Sha256": "c6a4a19ec42cc3e519209df13652fa904d89c1b63f7efd119459b30bd85cfcc9",
+      "Length": 308469
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -10735,6 +10758,16 @@
       "Path": "scripts/Test-Alpine51SecurityEvidence.py",
       "Sha256": "7745201cfe5e3c36e6843404737189e7a9c6b87ebd628cc59e08818e6f363c6e",
       "Length": 27735
+    },
+    {
+      "Path": "scripts/Test-Android51PreviewEvidence.ps1",
+      "Sha256": "6a06f2c5a667faebcb1a333cc05fcc451ed5cc9e978978b9591c0ec48cbe7201",
+      "Length": 1289
+    },
+    {
+      "Path": "scripts/Test-Android51PreviewEvidence.py",
+      "Sha256": "ef0307dfb7f8732788cdd0cf7a697ebce6f3047a0ce4657650af9c1280d54963",
+      "Length": 33646
     },
     {
       "Path": "scripts/Test-Android51PreviewWorkflow.ps1",
@@ -11528,8 +11561,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "5f5a45fe9af777e334c8af9e817e17f8d5bc89e8042fe6e1e9758bac2fb0eb15",
-      "Length": 315316
+      "Sha256": "164d3ac63b1e241949402a40d5ad2f6d1fb04f1c3fc6d6d8d7a86dd1e52dc82c",
+      "Length": 317522
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13639,7 +13672,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 163,
+    "InvariantGuardCount": 164,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
