@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using JYPPX.OpenCvSharp;
 using JYPPX.OpenCvSharp.Core;
+using CoreCv2 = JYPPX.OpenCvSharp.Core.Cv2;
 using ImgCodecsCv2 = JYPPX.OpenCvSharp.ImgCodecs.Cv2;
 using JYPPX.OpenCvSharp.ImgCodecs;
 
@@ -53,16 +54,16 @@ public sealed class MainActivity : Activity
         {
             OpenCvSharpBuildInfo.VerifyNativeRuntimeCompatibility();
             using var image = new Mat(8, 8, MatType.CV_8UC1, new Scalar(7));
-            var sum = Cv2.Sum(image);
+            var sum = CoreCv2.Sum(image);
             if (Math.Abs(sum.V0 - 448.0) >= 0.001)
                 throw new InvalidOperationException($"Unexpected sum: {sum.V0}");
             byte[] png = ImgCodecsCv2.ImEncode(".png", image);
             using var decoded = ImgCodecsCv2.ImDecode(png, ImreadModes.Unchanged);
-            if (decoded.Rows != 8 || decoded.Cols != 8 || decoded.Type() != MatType.CV_8UC1)
+            if (decoded.Rows != 8 || decoded.Cols != 8 || decoded.Type != MatType.CV_8UC1)
                 throw new InvalidOperationException("PNG roundtrip changed shape or type.");
             for (int row = 0; row < 8; row++)
                 for (int col = 0; col < 8; col++)
-                    if (decoded.At<byte>(row, col) != 7)
+                    if (decoded.GetValue<byte>(row, col) != 7)
                         throw new InvalidOperationException("PNG roundtrip changed a pixel.");
             foreach (string path in LoadedOpenCvPaths())
                 Log.Info(LogTag, "ANDROID_NATIVE_PATH " + path);
