@@ -12,6 +12,8 @@ def workflow(value):
     a.s.require('runner.' not in block.split('    steps:', 1)[0], 'Runner context is only available after job setup')
     for token in ['fetch-depth: 0', 'timeout-minutes: 150', '        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet',
                   "(dotnet --version).Trim() -cne '10.0.401'", a.NDK, a.OPENCV, a.CONTRIB,
+                  '& timeout 20m $sdkManager --install "ndk;$ndkVersion"',
+                  "if ($LASTEXITCODE -ne 0) { throw 'Pinned Android NDK installation failed.' }",
                   'dotnet workload install android --skip-manifest-update',
                   'Android51Preview.py build', 'Android51Preview.py apk', 'Android51Preview.py emulator',
                   'system-images;android-35;default;x86_64', 'timeout 3m "$adb" wait-for-device',
@@ -47,7 +49,9 @@ def main():
                           ('fetch-depth: 0', 'fetch-depth: 1'), ('10.0.401', '10.0.x'), ('Android51Preview.py apk', 'echo apk'),
                           ('Android51Preview.py build', 'echo build'), ('Android51Preview.py emulator', 'echo emulator'),
                           ('always() && ', ''), ('timeout 3m', 'timeout 30m'),
-                          ('--skip-manifest-update', '--ignore-failed-sources')]:
+                          ('--skip-manifest-update', '--ignore-failed-sources'),
+                          ('& timeout 20m $sdkManager --install "ndk;$ndkVersion"', 'echo unpinned-ndk'),
+                          ("if ($LASTEXITCODE -ne 0) { throw 'Pinned Android NDK installation failed.' }", '')]:
         reject(workflow, raw.replace(before, after))
     # The result checker rejects version, ABI, pixel and installed-loader drift.
     for profile, count in [('full', 18), ('mini', 7)]:

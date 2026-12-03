@@ -7,3 +7,4 @@ $executable = if ($null -ne $python) { $python.Source } elseif ($IsWindows) { Jo
 if (-not $executable -or -not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'Python 3 is required.' }
 & $executable (Join-Path $repo 'scripts/Test-Android51PreviewWorkflow.py') --repository-root $repo
 if ($LASTEXITCODE -ne 0) { throw 'Android preview workflow validation failed.' }
+& (Join-Path $PSScriptRoot 'Test-Android51ToolchainSetup.ps1') -RepositoryRoot $repo

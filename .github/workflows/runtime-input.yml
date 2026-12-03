@@ -1171,9 +1171,20 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:ANDROID_HOME)) {
             throw 'ANDROID_HOME is required on the Android producer runner.'
           }
+          $sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager'
+          $adb = Join-Path $env:ANDROID_HOME 'platform-tools/adb'
+          if (-not (Test-Path -LiteralPath $sdkManager -PathType Leaf) -or
+              -not (Test-Path -LiteralPath $adb -PathType Leaf)) {
+            throw 'Android SDK command-line tools or adb were not found.'
+          }
           $ndkRoot = Join-Path $env:ANDROID_HOME "ndk/$ndkVersion"
           $sourceProperties = Join-Path $ndkRoot 'source.properties'
           $toolchain = Join-Path $ndkRoot 'build/cmake/android.toolchain.cmake'
+          if (-not (Test-Path -LiteralPath $sourceProperties -PathType Leaf) -or
+              -not (Test-Path -LiteralPath $toolchain -PathType Leaf)) {
+            & timeout 20m $sdkManager --install "ndk;$ndkVersion"
+            if ($LASTEXITCODE -ne 0) { throw 'Pinned Android NDK installation failed.' }
+          }
           if (-not (Test-Path -LiteralPath $sourceProperties -PathType Leaf) -or
               -not (Test-Path -LiteralPath $toolchain -PathType Leaf)) {
             throw "Pinned Android NDK is unavailable on ubuntu-24.04: $ndkRoot"
@@ -1181,12 +1192,6 @@ jobs:
           $properties = Get-Content -LiteralPath $sourceProperties -Raw
           if ($properties -notmatch "(?m)^Pkg\.Revision\s*=\s*$([regex]::Escape($ndkVersion))\s*$") {
             throw "Android NDK source.properties did not match $ndkVersion."
-          }
-          $sdkManager = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager'
-          $adb = Join-Path $env:ANDROID_HOME 'platform-tools/adb'
-          if (-not (Test-Path -LiteralPath $sdkManager -PathType Leaf) -or
-              -not (Test-Path -LiteralPath $adb -PathType Leaf)) {
-            throw 'Android SDK command-line tools or adb were not found.'
           }
           Write-Host "ANDROID_TOOLCHAIN_EVIDENCE rid=${{ matrix.rid }} abi=${{ matrix.abi }} ndk=$ndkVersion api=24 sdk=$($env:ANDROID_HOME)"
           "ANDROID_NDK_ROOT=$ndkRoot" >> $env:GITHUB_ENV
