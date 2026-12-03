@@ -1850,6 +1850,7 @@ function Get-Record {
         "scripts/Test-HostedFedora51SecurityWorkflow.py",
         "scripts/Test-HostedFedora51SecurityWorkflow.ps1",
         "scripts/Android51Preview.py",
+        "scripts/Android51Elf.py",
         "scripts/Test-Android51PreviewWorkflow.py",
         "scripts/Test-Android51PreviewWorkflow.ps1",
         "scripts/Test-Android51ToolchainSetup.ps1",

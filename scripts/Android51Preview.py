@@ -1,4 +1,4 @@
-"""Retain same-run Android x64 package, APK and emulator evidence.
+"""Retain same-run Android x64/x86 package, APK and emulator evidence.
 
 The NDK probe runs on the Android target. Host execution is never substituted.
 """
@@ -14,10 +14,10 @@ import subprocess
 import time
 
 import Linux51Security as s
+import Android51Elf as e
 
 OPENCV = 'e4f78fbcf1a773fbed69e14500e8b734963eb585'
 CONTRIB = 'b67a855188a3d683813731010f6d39ac614733a4'
-RID = 'android-x64'
 NDK = '28.2.13676358'
 APP = 'io.github.guojinyan.opencvcsharp.smoke'
 LIMITS = dict(publicationAllowed=False, activeIdentityPromoted=False,
@@ -63,22 +63,23 @@ def one(paths):
     return paths[0]
 
 
-def build_inputs(repo, out, profile):
+def build_inputs(repo, out, profile, rid='android-x64'):
+    spec = e.target(rid)
     target = out / 'build-inputs'
     s.require(not target.exists(), 'Keep existing build evidence')
     target.mkdir(parents=True)
     source = repo.parent / 'opencv-source/opencv-5.1.0'
-    build = repo.parent / 'artifacts/opencv-build/opencv-5.1.0-android-x64'
-    install = repo.parent / 'artifacts/opencv-install/opencv-5.1.0-android-x64'
-    inputs = repo / ('artifacts/runtime-inputs/android-x64-' + profile)
+    build = repo.parent / ('artifacts/opencv-build/opencv-5.1.0-' + rid)
+    install = repo.parent / ('artifacts/opencv-install/opencv-5.1.0-' + rid)
+    inputs = repo / ('artifacts/runtime-inputs/' + rid + '-' + profile)
     s.require(text('git', '-C', source, 'rev-parse', 'HEAD') == OPENCV, 'Official OpenCV commit differs')
     s.require(text('dotnet', '--version') == '10.0.401', 'Exact isolated .NET SDK required')
     files = {'source/opencv.diff': command(['git', '-C', source, 'diff', '--binary']),
              'source/ndk.properties': (Path(os.environ['ANDROID_NDK_ROOT']) / 'source.properties').read_bytes(),
              'source/CMakeCache.txt': (build / 'CMakeCache.txt').read_bytes(),
-             'source/wrapper-CMakeCache.txt': (repo / ('build/native-android-x64-' + profile) / 'CMakeCache.txt').read_bytes(),
+             'source/wrapper-CMakeCache.txt': (repo / ('build/native-' + rid + '-' + profile) / 'CMakeCache.txt').read_bytes(),
              'source/runtime-input.provenance.json': (inputs / 'runtime-input.provenance.json').read_bytes()}
-    for name in ['scripts/Android51Preview.py', 'scripts/Linux51Security.py',
+    for name in ['scripts/Android51Preview.py', 'scripts/Android51Elf.py', 'scripts/Linux51Security.py',
                  'scripts/Collect-HostedFedora51SecurityBuild.py', 'scripts/Build-AndroidRuntimeInput.ps1',
                  'scripts/Build-OpenCV.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1',
                  'scripts/Apply-Protobuf51SecurityPatch.ps1', 'tools/ProtobufMessageSetProbe/Program.cpp',
@@ -94,8 +95,8 @@ def build_inputs(repo, out, profile):
         s.require(s.sha(raw.replace(b'\r\n', b'\n')) == digest, 'Protobuf fix differs: ' + name)
         files['fixed/' + name] = raw
     record = dict(schemaVersion=1, sourceCommit=source_commit(repo), runId=os.environ['GITHUB_RUN_ID'],
-                  profile=profile, rid=RID, upstreamCommit=OPENCV, contribCommit=None,
-                  protobufObjects=0, deviceProbeExecuted=False, limits=LIMITS)
+                  profile=profile, rid=rid, upstreamCommit=OPENCV, contribCommit=None,
+                  protobufObjects=0, deviceProbeExecuted=False, limits=scope_limits(rid))
     if profile == 'full':
         contrib = repo.parent / 'opencv-source/opencv_contrib-5.1.0'
         s.require(text('git', '-C', contrib, 'rev-parse', 'HEAD') == CONTRIB and
@@ -103,7 +104,7 @@ def build_inputs(repo, out, profile):
         record['contribCommit'] = CONTRIB
         library = one((build / '3rdparty').rglob('liblibprotobuf.a'))
         files['library/liblibprotobuf.a'] = library.read_bytes()
-        members = s.archive_objects(files['library/liblibprotobuf.a'])
+        members = e.archive_objects(files['library/liblibprotobuf.a'], rid)
         rules = (build / 'CMakeFiles/rules.ninja').read_bytes()
         rule = one(re.findall(rb'^rule (CXX_COMPILER__libprotobuf_[^\s]+)$', rules, re.M)).decode()
         database = json.loads(text('ninja', '-t', 'compdb', rule, cwd=build))
@@ -125,22 +126,22 @@ def build_inputs(repo, out, profile):
             files['tracking/' + name + '.deps.log'] = ('\n'.join(deps) + '\n').encode()
             compiles.append(dict(source=entry['file'], object=obj.name, fixedHeader=header, command=entry['command']))
         built = one(build.rglob('libopencv_dnn.so'))
-        installed = install / 'sdk/native/libs/x86_64/libopencv_dnn.so'
+        installed = install / ('sdk/native/libs/' + spec['abi'] + '/libopencv_dnn.so')
         files['dnn/built.so'], files['dnn/installed.so'] = built.read_bytes(), installed.read_bytes()
-        before, after = (s.elf_sections(files['dnn/' + n + '.so']) for n in ['built', 'installed'])
+        before, after = (e.sections(files['dnn/' + n + '.so'], rid) for n in ['built', 'installed'])
         for name in ['.text', '.rodata', '.data', '.eh_frame']:
             s.require(before[name] == after[name], 'Installed DNN section differs: ' + name)
         links = text('ninja', '-t', 'commands', built.relative_to(build), cwd=build)
         files['tracking/dnn.commands.log'] = (links + '\n').encode()
         link = one(shlex.split(line) for line in links.splitlines() if '-o ' + built.relative_to(build).as_posix() in line)
         s.require(library.relative_to(build).as_posix() in link, 'Actual DNN link omitted Protobuf')
-        compiler = ndk_tools() / 'x86_64-linux-android24-clang++'
+        compiler = ndk_tools() / spec['compiler']
         probe = target / 'probe'
         args = [compiler, '-std=c++17', '-O2', '-pthread', '-static-libstdc++',
                 '-I', source / '3rdparty/protobuf/src', repo / 'tools/ProtobufMessageSetProbe/Program.cpp',
                 library, '-llog', '-ldl', '-o', probe]
         command(args, output=target / 'compile', timeout=180)
-        s.require(s.elf(probe.read_bytes()) == 3, 'Android PIE probe required')
+        s.require(e.elf(probe.read_bytes(), rid) == 3, 'Android PIE probe required')
         files['probe/probe'] = probe.read_bytes()
         files['probe/compiler.version.log'] = command([compiler, '--version'])
         record.update(protobufObjects=len(members), fixedSourceCompiles=compiles,
@@ -152,24 +153,26 @@ def build_inputs(repo, out, profile):
     print('ANDROID_51_BUILD_INPUTS_OK profile=' + profile + ' device_probe_executed=false', flush=True)
 
 
-def validate_package_apk(package_files, apk_files, profile):
-    prefix = 'runtimes/android-x64/native/'
+def validate_package_apk(package_files, apk_files, profile, rid='android-x64'):
+    spec = e.target(rid)
+    prefix = 'runtimes/' + rid + '/native/'
     native = {Path(n).name: b for n, b in package_files.items() if n.startswith(prefix)}
     s.require(len(native) == (18 if profile == 'full' else 7), 'Android native package file count differs')
     for name, raw in native.items():
-        s.require(s.elf(raw) == 3 and name.endswith('.so'), 'Android x64 shared library required')
-        s.require(apk_files.get('lib/x86_64/' + name) == raw, 'APK native bytes differ from same-run package: ' + name)
+        s.require(e.elf(raw, rid) == 3 and name.endswith('.so'), 'Matching Android shared library required')
+        s.require(apk_files.get('lib/' + spec['abi'] + '/' + name) == raw, 'APK native bytes differ from same-run package: ' + name)
     return native
 
 
-def apk_inputs(repo, out, profile, apk):
+def apk_inputs(repo, out, profile, apk, rid='android-x64'):
+    spec = e.target(rid)
     root = out / 'packages'
-    package_id = 'JYPPX.OpenCV.runtime.android-x64' + ('.mini' if profile == 'mini' else '')
+    package_id = 'JYPPX.OpenCV.runtime.' + rid + ('.mini' if profile == 'mini' else '')
     package = one(root.glob(package_id + '.*.nupkg'))
     managed = one(root.glob('JYPPX.OpenCV.CSharp.API.*.nupkg'))
     package_files = s.unzip(package.read_bytes())
     apk_files = s.unzip(apk.read_bytes())
-    native = validate_package_apk(package_files, apk_files, profile)
+    native = validate_package_apk(package_files, apk_files, profile, rid)
     cache = out / 'consumer-packages'
     for original in [package, managed]:
         restored = one(cache.rglob(original.name.lower()))
@@ -180,11 +183,11 @@ def apk_inputs(repo, out, profile, apk):
     allowed_system = {'libc.so', 'libm.so', 'libdl.so', 'liblog.so', 'libz.so', 'libandroid.so',
                       'libjnigraphics.so', 'libmediandk.so', 'libcamera2ndk.so', 'libvulkan.so'}
     for name, raw in sorted(native.items()):
-        packaged = 'lib/x86_64/' + name
+        packaged = 'lib/' + spec['abi'] + '/' + name
         s.require(apk_files.get(packaged) == raw, 'APK native bytes differ from same-run package: ' + name)
-        restored = one(cache.glob(package_id.lower() + '/*/runtimes/android-x64/native/' + name))
+        restored = one(cache.glob(package_id.lower() + '/*/runtimes/' + rid + '/native/' + name))
         s.require(restored.read_bytes() == raw, 'Restored native library differs: ' + name)
-        s.require(s.elf(raw) == 3, 'Android x64 shared library required')
+        s.require(e.elf(raw, rid) == 3, 'Matching Android shared library required')
         dynamic = command([ndk_tools() / 'llvm-readelf', '-dW', restored])
         needed = re.findall(rb'\(NEEDED\).*?\[([^]]+)\]', dynamic)
         s.require(all(n.decode() in native or n.decode() in allowed_system for n in needed), 'Unexpected Android dependency')
@@ -194,7 +197,7 @@ def apk_inputs(repo, out, profile, apk):
         s.require(aligns and min(aligns) >= 16384, 'Android ELF alignment differs')
         (proof / (name + '.elf.log')).write_bytes(dynamic + b'\n' + headers)
         native_rows.append(dict(**s.row(raw, packaged), needed=[n.decode() for n in needed], loadAlignments=aligns))
-    wrapper = one(cache.glob(package_id.lower() + '/*/runtimes/android-x64/native/libJYPPX.OpenCV.Native.so'))
+    wrapper = one(cache.glob(package_id.lower() + '/*/runtimes/' + rid + '/native/libJYPPX.OpenCV.Native.so'))
     symbols = command([ndk_tools() / 'llvm-nm', '-D', '--defined-only', wrapper])
     actual = {line.split()[-1] for line in symbols.decode().splitlines() if line.split()[-1].startswith('jyppx_ocv_')}
     manifest = repo / ('src/OpenCvSharp.Native/generated/native_abi' + ('_mini' if profile == 'mini' else '') + '_manifest.txt')
@@ -206,13 +209,14 @@ def apk_inputs(repo, out, profile, apk):
                         ('java', ['java', '-version'])]:
         command(args, output=proof / label)
     s.save(proof / 'apk.json', dict(schemaVersion=1, sourceCommit=source_commit(repo), runId=os.environ['GITHUB_RUN_ID'],
-           rid=RID, profile=profile, apk=s.row(apk.read_bytes(), apk.name),
+           rid=rid, profile=profile, apk=s.row(apk.read_bytes(), apk.name),
            packages=[s.file_row(p, root) for p in [managed, package]],
-           nativeFiles=native_rows, nativeAbi=1, exports=len(actual), limits=LIMITS))
+           nativeFiles=native_rows, nativeAbi=1, exports=len(actual), limits=scope_limits(rid)))
     print('ANDROID_51_APK_BYTES_OK profile=' + profile + ' native_files=' + str(len(native)), flush=True)
 
 
-def emulator(repo, out, profile, apk):
+def emulator(repo, out, profile, apk, rid='android-x64'):
+    spec = e.target(rid)
     proof = out / 'emulator-evidence'
     proof.mkdir()
     adb = Path(os.environ['ANDROID_HOME']) / 'platform-tools/adb'
@@ -220,7 +224,7 @@ def emulator(repo, out, profile, apk):
         return command([adb, *args], output=proof / label if label else None, timeout=45)
     abi = device('shell', 'getprop', 'ro.product.cpu.abi', label='abi').decode().strip()
     api = device('shell', 'getprop', 'ro.build.version.sdk', label='api').decode().strip()
-    s.require(abi == 'x86_64' and api == '35', 'ABI-matched Android 35 target required')
+    s.require(abi == spec['abi'] and api == str(spec['api']), 'ABI-matched Android target required')
     device('shell', 'getprop', label='properties')
     device('shell', 'uname', '-a', label='uname')
     device('version', label='adb-version')
@@ -230,13 +234,14 @@ def emulator(repo, out, profile, apk):
     installed = proof / 'installed.apk'
     device('pull', package_path.removeprefix('package:'), str(installed), label='pull-apk')
     s.require(installed.read_bytes() == apk.read_bytes(), 'Installed APK differs from audited original')
-    image = Path(os.environ['ANDROID_HOME']) / 'system-images/android-35/default/x86_64'
+    image = Path(os.environ['ANDROID_HOME']) / ('system-images/android-' + api + '/default/' + abi)
     for name in ['source.properties', 'package.xml']:
         (proof / ('system-image-' + name)).write_bytes((image / name).read_bytes())
     rows = []
     for phase in ['connected', 'disconnected']:
         if phase == 'disconnected':
-            device('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable', label='airplane')
+            if spec['api'] >= 30:
+                device('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable', label='airplane')
             device('shell', 'svc', 'wifi', 'disable', label='wifi-disable')
             device('shell', 'svc', 'data', 'disable', label='data-disable')
             device('emu', 'gsm', 'data', 'off', label='gsm-off')
@@ -262,7 +267,7 @@ def emulator(repo, out, profile, apk):
                 break
             s.require(b'FAIL ' not in logs, 'Android native application failed: ' + logs.decode(errors='replace'))
             time.sleep(2)
-        validate_application(summary, profile)
+        validate_application(summary, profile, rid)
         png = base64.b64decode(one(re.findall(rb'ANDROID_PNG ([^\r\n]+)', logs)), validate=True)
         s.require(png.startswith(b'\x89PNG\r\n\x1a\n'), 'Actual PNG evidence required')
         (proof / (phase + '.png')).write_bytes(png)
@@ -273,32 +278,42 @@ def emulator(repo, out, profile, apk):
             device('shell', 'chmod', '755', '/data/local/tmp/opencv51-probe')
             # Bionic's Scudo allocator reserves a large virtual address range;
             # the Linux host probe's 512 MiB limit cannot be copied to Android.
-            result = device('shell', 'set -eu; ulimit -v 67108864; ulimit -t 10; exec /data/local/tmp/opencv51-probe', label=phase + '-protobuf')
+            result = device('shell', probe_command(rid), label=phase + '-protobuf')
             s.fixed_probe(json.loads(result))
     s.require(rows[0]['result'] == rows[1]['result'], 'Disconnected application result differs')
     if profile == 'full':
         s.require((proof / 'connected-protobuf.stdout.log').read_bytes() ==
                   (proof / 'disconnected-protobuf.stdout.log').read_bytes(), 'Disconnected Protobuf result differs')
     s.save(proof / 'emulator.json', dict(schemaVersion=1, sourceCommit=source_commit(repo), runId=os.environ['GITHUB_RUN_ID'],
-           rid=RID, profile=profile, androidApi=int(api), abi=abi, execution='github-actions-android-emulator',
+           rid=rid, profile=profile, androidApi=int(api), abi=abi, execution='github-actions-android-emulator',
            installedApk=s.row(installed.read_bytes(), 'installed.apk'), runs=rows,
            deviceProbeCases=18 if profile == 'full' else 0, deviceProbeExecutions=2 if profile == 'full' else 0,
-           deviceProbeAddressSpaceLimitBytes=64 * 1024**3 if profile == 'full' else None,
+           deviceProbeAddressSpaceLimitBytes=spec['addressSpaceLimitBytes'] if profile == 'full' else None,
            deviceProbeCpuLimitSeconds=10 if profile == 'full' else None,
            deviceProbeTimeoutSeconds=45 if profile == 'full' else None,
-           limits=LIMITS))
+           limits=scope_limits(rid)))
     print('ANDROID_51_EMULATOR_EVIDENCE_OK profile=' + profile + ' runs=2 disconnected=true', flush=True)
 
 
-def validate_application(value, profile):
+def validate_application(value, profile, rid='android-x64'):
+    spec = e.target(rid)
     s.require(isinstance(value, dict) and value.get('version') == '5.1.0' and value.get('nativeAbi') == 1 and
               value.get('sum') == 448 and value.get('pngPixels') == 64, 'Android native/PNG result differs')
     paths = value.get('nativePaths', [])
     names = {Path(p).name for p in paths}
     s.require(len(paths) == len(names) == (18 if profile == 'full' else 7) and
-              all(p.startswith('/data/app/') for p in paths) and
+              all(p.startswith('/data/app/') and '/lib/' + spec['abi'] + '/' in p for p in paths) and
               'libJYPPX.OpenCV.Native.so' in names and
               ('libopencv_dnn.so' in names) == (profile == 'full'), 'Loaded Android OpenCV paths/profile differ')
+
+
+def scope_limits(rid):
+    e.target(rid)
+    return dict(LIMITS) if rid == 'android-x64' else {('x64Validated' if k == 'x86Validated' else k):v for k,v in LIMITS.items()}
+
+
+def probe_command(rid):
+    return 'set -eu; ulimit -v ' + str(e.target(rid)['addressSpaceLimitKiB']) + '; ulimit -t 10; exec /data/local/tmp/opencv51-probe'
 
 
 def main():
@@ -306,15 +321,16 @@ def main():
     parser.add_argument('phase', choices=['build', 'apk', 'emulator'])
     parser.add_argument('--repository', type=Path, required=True)
     parser.add_argument('--profile', choices=['full', 'mini'], required=True)
+    parser.add_argument('--rid', choices=['android-x64', 'android-x86'], default='android-x64')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--apk', type=Path)
     args = parser.parse_args()
     repo, out = args.repository.resolve(), args.output.resolve()
     if args.phase == 'build':
-        build_inputs(repo, out, args.profile)
+        build_inputs(repo, out, args.profile, args.rid)
     else:
         s.require(args.apk and args.apk.is_file(), 'Actual consumer APK required')
-        (apk_inputs if args.phase == 'apk' else emulator)(repo, out, args.profile, args.apk.resolve())
+        (apk_inputs if args.phase == 'apk' else emulator)(repo, out, args.profile, args.apk.resolve(), args.rid)
 
 
 if __name__ == '__main__':

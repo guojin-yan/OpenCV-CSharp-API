@@ -1252,12 +1252,12 @@ jobs:
             -AndroidApiLevel 24 `
             -WorkspaceRoot (Split-Path $env:GITHUB_WORKSPACE -Parent) `
             -Build
-      - name: Retain current Android x64 native build inputs
-        if: ${{ inputs.rid == 'android-x64' && inputs.opencv_version == '5.1.0' }}
+      - name: Retain current Android x64 or x86 native build inputs
+        if: ${{ (inputs.rid == 'android-x64' || inputs.rid == 'android-x86') && inputs.opencv_version == '5.1.0' }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/Android51Preview.py build --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof"
+          python3 scripts/Android51Preview.py build --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --rid '${{ matrix.rid }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof"
       - name: Build same-run managed and Android runtime packages
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         shell: pwsh
@@ -1383,8 +1383,8 @@ jobs:
             Copy-Item -LiteralPath $targetFile.FullName -Destination $consumerMetadata
           }
           "ANDROID_APK_PATH=$proofApk" >> $env:GITHUB_ENV
-          if ('${{ inputs.rid }}' -eq 'android-x64' -and '${{ inputs.opencv_version }}' -eq '5.1.0') {
-            python3 ./scripts/Android51Preview.py apk --repository $env:GITHUB_WORKSPACE --profile '${{ matrix.profile }}' --output $proofRoot --apk $proofApk
+          if ('${{ inputs.rid }}' -in @('android-x64', 'android-x86') -and '${{ inputs.opencv_version }}' -eq '5.1.0') {
+            python3 ./scripts/Android51Preview.py apk --repository $env:GITHUB_WORKSPACE --profile '${{ matrix.profile }}' --rid '${{ matrix.rid }}' --output $proofRoot --apk $proofApk
             if ($LASTEXITCODE -ne 0) { throw 'Android package-to-APK byte audit failed.' }
           }
           Write-Host "ANDROID_PACKAGE_CONSUMER_OK rid=${{ matrix.rid }} abi=${{ matrix.abi }} profile=${{ matrix.profile }} native_files=$($nativeNames.Count) apk=$proofApk"
@@ -1463,8 +1463,8 @@ jobs:
           fi
           printf '%s\n' "$smoke" | tee artifacts/android-proof/emulator-smoke.txt
           echo 'ANDROID_EMULATOR_LOADING_OK rid=${{ matrix.rid }} abi=${{ matrix.abi }} profile=${{ matrix.profile }} native_call=Mat+Cv2.Sum version=${{ inputs.opencv_version }} sum=448'
-          if [ '${{ matrix.rid }}' = 'android-x64' ] && [ '${{ inputs.opencv_version }}' = '5.1.0' ]; then
-            python3 scripts/Android51Preview.py emulator --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof" --apk "$ANDROID_APK_PATH"
+          if { [ '${{ matrix.rid }}' = 'android-x64' ] || [ '${{ matrix.rid }}' = 'android-x86' ]; } && [ '${{ inputs.opencv_version }}' = '5.1.0' ]; then
+            python3 scripts/Android51Preview.py emulator --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --rid '${{ matrix.rid }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof" --apk "$ANDROID_APK_PATH"
           fi
           "$adb" emu kill || true
           wait "$emulator_pid" 2>/dev/null || true
