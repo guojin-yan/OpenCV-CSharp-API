@@ -1865,6 +1865,8 @@ function Get-Record {
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview/evidence.zip",
+        "packaging/release/opencv-5.1.0-final165-source-validation-evidence.json",
+        "packaging/release/opencv-5.1.0-final165-source-validation/evidence.zip",
         "scripts/RuntimeInput51History.Common.ps1",
         "scripts/Test-RuntimeInput51History.ps1",
         "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json",
