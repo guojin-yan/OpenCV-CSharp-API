@@ -1723,6 +1723,8 @@ function Get-ExpectedEvidencePaths {
         "scripts/Android51Preview.py",
         "scripts/Test-Android51PreviewWorkflow.py",
         "scripts/Test-Android51PreviewWorkflow.ps1",
+        "scripts/RuntimeInput51History.Common.ps1",
+        "scripts/Test-RuntimeInput51History.ps1",
         "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-fedora-security-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-fedora-security/evidence.zip",

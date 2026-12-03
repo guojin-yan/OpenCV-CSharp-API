@@ -22,9 +22,46 @@ $expected = @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInput
     'scripts/Test-WindowsX6451Evidence.ps1', 'scripts/Test-WindowsX8651Evidence.ps1', 'scripts/Test-WindowsArm6451Evidence.ps1',
     'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch') | Sort-Object -CaseSensitive
 Require (($manifest.changedInputs.path -join '|') -ceq ($expected -join '|')) 'The reviewed historical transition scope drifted.'
+# These three evidence guards subsequently separated the independent Android job
+# from historical Linux workflows. Keep the original transition manifest and
+# receipt bytes intact; bind this later guard-only review to its previous commit.
+$guardReviewCommit = '8748ee87fde9a226789ffafeefd11ca530d07a22'
+$guardReviewHashes = @{
+    'scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1' = '910539b3ca3f714705f74cc792c561c06a313c532f89bb5bea28bf2a756f3ac4'
+    'scripts/Test-GenericLinuxHosted51Evidence.ps1' = '462f574fc3cb2e79ab1fae44ceecd44b8e610a7d168c3611a66db4d32738a69c'
+    'scripts/Test-LifecycleRefreshHosted51Evidence.ps1' = '0ccc58f7d1d69be675db17f7b2792b11b969d10c5f05c1fda88d242a4fc1d8ea'
+}
+function Assert-WorkflowGuardReview([string]$Path, [string]$Current, [string]$Previous, [string]$Baseline, $Entry) {
+    Require ($guardReviewHashes.ContainsKey($Path) -and $Entry.path -ceq $Path -and
+        (Get-Historical51TextHash $Current) -ceq $guardReviewHashes[$Path] -and
+        (Get-Historical51TextHash $Previous) -ceq $Entry.currentCanonicalSha256 -and
+        (Get-Historical51TextHash $Baseline) -ceq $Entry.baselineCanonicalSha256) 'Unreviewed historical workflow guard transition.'
+}
 & git -C $repo merge-base --is-ancestor $manifest.baselineCommit HEAD 2>$null
 Require ($LASTEXITCODE -eq 0) 'The historical baseline is not an ancestor of HEAD.'
+& git -C $repo merge-base --is-ancestor $guardReviewCommit HEAD 2>$null
+Require ($LASTEXITCODE -eq 0) 'The workflow guard review source is not an ancestor of HEAD.'
+$guardReviewRejected = 0
 foreach ($path in $expected) {
+    if ($guardReviewHashes.ContainsKey($path)) {
+        $entry = @($manifest.changedInputs | Where-Object path -CEQ $path)
+        Require ($entry.Count -eq 1) 'Workflow guard transition must be unique.'
+        $current = [IO.File]::ReadAllText((Join-Path $repo $path))
+        $previous = Read-Historical51GitText $repo $guardReviewCommit $path
+        $baseline = Read-Historical51GitText $repo $manifest.baselineCommit $path
+        Assert-WorkflowGuardReview $path $current $previous $baseline $entry[0]
+        foreach ($values in @(
+            @(($current + '# unreviewed current guard'), $previous, $baseline),
+            @($current, ($previous + '# forged previous guard'), $baseline),
+            @($current, $previous, ($baseline + '# forged historical guard'))
+        )) {
+            $rejected = $false
+            try { Assert-WorkflowGuardReview $path $values[0] $values[1] $values[2] $entry[0] } catch { $rejected = $true }
+            Require $rejected 'Workflow guard review accepted changed source.'
+            $guardReviewRejected++
+        }
+        continue
+    }
     $null = Get-Historical51Transition $repo $path
     $before = Read-Historical51GitText $repo $manifest.baselineCommit $path
     Assert-Reviewed51HistoricalText $repo $path $before
@@ -158,7 +195,7 @@ try {
         $null = & $pythonPath -X utf8 -c $pythonValidator $repo $sourceFixture 2>$null
         if ($LASTEXITCODE -ne 0) { throw 'Fedora validator rejected unrelated edits.' }
     }
-    Write-Host "DEFAULT_51_PATCH_FLOW_EVIDENCE_OK platforms=2 transition_inputs=$($expected.Count) historical_negative_fixtures=$historicalNegative local_producer_inventories=2 producer_negative_fixtures=$($negative - $historicalNegative) historical_binaries_remediated=false hosted_rebuild=false"
+    Write-Host "DEFAULT_51_PATCH_FLOW_EVIDENCE_OK platforms=2 transition_inputs=$($expected.Count) historical_negative_fixtures=$historicalNegative guard_review_negative_fixtures=$guardReviewRejected local_producer_inventories=2 producer_negative_fixtures=$($negative - $historicalNegative) historical_binaries_remediated=false hosted_rebuild=false"
 }
 finally {
     $full = [IO.Path]::GetFullPath($fixture)

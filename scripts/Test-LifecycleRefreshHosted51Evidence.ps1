@@ -5,6 +5,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
+. (Join-Path $PSScriptRoot 'RuntimeInput51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-lifecycle-evidence.schema.json'
@@ -50,13 +51,9 @@ function Test-Record($Record, [bool]$CheckArtifacts) {
         Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executedSource -join "`n")) -ceq $inputFile.sha256) 'Candidate source input differs from its executed commit.'
         $currentSource = [IO.File]::ReadAllText((Join-Path $repo $inputFile.path))
         if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
-            # Preserve the executed whole-file hash. The two separate generic jobs
-            # do not execute either lifecycle candidate producer.
-            $scopePattern = '(?ms)^  (?:produce|produce-container):\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
-            Assert-True ([regex]::Matches($currentSource, $scopePattern).Count -eq 2 -and
-                [regex]::Matches(($executedSource -join "`n"), $scopePattern).Count -eq 2) 'Generic producer scope is missing or ambiguous.'
-            Assert-True ((Get-TextHash ($currentSource -replace $scopePattern, '')) -ceq
-                (Get-TextHash (($executedSource -join "`n") -replace $scopePattern, ''))) 'Candidate workflow scope requires fresh hosted evidence.'
+            # The executed whole-file hash stays bound above. Independent generic
+            # and Android jobs do not execute a lifecycle candidate producer.
+            Assert-51RuntimeInputHistory $currentSource ($executedSource -join "`n") @('produce', 'produce-container')
         } elseif ($inputFile.path -ceq '.github/workflows/pack.yml') {
             # Independent generic consumers do not package or consume lifecycle
             # candidates. Keep all lifecycle jobs and the executed full hash bound.

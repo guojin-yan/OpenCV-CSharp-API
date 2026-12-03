@@ -5,6 +5,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
+. (Join-Path $PSScriptRoot 'RuntimeInput51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-arm64-preview-evidence.schema.json'
@@ -56,13 +57,9 @@ function Test-Record($Record, [bool]$Artifacts) {
         Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256) 'ARM64 executed source input hash drifted.'
         $current = [IO.File]::ReadAllText((Join-Path $repo $inputFile.path))
         if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
-            # The independent hosted-Linux job does not execute ARM64's container
-            # producer. All ARM64 steps and the original whole-file hash stay bound.
-            $scopePattern = '(?ms)^  produce:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
-            Assert-True ([regex]::Matches($current, $scopePattern).Count -eq 1 -and
-                [regex]::Matches(($executed -join "`n"), $scopePattern).Count -eq 1 -and
-                (Get-TextHash ($current -replace $scopePattern, '')) -ceq
-                (Get-TextHash (($executed -join "`n") -replace $scopePattern, ''))) 'ARM64 producer workflow scope drifted.'
+            # Independent hosted-Linux and Android jobs do not execute ARM64's
+            # container producer. Its steps and original whole-file hash stay bound.
+            Assert-51RuntimeInputHistory $current ($executed -join "`n") @('produce')
         } else {
             Assert-Reviewed51HistoricalText $repo $inputFile.path ($executed -join "`n")
         }

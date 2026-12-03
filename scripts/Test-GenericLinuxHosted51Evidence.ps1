@@ -5,6 +5,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
+. (Join-Path $PSScriptRoot 'RuntimeInput51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.schema.json'
@@ -54,7 +55,12 @@ function Test-Record($Record, [bool]$Artifacts) {
     foreach ($inputFile in $Record.sourceInputs) {
         $executed = & git -C $repo show "$($Record.packageSourceCommit):$($inputFile.path)"
         Assert-True ($LASTEXITCODE -eq 0 -and (Get-TextHash ($executed -join "`n")) -ceq $inputFile.sha256) 'x64 executed source input hash drifted.'
-        Assert-Reviewed51HistoricalText $repo $inputFile.path ($executed -join "`n")
+        if ($inputFile.path -ceq '.github/workflows/runtime-input.yml') {
+            # Keep every executed Linux step; Android has its own source audit.
+            Assert-51RuntimeInputHistory ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path))) ($executed -join "`n")
+        } else {
+            Assert-Reviewed51HistoricalText $repo $inputFile.path ($executed -join "`n")
+        }
     }
     Assert-True (($Record.profiles.name -join '|') -ceq 'full|mini') 'x64 evidence requires both unique profiles.'
     $runs = @($Record.packageRun) + @($Record.profiles.producer)

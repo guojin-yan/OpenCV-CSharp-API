@@ -6,6 +6,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'RuntimeInput51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $helper = Join-Path $repo 'scripts/Get-OpenCvElfSoversion.ps1'
 $bashCandidates = @(
@@ -158,16 +159,13 @@ foreach ($inputFile in $record.sourceInputs) {
         # historical hash; the executed generic ELF fragment is checked below.
         $historical = & git -C $repo show "6a39234a46409528ff3882a4f9dfa33dfae5a026:$($inputFile.path)"
         if ($LASTEXITCODE -ne 0 -or (Get-SonameTextHash (Normalize-SonameText ($historical -join "`n"))) -cne $inputFile.sha256) { throw 'Historical ELF workflow source binding drifted.' }
-        $scopePattern = '(?ms)^  produce-container:\r?\n.*?(?=^  [a-z][a-z0-9-]*:\r?$|\z)'
         # Full checkout history and the added source-revision assertion do not
         # change the measured ELF audit. Its actual body remains hashed below.
         $sourceCheckPattern = '(?ms)^      - name: Verify selected upstream source revisions\r?\n.*?(?=^      - (?:name:|uses:)|\z)'
         $historyPattern = '(?m)^        with:\r?\n          fetch-depth: 0\r?\n'
         $comparableProducer = ($producer -replace $sourceCheckPattern, '') -replace $historyPattern, ''
         $comparableHistorical = ($historical -join "`n") -replace $historyPattern, ''
-        if ([regex]::Matches($producer, $scopePattern).Count -ne 1 -or
-            (Get-SonameTextHash (Normalize-SonameText ($comparableProducer -replace $scopePattern, ''))) -cne
-            (Get-SonameTextHash (Normalize-SonameText ($comparableHistorical -replace $scopePattern, '')))) { throw 'ELF workflow source outside the measured producer scope changed.' }
+        Assert-51RuntimeInputHistory $comparableProducer $comparableHistorical @('produce-container')
     } elseif ($inputFile.path -ceq '.github/workflows/pack.yml') {
         $historical = & git -C $repo show "6a39234a46409528ff3882a4f9dfa33dfae5a026:$($inputFile.path)"
         if ($LASTEXITCODE -ne 0 -or (Get-SonameTextHash (Normalize-SonameText ($historical -join "`n"))) -cne $inputFile.sha256) { throw 'Historical ELF pack workflow source binding drifted.' }
@@ -228,4 +226,5 @@ if ($RequirePackageArtifacts) {
     }
 }
 
+& (Join-Path $PSScriptRoot 'Test-RuntimeInput51History.ps1') -RepositoryRoot $repo
 Write-Host "ELF SONAME workflow guard passed: $($cases.Count) versions, $($invalid.Count) invalid versions, 9 PowerShell name blocks, $shellBlockCount shell name blocks, $dependencyCount dependency audits with negative controls."
