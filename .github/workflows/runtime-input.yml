@@ -190,7 +190,7 @@ jobs:
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           dotnet-version: |
-            10.0.x
+            10.0.401
             9.0.316
             8.0.423
       - name: Check project invariants
@@ -232,7 +232,7 @@ jobs:
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         with:
           dotnet-version: |
-            10.0.x
+            10.0.401
             9.0.316
             8.0.423
       - name: Check project invariants
@@ -1141,6 +1141,9 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.validate-target.outputs.target_matrix) }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    env:
+      DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
@@ -1148,7 +1151,7 @@ jobs:
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         with:
           dotnet-version: |
-            10.0.x
+            10.0.401
             9.0.316
             8.0.423
       - name: Check project invariants
@@ -1162,6 +1165,7 @@ jobs:
         shell: pwsh
         run: |
           $ndkVersion = '28.2.13676358'
+          if ((dotnet --version).Trim() -cne '10.0.401') { throw 'Isolated Android SDK must be 10.0.401.' }
           if ([string]::IsNullOrWhiteSpace($env:ANDROID_HOME)) {
             throw 'ANDROID_HOME is required on the Android producer runner.'
           }
@@ -1204,6 +1208,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw 'Android OpenCV source clone failed.'
           }
+          if ('${{ inputs.opencv_version }}' -eq '5.1.0' -and
+              (git -C $sourceDir rev-parse HEAD).Trim() -cne 'e4f78fbcf1a773fbed69e14500e8b734963eb585') {
+            throw 'Android official OpenCV 5.1.0 source commit differs.'
+          }
           if ('${{ matrix.profile }}' -eq 'full') {
             $contribSourceDir = [IO.Path]::GetFullPath((Join-Path $sourceRoot 'opencv_contrib-${{ inputs.opencv_version }}'))
             if (-not $contribSourceDir.StartsWith($sourceRootPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -1216,6 +1224,10 @@ jobs:
             git -c advice.detachedHead=false clone --depth 1 --branch '${{ inputs.opencv_version }}' https://github.com/opencv/opencv_contrib.git $contribSourceDir
             if ($LASTEXITCODE -ne 0) {
               throw 'Android OpenCV contrib source clone failed.'
+            }
+            if ('${{ inputs.opencv_version }}' -eq '5.1.0' -and
+                (git -C $contribSourceDir rev-parse HEAD).Trim() -cne 'b67a855188a3d683813731010f6d39ac614733a4') {
+              throw 'Android official contrib 5.1.0 source commit differs.'
             }
           }
       - name: Build and audit Android runtime input
@@ -1233,6 +1245,12 @@ jobs:
             -AndroidApiLevel 24 `
             -WorkspaceRoot (Split-Path $env:GITHUB_WORKSPACE -Parent) `
             -Build
+      - name: Retain current Android x64 native build inputs
+        if: ${{ inputs.rid == 'android-x64' && inputs.opencv_version == '5.1.0' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/Android51Preview.py build --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof"
       - name: Build same-run managed and Android runtime packages
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         shell: pwsh
@@ -1313,7 +1331,7 @@ jobs:
           if ($restoredAssemblyHash -cne $packageAssemblyHash) {
             throw 'Restored Android managed assembly did not match the same-run package payload.'
           }
-          dotnet build $project -c Release --no-restore @common
+          dotnet build $project -c Release --no-restore @common "-bl:$($env:GITHUB_WORKSPACE)/artifacts/android-proof/consumer-build.binlog"
           if ($LASTEXITCODE -ne 0) { throw 'Android package consumer build failed.' }
 
           $nugetTargets = Get-ChildItem -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'samples/AndroidSmoke/obj') -Recurse -File -Filter '*.nuget.g.targets'
@@ -1351,7 +1369,17 @@ jobs:
           $proofRoot = Join-Path $env:GITHUB_WORKSPACE 'artifacts/android-proof'
           $proofApk = Join-Path $proofRoot 'JYPPX.OpenCvSharp-${{ matrix.rid }}-${{ matrix.profile }}.apk'
           Copy-Item -LiteralPath $apk[0].FullName -Destination $proofApk -Force
+          $consumerMetadata = Join-Path $proofRoot 'consumer-metadata'
+          New-Item -ItemType Directory -Path $consumerMetadata -Force | Out-Null
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'samples/AndroidSmoke/obj/project.assets.json') -Destination $consumerMetadata
+          foreach ($targetFile in $nugetTargets) {
+            Copy-Item -LiteralPath $targetFile.FullName -Destination $consumerMetadata
+          }
           "ANDROID_APK_PATH=$proofApk" >> $env:GITHUB_ENV
+          if ('${{ inputs.rid }}' -eq 'android-x64' -and '${{ inputs.opencv_version }}' -eq '5.1.0') {
+            python3 ./scripts/Android51Preview.py apk --repository $env:GITHUB_WORKSPACE --profile '${{ matrix.profile }}' --output $proofRoot --apk $proofApk
+            if ($LASTEXITCODE -ne 0) { throw 'Android package-to-APK byte audit failed.' }
+          }
           Write-Host "ANDROID_PACKAGE_CONSUMER_OK rid=${{ matrix.rid }} abi=${{ matrix.abi }} profile=${{ matrix.profile }} native_files=$($nativeNames.Count) apk=$proofApk"
       - name: Run Android emulator loading smoke
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile && (matrix.rid == 'android-x64' || matrix.rid == 'android-x86') }}
@@ -1428,17 +1456,20 @@ jobs:
           fi
           printf '%s\n' "$smoke" | tee artifacts/android-proof/emulator-smoke.txt
           echo 'ANDROID_EMULATOR_LOADING_OK rid=${{ matrix.rid }} abi=${{ matrix.abi }} profile=${{ matrix.profile }} native_call=Mat+Cv2.Sum version=${{ inputs.opencv_version }} sum=448'
+          if [ '${{ matrix.rid }}' = 'android-x64' ] && [ '${{ inputs.opencv_version }}' = '5.1.0' ]; then
+            python3 scripts/Android51Preview.py emulator --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof" --apk "$ANDROID_APK_PATH"
+          fi
           "$adb" emu kill || true
           wait "$emulator_pid" 2>/dev/null || true
       - name: Upload Android runtime input artifact
-        if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
+        if: ${{ always() && inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: runtime-input-${{ matrix.rid }}-${{ matrix.profile }}
           path: artifacts/runtime-inputs/${{ matrix.rid }}-${{ matrix.profile }}
           if-no-files-found: error
       - name: Upload Android package consumer proof
-        if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
+        if: ${{ always() && inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: android-proof-${{ matrix.rid }}-${{ matrix.profile }}
@@ -1459,7 +1490,7 @@ jobs:
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         with:
           dotnet-version: |
-            10.0.x
+            10.0.401
             9.0.316
             8.0.423
       - name: Check project invariants
@@ -2183,7 +2214,7 @@ jobs:
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         with:
           dotnet-version: |
-            10.0.x
+            10.0.401
             9.0.316
             8.0.423
       - name: Check project invariants

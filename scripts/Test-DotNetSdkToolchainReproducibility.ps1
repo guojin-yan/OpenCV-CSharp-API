@@ -378,7 +378,7 @@ foreach ($workflowRelativePath in $expectedWorkflowPaths) {
             [void]$actualVersions.Add($candidateLine.Trim())
         }
 
-        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml', '.github/workflows/windows-x64-51-preview.yml', '.github/workflows/windows-x64-51-build-inputs.yml', '.github/workflows/windows-51-security-rebuild.yml', '.github/workflows/linux-51-security-rebuild.yml', '.github/workflows/linux-arm64-51-security-rebuild.yml', '.github/workflows/linux-51-security-aot-preview.yml', '.github/workflows/linux-arm64-51-security-aot-preview.yml', '.github/workflows/alpine-51-security-rebuild.yml', '.github/workflows/fedora-51-security-rebuild.yml')) {
+        $stepExpectedVersions = if ($workflowRelativePath -cin @('.github/workflows/windows-arm64-51-preview.yml', '.github/workflows/windows-x86-51-preview.yml', '.github/workflows/windows-x64-51-preview.yml', '.github/workflows/windows-x64-51-build-inputs.yml', '.github/workflows/windows-51-security-rebuild.yml', '.github/workflows/linux-51-security-rebuild.yml', '.github/workflows/linux-arm64-51-security-rebuild.yml', '.github/workflows/linux-51-security-aot-preview.yml', '.github/workflows/linux-arm64-51-security-aot-preview.yml', '.github/workflows/alpine-51-security-rebuild.yml', '.github/workflows/fedora-51-security-rebuild.yml', '.github/workflows/runtime-input.yml')) {
             @('10.0.401', '9.0.316', '8.0.423')
         } else { $expectedSdkVersions }
         if (-not (Test-ExactSequence -Actual @($actualVersions) -Expected $stepExpectedVersions)) {

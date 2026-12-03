@@ -1,0 +1,89 @@
+"""Check Android preview boundaries and reject false package/runtime results."""
+import argparse
+from copy import deepcopy
+from pathlib import Path
+import struct
+
+import Android51Preview as a
+
+
+def workflow(value):
+    block = value.split('  produce-android:\n', 1)[1].split('\n  produce-windows:\n', 1)[0]
+    for token in ['timeout-minutes: 150', 'DOTNET_INSTALL_DIR: ${{ runner.temp }}/android-dotnet',
+                  "(dotnet --version).Trim() -cne '10.0.401'", a.NDK, a.OPENCV, a.CONTRIB,
+                  'dotnet workload install android --skip-manifest-update',
+                  'Android51Preview.py build', 'Android51Preview.py apk', 'Android51Preview.py emulator',
+                  'system-images;android-35;default;x86_64', 'timeout 3m "$adb" wait-for-device',
+                  "inputs.rid == 'android-x64' && inputs.opencv_version == '5.1.0'",
+                  'if: ${{ always() && inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}']:
+        a.s.require(token in block, 'Android preview boundary missing: ' + token)
+    a.s.require(block.count('if: ${{ always() &&') == 2, 'Both failed Android artifacts must be retained')
+    a.s.require(value.count('            10.0.401\n') == 5 and '            10.0.x\n' not in value,
+                'All runtime-input SDK setup blocks must use the exact reviewed SDK')
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--repository-root', type=Path, required=True)
+    repo = parser.parse_args().repository_root.resolve()
+    raw = (repo / '.github/workflows/runtime-input.yml').read_text(encoding='utf-8-sig')
+    workflow(raw)
+    project = (repo / 'samples/AndroidSmoke/AndroidSmoke.csproj').read_text(encoding='utf-8-sig')
+    a.s.require('<AndroidStripNativeLibraries>false</AndroidStripNativeLibraries>' in project,
+                'The audited sample must preserve original native package bytes')
+    rejected = 0
+
+    def reject(function, *args):
+        nonlocal rejected
+        try:
+            function(*args)
+        except (ValueError, KeyError, IndexError):
+            rejected += 1
+        else:
+            raise AssertionError('Accepted an invalid Android preview fixture')
+
+    for before, after in [(a.OPENCV, '0'*40), (a.CONTRIB, '0'*40), (a.NDK, '27.0.0'),
+                          ('10.0.401', '10.0.x'), ('Android51Preview.py apk', 'echo apk'),
+                          ('Android51Preview.py build', 'echo build'), ('Android51Preview.py emulator', 'echo emulator'),
+                          ('always() && ', ''), ('timeout 3m', 'timeout 30m'),
+                          ('--skip-manifest-update', '--ignore-failed-sources')]:
+        reject(workflow, raw.replace(before, after))
+    # The result checker rejects version, ABI, pixel and installed-loader drift.
+    for profile, count in [('full', 18), ('mini', 7)]:
+        paths = ['/data/app/test/lib/x86_64/libJYPPX.OpenCV.Native.so']
+        paths += ['/data/app/test/lib/x86_64/libopencv_' + str(i) + '.so' for i in range(count-2)]
+        paths += ['/data/app/test/lib/x86_64/libopencv_' + ('dnn' if profile == 'full' else 'core') + '.so']
+        value = dict(version='5.1.0', nativeAbi=1, sum=448, pngPixels=64, nativePaths=paths)
+        a.validate_application(value, profile)
+        for key, replacement in [('version', '5.0.0'), ('nativeAbi', 2), ('sum', 0), ('pngPixels', 63),
+                                 ('nativePaths', paths[:-1]), ('nativePaths', paths + paths[:1]),
+                                 ('nativePaths', [p.replace('/data/app/', '/producer/') for p in paths])]:
+            changed = deepcopy(value)
+            changed[key] = replacement
+            reject(a.validate_application, changed, profile)
+        # Different architectures, transformed APK bytes, missing libraries and
+        # wrong profile payloads cannot satisfy the package-to-APK check.
+        elf = bytearray(64)
+        elf[:6] = b'\x7fELF\x02\x01'
+        struct.pack_into('<HH', elf, 16, 3, 62)
+        names = [Path(p).name for p in paths]
+        package = {'runtimes/android-x64/native/' + n: bytes(elf) for n in names}
+        apk = {'lib/x86_64/' + n: bytes(elf) for n in names}
+        a.validate_package_apk(package, apk, profile)
+        changed = dict(apk)
+        changed['lib/x86_64/' + names[0]] = bytes(elf) + b'transformed'
+        reject(a.validate_package_apk, package, changed, profile)
+        changed = dict(apk)
+        del changed['lib/x86_64/' + names[0]]
+        reject(a.validate_package_apk, package, changed, profile)
+        bad_elf = bytearray(elf)
+        struct.pack_into('<H', bad_elf, 18, 183)
+        changed = {n: bytes(bad_elf) for n in package}
+        reject(a.validate_package_apk, changed, apk, profile)
+        reject(a.validate_package_apk, package, apk, 'mini' if profile == 'full' else 'full')
+    print('ANDROID_51_PREVIEW_WORKFLOW_OK sdk_blocks=5 semantic_rejections=' + str(rejected) +
+          ' actual_emulator_execution_required=true')
+
+
+if __name__ == '__main__':
+    main()

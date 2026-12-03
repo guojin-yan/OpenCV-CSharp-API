@@ -9,6 +9,8 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidUseAapt2>true</AndroidUseAapt2>
+    <!-- Preserve original package bytes for the package-to-APK evidence check. -->
+    <AndroidStripNativeLibraries>false</AndroidStripNativeLibraries>
     <ImplicitUsings>true</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UseLocalPackages Condition="'$(UseLocalPackages)' == ''">false</UseLocalPackages>
