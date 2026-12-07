@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/fc0ea9b9d2909f81",
-  "SourceIdentity": "sha256:fc0ea9b9d2909f81c14376c0ccd5dd6ce7a86c03d7a20bb9584855575f73f2d2",
+  "CandidateId": "local-closeout/sha256/e30cebad8b4f1ab4",
+  "SourceIdentity": "sha256:e30cebad8b4f1ab4353e52fc1c29386dd63174654484741f1b5673c6fff90636",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -335,8 +335,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3978,
-    "Sha256": "fc0ea9b9d2909f81c14376c0ccd5dd6ce7a86c03d7a20bb9584855575f73f2d2",
+    "FileCount": 3982,
+    "Sha256": "e30cebad8b4f1ab4353e52fc1c29386dd63174654484741f1b5673c6fff90636",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1750,6 +1750,11 @@
       "Path": ".github/workflows/generic-linux-arm64-preview.yml",
       "Sha256": "e64158520f7469459c9c7e651ca004615b8fe08ae4ecb7f171067f96d3a186ea",
       "Length": 13027
+    },
+    {
+      "Path": ".github/workflows/headless-51-preview.yml",
+      "Sha256": "5dc2761fd377590a5d040921464d642173d15e6089007f5bff139d33125489d8",
+      "Length": 3181
     },
     {
       "Path": ".github/workflows/linux-51-security-aot-preview.yml",
@@ -5558,8 +5563,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "6a12d356d1e25d2fdf51f239bfc9c6d83dd049fc89cec2167eb8f5a4cb7ae5d2",
-      "Length": 217166
+      "Sha256": "81d403b2193a58c7fab8c77614caa95bdf2a5dae13bfb9075739cfd9acf43dc4",
+      "Length": 217972
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6013,8 +6018,8 @@
     },
     {
       "Path": "docs/articles/headless-runtime-profile-adr.md",
-      "Sha256": "b545a99fe44123cb3c1d703fe4356350ad9113ca2108e4354cec63f7316cbed7",
-      "Length": 11618
+      "Sha256": "a5f2f560c8fe156b51bee3e1ededc39c2530ddcfc94b5c992d46fb4dead93516",
+      "Length": 13093
     },
     {
       "Path": "docs/articles/hfs-guide.md",
@@ -6198,8 +6203,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "1052843f390937bb7d08e4088a6535e895c04a569405e9b625762d24e569549e",
-      "Length": 81891
+      "Sha256": "65a36befd150a4b562bf01e8576bb22ff34a5bef611ab6f74567419812bffcb0",
+      "Length": 83366
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6438,8 +6443,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "ae59028e92b13249b8258080bac97926699b7eefb7ab22806805dc567864fb09",
-      "Length": 28618
+      "Sha256": "05e728c643f0d2b56d7c93c723b7cace03aab7c3ae2cc64d82754e2b927fa3ac",
+      "Length": 30222
     },
     {
       "Path": "docs/releases/README.md",
@@ -10327,6 +10332,11 @@
       "Length": 9809
     },
     {
+      "Path": "scripts/HostedLinux51Headless.py",
+      "Sha256": "116d249bdafc8285723ee832d98355e615689a346d1bc0ab807e956f7d4901fd",
+      "Length": 33353
+    },
+    {
       "Path": "scripts/HostedLinux51Security.py",
       "Sha256": "0aebc6217fa075083d175ef696b346e2ac1d00afff7f49449bc0032110dcee48",
       "Length": 26882
@@ -10773,8 +10783,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "63ddd8db70373e0cc58bcca3abdd9b7efc191a207703550692aa2db4c5c3e644",
-      "Length": 310997
+      "Sha256": "8f6cb08023fe472a11d81b8e034261fcd3496f6049d2b3e400e97424723d82d8",
+      "Length": 311209
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11307,6 +11317,16 @@
       "Length": 19163
     },
     {
+      "Path": "scripts/Test-HostedLinux51HeadlessWorkflow.ps1",
+      "Sha256": "cdcbdf7011b3d1d6df6ae2f5c3b3209304fb1e62e3ff5b0ffead99aeaff88bd3",
+      "Length": 874
+    },
+    {
+      "Path": "scripts/Test-HostedLinux51HeadlessWorkflow.py",
+      "Sha256": "fc36a99ce560abbce257d4954d23ff023594041efee28a0a6a1dedf7a0d19be0",
+      "Length": 8520
+    },
+    {
       "Path": "scripts/Test-HostedLinux51SecurityAotEvidence.ps1",
       "Sha256": "99c0c261be4148d6b99b92cb32333a3fc4a36379d96a737b4d19c4d467513f83",
       "Length": 1266
@@ -11703,8 +11723,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "67ed2da90dac5508e85f16d6a6798562449c6e0aebafcda34b429a85f5fc7d64",
-      "Length": 325246
+      "Sha256": "b39ee0078fc4be6a09ee187ba13b180c9ce45def24bbcd2443e12ffb19eb3429",
+      "Length": 325458
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13814,7 +13834,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 167,
+    "InvariantGuardCount": 168,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

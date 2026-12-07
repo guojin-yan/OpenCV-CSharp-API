@@ -1,0 +1,86 @@
+name: headless-51-preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Validate current sources and all invariants
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/Initialize-UpstreamMapSourceEvidence.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Source initialization failed.' }
+          pwsh -NoProfile -File scripts/Test-ProjectInvariants.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Project invariants failed.' }
+
+  produce:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          dotnet-version: |
+            10.0.401
+            9.0.316
+            8.0.423
+      - name: Rebuild official sources and derive same-run headless packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedLinux51Headless.py host-produce --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/headless-producer"
+      - name: Retain original headless packages and actual build inputs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: headless-51-producer-x64
+          path: ${{ runner.temp }}/headless-producer/retained
+          if-no-files-found: error
+
+  consume:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    needs: [validate, produce]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [ubuntu22, ubuntu24, debian12]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: headless-51-producer-x64
+          path: ${{ runner.temp }}/headless-input
+      - name: Consume exact headless packages and replay after disconnection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/HostedLinux51Headless.py host-consume --repository "$GITHUB_WORKSPACE" --input "$RUNNER_TEMP/headless-input" --output "$RUNNER_TEMP/headless-consumer" --distro "${{ matrix.distro }}"
+      - name: Retain independent headless consumer execution
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: headless-51-consumer-${{ matrix.distro }}-x64
+          path: ${{ runner.temp }}/headless-consumer
+          if-no-files-found: error

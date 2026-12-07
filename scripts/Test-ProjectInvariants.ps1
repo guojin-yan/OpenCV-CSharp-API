@@ -676,6 +676,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Hosted Linux headless 5.1 candidate workflow"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51HeadlessWorkflow.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Hosted Fedora Full and Mini 5.1 security workflow boundary"
         Script = Join-Path $repo "scripts/Test-HostedFedora51SecurityWorkflow.ps1"
         Arguments = @("-RepositoryRoot", $repo)

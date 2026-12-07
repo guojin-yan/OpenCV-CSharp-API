@@ -78,3 +78,11 @@ python3 /repo-input/scripts/Build-Linux51HeadlessCandidate.py \
 ```
 
 Create a small read-only kit containing the three package archives and their `packages.json` hashes, both verified SDK archives, PowerShell, the CA bundle, `tools/LinuxHeadlessPackageSmoke` sources, the existing ONNX fixture and the two consumer scripts. Bootstrap each fresh matching container with `Initialize-Linux51HeadlessConsumer.sh`, then execute `Invoke-Linux51HeadlessConsumer.ps1`. Export its logs and `/consumer/artifacts` without sharing a producer volume. `Measure-Linux51HeadlessEvidence.ps1` collects package, source, raw log, image, mount, SBOM and execution evidence; `Test-Linux51HeadlessEvidence.ps1 -RequireArtifacts` verifies the retained artifacts and semantic negative fixtures.
+
+## Hosted Linux headless 5.1 candidate workflow
+
+The manual headless workflow provisions a fresh official OpenCV/contrib 5.1.0 Full security rebuild, then derives Full and Mini headless wrappers from the same-run installation. It retains the actual Protobuf library, reviewed source/header dependencies, DNN binding and target-probe execution. The headless build stages only its selected 16/6 modules and independently regenerates both ABI manifests. It reuses the Full upstream installation; it does not establish an independent minimal upstream build.
+
+Fresh native x64 Ubuntu 22.04, Ubuntu 24.04 and Debian 12 consumers receive only the same-run original managed/headless packages and a bounded verification kit. Their net8/net10 applications check GUI failure and native recovery, exact PNG pixels, MJPG/EOF, Full ONNX versus Mini omission, missing-file VideoIO and exact package/native loader paths. Published programs and the actual-library probe are replayed after Docker network disconnection. Original packages, compile inputs, generated consumer source, media and raw success/failure logs are retained.
+
+Provisioning does not establish successful hosted execution. Camera/network backends, recovery from an actual timed-out backend, ARM64, NativeAOT, active headless package identity, complete third-party review, final SBOM, support promotion and publication remain separate gates. Historical local headless receipts keep their measured source and package bytes.
