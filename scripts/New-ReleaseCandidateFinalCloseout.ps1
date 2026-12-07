@@ -1846,6 +1846,15 @@ function Get-Record {
         ".github/workflows/fedora-51-security-rebuild.yml",
         ".github/workflows/headless-51-preview.yml",
         "scripts/HostedLinux51Headless.py",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
+        "scripts/Test-HostedLinux51HeadlessEvidence.py",
+        "scripts/Test-HostedLinux51HeadlessEvidence.ps1",
+        "scripts/New-HostedLinux51HeadlessSbom.py",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0-headless.6f9402c.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0-headless.6f9402c.spdx.json",
         "scripts/Test-HostedLinux51HeadlessWorkflow.py",
         "scripts/Test-HostedLinux51HeadlessWorkflow.ps1",
         "scripts/HostedFedora51Security.py",
@@ -2762,6 +2771,11 @@ function Get-Record {
             CurrentX64Preview51ActiveIdentityPromoted = $false
             CurrentFedora44ActiveIdentityPromoted = $false
             CurrentCompleteSourceLicenseReviewClaimed = $false
+            CurrentHostedLinux51HeadlessValidated = $true
+            CurrentHostedLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json"
+            CurrentHostedLinux51HeadlessCameraNetworkValidated = $false
+            CurrentHostedLinux51HeadlessTimedOutBackendRecoveryValidated = $false
+            CurrentHostedLinux51HeadlessNativeAotValidated = $false
             CurrentHeadlessActiveIdentityPromoted = $false
             CurrentLinux51ThreeDistroGateComplete = $false
             HistoricalPerformanceRevision = "5.0.0"

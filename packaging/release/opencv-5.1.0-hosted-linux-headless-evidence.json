@@ -1,0 +1,1773 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-hosted-linux-headless-51-execution",
+  "executedSourceCommit": "6f9402c0e02c122a270ba73fcbb1aa657960e19b",
+  "runId": 47758350699,
+  "limits": {
+    "publicationAllowed": false,
+    "activeIdentityPromoted": false,
+    "nativeAotValidated": false,
+    "cameraNetworkValidated": false,
+    "timedOutBackendRecoveryValidated": false,
+    "allRidsRemediated": false,
+    "completeThirdPartyReview": false,
+    "finalReleaseSbomApproved": false
+  },
+  "coverage": {
+    "orderedInvariants": 168,
+    "headlessCtests": 6,
+    "baseSecurityCtests": 6,
+    "managedFrameworks": 15,
+    "fullNativeFiles": 49,
+    "miniNativeFiles": 19,
+    "fullExports": 2669,
+    "miniExports": 527,
+    "onlineConsumers": 12,
+    "disconnectedReplays": 12,
+    "independentPngImages": 24,
+    "independentMjpgFrames": 72,
+    "protobufObjects": 42,
+    "producerProbeCases": 18,
+    "consumerProbeCases": 108,
+    "guiNegativeChecks": 144,
+    "onnxInferences": 24
+  },
+  "sourceInputs": [
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
+      "bytes": 3864,
+      "sha256": "5cf6de30471f7cc788524d05aef11357b6d8ac9482685c8c025088e89f6ee16f"
+    },
+    {
+      "path": "scripts/Linux51Security.py",
+      "bytes": 21941,
+      "sha256": "e2b40f4dd0b113edd54b69eb255096729c4933e8c39c89949a7912fd5f2f2409"
+    },
+    {
+      "path": "scripts/New-HostedLinux51HeadlessSbom.py",
+      "bytes": 7905,
+      "sha256": "eeca0d02f01ed577007917a291cfc5eb0da38ed130357cc32e258e7ccf6289d6"
+    },
+    {
+      "path": "scripts/New-ReleasePackageSbom.ps1",
+      "bytes": 20244,
+      "sha256": "b3525d86ef215f4f3a6ac5dbf1c7261170f576dae79cd546c1e7ef388855cad3"
+    },
+    {
+      "path": "scripts/Test-HostedLinux51HeadlessEvidence.ps1",
+      "bytes": 1258,
+      "sha256": "7fa95a8c200a9c67d1d53998e8eec61ce3a94849e9e9ddbb0eef43749dfbdf53"
+    },
+    {
+      "path": "scripts/Test-HostedLinux51HeadlessEvidence.py",
+      "bytes": 24947,
+      "sha256": "3e9338e6636acb25410415b2ef68eb6482c4a14dacb75f58dd0ff4f5eb0e2921"
+    }
+  ],
+  "originalArtifacts": [
+    {
+      "name": "headless-51-consumer-ubuntu22-x64",
+      "id": 16034423172,
+      "path": "artifacts/hosted-linux-headless51/runs/47758350699/headless-51-consumer-ubuntu22-x64.zip",
+      "bytes": 331314641,
+      "sha256": "eab32fdc31ffbd6f47d76098f8eca4a945c7b8e5c027ec11c85e00683795b624"
+    },
+    {
+      "name": "headless-51-consumer-ubuntu24-x64",
+      "id": 16034278657,
+      "path": "artifacts/hosted-linux-headless51/runs/47758350699/headless-51-consumer-ubuntu24-x64.zip",
+      "bytes": 331314885,
+      "sha256": "9eadb59b2673cb51d7247d74b2e6b4f6c62b69cf6d8e299e48d26ce2d81c5b3d"
+    },
+    {
+      "name": "headless-51-consumer-debian12-x64",
+      "id": 16033904922,
+      "path": "artifacts/hosted-linux-headless51/runs/47758350699/headless-51-consumer-debian12-x64.zip",
+      "bytes": 331314345,
+      "sha256": "2df812954ab5c3a31bc3cc5a16978a6fb67e8e5a98bfff7f25c444cbf0ec9955"
+    },
+    {
+      "name": "headless-51-producer-x64",
+      "id": 16032784537,
+      "path": "artifacts/hosted-linux-headless51/runs/47758350699/headless-51-producer-x64.zip",
+      "bytes": 400787881,
+      "sha256": "f6c3f8519d924d860df7ab607a97582ad93c012b3c7d6301c70cbd3ea37312bb"
+    }
+  ],
+  "files": [
+    {
+      "path": "api/artifacts.json",
+      "bytes": 2926,
+      "sha256": "d633f93de57bb2ee2f7bb8c9b014e78980d489fc023b4ea5bd8fbcf3f7d5226e"
+    },
+    {
+      "path": "api/jobs.json",
+      "bytes": 11515,
+      "sha256": "dd136ca0749b24a12957c8ce9cb0e51bee21ee7e7658b1f4db3ebd8df72e81b1"
+    },
+    {
+      "path": "api/run.json",
+      "bytes": 12939,
+      "sha256": "86596752b020608636f3970d67d8813e3e18905bbb4b1c15978ad6b879294863"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net10.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "6cfbc913264f644376f030dc6581d09e03a70d185a8cc36b5c6f1fc7b8665884"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net10.0-execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net8.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "d3dbc96e608e624847a98fde2a8b473a7d261d9509a71c3d5fc6d8ace934dc21"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net8.0-execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net10.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "1845572788e7d96e650904bf511e92dbe813a74edced75330bb812ac190ba442"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net10.0-execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net8.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "0c4dd928c7e60680dcc96d968069bc936e2c21527bf40a0dcacf0aad83e8f45f"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net8.0-execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected-probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/debian12/artifacts/disconnected.json",
+      "bytes": 1642,
+      "sha256": "b1570910da86c8159f0223bbe3fcbcf20eaebab45f5a4d20100b8019ba514ed7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/executed-consumer.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/execution.json",
+      "bytes": 174705,
+      "sha256": "1e2991182c016fc50e2f37c4b4501b27cc6633b4f0272e7464f079443dbcffcb"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/Consumer.csproj",
+      "bytes": 937,
+      "sha256": "c73a56cb07dd679ec66739d30258e4b42b99426e8f2e38b9e3c6143a0a0c97c8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "13fa80063470bf03e7c7f3070aea02bc6a327f87502c17dac934d117e9267bd9"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/project.assets.json",
+      "bytes": 38156,
+      "sha256": "3a42b8fdac53e284825438d77c863145fcffffb52b284dcac03354b572b0a977"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "6050de4ff0205ef2478ce267a9292abcb54911786225128ae7e6bca56a874d1a"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "94c80342454e33ffe278e32cb256fcc701ca4f7d48b6b208315eef7a3dc46589"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/Consumer.csproj",
+      "bytes": 935,
+      "sha256": "5aab22214a976c0fb37fa7381e92a51a9bfc07684ab29fa2ac4205b87ccef1ca"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "a6fdff49c0fd1d71a1e3a426addabeebd023e5999cea689c2ef719d37c157273"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/project.assets.json",
+      "bytes": 19847,
+      "sha256": "07304a03f3f778ac09e842d9c736146695598d4faf5efe8b8db865b4ff66cc99"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "26d811383d2f2d8038e2d804a83c0f66b8a6d32d04ded8b557f0decfe71b5611"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "c66e740fa99d7d53fd7c36f36ac484d0d5d7979def4e03f40a60bffaa2fa7d88"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/debian12/artifacts/full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/Consumer.csproj",
+      "bytes": 942,
+      "sha256": "7fcc974b73a439f02e67b6699831cd23d6890c3deb029c19dbe4beb91738513e"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "7e9c4e16e20e3d36c6aff6517f5cc5442bcb5fbfba56b6889ac0cef9a34710b8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/project.assets.json",
+      "bytes": 30105,
+      "sha256": "486ad189b597c11194180825e05710dae71111346124f5b74e4a2a1bb9d4469f"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "ad6037deb80e0e53ab04ccbade17727e373a7fd6bbff6556beec8b9ce6dddb48"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "4c0af452313d1d946a24b766d7312bfd0ef9d9881c313edf87f27060b37f76bc"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/Consumer.csproj",
+      "bytes": 940,
+      "sha256": "b5860f44df77b87ebc534ef169174b608c5d99e92af340492f43c7a9c938fde5"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "0c4dd928c7e60680dcc96d968069bc936e2c21527bf40a0dcacf0aad83e8f45f"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/project.assets.json",
+      "bytes": 11796,
+      "sha256": "661ba7d4ae27b5b3944dcaf8890d5ab715e4be7bc1072cfd77fc3c404c2e5a66"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "9cafff545a2503e321a5fbf58457015154ccf6b881049940ed5677ed9cfc88c1"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "2c4ca73cdbe54f89868c64de96d935f8e152092b10c9fdc838ad43a403000fff"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/debian12/artifacts/mountinfo.log",
+      "bytes": 3383,
+      "sha256": "ec792a43e27490fbcbe23bb3819372f2003045f58386a11d6900a3991bd1de3f"
+    },
+    {
+      "path": "consumer/debian12/artifacts/os-release",
+      "bytes": 267,
+      "sha256": "59a77b5f2666d9c85c489bd1911a6eebbd91ef22fe48b90a3b75f1b21f3844d4"
+    },
+    {
+      "path": "consumer/debian12/artifacts/package-inventory.log",
+      "bytes": 3106,
+      "sha256": "10fa197116a0e73c3b49c163c26e3ea0c98d990006abed1db2cb862c086217ad"
+    },
+    {
+      "path": "consumer/debian12/artifacts/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/debian12/artifacts/probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/debian12/artifacts/toolchain.json",
+      "bytes": 571,
+      "sha256": "8460454108c9be630f2a299b1d014d60b312a01c0d6b88d64fb9b13c4ecbd89a"
+    },
+    {
+      "path": "consumer/debian12/artifacts/toolchain.log",
+      "bytes": 1214,
+      "sha256": "87340fc8f10dabc65306bdf9ef9197b4283cccc4abfe04678431122af1c24842"
+    },
+    {
+      "path": "consumer/debian12/before-disconnect-inspect.json",
+      "bytes": 9026,
+      "sha256": "7b29b781b068304e9605927c58955cf0c2334af15520c7ab122c4afc8fab2c66"
+    },
+    {
+      "path": "consumer/debian12/container-inspect.json",
+      "bytes": 8031,
+      "sha256": "dd257ab87eaf0cf8e78e973c3c59eaf97bfd96ea5b5d174451ac635903effb36"
+    },
+    {
+      "path": "consumer/debian12/context.json",
+      "bytes": 452,
+      "sha256": "0a43596f4dd31ed515c62160c201843a99b9705b88a2ed43b878824b26198d45"
+    },
+    {
+      "path": "consumer/debian12/disconnected-inspect.json",
+      "bytes": 6354,
+      "sha256": "b9f48d41f5bbefb9380003a681d6fa8eb0f6d5dd0e73aebc953f1d886422d6f5"
+    },
+    {
+      "path": "consumer/debian12/image.json",
+      "bytes": 1500,
+      "sha256": "b9fb523d85c01750546ea723d70614bd53e14a4f62d520bbec0b6e067f3297f6"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net10.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "81ae81f3cf65be572e0055117c2f9527ac4af604718f3740974c6a45b873c490"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net10.0-execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net8.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "b781215edeb595d32198351c45c911a278fa2fbfa80f94098fc9724230a257dd"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net8.0-execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net10.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "02f5663d7e98e5dfebecd206c17c8898a7a0656437c41e64eef9f9e96e38e402"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net10.0-execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net8.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "325dee970442bc89a980dc499cac94f7a0fe497efcfd0a6d833d68d930861a83"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net8.0-execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected-probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/disconnected.json",
+      "bytes": 1642,
+      "sha256": "b1570910da86c8159f0223bbe3fcbcf20eaebab45f5a4d20100b8019ba514ed7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/executed-consumer.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/execution.json",
+      "bytes": 174705,
+      "sha256": "1e2991182c016fc50e2f37c4b4501b27cc6633b4f0272e7464f079443dbcffcb"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/Consumer.csproj",
+      "bytes": 937,
+      "sha256": "c73a56cb07dd679ec66739d30258e4b42b99426e8f2e38b9e3c6143a0a0c97c8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "81ae81f3cf65be572e0055117c2f9527ac4af604718f3740974c6a45b873c490"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/project.assets.json",
+      "bytes": 38156,
+      "sha256": "3a42b8fdac53e284825438d77c863145fcffffb52b284dcac03354b572b0a977"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "6050de4ff0205ef2478ce267a9292abcb54911786225128ae7e6bca56a874d1a"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "4da11d1929fa5a093be86d0e539c2da47cbf58847b6334d6e572eb7567d1cf3f"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/Consumer.csproj",
+      "bytes": 935,
+      "sha256": "5aab22214a976c0fb37fa7381e92a51a9bfc07684ab29fa2ac4205b87ccef1ca"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "375a7dc85215e6cf86d8a161ae62066b7c1350a8addf08f64a2bdcb3d2b7777d"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/project.assets.json",
+      "bytes": 19847,
+      "sha256": "07304a03f3f778ac09e842d9c736146695598d4faf5efe8b8db865b4ff66cc99"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "26d811383d2f2d8038e2d804a83c0f66b8a6d32d04ded8b557f0decfe71b5611"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "bfa2f2e9b68b7198e8bab334d062c50b543cf803564f66c7f859a9abc3c51d2f"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/Consumer.csproj",
+      "bytes": 942,
+      "sha256": "7fcc974b73a439f02e67b6699831cd23d6890c3deb029c19dbe4beb91738513e"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "a7de3d67366f132ab5a277466f24bf5ac8bb946296b46d50af89aec9d58321af"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/project.assets.json",
+      "bytes": 30105,
+      "sha256": "486ad189b597c11194180825e05710dae71111346124f5b74e4a2a1bb9d4469f"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "ad6037deb80e0e53ab04ccbade17727e373a7fd6bbff6556beec8b9ce6dddb48"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "10e42a64f3ff542f595ca4982b898101736c456fc9027788ee308516c5af929b"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/Consumer.csproj",
+      "bytes": 940,
+      "sha256": "b5860f44df77b87ebc534ef169174b608c5d99e92af340492f43c7a9c938fde5"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "1ad80b5e1ff125688d7668b96030008dfd92b438c6ab08534dbb597e7ffefb61"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/project.assets.json",
+      "bytes": 11796,
+      "sha256": "661ba7d4ae27b5b3944dcaf8890d5ab715e4be7bc1072cfd77fc3c404c2e5a66"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "9cafff545a2503e321a5fbf58457015154ccf6b881049940ed5677ed9cfc88c1"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "995c0d0e146f2b0ef38704165847dc8e33341eda19aee999bd72f608450cef01"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/mountinfo.log",
+      "bytes": 3383,
+      "sha256": "28cb8492839c6b1da04b47603179b73cd3b74d8b6f9d8bac1dce1a0d366c0bed"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/os-release",
+      "bytes": 386,
+      "sha256": "594d5ddd35aedb47f00d9c34d140017907a5b9f93c975aba125fc924daac5c07"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/package-inventory.log",
+      "bytes": 3618,
+      "sha256": "1bcbf3907db96efef445a5aa75e77a297a778cca52811a0fc461f2c43b33cc96"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/toolchain.json",
+      "bytes": 571,
+      "sha256": "8460454108c9be630f2a299b1d014d60b312a01c0d6b88d64fb9b13c4ecbd89a"
+    },
+    {
+      "path": "consumer/ubuntu22/artifacts/toolchain.log",
+      "bytes": 1217,
+      "sha256": "363164bfa15edbccebf634e0f0adec6830e3b4e528e7953b05c91e61e01526eb"
+    },
+    {
+      "path": "consumer/ubuntu22/before-disconnect-inspect.json",
+      "bytes": 9103,
+      "sha256": "e8d05628ef05396dca89bb9c2d1c76ba0c7bf807807ed5b5579c0bfcbf904e6a"
+    },
+    {
+      "path": "consumer/ubuntu22/container-inspect.json",
+      "bytes": 8108,
+      "sha256": "b94168172b9485a62f6c85ff05c865bd9128e1c87a796d72ab6c55892330bc35"
+    },
+    {
+      "path": "consumer/ubuntu22/context.json",
+      "bytes": 455,
+      "sha256": "34ca217fb86cdf03f6de043a519dbb9b3b6cad669236aaa004070bb1971e2cd0"
+    },
+    {
+      "path": "consumer/ubuntu22/disconnected-inspect.json",
+      "bytes": 6413,
+      "sha256": "71e58097e8550dd1d2949db18f7581102ad11575a14b1d2acf6016635b752914"
+    },
+    {
+      "path": "consumer/ubuntu22/image.json",
+      "bytes": 1628,
+      "sha256": "cce1e9e76bd7e69d1cc277173e05b7b13ef7414279826b4c6b4d49942e838e35"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net10.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "c5adfcc5a717aeaf839fc89b7c82dfd51b1a7a99e536944196a6c4b9622402be"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net10.0-execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net8.0-execute.stderr.log",
+      "bytes": 380,
+      "sha256": "9de57e6994bb8550ce7acefe1c7c860c5684ee27fcf67a3f4438b7b881c9c504"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net8.0-execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net10.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "9254d5997f1ca2bddeefab99cade6f6206c5f2b8d3d334a2a53bdb51961f37cc"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net10.0-execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net8.0-execute.stderr.log",
+      "bytes": 254,
+      "sha256": "32d0596436ff48e01387e03f1cb43107cd2036f4a3fddb938f6075594b3eb63a"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net8.0-execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected-probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/disconnected.json",
+      "bytes": 1642,
+      "sha256": "b1570910da86c8159f0223bbe3fcbcf20eaebab45f5a4d20100b8019ba514ed7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/executed-consumer.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/execution.json",
+      "bytes": 174705,
+      "sha256": "1e2991182c016fc50e2f37c4b4501b27cc6633b4f0272e7464f079443dbcffcb"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/Consumer.csproj",
+      "bytes": 937,
+      "sha256": "c73a56cb07dd679ec66739d30258e4b42b99426e8f2e38b9e3c6143a0a0c97c8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "c9506762778bcc440c1bb46d15350776a1cd8c31297537fd3c9f4cfdf24e3ba4"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/execute.stdout.log",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/project.assets.json",
+      "bytes": 38156,
+      "sha256": "3a42b8fdac53e284825438d77c863145fcffffb52b284dcac03354b572b0a977"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "6050de4ff0205ef2478ce267a9292abcb54911786225128ae7e6bca56a874d1a"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "225efc15d6d876d2d8e9e046d0b1877c6d660cdb8da71f84c290ba76c33d4776"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/result.json",
+      "bytes": 10137,
+      "sha256": "7dc55cd49df741a9767a28e4fef85d7755467f60230b9f3646585738e177c672"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/Consumer.csproj",
+      "bytes": 935,
+      "sha256": "5aab22214a976c0fb37fa7381e92a51a9bfc07684ab29fa2ac4205b87ccef1ca"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/execute.stderr.log",
+      "bytes": 380,
+      "sha256": "8c32d5bda2a3788ecbf0892ad0ae897d9b30ba17a06b1968694b676431cfa0b7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/execute.stdout.log",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/project.assets.json",
+      "bytes": 19847,
+      "sha256": "07304a03f3f778ac09e842d9c736146695598d4faf5efe8b8db865b4ff66cc99"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "26d811383d2f2d8038e2d804a83c0f66b8a6d32d04ded8b557f0decfe71b5611"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "b01696e7580ddac2ae2508de84e9da544c055bfb07db69694b4a771f1fbdde26"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/result.json",
+      "bytes": 10117,
+      "sha256": "e0e29de7944c7564646400d157f1a756178888f51e3f30a14e8f2829318b99c9"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/full-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/Consumer.csproj",
+      "bytes": 942,
+      "sha256": "7fcc974b73a439f02e67b6699831cd23d6890c3deb029c19dbe4beb91738513e"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "d1eba0c18b215e784f1a0fe6c2cb795a04fb9794742c4661dccf7573eadffdbd"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/execute.stdout.log",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/project.assets.json",
+      "bytes": 30105,
+      "sha256": "486ad189b597c11194180825e05710dae71111346124f5b74e4a2a1bb9d4469f"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/publish.stdout.log",
+      "bytes": 138,
+      "sha256": "ad6037deb80e0e53ab04ccbade17727e373a7fd6bbff6556beec8b9ce6dddb48"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/restore.stdout.log",
+      "bytes": 107,
+      "sha256": "a46f045f5a935d8f88f7561f1b6743a214b9344cea468f8d2d87e302fa08973a"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/result.json",
+      "bytes": 5775,
+      "sha256": "74d30837f261c0dd5ad7bb813c279112a3a8b841f1ac8be82c54003da59d9b43"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net10.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/Consumer.csproj",
+      "bytes": 940,
+      "sha256": "b5860f44df77b87ebc534ef169174b608c5d99e92af340492f43c7a9c938fde5"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/NuGet.Config",
+      "bytes": 183,
+      "sha256": "14b91e8fe46a53c63fac4533aee3356954390307e6b9f62ff36124182617efc3"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/Program.cs",
+      "bytes": 13992,
+      "sha256": "91ff31d53ad34d1a8b9ef37dbc91f19729fa2af87f341f014917df3f1f693af8"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/execute.stderr.log",
+      "bytes": 254,
+      "sha256": "679c160d7d59854fc7c5b39bfc2a6ca1ac8ba6e17ee35af92adec160860936b1"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/execute.stdout.log",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/identity-opset13.onnx.base64",
+      "bytes": 197,
+      "sha256": "c97c0a6939b8a427fd5030a7f85588285a30c4a56c034a6bfe3dcf37090d2360"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/pixels.png",
+      "bytes": 146,
+      "sha256": "85c0160486a1c381e8c7adc062e03491aef8133428ad99be492be0302fe7ada7"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/project.assets.json",
+      "bytes": 11796,
+      "sha256": "661ba7d4ae27b5b3944dcaf8890d5ab715e4be7bc1072cfd77fc3c404c2e5a66"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/publish.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/publish.stdout.log",
+      "bytes": 135,
+      "sha256": "9cafff545a2503e321a5fbf58457015154ccf6b881049940ed5677ed9cfc88c1"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/restore.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/restore.stdout.log",
+      "bytes": 106,
+      "sha256": "068947027a207a9ad3c86f0d46d4ea9f3008b6db671595e0287f3c187cbf44c5"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/result.json",
+      "bytes": 5765,
+      "sha256": "e0e4bd6577fbe0a4b508524d78af2e3e32d8d0ce7b244a6106cf5d2ff2e5d30d"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mini-net8.0/three-frames.avi",
+      "bytes": 6288,
+      "sha256": "35f06c4c8ddfd2f0ac4265353ba17449a576a28fb35c9bc342108950e0963449"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/mountinfo.log",
+      "bytes": 3461,
+      "sha256": "eb2ba072974db70ebc7b523af61817de1f13ec61f2b45c31eb02f859ac6c401f"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/os-release",
+      "bytes": 400,
+      "sha256": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/package-inventory.log",
+      "bytes": 3708,
+      "sha256": "52c19bd7fcda7dc74b109b9231d1690ad32d4671b2e33c07081d835ad0294589"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/probe.stdout.log",
+      "bytes": 3441,
+      "sha256": "357072b808ad65dcfe416f94de96310af6b2886c3247dc35c2328c76720c8a72"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/toolchain.json",
+      "bytes": 571,
+      "sha256": "8460454108c9be630f2a299b1d014d60b312a01c0d6b88d64fb9b13c4ecbd89a"
+    },
+    {
+      "path": "consumer/ubuntu24/artifacts/toolchain.log",
+      "bytes": 1217,
+      "sha256": "4567f233f627947b45a42c4470e099a8de5af5ce91c9bd58270d70fa0da54386"
+    },
+    {
+      "path": "consumer/ubuntu24/before-disconnect-inspect.json",
+      "bytes": 9104,
+      "sha256": "294d0257c0b105278de43da5ee248058a726bbd19544dde0cc3f0ddfd8ee41a3"
+    },
+    {
+      "path": "consumer/ubuntu24/container-inspect.json",
+      "bytes": 8109,
+      "sha256": "700d5122588159ff7f3b43a8c5a040ab57e494df79804dc7c5642f4bf240f220"
+    },
+    {
+      "path": "consumer/ubuntu24/context.json",
+      "bytes": 455,
+      "sha256": "0b7d25769448ba0a0dd931de6f8f0a511903f7907a7aca748d10cc441fe2b66e"
+    },
+    {
+      "path": "consumer/ubuntu24/disconnected-inspect.json",
+      "bytes": 6414,
+      "sha256": "6d71c508528d4dd679c313dd1352d7ec639e454bdfef364264bb2f60062b64b4"
+    },
+    {
+      "path": "consumer/ubuntu24/image.json",
+      "bytes": 1628,
+      "sha256": "6e319728ef207224f2cb2fc8b9d9a7412fb8d9908afe6a3867d57adad00aea59"
+    },
+    {
+      "path": "independent-audit.json",
+      "bytes": 25630,
+      "sha256": "e06505ac0e5bf1a9a52fe57e7b4b71b0caf52ad3fa5d47ace3fa401babc6e425"
+    },
+    {
+      "path": "independent-auditor.py",
+      "bytes": 16107,
+      "sha256": "9a62fb551659ba33e0d1170c3a775bdfa21bc9d2623ab87bb274922891c7bf0b"
+    },
+    {
+      "path": "independent-readelf-audit.json",
+      "bytes": 15006,
+      "sha256": "abd60972fa5787197bfffd0a0e18c2d683e4bb41c1c7b13acb80f3e578e04627"
+    },
+    {
+      "path": "logs/146426775256.log",
+      "bytes": 25070,
+      "sha256": "87f7d218177c1f30639fbec1b0627b33db5ed1502f3b84764abfe850ea8ce9aa"
+    },
+    {
+      "path": "logs/146426775675.log",
+      "bytes": 201795,
+      "sha256": "54e29e26749f7da2c895b55e65e0c40a65e052fce4798bc7658522e9a6a206ec"
+    },
+    {
+      "path": "logs/146436829795.log",
+      "bytes": 23960,
+      "sha256": "a99ecfbafa8a50e35e96b1dc88d3d25d68c42202cf154036ffa5e5fb18355249"
+    },
+    {
+      "path": "logs/146436829811.log",
+      "bytes": 23833,
+      "sha256": "2e54568bf90ab462c7530513cbd0eff9c64b3f9de3449956eebed0d538f689ea"
+    },
+    {
+      "path": "logs/146436829850.log",
+      "bytes": 20665,
+      "sha256": "2c5ea9a5d16823200f7ef3fda9b2c8b08ed02d2ba3c9675707470f81fd97d1c4"
+    },
+    {
+      "path": "native/full-wrapper.so",
+      "bytes": 2380584,
+      "sha256": "489c83259718a9c5451bba7b8a5748d7dfd90b85a6dbc1a153a09ee2c407efe6"
+    },
+    {
+      "path": "native/mini-wrapper.so",
+      "bytes": 600752,
+      "sha256": "bdfb7dd18ebd51e35568b7f8c14809338b2983f4b99f54fdd2acfd4867f5f99c"
+    },
+    {
+      "path": "producer/base/producer.json",
+      "bytes": 61563,
+      "sha256": "7d199dc87b7945526f71779275fe8c3c4c2b75e86339eaf6c93d267a5b47bbd2"
+    },
+    {
+      "path": "producer/base/security/build.json",
+      "bytes": 37025,
+      "sha256": "bcea82f2e67e3b9c55bf6e83104b0de17efc489b4fa0b049ffbc3f9e6974b58d"
+    },
+    {
+      "path": "producer/base/security/inputs.zip",
+      "bytes": 12078881,
+      "sha256": "cc50bcdf347d2a422c792dcfab08992cee45fb5b59c8c90338c997e511819d03"
+    },
+    {
+      "path": "producer/context.json",
+      "bytes": 449,
+      "sha256": "f0e2e6dd1242f2846a66ab14e40f35fac21848bc1f656aa41810004c027f6843"
+    },
+    {
+      "path": "producer/executed-headless-builder.py",
+      "bytes": 14109,
+      "sha256": "e5df806338d0daaebba050675c43bbe8fc1f1b39b9c773d1f9f657ed214afce6"
+    },
+    {
+      "path": "producer/headless/full-compile-commands.json",
+      "bytes": 41468,
+      "sha256": "72a2305bd44cccb6bafd9f45e1f89289e7716146e6eca9c1e45ce8e38cbb42a2"
+    },
+    {
+      "path": "producer/headless/full-ctest.log",
+      "bytes": 548,
+      "sha256": "f54442f8cfee6095ca6a24db82ce61c8670e023f720b1a8864e10e615b60e2f5"
+    },
+    {
+      "path": "producer/headless/full-elf.json",
+      "bytes": 26941,
+      "sha256": "39c417ac91ea3554d9f04bfa88831993d67ef21b13cf0bb7a56e1e95a1594ef9"
+    },
+    {
+      "path": "producer/headless/mini-compile-commands.json",
+      "bytes": 6164,
+      "sha256": "da9d14182cd865529f7c4134552d9f58cac55cb32a7e6f51a4d06a0891cb22cc"
+    },
+    {
+      "path": "producer/headless/mini-ctest.log",
+      "bytes": 548,
+      "sha256": "fa92bca9c409f82422408cb032b900a4b5d4247d9b709ed2d5768398e89f2fee"
+    },
+    {
+      "path": "producer/headless/mini-elf.json",
+      "bytes": 9408,
+      "sha256": "3dc02be9c5c79c8674f4b11e99a5dd634c1622e91c9faa79c906ee1b705914f6"
+    },
+    {
+      "path": "producer/headless/producer.json",
+      "bytes": 79101,
+      "sha256": "2a40ed7bf7666541e083f4acbed247581d77bf3c7bae30a02de218f2411214b5"
+    },
+    {
+      "path": "producer/producer.json",
+      "bytes": 21984,
+      "sha256": "ea5da1adca4ab268d6688918f8346c1ccf7b5d73f729cd404d441798295e2a87"
+    },
+    {
+      "path": "readelf/independent-full-libJYPPX.OpenCV.Native.so.readelf.log",
+      "bytes": 537773,
+      "sha256": "aad20c1c4da822cb71169ad04e21ed37bd5ac829c81be9afd3271be8b11f1b80"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_calib.so.readelf.log",
+      "bytes": 37069,
+      "sha256": "bc131fb2a14cd77b842df80e24892805b5174ac5cb96695c74f6c7e094d9c351"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_core.so.readelf.log",
+      "bytes": 291101,
+      "sha256": "bbd3e0d10bb086be6ebf9029f70654015b5fcb618b8b88de331f248aa681fb01"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_dnn.so.readelf.log",
+      "bytes": 336203,
+      "sha256": "9c25e529ad677f6415da4576f5f55934685acacbe0cfe3b5ac2b640961b4d618"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_features.so.readelf.log",
+      "bytes": 79423,
+      "sha256": "cb082c2b211a432b95c4e74f93e8cdb9aad7ce2fe08cf7e22ace8fa18a2f1233"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_flann.so.readelf.log",
+      "bytes": 31442,
+      "sha256": "c2d12a449b0df8ace33e6591cf85ad90ccbea81a06dd07b977868dc2dc3849f5"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_geometry.so.readelf.log",
+      "bytes": 71535,
+      "sha256": "0dedfa9bd3e4455b30d95a96011533f250e33f6203eed0290bec65fc113f67f9"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_imgcodecs.so.readelf.log",
+      "bytes": 59419,
+      "sha256": "40dc11e1048ebec5a05eecdda71c6a5ed784999bb230f44a39d0bd114377b131"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_imgproc.so.readelf.log",
+      "bytes": 77040,
+      "sha256": "86cf41a0388070899958e53f248cddb36c463860c5afd81f8226c0c9989f7d69"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_ml.so.readelf.log",
+      "bytes": 48882,
+      "sha256": "1d1659eb234ebb93620693420c99827a7c652d5c9672710fc97b2f659c9598b8"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_objdetect.so.readelf.log",
+      "bytes": 97757,
+      "sha256": "6e6b4b1785eb30e83858651971abfc50feb5a2e8067a1b2ba8d5854ef468db81"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_photo.so.readelf.log",
+      "bytes": 66599,
+      "sha256": "056864ee7a51252127dfd9334d5c0accf431ab1d2f9169120f5eb73035906d54"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_ptcloud.so.readelf.log",
+      "bytes": 91432,
+      "sha256": "2a5b1913dd0be5296e23cb23ce24102ed3a7fbabca6c7bb40c1c15f4fc9c4f49"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_stereo.so.readelf.log",
+      "bytes": 20593,
+      "sha256": "182fa572eeaa3ce314668951d6284cef742a63ec1be5b701f38bf04a1dbb57bf"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_stitching.so.readelf.log",
+      "bytes": 134958,
+      "sha256": "c63941efd78d71bba099021bd4f3f636d808fd2d13da8dec1b53a9da2823caa7"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_video.so.readelf.log",
+      "bytes": 67419,
+      "sha256": "14f12e90ce42a64f77b214f4647e238da822e03bc3f447f66df223dfb724ba60"
+    },
+    {
+      "path": "readelf/independent-full-libopencv_videoio.so.readelf.log",
+      "bytes": 41097,
+      "sha256": "328f76b3987b43d574f60afc54ca80ec039323a09e282660b078a913e0111429"
+    },
+    {
+      "path": "readelf/independent-mini-libJYPPX.OpenCV.Native.so.readelf.log",
+      "bytes": 135502,
+      "sha256": "61333802d056b48cb8fd0f3e8ba121f4676e355f2d2257fc4da5e09c45382b7a"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_core.so.readelf.log",
+      "bytes": 291101,
+      "sha256": "bbd3e0d10bb086be6ebf9029f70654015b5fcb618b8b88de331f248aa681fb01"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_flann.so.readelf.log",
+      "bytes": 31442,
+      "sha256": "c2d12a449b0df8ace33e6591cf85ad90ccbea81a06dd07b977868dc2dc3849f5"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_geometry.so.readelf.log",
+      "bytes": 71535,
+      "sha256": "0dedfa9bd3e4455b30d95a96011533f250e33f6203eed0290bec65fc113f67f9"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_imgcodecs.so.readelf.log",
+      "bytes": 59419,
+      "sha256": "40dc11e1048ebec5a05eecdda71c6a5ed784999bb230f44a39d0bd114377b131"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_imgproc.so.readelf.log",
+      "bytes": 77040,
+      "sha256": "86cf41a0388070899958e53f248cddb36c463860c5afd81f8226c0c9989f7d69"
+    },
+    {
+      "path": "readelf/independent-mini-libopencv_videoio.so.readelf.log",
+      "bytes": 41097,
+      "sha256": "328f76b3987b43d574f60afc54ca80ec039323a09e282660b078a913e0111429"
+    },
+    {
+      "path": "source/api-bound-workflow-source.yml",
+      "bytes": 3181,
+      "sha256": "5dc2761fd377590a5d040921464d642173d15e6089007f5bff139d33125489d8"
+    }
+  ],
+  "workflowSourceOrigin": "git-object-at-api-executed-commit-and-actual-producer-input-hash",
+  "$schema": "opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
+  "archive": {
+    "path": "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
+    "bytes": 13925654,
+    "sha256": "bf9c90f2dcc2335ed5e12c65949b80bfb0619d17b000bde6ec7f2c277420bbab"
+  },
+  "candidateSboms": [
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+      "bytes": 29114,
+      "sha256": "cb00f65c011aa23e0a7e8b7dea8cc50d77e689d85cf683f90131200a3757be83"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0-headless.6f9402c.spdx.json",
+      "bytes": 44985,
+      "sha256": "d514d5a59da20e6124201bc2ee8ebf36c0781173b3abb98f73edaf84b30219fd"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0-headless.6f9402c.spdx.json",
+      "bytes": 22709,
+      "sha256": "968c2e9cf80dd91a22ee6c50095bdae92664a9daa58554aea19cb28eb7bb182c"
+    }
+  ]
+}

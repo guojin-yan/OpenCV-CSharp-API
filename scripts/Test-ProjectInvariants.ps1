@@ -676,6 +676,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Hosted Linux headless 5.1 original packages and independent consumer evidence"
+        Script = Join-Path $repo "scripts/Test-HostedLinux51HeadlessEvidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Hosted Linux headless 5.1 candidate workflow"
         Script = Join-Path $repo "scripts/Test-HostedLinux51HeadlessWorkflow.ps1"
         Arguments = @("-RepositoryRoot", $repo)

@@ -1717,6 +1717,15 @@ function Get-ExpectedEvidencePaths {
         ".github/workflows/fedora-51-security-rebuild.yml",
         ".github/workflows/headless-51-preview.yml",
         "scripts/HostedLinux51Headless.py",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
+        "scripts/Test-HostedLinux51HeadlessEvidence.py",
+        "scripts/Test-HostedLinux51HeadlessEvidence.ps1",
+        "scripts/New-HostedLinux51HeadlessSbom.py",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0-headless.6f9402c.spdx.json",
+        "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0-headless.6f9402c.spdx.json",
         "scripts/Test-HostedLinux51HeadlessWorkflow.py",
         "scripts/Test-HostedLinux51HeadlessWorkflow.ps1",
         "scripts/HostedFedora51Security.py",
@@ -2851,6 +2860,13 @@ function Test-Record {
         $revision.CurrentHostedAndroid51X86PreviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json')).Sha256 -and
         $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false -and
         $revision.CurrentHostedAndroid51NativeAotValidated -eq $false) -Issue 'Final closeout Android x86 5.1 emulator evidence must retain its measured scope'
+    Assert-True -List $List -Condition ($revision.CurrentHostedLinux51HeadlessValidated -eq $true -and
+        $revision.CurrentHostedLinux51HeadlessEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json' -and
+        $revision.CurrentHostedLinux51HeadlessEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json')).Sha256 -and
+        $revision.CurrentHostedLinux51HeadlessCameraNetworkValidated -eq $false -and
+        $revision.CurrentHostedLinux51HeadlessTimedOutBackendRecoveryValidated -eq $false -and
+        $revision.CurrentHostedLinux51HeadlessNativeAotValidated -eq $false -and
+        $revision.CurrentHeadlessActiveIdentityPromoted -eq $false) -Issue 'Final closeout hosted headless evidence must preserve measured package and backend scope'
     $linuxArm64ContractHash = (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/runtime/runtime-hosted-linux-arm64-security-preview.json')).Sha256
     Assert-True -List $List -Condition ($revision.CurrentProtobuf51HostedLinuxArm64WorkflowProvisioned -eq $true -and
         $revision.CurrentProtobuf51HostedLinuxArm64Validated -eq $true -and
@@ -3340,6 +3356,41 @@ Assert-FixtureRejected -Name 'ARM32 compile promoted to Protobuf execution' -Exp
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAndroid51Arm32ProtobufExecuted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing hosted headless execution' -ExpectedIssue 'Hosted headless evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'hosted headless receipt hash drift' -ExpectedIssue 'Hosted headless evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'headless file backend promoted to camera network' -ExpectedIssue 'Hosted headless evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessCameraNetworkValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'headless process timeout promoted to backend recovery' -ExpectedIssue 'Hosted headless evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessTimedOutBackendRecoveryValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'headless CLR execution promoted to NativeAOT' -ExpectedIssue 'Hosted headless evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessNativeAotValidated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

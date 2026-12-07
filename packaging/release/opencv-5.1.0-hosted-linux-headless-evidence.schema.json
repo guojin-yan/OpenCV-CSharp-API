@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Original hosted Linux 5.1 headless execution evidence",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "executedSourceCommit",
+    "runId",
+    "limits",
+    "coverage",
+    "sourceInputs",
+    "candidateSboms",
+    "originalArtifacts",
+    "files",
+    "workflowSourceOrigin",
+    "archive"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-linux-headless-51-execution"
+    },
+    "executedSourceCommit": {
+      "const": "6f9402c0e02c122a270ba73fcbb1aa657960e19b"
+    },
+    "runId": {
+      "const": 47758350699
+    },
+    "limits": {
+      "const": {
+        "publicationAllowed": false,
+        "activeIdentityPromoted": false,
+        "nativeAotValidated": false,
+        "cameraNetworkValidated": false,
+        "timedOutBackendRecoveryValidated": false,
+        "allRidsRemediated": false,
+        "completeThirdPartyReview": false,
+        "finalReleaseSbomApproved": false
+      }
+    },
+    "coverage": {
+      "const": {
+        "orderedInvariants": 168,
+        "headlessCtests": 6,
+        "baseSecurityCtests": 6,
+        "managedFrameworks": 15,
+        "fullNativeFiles": 49,
+        "miniNativeFiles": 19,
+        "fullExports": 2669,
+        "miniExports": 527,
+        "onlineConsumers": 12,
+        "disconnectedReplays": 12,
+        "independentPngImages": 24,
+        "independentMjpgFrames": 72,
+        "protobufObjects": 42,
+        "producerProbeCases": 18,
+        "consumerProbeCases": 108,
+        "guiNegativeChecks": 144,
+        "onnxInferences": 24
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "candidateSboms": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "originalArtifacts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "id",
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "enum": [
+              "headless-51-consumer-ubuntu22-x64",
+              "headless-51-consumer-ubuntu24-x64",
+              "headless-51-consumer-debian12-x64",
+              "headless-51-producer-x64"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^artifacts/hosted-linux-headless51/runs/47758350699/[^/]+[.]zip$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "workflowSourceOrigin": {
+      "const": "git-object-at-api-executed-commit-and-actual-producer-input-hash"
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

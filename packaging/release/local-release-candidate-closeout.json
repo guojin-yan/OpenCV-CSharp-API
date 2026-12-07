@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/e30cebad8b4f1ab4",
-  "SourceIdentity": "sha256:e30cebad8b4f1ab4353e52fc1c29386dd63174654484741f1b5673c6fff90636",
+  "CandidateId": "local-closeout/sha256/3731d59dd6a43d2b",
+  "SourceIdentity": "sha256:3731d59dd6a43d2b8e1bd1095148f92f155432c9d7dd337dcb27984c18863197",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentBuildEvidence": {
@@ -309,6 +309,15 @@
     "CurrentX64Preview51ActiveIdentityPromoted": false,
     "CurrentFedora44ActiveIdentityPromoted": false,
     "CurrentCompleteSourceLicenseReviewClaimed": false,
+    "CurrentHostedLinux51HeadlessValidated": true,
+    "CurrentHostedLinux51HeadlessEvidence": {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
+      "Sha256": "93a35a5331ce132a53deb3b33a6c693c676b4868da415e8d996a1758f387087f",
+      "Length": 66892
+    },
+    "CurrentHostedLinux51HeadlessCameraNetworkValidated": false,
+    "CurrentHostedLinux51HeadlessTimedOutBackendRecoveryValidated": false,
+    "CurrentHostedLinux51HeadlessNativeAotValidated": false,
     "CurrentHeadlessActiveIdentityPromoted": false,
     "CurrentLinux51ThreeDistroGateComplete": false,
     "HistoricalPerformanceRevision": "5.0.0",
@@ -335,8 +344,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 3982,
-    "Sha256": "e30cebad8b4f1ab4353e52fc1c29386dd63174654484741f1b5673c6fff90636",
+    "FileCount": 3991,
+    "Sha256": "3731d59dd6a43d2b8e1bd1095148f92f155432c9d7dd337dcb27984c18863197",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5563,8 +5572,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "81d403b2193a58c7fab8c77614caa95bdf2a5dae13bfb9075739cfd9acf43dc4",
-      "Length": 217972
+      "Sha256": "ad092ac43ad868939c7a2ffa5ddeecb4ecb622d694edd49cbba61dd3846dcc90",
+      "Length": 219403
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6018,8 +6027,8 @@
     },
     {
       "Path": "docs/articles/headless-runtime-profile-adr.md",
-      "Sha256": "a5f2f560c8fe156b51bee3e1ededc39c2530ddcfc94b5c992d46fb4dead93516",
-      "Length": 13093
+      "Sha256": "b51f35943297974aa32abec4d92ab407948682ac3608f169716367bc34b6c376",
+      "Length": 15746
     },
     {
       "Path": "docs/articles/hfs-guide.md",
@@ -6203,8 +6212,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "65a36befd150a4b562bf01e8576bb22ff34a5bef611ab6f74567419812bffcb0",
-      "Length": 83366
+      "Sha256": "a5323d4a8747044aa213a9b6586ca09465fc6e919699a56e0fe76893b1e9e63d",
+      "Length": 86019
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6443,8 +6452,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "05e728c643f0d2b56d7c93c723b7cace03aab7c3ae2cc64d82754e2b927fa3ac",
-      "Length": 30222
+      "Sha256": "e71722a8c4d392898fa38b28b397b607451c7d90f96664afe6e5af078e4e4c82",
+      "Length": 33148
     },
     {
       "Path": "docs/releases/README.md",
@@ -6805,6 +6814,36 @@
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security/evidence.zip",
       "Sha256": "330f0cb9459300362752189795e4e651c62d1bbe6891fe6418610c6adb339c45",
       "Length": 15788734
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
+      "Sha256": "93a35a5331ce132a53deb3b33a6c693c676b4868da415e8d996a1758f387087f",
+      "Length": 66892
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
+      "Sha256": "5cf6de30471f7cc788524d05aef11357b6d8ac9482685c8c025088e89f6ee16f",
+      "Length": 3864
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.CSharp.API.5.1.0.spdx.json",
+      "Sha256": "cb00f65c011aa23e0a7e8b7dea8cc50d77e689d85cf683f90131200a3757be83",
+      "Length": 29114
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0-headless.6f9402c.spdx.json",
+      "Sha256": "d514d5a59da20e6124201bc2ee8ebf36c0781173b3abb98f73edaf84b30219fd",
+      "Length": 44985
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless-sbom/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0-headless.6f9402c.spdx.json",
+      "Sha256": "968c2e9cf80dd91a22ee6c50095bdae92664a9daa58554aea19cb28eb7bb182c",
+      "Length": 22709
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
+      "Sha256": "bf9c90f2dcc2335ed5e12c65949b80bfb0619d17b000bde6ec7f2c277420bbab",
+      "Length": 13925654
     },
     {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-security-aot-evidence.json",
@@ -10742,6 +10781,11 @@
       "Length": 12679
     },
     {
+      "Path": "scripts/New-HostedLinux51HeadlessSbom.py",
+      "Sha256": "eeca0d02f01ed577007917a291cfc5eb0da38ed130357cc32e258e7ccf6289d6",
+      "Length": 7905
+    },
+    {
       "Path": "scripts/New-HostedLinux51SecurityPackageSbom.ps1",
       "Sha256": "c4f93517cf9011c90243c71952c74a57098e11fc47db211793573f0c8052554b",
       "Length": 4195
@@ -10783,8 +10827,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "8f6cb08023fe472a11d81b8e034261fcd3496f6049d2b3e400e97424723d82d8",
-      "Length": 311209
+      "Sha256": "93f36cbf774b7d8cb7085560c5e4706f1ce05d2195e5ab39ea5a355dc99e6b9d",
+      "Length": 312443
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11317,6 +11361,16 @@
       "Length": 19163
     },
     {
+      "Path": "scripts/Test-HostedLinux51HeadlessEvidence.ps1",
+      "Sha256": "7fa95a8c200a9c67d1d53998e8eec61ce3a94849e9e9ddbb0eef43749dfbdf53",
+      "Length": 1258
+    },
+    {
+      "Path": "scripts/Test-HostedLinux51HeadlessEvidence.py",
+      "Sha256": "3e9338e6636acb25410415b2ef68eb6482c4a14dacb75f58dd0ff4f5eb0e2921",
+      "Length": 24947
+    },
+    {
       "Path": "scripts/Test-HostedLinux51HeadlessWorkflow.ps1",
       "Sha256": "cdcbdf7011b3d1d6df6ae2f5c3b3209304fb1e62e3ff5b0ffead99aeaff88bd3",
       "Length": 874
@@ -11723,8 +11777,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "b39ee0078fc4be6a09ee187ba13b180c9ce45def24bbcd2443e12ffb19eb3429",
-      "Length": 325458
+      "Sha256": "5741e37cde899689cfb96c88497f75af92f6a9c5ac5d4e736af0edb1a7aa226a",
+      "Length": 329075
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13834,7 +13888,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 168,
+    "InvariantGuardCount": 169,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",
