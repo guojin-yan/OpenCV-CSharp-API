@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hosted Android ARM64 OpenCV 5.1 original cross-build, package and APK evidence; device execution pending",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "executedSourceCommit",
+    "runs",
+    "rid",
+    "openCvVersion",
+    "packageVersion",
+    "nativeAbi",
+    "independentUpstreamBuilds",
+    "sourceInputs",
+    "limits",
+    "profiles",
+    "files",
+    "coverage",
+    "archive"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "opencv-5.1.0-hosted-android-arm64-build-evidence.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-hosted-android-arm64-51-build"
+    },
+    "executedSourceCommit": {
+      "const": "2fd776ee9eb1612168e82ae53925aa80a64da29d"
+    },
+    "runs": {
+      "const": {
+        "full": 47734681722,
+        "mini": 47734687867
+      }
+    },
+    "rid": {
+      "const": "android-arm64"
+    },
+    "openCvVersion": {
+      "const": "5.1.0"
+    },
+    "packageVersion": {
+      "const": "5.1.0"
+    },
+    "nativeAbi": {
+      "const": 1
+    },
+    "independentUpstreamBuilds": {
+      "const": true
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "limits": {
+      "const": {
+        "publicationAllowed": false,
+        "activeIdentityPromoted": false,
+        "physicalDeviceValidated": false,
+        "matchingDeviceValidated": false,
+        "protobufProbeExecuted": false,
+        "nativeAotValidated": false,
+        "completeThirdPartyReview": false,
+        "allRidsRemediated": false,
+        "finalReleaseSbomApproved": false
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "mini"
+      ],
+      "properties": {
+        "full": {
+          "$ref": "#/$defs/profile"
+        },
+        "mini": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "coverage": {
+      "const": {
+        "invariantsPerRun": 165,
+        "managedFrameworks": 15,
+        "fullNativeFiles": 18,
+        "miniNativeFiles": 7,
+        "fullExports": 2669,
+        "miniExports": 527,
+        "apkConsumersBuilt": 2,
+        "protobufObjects": 42,
+        "targetProbesCompiled": 1,
+        "deviceProbeExecutions": 0,
+        "nativeAotConsumers": 0
+      }
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "archive"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^(runtime-input|android-proof)-android-arm64-(full|mini)$"
+        },
+        "archive": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactRoot",
+        "packages",
+        "artifacts"
+      ],
+      "properties": {
+        "artifactRoot": {
+          "type": "string",
+          "pattern": "^artifacts/hosted-android-arm64-build51/runs/[0-9]+$"
+        },
+        "packages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    }
+  }
+}
