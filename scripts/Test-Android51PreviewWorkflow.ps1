@@ -9,3 +9,4 @@ if (-not $executable -or -not (Test-Path -LiteralPath $executable -PathType Leaf
 if ($LASTEXITCODE -ne 0) { throw 'Android preview workflow validation failed.' }
 & (Join-Path $PSScriptRoot 'Test-Android51ToolchainSetup.ps1') -RepositoryRoot $repo
 & (Join-Path $PSScriptRoot 'Test-Android51SmokeCompilation.ps1') -RepositoryRoot $repo
+& (Join-Path $PSScriptRoot 'Test-Android51Arm64BuildWorkflow.ps1') -RepositoryRoot $repo

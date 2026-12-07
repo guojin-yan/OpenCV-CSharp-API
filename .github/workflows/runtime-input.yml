@@ -1258,6 +1258,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/Android51Preview.py build --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --rid '${{ matrix.rid }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof"
+      - name: Retain current Android ARM64 cross-build inputs
+        if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile && matrix.rid == 'android-arm64' && inputs.opencv_version == '5.1.0' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/Android51Arm64Build.py build --repository "$GITHUB_WORKSPACE" --profile '${{ matrix.profile }}' --output "$GITHUB_WORKSPACE/artifacts/android-proof"
       - name: Build same-run managed and Android runtime packages
         if: ${{ inputs.rid == matrix.rid && inputs.runtime_profile == matrix.profile }}
         shell: pwsh
@@ -1386,6 +1392,10 @@ jobs:
           if ('${{ inputs.rid }}' -in @('android-x64', 'android-x86') -and '${{ inputs.opencv_version }}' -eq '5.1.0') {
             python3 ./scripts/Android51Preview.py apk --repository $env:GITHUB_WORKSPACE --profile '${{ matrix.profile }}' --rid '${{ matrix.rid }}' --output $proofRoot --apk $proofApk
             if ($LASTEXITCODE -ne 0) { throw 'Android package-to-APK byte audit failed.' }
+          }
+          if ('${{ inputs.rid }}' -eq 'android-arm64' -and '${{ inputs.opencv_version }}' -eq '5.1.0') {
+            python3 ./scripts/Android51Arm64Build.py apk --repository $env:GITHUB_WORKSPACE --profile '${{ matrix.profile }}' --output $proofRoot --apk $proofApk
+            if ($LASTEXITCODE -ne 0) { throw 'Android ARM64 package-to-APK byte audit failed.' }
           }
           Write-Host "ANDROID_PACKAGE_CONSUMER_OK rid=${{ matrix.rid }} abi=${{ matrix.abi }} profile=${{ matrix.profile }} native_files=$($nativeNames.Count) apk=$proofApk"
       - name: Run Android emulator loading smoke
