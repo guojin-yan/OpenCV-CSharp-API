@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-hosted-android-arm32-51-build",
+  "executedSourceCommit": "caa5765be8d17b42d19e9a4231a6ed17fae684bb",
+  "runs": {
+    "full": 47745408937,
+    "mini": 47745414025
+  },
+  "rid": "android-arm",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "nativeAbi": 1,
+  "independentUpstreamBuilds": true,
+  "sourceInputs": [
+    {
+      "path": "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.schema.json",
+      "bytes": 4338,
+      "sha256": "9904f210e1782617c5056ed5efc92cdde1e2477eeb746774d7cc3f2800c5d7c3"
+    },
+    {
+      "path": "scripts/Linux51Security.py",
+      "bytes": 21941,
+      "sha256": "e2b40f4dd0b113edd54b69eb255096729c4933e8c39c89949a7912fd5f2f2409"
+    },
+    {
+      "path": "scripts/Test-Android51Arm32BuildEvidence.ps1",
+      "bytes": 1292,
+      "sha256": "54b81d966e77a4fd64e83786c29b823f70ba3f4cf4868b2ea629af19a77831c6"
+    },
+    {
+      "path": "scripts/Test-Android51Arm32BuildEvidence.py",
+      "bytes": 30872,
+      "sha256": "c02150e07fac95f5cb77cf168751436117cbed71beed63ca074963403a309983"
+    }
+  ],
+  "limits": {
+    "publicationAllowed": false,
+    "activeIdentityPromoted": false,
+    "physicalDeviceValidated": false,
+    "matchingDeviceValidated": false,
+    "protobufProbeExecuted": false,
+    "nativeAotValidated": false,
+    "completeThirdPartyReview": false,
+    "allRidsRemediated": false,
+    "finalReleaseSbomApproved": false
+  },
+  "profiles": {
+    "full": {
+      "artifactRoot": "artifacts/hosted-android-arm-build51/runs/47745408937",
+      "packages": [
+        {
+          "path": "JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+          "bytes": 11912258,
+          "sha256": "11b479da5d4344fa709aaec3c0841929b636ce3df702230c5e106395cc5f0987"
+        },
+        {
+          "path": "JYPPX.OpenCV.runtime.android-arm.5.1.0.nupkg",
+          "bytes": 91397897,
+          "sha256": "9d611ad3228a90460dd1826b65a0a33445f4e7801e50f740672e3216d8eacf28"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16029876164,
+          "name": "android-proof-android-arm-full",
+          "archive": {
+            "path": "artifacts/hosted-android-arm-build51/runs/47745408937/android-proof-android-arm-full.zip",
+            "bytes": 575490048,
+            "sha256": "47726de34af3cb9de9a8143abed00eef30e9cd009782432403919ce094a87806"
+          }
+        },
+        {
+          "id": 16029337890,
+          "name": "runtime-input-android-arm-full",
+          "archive": {
+            "path": "artifacts/hosted-android-arm-build51/runs/47745408937/runtime-input-android-arm-full.zip",
+            "bytes": 91081867,
+            "sha256": "135152f80676394346e36702ea00d100212be315d8198179ce463435198bf563"
+          }
+        }
+      ]
+    },
+    "mini": {
+      "artifactRoot": "artifacts/hosted-android-arm-build51/runs/47745414025",
+      "packages": [
+        {
+          "path": "JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+          "bytes": 11912258,
+          "sha256": "11b479da5d4344fa709aaec3c0841929b636ce3df702230c5e106395cc5f0987"
+        },
+        {
+          "path": "JYPPX.OpenCV.runtime.android-arm.mini.5.1.0.nupkg",
+          "bytes": 36174859,
+          "sha256": "790a419687dd74cab1582d8c2ce8e01a67938e57cdb78e295860ce18fc4e7dc7"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16028932039,
+          "name": "runtime-input-android-arm-mini",
+          "archive": {
+            "path": "artifacts/hosted-android-arm-build51/runs/47745414025/runtime-input-android-arm-mini.zip",
+            "bytes": 35992371,
+            "sha256": "d5b720afe17246bbd01917dc83f5bb0692bb3d94f00ae5bfa7f93899e833b5c9"
+          }
+        },
+        {
+          "id": 16027994809,
+          "name": "android-proof-android-arm-mini",
+          "archive": {
+            "path": "artifacts/hosted-android-arm-build51/runs/47745414025/android-proof-android-arm-mini.zip",
+            "bytes": 222156405,
+            "sha256": "f430a31f6b71e4cc34a25c0e9846651794fe19d548590e75c8928465188f8ff5"
+          }
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "full/artifacts.json",
+      "bytes": 1476,
+      "sha256": "85d3c03844fd0d72270312efd61d7811d173907a832ca100d4ca1f2af825e442"
+    },
+    {
+      "path": "full/independent-audit.json",
+      "bytes": 1085,
+      "sha256": "20f0194bc4256213c7e1dee1664e54af5da5d806b867241da4114b582bfbd331"
+    },
+    {
+      "path": "full/independent-auditor.py",
+      "bytes": 17450,
+      "sha256": "a90b0a83bbeafac2b0224b64472409e180e8783f906b8836145a1d7448233614"
+    },
+    {
+      "path": "full/jobs.json",
+      "bytes": 10777,
+      "sha256": "3e787a8d079ecb817631df466932f63394dfeb90d9a151a0a579a58f2fef717c"
+    },
+    {
+      "path": "full/native/libJYPPX.OpenCV.Native.so",
+      "bytes": 11645660,
+      "sha256": "77f5ce4822a2576634581ac74b7f96cb081b141b5219c0d6907c4866a65bd581"
+    },
+    {
+      "path": "full/packages/managed-entries.json",
+      "bytes": 5883,
+      "sha256": "6cec80ad831b0f9be14c9ff81163539259725395d0c5e2efb33c64565a23ac8a"
+    },
+    {
+      "path": "full/packages/managed.nuspec",
+      "bytes": 1607,
+      "sha256": "2db8f6e0532fee51768c6ce109b8b3bb49357f5e93223cdbaf37c46e05283f83"
+    },
+    {
+      "path": "full/packages/runtime-entries.json",
+      "bytes": 8607,
+      "sha256": "859bbd7bf0950cb8522785688c1b1a79b81f613ad47caf2d2f54195ce76fcfd7"
+    },
+    {
+      "path": "full/packages/runtime.nuspec",
+      "bytes": 941,
+      "sha256": "3d97a59d331cbbabbfa7f8d0f10fff99f965672bb2e5053e97a090c5867b6aaa"
+    },
+    {
+      "path": "full/producer.log",
+      "bytes": 576568,
+      "sha256": "75168a6ca0412729fcc7721cf4f0e1f811a0829079c011dd8949b281b12b4d8f"
+    },
+    {
+      "path": "full/proof/apk-inputs/apk.json",
+      "bytes": 9241,
+      "sha256": "7c4d98753e0113738f53e572d7ec05aa9a1c26358ba608707cec623fc906f024"
+    },
+    {
+      "path": "full/proof/apk-inputs/dotnet.command.json",
+      "bytes": 64,
+      "sha256": "323da4c3c53110243228aedd0890c044fa7346461573cfc207351918c6e51d8f"
+    },
+    {
+      "path": "full/proof/apk-inputs/dotnet.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/proof/apk-inputs/dotnet.stdout.log",
+      "bytes": 2255,
+      "sha256": "caa05fe527d021765ddbde43bd767ea54a67c32babbf2c16bd0d717e19a86c18"
+    },
+    {
+      "path": "full/proof/apk-inputs/exports.log",
+      "bytes": 169873,
+      "sha256": "87312f979e7d1aee3a2aa417b9328a9341d625ae8aac9f8283c7ca43dc7f964a"
+    },
+    {
+      "path": "full/proof/apk-inputs/java.command.json",
+      "bytes": 64,
+      "sha256": "174522f2439369dff327aa1e8c2fdeab0095e2ebd97f8d63675b14ac80cb88cf"
+    },
+    {
+      "path": "full/proof/apk-inputs/java.stderr.log",
+      "bytes": 193,
+      "sha256": "290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea"
+    },
+    {
+      "path": "full/proof/apk-inputs/java.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/proof/apk-inputs/libJYPPX.OpenCV.Native.so.elf.log",
+      "bytes": 3825,
+      "sha256": "30cab076b2c4ec16479eae86e14f504d84c405ffe092c13f881bec749e94e647"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_calib.so.elf.log",
+      "bytes": 2653,
+      "sha256": "9c352ad5f72bbf12ef5519852c60b1baca0886d2be0ede237a00400b1f864aeb"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_core.so.elf.log",
+      "bytes": 2847,
+      "sha256": "fc0da724d371a3bd3bec1ca7fead16ca14b856d85460430764ad82ccd87fa57b"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_dnn.so.elf.log",
+      "bytes": 3026,
+      "sha256": "4579811a15d412281aaa5b0a56b6eaa4bb4effb805022a256bd552011dd1257c"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_features.so.elf.log",
+      "bytes": 2956,
+      "sha256": "2dfd6cb761977ca766348f3d71803214f670fc19d824466704e420cc81a8eb21"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_flann.so.elf.log",
+      "bytes": 2586,
+      "sha256": "267e04fc8395d1968522b769e49527ced1a38e32e3f41011f1c7f232e77545af"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_geometry.so.elf.log",
+      "bytes": 2656,
+      "sha256": "892fc53764b079e9e2633f0aa3e709ee6f42d1cc5422082428f55e9deb4f7fa4"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_highgui.so.elf.log",
+      "bytes": 2595,
+      "sha256": "4de5db1e52454060e082943f1ccf47e0122dcb00a6b98025a048aab92e428d68"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_imgcodecs.so.elf.log",
+      "bytes": 2823,
+      "sha256": "9f6785bf6b0fba6725db953e38258bb77430e07fa75682f3a366c72fcf9f10ba"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_imgproc.so.elf.log",
+      "bytes": 2888,
+      "sha256": "e78499ea7c330a44fd28f8e236c2374f73ecc8d27f9f3a4da931cad2199a938d"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_ml.so.elf.log",
+      "bytes": 2680,
+      "sha256": "7679dfde26b3d2d666134ef7e727a7091f1900f83cbcb51dc45666303c8ac56b"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_objdetect.so.elf.log",
+      "bytes": 2929,
+      "sha256": "5bc1c0ab821b493d91e461e21831052960abf26daeefe59238ef8ae5a6e3ccd0"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_photo.so.elf.log",
+      "bytes": 2728,
+      "sha256": "f8c20347b20fb59ffc90135e99fc9f345246f94f4000ac22efd8eefe8d0eea78"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_ptcloud.so.elf.log",
+      "bytes": 3020,
+      "sha256": "f7a7879946be18918a1c2bc4f5aafe97a8579737d04b3009bd731b6f49d98a0e"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_stereo.so.elf.log",
+      "bytes": 2721,
+      "sha256": "557547bf492ba8cc012b45f01c0d63805b3b4cddc5350628e5c44a368657e2ab"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_stitching.so.elf.log",
+      "bytes": 2865,
+      "sha256": "75082cb82f89a6fe87a13f704b35e5138a321798a5d6fcf6f0ec7a4d1a66e49f"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_video.so.elf.log",
+      "bytes": 2789,
+      "sha256": "8534b4f55668b2be10425f3a09c2e4fe599d89ad83d606a69a444b117e3699d0"
+    },
+    {
+      "path": "full/proof/apk-inputs/libopencv_videoio.so.elf.log",
+      "bytes": 3007,
+      "sha256": "beea4e45ed2e13b558b33cb72ceb33c3a76b5e0670c07b2200d0b8112aefaa17"
+    },
+    {
+      "path": "full/proof/apk-inputs/workload.command.json",
+      "bytes": 80,
+      "sha256": "43e43a2d15bdcfaf85d58bed3dbdf5a8f5b6dd6bf50a03f1cd7f93169261e2ec"
+    },
+    {
+      "path": "full/proof/apk-inputs/workload.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/proof/apk-inputs/workload.stdout.log",
+      "bytes": 467,
+      "sha256": "b8fa26317db873430f5d947ff2199ff1d12def5248f44828153efd51b029f40c"
+    },
+    {
+      "path": "full/proof/build-inputs/build-inputs.zip",
+      "bytes": 76814654,
+      "sha256": "bccb055262cc1b542b7a5b96f8793b3c6161819ceadcd50f7816cb6fc1d953a0"
+    },
+    {
+      "path": "full/proof/build-inputs/build.json",
+      "bytes": 14764,
+      "sha256": "b788ec7f66932b545f21de2f3ea32afd713b841866896febfe69b9998d9cc0ae"
+    },
+    {
+      "path": "full/proof/build-inputs/compile.command.json",
+      "bytes": 712,
+      "sha256": "2a45aa38a42de1282b5488c60a3335869efd320e389d407c854d1cfae6cabbb9"
+    },
+    {
+      "path": "full/proof/build-inputs/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/proof/build-inputs/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full/proof/consumer-metadata/AndroidSmoke.csproj.nuget.g.targets",
+      "bytes": 528,
+      "sha256": "ae65435ab6481c0c48c2e95c021480bd0a3892b05861ad31092d41c72ee2aad0"
+    },
+    {
+      "path": "full/proof/consumer-metadata/project.assets.json",
+      "bytes": 34211,
+      "sha256": "6a91094f39a926c523a73ff3ef2d865ddf43ca991e0eb9cccf5c7886c9b690ae"
+    },
+    {
+      "path": "full/run.json",
+      "bytes": 12934,
+      "sha256": "ad96bd78e72a7db337ea5675412261cd4e2433be3f11e2232c41465f0fe01010"
+    },
+    {
+      "path": "mini/artifacts.json",
+      "bytes": 1476,
+      "sha256": "15620f7b2be3ab5e4e544823d7598f5e53c32c3ce2428e4b0249a30546257a9f"
+    },
+    {
+      "path": "mini/independent-audit.json",
+      "bytes": 1083,
+      "sha256": "19b17f967b195c9dc1270870162231f17a24a3eeb0bfb63d04c041186c7d638e"
+    },
+    {
+      "path": "mini/independent-auditor.py",
+      "bytes": 17450,
+      "sha256": "a90b0a83bbeafac2b0224b64472409e180e8783f906b8836145a1d7448233614"
+    },
+    {
+      "path": "mini/jobs.json",
+      "bytes": 10777,
+      "sha256": "385d9efcac72d401cced868378824f52b281657e0a5fc90b4eef53f9d083d574"
+    },
+    {
+      "path": "mini/native/libJYPPX.OpenCV.Native.so",
+      "bytes": 3543408,
+      "sha256": "d0eb004bfe77c3bb42548e0082f506d241c0246c036ef183cb385c329d712400"
+    },
+    {
+      "path": "mini/packages/managed-entries.json",
+      "bytes": 5883,
+      "sha256": "6cec80ad831b0f9be14c9ff81163539259725395d0c5e2efb33c64565a23ac8a"
+    },
+    {
+      "path": "mini/packages/managed.nuspec",
+      "bytes": 1607,
+      "sha256": "2db8f6e0532fee51768c6ce109b8b3bb49357f5e93223cdbaf37c46e05283f83"
+    },
+    {
+      "path": "mini/packages/runtime-entries.json",
+      "bytes": 6026,
+      "sha256": "7466e61182920f3bff665eacf6c146b0e2dd9c75f63e6df2f3e45092975ee857"
+    },
+    {
+      "path": "mini/packages/runtime.nuspec",
+      "bytes": 946,
+      "sha256": "d6f6cd012245a66a7be7be8f213aab1bd54ad7c46f90492c8c54b70be84916a2"
+    },
+    {
+      "path": "mini/producer.log",
+      "bytes": 458262,
+      "sha256": "5ac5644646b54a55c66eeb7efa49a72bc1014866f6f50416a211baea4b67f90e"
+    },
+    {
+      "path": "mini/proof/apk-inputs/apk.json",
+      "bytes": 4120,
+      "sha256": "9f0d24e5a7bd7e5739c06185b05c373dbd0716568b778b5ea43685fcaa85695b"
+    },
+    {
+      "path": "mini/proof/apk-inputs/dotnet.command.json",
+      "bytes": 64,
+      "sha256": "323da4c3c53110243228aedd0890c044fa7346461573cfc207351918c6e51d8f"
+    },
+    {
+      "path": "mini/proof/apk-inputs/dotnet.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/proof/apk-inputs/dotnet.stdout.log",
+      "bytes": 2255,
+      "sha256": "caa05fe527d021765ddbde43bd767ea54a67c32babbf2c16bd0d717e19a86c18"
+    },
+    {
+      "path": "mini/proof/apk-inputs/exports.log",
+      "bytes": 33038,
+      "sha256": "2e7d245d7ce80d1a3c1e356dd31f962eac7538ab67ceedc6c72709373ce4f7c4"
+    },
+    {
+      "path": "mini/proof/apk-inputs/java.command.json",
+      "bytes": 64,
+      "sha256": "174522f2439369dff327aa1e8c2fdeab0095e2ebd97f8d63675b14ac80cb88cf"
+    },
+    {
+      "path": "mini/proof/apk-inputs/java.stderr.log",
+      "bytes": 193,
+      "sha256": "290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea"
+    },
+    {
+      "path": "mini/proof/apk-inputs/java.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libJYPPX.OpenCV.Native.so.elf.log",
+      "bytes": 2989,
+      "sha256": "3d85456de045cc9ec76dac8091e1bc34b474e1e4f4102bea7c997d96ed35a0e3"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_core.so.elf.log",
+      "bytes": 2847,
+      "sha256": "c9cddc84c544467fcfec28ed12d45bb0bc6692021791e18017ce2b63276cdcd1"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_flann.so.elf.log",
+      "bytes": 2586,
+      "sha256": "267e04fc8395d1968522b769e49527ced1a38e32e3f41011f1c7f232e77545af"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_geometry.so.elf.log",
+      "bytes": 2656,
+      "sha256": "892fc53764b079e9e2633f0aa3e709ee6f42d1cc5422082428f55e9deb4f7fa4"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_imgcodecs.so.elf.log",
+      "bytes": 2823,
+      "sha256": "9f6785bf6b0fba6725db953e38258bb77430e07fa75682f3a366c72fcf9f10ba"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_imgproc.so.elf.log",
+      "bytes": 2888,
+      "sha256": "e78499ea7c330a44fd28f8e236c2374f73ecc8d27f9f3a4da931cad2199a938d"
+    },
+    {
+      "path": "mini/proof/apk-inputs/libopencv_videoio.so.elf.log",
+      "bytes": 3007,
+      "sha256": "beea4e45ed2e13b558b33cb72ceb33c3a76b5e0670c07b2200d0b8112aefaa17"
+    },
+    {
+      "path": "mini/proof/apk-inputs/workload.command.json",
+      "bytes": 80,
+      "sha256": "43e43a2d15bdcfaf85d58bed3dbdf5a8f5b6dd6bf50a03f1cd7f93169261e2ec"
+    },
+    {
+      "path": "mini/proof/apk-inputs/workload.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mini/proof/apk-inputs/workload.stdout.log",
+      "bytes": 467,
+      "sha256": "b8fa26317db873430f5d947ff2199ff1d12def5248f44828153efd51b029f40c"
+    },
+    {
+      "path": "mini/proof/build-inputs/build-inputs.zip",
+      "bytes": 142014,
+      "sha256": "d5e14cca9d4949dd6c692cb37a025ca6fb797ce758f120cdc3084ff12aa71bd4"
+    },
+    {
+      "path": "mini/proof/build-inputs/build.json",
+      "bytes": 4838,
+      "sha256": "f9cf4a2d0e5f0fb5b3394e8e08ebc72cf710e8b98f0f422512737195b91a6ef7"
+    },
+    {
+      "path": "mini/proof/consumer-metadata/AndroidSmoke.csproj.nuget.g.targets",
+      "bytes": 548,
+      "sha256": "345582b543386784ad96625df6d396a3b9a354e8751685f4e897708053b347b4"
+    },
+    {
+      "path": "mini/proof/consumer-metadata/project.assets.json",
+      "bytes": 31111,
+      "sha256": "9f37739e7c1bc61ab2ad5e3c72c278185e167ce73e8a86a693bdd8e681e87233"
+    },
+    {
+      "path": "mini/run.json",
+      "bytes": 12934,
+      "sha256": "87c71dfa1e8a1e57f04293071b8dda698a78186ec539c523ad5c6792bbc3cebb"
+    }
+  ],
+  "coverage": {
+    "invariantsPerRun": 166,
+    "managedFrameworks": 15,
+    "fullNativeFiles": 18,
+    "miniNativeFiles": 7,
+    "fullExports": 2669,
+    "miniExports": 527,
+    "apkConsumersBuilt": 2,
+    "protobufObjects": 42,
+    "targetProbesCompiled": 1,
+    "deviceProbeExecutions": 0,
+    "nativeAotConsumers": 0
+  },
+  "$schema": "opencv-5.1.0-hosted-android-arm32-build-evidence.schema.json",
+  "archive": {
+    "path": "packaging/release/opencv-5.1.0-hosted-android-arm32-build/evidence.zip",
+    "bytes": 80501760,
+    "sha256": "ed80362368a47864868034155c604a2e0281abf4a105c3e2b72aab581695a452"
+  }
+}

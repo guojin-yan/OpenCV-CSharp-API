@@ -1725,6 +1725,11 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-hosted-android-arm64-build/evidence.zip",
         "scripts/Test-Android51Arm64BuildEvidence.py",
         "scripts/Test-Android51Arm64BuildEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build/evidence.zip",
+        "scripts/Test-Android51Arm32BuildEvidence.py",
+        "scripts/Test-Android51Arm32BuildEvidence.ps1",
         "scripts/Android51Arm32Build.py",
         "scripts/Test-Android51Arm32BuildWorkflow.py",
         "scripts/Test-Android51Arm32BuildWorkflow.ps1",
@@ -2831,6 +2836,12 @@ function Test-Record {
         $revision.CurrentHostedAndroid51Arm64DeviceValidated -eq $false -and
         $revision.CurrentHostedAndroid51Arm64ProtobufExecuted -eq $false -and
         $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false) -Issue 'Final closeout Android ARM64 build evidence must preserve pending device execution'
+    Assert-True -List $List -Condition ($revision.CurrentHostedAndroid51Arm32BuildValidated -eq $true -and
+        $revision.CurrentHostedAndroid51Arm32BuildEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.json' -and
+        $revision.CurrentHostedAndroid51Arm32BuildEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.json')).Sha256 -and
+        $revision.CurrentHostedAndroid51Arm32DeviceValidated -eq $false -and
+        $revision.CurrentHostedAndroid51Arm32ProtobufExecuted -eq $false -and
+        $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false) -Issue 'Final closeout Android ARM32 build evidence must preserve pending device execution'
     Assert-True -List $List -Condition ($revision.CurrentHostedAndroid51X86PreviewValidated -eq $true -and
         $revision.CurrentHostedAndroid51X86PreviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json' -and
         $revision.CurrentHostedAndroid51X86PreviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json')).Sha256 -and
@@ -3297,6 +3308,34 @@ Assert-FixtureRejected -Name 'ARM64 compile promoted to Protobuf execution' -Exp
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAndroid51Arm64ProtobufExecuted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing ARM32 cross-build execution' -ExpectedIssue 'Android ARM32 build evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51Arm32BuildValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'ARM32 receipt hash drift' -ExpectedIssue 'Android ARM32 build evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51Arm32BuildEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'ARM32 build promoted to device execution' -ExpectedIssue 'Android ARM32 build evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51Arm32DeviceValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'ARM32 compile promoted to Protobuf execution' -ExpectedIssue 'Android ARM32 build evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedAndroid51Arm32ProtobufExecuted = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

@@ -1854,6 +1854,11 @@ function Get-Record {
         "packaging/release/opencv-5.1.0-hosted-android-arm64-build/evidence.zip",
         "scripts/Test-Android51Arm64BuildEvidence.py",
         "scripts/Test-Android51Arm64BuildEvidence.ps1",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-android-arm32-build/evidence.zip",
+        "scripts/Test-Android51Arm32BuildEvidence.py",
+        "scripts/Test-Android51Arm32BuildEvidence.ps1",
         "scripts/Android51Arm32Build.py",
         "scripts/Test-Android51Arm32BuildWorkflow.py",
         "scripts/Test-Android51Arm32BuildWorkflow.ps1",
@@ -2715,6 +2720,10 @@ function Get-Record {
             CurrentHostedAndroid51Arm64BuildEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-android-arm64-build-evidence.json"
             CurrentHostedAndroid51Arm64DeviceValidated = $false
             CurrentHostedAndroid51Arm64ProtobufExecuted = $false
+            CurrentHostedAndroid51Arm32BuildValidated = $true
+            CurrentHostedAndroid51Arm32BuildEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-android-arm32-build-evidence.json"
+            CurrentHostedAndroid51Arm32DeviceValidated = $false
+            CurrentHostedAndroid51Arm32ProtobufExecuted = $false
             CurrentHostedAndroid51X86PreviewValidated = $true
             CurrentHostedAndroid51X86PreviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json"
             CurrentProtobuf51HostedLinuxArm64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-evidence.json"
