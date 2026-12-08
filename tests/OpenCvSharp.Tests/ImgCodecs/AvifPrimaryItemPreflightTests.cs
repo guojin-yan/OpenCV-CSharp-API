@@ -6,7 +6,7 @@ using ImgCodecsCv2 = JYPPX.OpenCvSharp.ImgCodecs.Cv2;
 
 namespace JYPPX.OpenCvSharp.Tests.ImgCodecs
 {
-    public class AvifPrimaryItemPreflightTests
+    public partial class AvifPrimaryItemPreflightTests
     {
         // Generated from a solid RGB (240,120,60) 2x3 image with Pillow 13.0.0, AVIF quality=95.
         // SHA256: 0632e166f06b0358e15b2cd202881d379e0ee761d01263686604e6b2585856ad.

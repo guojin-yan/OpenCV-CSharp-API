@@ -221,9 +221,10 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 int width;
                 int height;
                 PixelFacts pixelFacts;
-                bool headerKnown = TryReadAvifHeader(data, out width, out height, out pixelFacts);
+                MetadataFacts metadataFacts;
+                bool headerKnown = TryReadAvifHeader(data, out width, out height, out pixelFacts, out metadataFacts);
                 return Result("avif", width, height, headerKnown, 0, false, data.Length,
-                    default(MetadataFacts), pixelFacts);
+                    metadataFacts, pixelFacts);
             }
 
             if (data.Length >= 2 && data[0] == (byte)'B' && data[1] == (byte)'M')

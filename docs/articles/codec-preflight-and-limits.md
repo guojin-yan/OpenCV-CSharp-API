@@ -68,6 +68,18 @@ metadata/ICC 存储长度要求同样的核心结构闭合。iCCP 必须唯一�
 
 `PngHeaderPreflightTests` 覆盖 108 个实际用例，其中 61 个先在旧实现上失败；覆盖全部标准颜色/位深组合、调色板/tRNS/ICC/Exif 矛盾、严格策略、byte[]/Span/短读流、seek 恢复、每个严格前缀和五值逐字节 mutation。嵌入的 15 份手工编码 4x3 PNG 覆盖全部标准颜色/位深组合，其中 3 份为 Adam7，一份包含真实的 588 字节 sRGB ICC 和三种文本 chunk。PyPNG 0.20220715.0 独立核对全部原始存储样本，包括完整 16 位多通道值；Pillow 13.0.0 独立解码全部文件及调色板/tRNS 展开（多通道 16 位输出以 8 位暴露）。测试固定嵌入文件的长度和 SHA256，并在插入后重新核对。PNG mutation 必须在隔离进程证据中实际通过。编码通道始终取自 IHDR，调色板 PNG 为一个索引通道；预算将每个编码样本向上取整到字节，不推断色表/alpha 展开、最终 Mat 精度、native 可用性或峰值/累计分配量。
 
+## AVIF Primary ICC Storage / AVIF 主图 ICC 存储
+
+AVIF ICC facts follow the primary item's `pitm`/`ipma` associations. A unique nonempty `colr` property of type `prof` or `rICC` proves the stored profile length, excluding its four-byte colour type. A complete supported primary property walk with no ICC property proves zero bytes. One valid `nclx` may coexist with the ICC property. Unassociated and secondary-item properties do not supply the primary profile. The walk reuses the existing fixed association state, skips ICC contents without copying them and never allocates from a declared profile length.
+
+AVIF ICC 事实只来自主图的 `pitm`/`ipma` 关联。唯一且非空的 `prof`/`rICC` 类型 `colr` 属性可证明 profile 存储长度，不包括四字节颜色类型；完整可解析的主图属性中没有 ICC 时可证明为零。一个合法 `nclx` 可以与 ICC 共存，缩略图或未关联属性不提供主图 profile。解析复用既有有界关联状态，跳过 profile 内容，不复制 profile，也不按其声明长度分配内存。
+
+Empty, incomplete, unknown or duplicate colour declarations keep ICC size unknown while retaining independently proven dimensions and pixel facts. `RequireKnownIccProfileSize` rejects these inputs. `MaxIccProfileBytes` now rejects an oversized proven primary profile before native loading for byte[], Span and Stream input. Seekable streams retain their original position on acceptance and rejection. Complete metadata size, Exif/XMP extents, ICC contents/colour validity, native AVIF availability, frame count and final decoded precision remain independently unknown.
+
+空、截断、未知或重复颜色声明保留 ICC 大小未知，不丢弃独立证明的尺寸与像素事实；严格 ICC 选项拒绝这类输入。ICC 限额现在可在 byte[]、Span、Stream 进入 native 加载前拒绝已证明超限的主图 profile，可 seek 流在接受与拒绝时均恢复原位置。完整 metadata、Exif/XMP 范围、ICC 内容与色彩有效性、native AVIF 可用性、帧数及最终像素精度仍需独立证明。
+
+`AvifIccPreflightTests.cs` adds real ICC/no-ICC fixtures, narrow/wide associations, both ICC colour types, conflicting/malformed properties, exact budget boundaries, short-read streams, every strict prefix and five-value byte mutations. The same final 36 AVIF cases produce 13 failures with the former parser and pass on net8.0/net10.0 after the change. A 916-byte AVIF with a real 588-byte sRGB profile (SHA256 `b239d8108e959b80b3e71eef5792118afe67ef02fa82941f4fc02b5d97b398f1`) and the existing 315-byte no-ICC fixture were independently decoded with Pillow 13.0.0/libavif 1.4.2. Stored ICC bytes and image pixels were checked there. The bounded `colr` envelope rules were also reviewed against [libavif 1.4.2](https://github.com/AOMediaCodec/libavif/blob/v1.4.2/src/read.c); upstream sources are unchanged.
+
 ## Decode With A Budget / 带预算解码
 
 ~~~csharp

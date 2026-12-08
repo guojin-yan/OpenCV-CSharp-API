@@ -27,17 +27,20 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 TryReadAvifFileTypePayload(data, payloadOffset, payloadLength);
         }
 
-        private static bool TryReadAvifHeader(byte[] data, out int width, out int height, out PixelFacts pixelFacts)
+        private static bool TryReadAvifHeader(byte[] data, out int width, out int height, out PixelFacts pixelFacts,
+            out MetadataFacts metadataFacts)
         {
             width = 0;
             height = 0;
             pixelFacts = new PixelFacts();
+            metadataFacts = default(MetadataFacts);
             int offset = 0;
             bool sawFileType = false;
             bool sawMeta = false;
             int primaryWidth = 0;
             int primaryHeight = 0;
             PixelFacts primaryPixels = new PixelFacts();
+            MetadataFacts primaryMetadata = default(MetadataFacts);
 
             while (offset < data.Length)
             {
@@ -58,7 +61,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 else if (IsAvifBoxType(data, offset + 4, 'm', 'e', 't', 'a'))
                 {
                     if (sawMeta || !TryReadAvifMeta(data, payloadOffset, payloadLength,
-                        out primaryWidth, out primaryHeight, out primaryPixels)) return false;
+                        out primaryWidth, out primaryHeight, out primaryPixels, out primaryMetadata)) return false;
                     sawMeta = true;
                 }
                 offset = next;
@@ -68,6 +71,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
             width = primaryWidth;
             height = primaryHeight;
             pixelFacts = primaryPixels;
+            metadataFacts = primaryMetadata;
             return true;
         }
 
@@ -84,11 +88,12 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
         }
 
         private static bool TryReadAvifMeta(byte[] data, int payloadOffset, int payloadLength,
-            out int width, out int height, out PixelFacts pixelFacts)
+            out int width, out int height, out PixelFacts pixelFacts, out MetadataFacts metadataFacts)
         {
             width = 0;
             height = 0;
             pixelFacts = new PixelFacts();
+            metadataFacts = default(MetadataFacts);
             if (payloadLength < 4 || ReadBe32(data, payloadOffset) != 0) return false;
             int offset = payloadOffset + 4;
             int end = payloadOffset + payloadLength;
@@ -127,15 +132,16 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 offset = next;
             }
             return primaryItemId != 0 && sawIprp &&
-                TryReadAvifIprp(data, iprpOffset, iprpLength, primaryItemId, out width, out height, out pixelFacts);
+                TryReadAvifIprp(data, iprpOffset, iprpLength, primaryItemId, out width, out height, out pixelFacts, out metadataFacts);
         }
 
         private static bool TryReadAvifIprp(byte[] data, int payloadOffset, int payloadLength, uint primaryItemId,
-            out int width, out int height, out PixelFacts pixelFacts)
+            out int width, out int height, out PixelFacts pixelFacts, out MetadataFacts metadataFacts)
         {
             width = 0;
             height = 0;
             pixelFacts = new PixelFacts();
+            metadataFacts = default(MetadataFacts);
             int end = payloadOffset + payloadLength;
             int offset;
             int ipcoOffset;
@@ -232,7 +238,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 if (primaryIndices[index] == primaryIndices[index - 1]) return false;
             }
             return TryReadAvifPrimaryProperties(data, ipcoOffset, ipcoEnd, primaryIndices, primaryCount,
-                out width, out height, out pixelFacts);
+                out width, out height, out pixelFacts, out metadataFacts);
         }
 
         private static bool TryAdvanceAvifAssociation(byte[] data, ref AvifAssociationCursor cursor)
@@ -254,15 +260,18 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
         }
 
         private static bool TryReadAvifPrimaryProperties(byte[] data, int offset, int end, int[] indices, int count,
-            out int width, out int height, out PixelFacts pixelFacts)
+            out int width, out int height, out PixelFacts pixelFacts, out MetadataFacts metadataFacts)
         {
             width = 0;
             height = 0;
             pixelFacts = new PixelFacts();
+            metadataFacts = default(MetadataFacts);
             int propertyIndex = 0;
             int selectedIndex = 0;
             bool sawDimensions = false;
             bool sawPixels = false;
+            bool iccSizeKnown = true, sawIcc = false, sawNclx = false;
+            long iccBytes = 0;
             while (offset < end && selectedIndex < count)
             {
                 int next;
@@ -304,9 +313,38 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                         }
                         sawPixels = true;
                     }
+                    else if (IsAvifBoxType(data, offset + 4, 'c', 'o', 'l', 'r'))
+                    {
+                        // Only primary-item associations describe this image's profile. Unknown,
+                        // incomplete or conflicting colour properties cannot prove ICC absence.
+                        // Keep independent size/pixel facts, and let strict ICC admission reject.
+                        if (payloadLength < 4) iccSizeKnown = false;
+                        else if (IsAvifBoxType(data, payloadOffset, 'p', 'r', 'o', 'f') ||
+                            IsAvifBoxType(data, payloadOffset, 'r', 'I', 'C', 'C'))
+                        {
+                            if (sawIcc || payloadLength == 4) iccSizeKnown = false;
+                            sawIcc = true;
+                            // The four-byte colour_type is not part of the stored ICC profile.
+                            // A nonempty envelope does not assert that the ICC contents are valid.
+                            iccBytes = payloadLength - 4;
+                        }
+                        else if (IsAvifBoxType(data, payloadOffset, 'n', 'c', 'l', 'x'))
+                        {
+                            if (sawNclx || payloadLength < 11 || (data[payloadOffset + 10] & 127) != 0)
+                                iccSizeKnown = false;
+                            sawNclx = true;
+                        }
+                        else iccSizeKnown = false;
+                    }
                 }
                 offset = next;
             }
+            if (sawDimensions && iccSizeKnown)
+            {
+                metadataFacts.IccProfileBytes = iccBytes;
+                metadataFacts.IccProfileSizeKnown = true;
+            }
+            // Exif/XMP item extents and other metadata are not measured by this property walk.
             return sawDimensions;
         }
 

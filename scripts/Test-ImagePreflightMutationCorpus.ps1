@@ -25,6 +25,8 @@ $gifTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/GifMetadataPre
 if (-not (Test-Path -LiteralPath $gifTestPath -PathType Leaf)) { throw 'GIF metadata admission tests are missing.' }
 $avifTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/AvifPrimaryItemPreflightTests.cs'
 if (-not (Test-Path -LiteralPath $avifTestPath -PathType Leaf)) { throw 'AVIF primary item admission tests are missing.' }
+$avifIccTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/AvifIccPreflightTests.cs'
+if (-not (Test-Path -LiteralPath $avifIccTestPath -PathType Leaf)) { throw 'AVIF primary ICC admission tests are missing.' }
 $jpegTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/JpegMarkerPreflightTests.cs'
 if (-not (Test-Path -LiteralPath $jpegTestPath -PathType Leaf)) { throw 'JPEG marker admission tests are missing.' }
 $apngTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/ApngFramePreflightTests.cs'
@@ -289,6 +291,15 @@ foreach ($framework in $frameworks) {
             @{ Name = 'IdentifyNeverLetsBmpV5ProfilesOverlapHeaders'; Count = 2 },
             @{ Name = 'IdentifyReadsRealBmpDibAndPaletteFixtures'; Count = 10 })) {
         if (@($results | Where-Object { ([string]$_.testName).Contains($regression.Name) -and [string]$_.outcome -ceq 'Passed' }).Count -ne $regression.Count) { throw "All $($regression.Count) BMP cases must pass on ${framework}: $($regression.Name)" }
+    }
+    foreach ($regression in @(
+            @{ Name = 'IdentifyAvifIccCountsOnlyStoredProfileBytes'; Count = 4 },
+            @{ Name = 'IdentifyAvifIccUsesOnlyPrimaryAssociations'; Count = 4 },
+            @{ Name = 'IdentifyAvifIccKeepsAmbiguousOrMalformedColourUnknown'; Count = 8 },
+            @{ Name = 'IdentifyAvifIccReadsActualEncodedSrgbProfile'; Count = 1 },
+            @{ Name = 'IdentifyAvifIccRejectsOversizedProfileBeforeNativeDecode'; Count = 1 },
+            @{ Name = 'IdentifyDeterministicMutationCorpusAvifIccPreservesFactBoundaries'; Count = 1 })) {
+        if (@($results | Where-Object { ([string]$_.testName).Contains($regression.Name) -and [string]$_.outcome -ceq 'Passed' }).Count -ne $regression.Count) { throw "AVIF ICC cases must actually pass on ${framework}: $($regression.Name)" }
     }
     Write-Host "IMAGE_PREFLIGHT_MUTATION_FRAMEWORK_OK framework=$framework tests_passed=$($counters.passed) timeout_seconds=$TimeoutSeconds trx=$trxPath"
     $process.Dispose()
