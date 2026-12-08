@@ -28,8 +28,8 @@ Require (($manifest.changedInputs.path -join '|') -ceq ($expected -join '|')) 'T
 $guardReviewCommit = '8748ee87fde9a226789ffafeefd11ca530d07a22'
 $guardReviewHashes = @{
     'scripts/Test-V510ChangeLedger.ps1' = '3fb17556f21707b892fdcb41c7848aa8992a19194637478caf396aeccf1b2356'
-    'scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1' = '910539b3ca3f714705f74cc792c561c06a313c532f89bb5bea28bf2a756f3ac4'
-    'scripts/Test-GenericLinuxHosted51Evidence.ps1' = '462f574fc3cb2e79ab1fae44ceecd44b8e610a7d168c3611a66db4d32738a69c'
+    'scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1' = '69780b3fbd3966508742643aaf73e5a412c44bca48c3fdee8969815f07c47f95'
+    'scripts/Test-GenericLinuxHosted51Evidence.ps1' = '033bdb68e5ac3f0f9d4ae9caef9685db1e9b5f73e6d5cd68eaf49a73fbafd555'
     'scripts/Test-LifecycleRefreshHosted51Evidence.ps1' = '0ccc58f7d1d69be675db17f7b2792b11b969d10c5f05c1fda88d242a4fc1d8ea'
 }
 function Assert-WorkflowGuardReview([string]$Path, [string]$Current, [string]$Previous, [string]$Baseline, $Entry) {

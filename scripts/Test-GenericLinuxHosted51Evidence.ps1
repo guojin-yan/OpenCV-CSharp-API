@@ -5,6 +5,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
+. (Join-Path $PSScriptRoot 'AvifIcc51History.Common.ps1')
 . (Join-Path $PSScriptRoot 'RuntimeInput51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/runtime/opencv-5.1.0-hosted-x64-preview-evidence.json'
@@ -43,8 +44,7 @@ function Test-Record($Record, [bool]$Artifacts) {
         'scripts/Test-RuntimeAvailabilityWorkflowReleaseSurface.ps1', 'scripts/New-ReleaseCandidateFinalCloseout.ps1',
         'scripts/Test-ReleaseCandidateFinalCloseout.ps1', 'packaging/release/local-release-candidate-closeout.json')
     Assert-True (@($changes | Where-Object { $_ -cnotin $allowed }).Count -eq 0) 'x64 producer reuse changed a native build input.'
-    $nativeScopes = @('src', 'Directory.Build.props', 'LICENSE', 'nuget', 'packaging/runtime/JYPPX.OpenCV.runtime', 'packaging/runtime/patches')
-    Assert-Reviewed51HistoricalScope $repo $Record.packageSourceCommit $nativeScopes
+    Assert-AvifIcc51HistoricalPackageScope $repo $Record.packageSourceCommit
     $expectedInputs = @('.github/workflows/runtime-input.yml', '.github/workflows/pack.yml', 'Directory.Build.props',
         'packaging/runtime/runtime-generic-linux-preview-matrix.json', 'packaging/runtime/runtime-package-matrix.json', 'packaging/runtime/runtime-distro-rid-graph.json',
         'scripts/Build-OpenCV.ps1', 'scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInputArtifact.ps1', 'scripts/New-GenericLinuxPreviewPackage.ps1',

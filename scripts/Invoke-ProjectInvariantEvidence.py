@@ -48,7 +48,9 @@ def main():
     executed.mkdir()
     for name in ['Test-ProjectInvariants.ps1', 'RepositoryScan.Common.ps1', 'Test-RepositoryScanScope.ps1',
                  'Test-VersionNeutralNaming.ps1', 'Test-ConsumerFacingNaming.ps1', 'Test-PackageMetadataNeutrality.ps1',
-                 'Invoke-ProjectInvariantEvidence.py']:
+                 'AvifIcc51History.Common.ps1', 'Test-AvifIcc51HistoricalPackageScope.ps1',
+                 'Test-GenericLinuxArm64Hosted51Evidence.ps1', 'Test-GenericLinuxHosted51Evidence.ps1',
+                 'Test-Default51PatchFlowEvidence.ps1', 'Invoke-ProjectInvariantEvidence.py']:
         (executed / name).write_bytes((repo / 'scripts' / name).read_bytes())
     (executed / 'local-release-candidate-closeout.json').write_bytes(before)
     started = utc()

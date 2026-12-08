@@ -56,6 +56,11 @@ function Invoke-InvariantGuard {
 
 $guards = @(
     [pscustomobject]@{
+        Name = "AVIF managed evolution with immutable Linux package sources"
+        Script = Join-Path $repo "scripts/Test-AvifIcc51HistoricalPackageScope.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Repository archive text and metadata scan scope"
         Script = Join-Path $repo "scripts/Test-RepositoryScanScope.ps1"
         Arguments = @("-RepositoryRoot", $repo)

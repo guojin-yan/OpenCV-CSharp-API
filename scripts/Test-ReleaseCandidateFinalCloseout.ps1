@@ -2058,6 +2058,8 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-NuGetRepositorySignedPackage.ps1",
         "scripts/Test-NuGetRepositorySigningBoundary.ps1",
         "scripts/Test-ImageAdapterLicenseGate.ps1",
+        "scripts/AvifIcc51History.Common.ps1",
+        "scripts/Test-AvifIcc51HistoricalPackageScope.ps1",
         "scripts/RepositoryScan.Common.ps1",
         "scripts/Test-RepositoryScanScope.ps1",
         "scripts/Test-VersionNeutralNaming.ps1",

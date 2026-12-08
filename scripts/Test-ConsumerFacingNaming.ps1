@@ -124,6 +124,8 @@ $compiledActiveLeakChecks = foreach ($check in $activeLeakChecks) {
 }
 $compatibilityTokenRegex = [System.Text.RegularExpressions.Regex]::new($compatibilityTokenPattern, $regexOptions)
 $compatibilityContextRegex = [System.Text.RegularExpressions.Regex]::new($compatibilityContextPattern, $regexOptions)
+$contentPrefilter = [Text.RegularExpressions.Regex]::new(
+    '(?m)(?:' + ((@($activeLeakChecks.Pattern) + @($compatibilityTokenPattern)) -join '|') + ')', $regexOptions)
 
 $violations = [System.Collections.Generic.List[object]]::new()
 $files = [System.Collections.Generic.List[object]]::new()
@@ -146,6 +148,7 @@ foreach ($file in $files) {
     $lineNumber = 0
 
     try {
+        if (-not $contentPrefilter.IsMatch([IO.File]::ReadAllText($file.FullName))) { continue }
         foreach ($line in [System.IO.File]::ReadLines($file.FullName)) {
             $lineNumber++
 

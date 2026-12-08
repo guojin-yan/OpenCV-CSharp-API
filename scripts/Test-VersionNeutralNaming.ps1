@@ -244,6 +244,9 @@ $compiledContextualFixedMajorContentChecks = foreach ($check in $contextualFixed
         Regex = [System.Text.RegularExpressions.Regex]::new($check.Pattern, $regexOptions)
     }
 }
+$contentPrefilter = [Text.RegularExpressions.Regex]::new(
+    '(?m)(?:' + ((@($checks.Pattern) + @($activeContentChecks.Pattern) + @($contextualFixedMajorContentChecks.Pattern)) -join '|') + ')',
+    $regexOptions)
 
 function Get-ScannableFiles {
     param(
@@ -317,6 +320,9 @@ foreach ($file in $files) {
 
     $lineNumber = 0
     try {
+        # Most files have no candidate spelling. A multiline prefilter uses the
+        # same patterns; matching files still receive the original line/context checks.
+        if (-not $contentPrefilter.IsMatch([IO.File]::ReadAllText($file.FullName))) { continue }
         foreach ($line in [System.IO.File]::ReadLines($file.FullName)) {
             $lineNumber++
             foreach ($check in $compiledChecks) {
