@@ -1,0 +1,586 @@
+{
+  "$schema": "perf-001-5.1.0-baseline.schema.json",
+  "schemaVersion": 1,
+  "status": "measured-baseline",
+  "openCvVersion": "5.1.0",
+  "sourceCommit": "5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035",
+  "sourceInputSet": {
+    "paths": [
+      "Directory.Build.props",
+      "src/OpenCvSharp",
+      "tools/CodecBenchmark",
+      "tools/TypedMatBenchmark",
+      "tools/ScenarioBenchmark",
+      "tests/OpenCvSharp.Tests/Dnn/Fixtures/identity-opset13.onnx.base64",
+      "scripts/ModernApi51Evidence.Common.ps1",
+      "scripts/LocalPackageSbom51.Common.ps1",
+      "scripts/Performance51.Common.ps1",
+      "scripts/Measure-Performance51Evidence.ps1"
+    ],
+    "fileCount": 884,
+    "sha256": "c4dc54625f2ebdc01a7ca19c10be0728567246bd541d99d0bfa228359e960534"
+  },
+  "measuredAtUtc": "2026-12-08T06:18:37Z",
+  "runner": {
+    "os": "Microsoft Windows 10.0.26300",
+    "architecture": "x64",
+    "configuration": "Release",
+    "dotnetSdk": "10.0.401",
+    "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "logicalProcessors": 16,
+    "stopwatchFrequency": 10000000,
+    "dotnetRuntimes": [
+      "Microsoft.AspNetCore.App 3.1.32",
+      "Microsoft.AspNetCore.App 5.0.17",
+      "Microsoft.AspNetCore.App 6.0.36",
+      "Microsoft.AspNetCore.App 7.0.20",
+      "Microsoft.AspNetCore.App 8.0.27",
+      "Microsoft.AspNetCore.App 8.0.31",
+      "Microsoft.AspNetCore.App 9.0.16",
+      "Microsoft.AspNetCore.App 9.0.20",
+      "Microsoft.AspNetCore.App 10.0.12",
+      "Microsoft.NETCore.App 3.1.32",
+      "Microsoft.NETCore.App 5.0.17",
+      "Microsoft.NETCore.App 6.0.36",
+      "Microsoft.NETCore.App 7.0.20",
+      "Microsoft.NETCore.App 8.0.27",
+      "Microsoft.NETCore.App 8.0.31",
+      "Microsoft.NETCore.App 9.0.16",
+      "Microsoft.NETCore.App 9.0.20",
+      "Microsoft.NETCore.App 10.0.12",
+      "Microsoft.WindowsDesktop.App 3.1.32",
+      "Microsoft.WindowsDesktop.App 5.0.17",
+      "Microsoft.WindowsDesktop.App 6.0.36",
+      "Microsoft.WindowsDesktop.App 7.0.20",
+      "Microsoft.WindowsDesktop.App 8.0.27",
+      "Microsoft.WindowsDesktop.App 8.0.31",
+      "Microsoft.WindowsDesktop.App 9.0.16",
+      "Microsoft.WindowsDesktop.App 9.0.20",
+      "Microsoft.WindowsDesktop.App 10.0.12"
+    ]
+  },
+  "runtimePackage": {
+    "evidence": {
+      "path": "packaging/release/opencv-5.1.0-local-sbom-evidence.json",
+      "sha256": "0330bb4728b00f795c162c3ccf2e046be4d19617c0cc9098c7eaed9a3578d688"
+    },
+    "artifactPath": "artifacts/opencv-5.1.0-local-candidate/39c73be01bb1a568d9db4051f75ca1516bdfae51/nupkg-win-x64-full/JYPPX.OpenCV.runtime.win-x64.5.1.0.nupkg",
+    "fileName": "JYPPX.OpenCV.runtime.win-x64.5.1.0.nupkg",
+    "sourceCommit": "39c73be01bb1a568d9db4051f75ca1516bdfae51",
+    "bytes": 29088880,
+    "sha256": "fe58985b2909978a6e2d80cc6dec3df5e0e08c5f015019359f0d77ffd611f921",
+    "payload": [
+      {
+        "name": "JYPPX.OpenCV.Native.dll",
+        "bytes": 1894912,
+        "sha256": "df3bb6b53e1d67d081eb984ff0e71817a892904808ff829533f43be2d7c66656"
+      },
+      {
+        "name": "opencv_alphamat510.dll",
+        "bytes": 466944,
+        "sha256": "6d84d33cd04b583645b6326b3144cdc37c0cae06c83f323cf47d342c801c161d"
+      },
+      {
+        "name": "opencv_bgsegm510.dll",
+        "bytes": 410624,
+        "sha256": "338a2b66744291181ef7529201e837ea847813b4631127a4550928d221f406b4"
+      },
+      {
+        "name": "opencv_bioinspired510.dll",
+        "bytes": 275968,
+        "sha256": "3af58fc0b458d5096984c85b6bb46a2a06f49ce53bc151560039c625e3d231b4"
+      },
+      {
+        "name": "opencv_calib510.dll",
+        "bytes": 1124864,
+        "sha256": "ff19683bd993c15af40df58b0daa8ae75561029697ac203a9353801fe1df23d7"
+      },
+      {
+        "name": "opencv_core510.dll",
+        "bytes": 10464256,
+        "sha256": "6888f84e2b2ebe707e0a093ef2b3be9f500ea8bab1b60eea7a468060635be403"
+      },
+      {
+        "name": "opencv_dnn510.dll",
+        "bytes": 15418880,
+        "sha256": "6b1d0a3eee3ef20c57affaeb188b77a3ee81a3421b52927cbe6c608eb9c06efc"
+      },
+      {
+        "name": "opencv_face510.dll",
+        "bytes": 1117696,
+        "sha256": "00f950bb0083a5a6d7194a663ee549e3465be407ff0987db2f5c901817ab98ed"
+      },
+      {
+        "name": "opencv_features510.dll",
+        "bytes": 1451008,
+        "sha256": "f7c2098d547baa39567edc1f29d73a519bf0631b1b77bf31b99b3bed7b297413"
+      },
+      {
+        "name": "opencv_flann510.dll",
+        "bytes": 703488,
+        "sha256": "45d860283c0f8494bcdc5e6d495e0e6a13755a6108e8510b8a769763c4f3a549"
+      },
+      {
+        "name": "opencv_fuzzy510.dll",
+        "bytes": 171520,
+        "sha256": "e5ac5cf387a6dedfe7cb8af1909383497da109719b7f8bafb61ecb09e991f966"
+      },
+      {
+        "name": "opencv_geometry510.dll",
+        "bytes": 5060096,
+        "sha256": "a6b5a7f54568cee502d1ab36502ff50b2d915582f146fc8de2adc04ab0dcca8b"
+      },
+      {
+        "name": "opencv_hfs510.dll",
+        "bytes": 450560,
+        "sha256": "80b6f288e1647f11ebcc8ecaca6c308458e341898b9430e42b9c15e45c82d49e"
+      },
+      {
+        "name": "opencv_highgui510.dll",
+        "bytes": 695296,
+        "sha256": "3096edc4110df7fc5e2e0444e6da43fa894bab6ac1e1d931b87718a050b651e5"
+      },
+      {
+        "name": "opencv_img_hash510.dll",
+        "bytes": 234496,
+        "sha256": "54bb857911633adb6ba36156b31cc1d49fb1e26915761555f8d585303ad7b744"
+      },
+      {
+        "name": "opencv_imgcodecs510.dll",
+        "bytes": 3518976,
+        "sha256": "d64f7347a182b2a64817db661a74ff827ad97c72c040273501f946eb2d10e382"
+      },
+      {
+        "name": "opencv_imgproc510.dll",
+        "bytes": 10991104,
+        "sha256": "7a9e3c382f6013521f08e037810a2e7b5a8fe1cfd9c763c509a79fcd76198b1e"
+      },
+      {
+        "name": "opencv_intensity_transform510.dll",
+        "bytes": 403968,
+        "sha256": "74fb147fe3f98c633faa7d0cc6fc800fdb232a543a62ccaa7c4a0ed2557ebf0b"
+      },
+      {
+        "name": "opencv_line_descriptor510.dll",
+        "bytes": 395776,
+        "sha256": "648a5eeb941641273193205352499e481fd4271c6554d592743818997d438fdf"
+      },
+      {
+        "name": "opencv_ml510.dll",
+        "bytes": 1047040,
+        "sha256": "e52a4ef734a69a496a6ca17ad7d3ca7d5c7586b3b377bc467fa5cf56f246fa39"
+      },
+      {
+        "name": "opencv_objdetect510.dll",
+        "bytes": 2650624,
+        "sha256": "33cfde5e4c6632f343118e0bea50d8ff4f472e93e9ad0b59d48925182a6c6579"
+      },
+      {
+        "name": "opencv_optflow510.dll",
+        "bytes": 1091584,
+        "sha256": "c446e2eb0dd1797d448967d6b8b7e3f582e519e859754f75bff716aa4231bf68"
+      },
+      {
+        "name": "opencv_phase_unwrapping510.dll",
+        "bytes": 161792,
+        "sha256": "2412985667bb425abd8755611e49ef51a2febd3c50ce539083be489542f31b7a"
+      },
+      {
+        "name": "opencv_photo510.dll",
+        "bytes": 1440768,
+        "sha256": "75cdfabe2dab880da68d1096bcd4ca24625452db0c250d5540c62bb678d1332c"
+      },
+      {
+        "name": "opencv_plot510.dll",
+        "bytes": 141824,
+        "sha256": "df310dbcbcb457dfefda832e6d0ec677a658c72b4b0f96cf8ce383eb5377831b"
+      },
+      {
+        "name": "opencv_ptcloud510.dll",
+        "bytes": 2217472,
+        "sha256": "271c50525455600367099feebf0d997a78c99a15af3fcff4d32faa040d240bb5"
+      },
+      {
+        "name": "opencv_quality510.dll",
+        "bytes": 217600,
+        "sha256": "0f4bb129cd699c3d172def174399ac92e00779e5a899a5d9da4cb3021107b1b2"
+      },
+      {
+        "name": "opencv_rapid510.dll",
+        "bytes": 230912,
+        "sha256": "5eaaa901e1ac26ac651cf7b3770b5a92f11ebd331adebd0fa73566149182736c"
+      },
+      {
+        "name": "opencv_reg510.dll",
+        "bytes": 243712,
+        "sha256": "fdf9fafff7cb3bf012597fee79d424f7c3480501ea2b589485d44d1a9b86df74"
+      },
+      {
+        "name": "opencv_saliency510.dll",
+        "bytes": 325632,
+        "sha256": "b6d4c4ec48c38760b04c76fbdc1fbda130be5616b87c7c3a58a64db7ca33dace"
+      },
+      {
+        "name": "opencv_shape510.dll",
+        "bytes": 334848,
+        "sha256": "c5c009361fab5e9a27b01c1099a036915d1eae7a2557803391b706ccd5a0e182"
+      },
+      {
+        "name": "opencv_stereo510.dll",
+        "bytes": 334848,
+        "sha256": "58922e789a19989540b083401fe0cd3bb65c45fbb43738242f6c751282362a3f"
+      },
+      {
+        "name": "opencv_stitching510.dll",
+        "bytes": 1683456,
+        "sha256": "1c34321ef1a5775f199eae97d5eaaa090df766c932afa24530fb82ae925252be"
+      },
+      {
+        "name": "opencv_structured_light510.dll",
+        "bytes": 227840,
+        "sha256": "5d7d32217bcd822acd00b073ccb1d06036455704978a9a1edd262a5649c601f3"
+      },
+      {
+        "name": "opencv_surface_matching510.dll",
+        "bytes": 805376,
+        "sha256": "568ba584938bb88185407349f1edb09e2619a251d9ccd945a60484b260e4d4a0"
+      },
+      {
+        "name": "opencv_tracking510.dll",
+        "bytes": 2908672,
+        "sha256": "ac184d08d971a079fe9f53a6be443cb1fd850fad8c0ec3d3b66a7bdc6a6437a2"
+      },
+      {
+        "name": "opencv_video510.dll",
+        "bytes": 1256960,
+        "sha256": "5888b99835e548972ead58e732da8b8cf0bfe46c9c8065c7ee4b207d8d325f69"
+      },
+      {
+        "name": "opencv_videoio510.dll",
+        "bytes": 1007104,
+        "sha256": "4140341b2cd0599e283257a2bb23b10752f2f9854405ebfc34acc9a97a5f66b5"
+      },
+      {
+        "name": "opencv_xfeatures2d510.dll",
+        "bytes": 3503616,
+        "sha256": "63d6b6f471bc1973426d4e5b9abe04cf829da61e25ec06d7e6a234ba8f1f3af1"
+      },
+      {
+        "name": "opencv_ximgproc510.dll",
+        "bytes": 2313216,
+        "sha256": "693d752859c9adfc92b67d94be9c3ce8bec967c4c082323fd3f02b4ff09dedae"
+      },
+      {
+        "name": "opencv_xobjdetect510.dll",
+        "bytes": 571904,
+        "sha256": "65678a14328b84ef4ba2431a373a37b710c56e8230de47c7de65b47c573223b7"
+      },
+      {
+        "name": "opencv_xphoto510.dll",
+        "bytes": 1028608,
+        "sha256": "a53ac3f7360e30209cc711689821331c925fda4ee7b64b5f43e3d39e9dbb6440"
+      },
+      {
+        "name": "opencv_xstereo510.dll",
+        "bytes": 413696,
+        "sha256": "054e543e492b464e7fee1a3d7b26a6a414125b7c8175dab3449b57bb4b1a2de6"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "round": 1,
+      "scenario": "codec",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "51f6e8ad02ef5c001fa7110001402e815548e206f40235cd736859ad8f82ee8e",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"rows\":64,\"columns\":64,\"inputBytes\":12288,\"inputSha256\":\"518f05b99bd5822f768487e0c9c969b3f6b5ba24f1b1531df4231f674413a0af\",\"encodedBytes\":320,\"encodedSha256\":\"6b6e6ecadaaf63226bc2c438ecd4c97aee334bce425ddee6e5185766646c2779\",\"encodeByteArray\":{\"managedAllocatedBytes\":37640,\"encodedBytes\":320,\"elapsedTicks\":74084},\"encodeBufferWriter\":{\"managedAllocatedBytes\":40840,\"encodedBytes\":320,\"elapsedTicks\":69966},\"encodeBufferWriterReused\":{\"managedAllocatedBytes\":3240,\"encodedBytes\":320,\"elapsedTicks\":74585,\"getSpanCalls\":100,\"advanceCalls\":100,\"writerCapacity\":4096,\"writerReused\":true},\"decodeByteArray\":{\"managedAllocatedBytes\":7240,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":66811},\"decodeSpanWithPreflight\":{\"managedAllocatedBytes\":60840,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":57453},\"decodeStreamWithPreflight\":{\"managedAllocatedBytes\":8296040,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":83161}}",
+      "stdoutSha256": "1a10bcf8dd6ca9b90e6b1e88660e95c20dc29664b621534841a5bd746769d837",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 1,
+      "scenario": "typedMat",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "a6f45589b2f64a508a959d7b040f178023d902d50bad32672fe21fe4b51d1347",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":9931,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":69535,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":73234,\"checksum\":10077200}}",
+      "stdoutSha256": "6ed56fb972e1ff39dca65cfd338676127dab5de0f9565c62bc53599e80477e17",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 1,
+      "scenario": "typedMat",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "74b29789b099d57ef092725be519c5861efa81a1388be6202bd5f0edad739b8a",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":11263,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":60239,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":70693,\"checksum\":10077200}}",
+      "stdoutSha256": "f4075d847f5544c8cec375b75bef9b8b823f694f6e918f75a3b5f4ca40868a74",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 1,
+      "scenario": "scenario",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "e58bd57398cc117309282f3fa2ff9988363b1262415d8542f4f1283f2cc9229b",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"video\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"frameCount\":3,\"rows\":24,\"columns\":32,\"codec\":\"MJPG\",\"fileBytes\":6288,\"fileSha256\":\"3137a5dc45d1dadf29aee22d2eb140a55c31fe240a80fe66dd4cc069fe27fd56\",\"metric\":{\"managedAllocatedBytes\":1306496,\"elapsedTicks\":19639566,\"checksum\":46555200,\"baselineWorkingSetBytes\":40448000,\"peakWorkingSetBytes\":43012096}},\"dnn\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"modelBytes\":147,\"modelSha256\":\"326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744\",\"outputName\":\"output\",\"outputChecksum\":1000000,\"profileTickCount\":2300,\"profileLayerCount\":1,\"weightsBytes\":0,\"blobBytes\":16,\"metric\":{\"managedAllocatedBytes\":385152,\"elapsedTicks\":4110520,\"checksum\":1000000,\"baselineWorkingSetBytes\":44953600,\"peakWorkingSetBytes\":45215744}},\"limitations\":[\"Elapsed ticks and process working-set values are runner-specific regression evidence.\",\"WorkingSet64 is the Windows process RSS-equivalent used by this benchmark; it is sampled between operations.\",\"The video path uses a temporary MJPG AVI and exercises file-backed VideoIO, not camera or network backends.\",\"The DNN path uses the fixed 147-byte identity ONNX fixture and the OpenCV CPU backend.\"]}",
+      "stdoutSha256": "ca482098a26627f37c63b3d7fe444723a5c6beb50a1c3bd9fdb39d436040129c",
+      "stderr": "[ WARN:0@2.124] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now\r\n",
+      "stderrSha256": "2d8e852929ef71eaa9a9054034e2dc702243de29359e153b95ecae3d771a378f",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 2,
+      "scenario": "codec",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "51f6e8ad02ef5c001fa7110001402e815548e206f40235cd736859ad8f82ee8e",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"rows\":64,\"columns\":64,\"inputBytes\":12288,\"inputSha256\":\"518f05b99bd5822f768487e0c9c969b3f6b5ba24f1b1531df4231f674413a0af\",\"encodedBytes\":320,\"encodedSha256\":\"6b6e6ecadaaf63226bc2c438ecd4c97aee334bce425ddee6e5185766646c2779\",\"encodeByteArray\":{\"managedAllocatedBytes\":37640,\"encodedBytes\":320,\"elapsedTicks\":69418},\"encodeBufferWriter\":{\"managedAllocatedBytes\":40840,\"encodedBytes\":320,\"elapsedTicks\":69546},\"encodeBufferWriterReused\":{\"managedAllocatedBytes\":3240,\"encodedBytes\":320,\"elapsedTicks\":66274,\"getSpanCalls\":100,\"advanceCalls\":100,\"writerCapacity\":4096,\"writerReused\":true},\"decodeByteArray\":{\"managedAllocatedBytes\":7240,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":65756},\"decodeSpanWithPreflight\":{\"managedAllocatedBytes\":60840,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":53284},\"decodeStreamWithPreflight\":{\"managedAllocatedBytes\":8296040,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":76877}}",
+      "stdoutSha256": "757e3197deababf5f20f4ed3b8da126c3d585f7aee9d4ad5af5fbe11e3b7adca",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 2,
+      "scenario": "typedMat",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "a6f45589b2f64a508a959d7b040f178023d902d50bad32672fe21fe4b51d1347",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":9837,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":66566,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":75217,\"checksum\":10077200}}",
+      "stdoutSha256": "79cf518aefcf98ccd3e53520a964ce4e89d7318ee2f8122f8020729c503bcf0d",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 2,
+      "scenario": "typedMat",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "74b29789b099d57ef092725be519c5861efa81a1388be6202bd5f0edad739b8a",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":11702,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":55976,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":69238,\"checksum\":10077200}}",
+      "stdoutSha256": "04776f73b7edae95cf23e5dda26b9f5d8a36adec15169d853aaf14555aebdf84",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 2,
+      "scenario": "scenario",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "e58bd57398cc117309282f3fa2ff9988363b1262415d8542f4f1283f2cc9229b",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"video\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"frameCount\":3,\"rows\":24,\"columns\":32,\"codec\":\"MJPG\",\"fileBytes\":6288,\"fileSha256\":\"3137a5dc45d1dadf29aee22d2eb140a55c31fe240a80fe66dd4cc069fe27fd56\",\"metric\":{\"managedAllocatedBytes\":1306496,\"elapsedTicks\":18503690,\"checksum\":46555200,\"baselineWorkingSetBytes\":40493056,\"peakWorkingSetBytes\":43126784}},\"dnn\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"modelBytes\":147,\"modelSha256\":\"326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744\",\"outputName\":\"output\",\"outputChecksum\":1000000,\"profileTickCount\":2300,\"profileLayerCount\":1,\"weightsBytes\":0,\"blobBytes\":16,\"metric\":{\"managedAllocatedBytes\":385024,\"elapsedTicks\":4193730,\"checksum\":1000000,\"baselineWorkingSetBytes\":45047808,\"peakWorkingSetBytes\":45314048}},\"limitations\":[\"Elapsed ticks and process working-set values are runner-specific regression evidence.\",\"WorkingSet64 is the Windows process RSS-equivalent used by this benchmark; it is sampled between operations.\",\"The video path uses a temporary MJPG AVI and exercises file-backed VideoIO, not camera or network backends.\",\"The DNN path uses the fixed 147-byte identity ONNX fixture and the OpenCV CPU backend.\"]}",
+      "stdoutSha256": "1466f725e3a3ab3e57d7d5418ef22ff6fa0471574b3d994d0dcb8afc0f1fbd71",
+      "stderr": "[ WARN:0@1.991] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now\r\n",
+      "stderrSha256": "ef1dba3dddd567971ed755433ca407b7a1eedbd0c543c6e7c822ebf647c6eae1",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 3,
+      "scenario": "codec",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "51f6e8ad02ef5c001fa7110001402e815548e206f40235cd736859ad8f82ee8e",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"rows\":64,\"columns\":64,\"inputBytes\":12288,\"inputSha256\":\"518f05b99bd5822f768487e0c9c969b3f6b5ba24f1b1531df4231f674413a0af\",\"encodedBytes\":320,\"encodedSha256\":\"6b6e6ecadaaf63226bc2c438ecd4c97aee334bce425ddee6e5185766646c2779\",\"encodeByteArray\":{\"managedAllocatedBytes\":37640,\"encodedBytes\":320,\"elapsedTicks\":67675},\"encodeBufferWriter\":{\"managedAllocatedBytes\":40840,\"encodedBytes\":320,\"elapsedTicks\":69722},\"encodeBufferWriterReused\":{\"managedAllocatedBytes\":3240,\"encodedBytes\":320,\"elapsedTicks\":69213,\"getSpanCalls\":100,\"advanceCalls\":100,\"writerCapacity\":4096,\"writerReused\":true},\"decodeByteArray\":{\"managedAllocatedBytes\":7240,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":60842},\"decodeSpanWithPreflight\":{\"managedAllocatedBytes\":60840,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":51755},\"decodeStreamWithPreflight\":{\"managedAllocatedBytes\":8296040,\"decodedBytes\":12288,\"checksum\":156672000,\"elapsedTicks\":79181}}",
+      "stdoutSha256": "d6252bc7ae1c46dd06c1732e2567f06eda1a98681b5b53e35d281ca238ffcf0b",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 3,
+      "scenario": "typedMat",
+      "targetFramework": "net8.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "9875f236f57b9dfa745fa8aa13a95175423e921a3e200ab1ff16c34abb38cdff",
+      "harnessSha256": "a6f45589b2f64a508a959d7b040f178023d902d50bad32672fe21fe4b51d1347",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net8.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":9665,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":67137,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":63935,\"checksum\":10077200}}",
+      "stdoutSha256": "1b023057c5edf749bbe5b09d91be970789cc2346fe963b18ad372f4b065b892d",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 3,
+      "scenario": "typedMat",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "74b29789b099d57ef092725be519c5861efa81a1388be6202bd5f0edad739b8a",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"iterations\":100,\"rows\":118,\"columns\":122,\"inputSha256\":\"70986737435b5f89e119558ba7d29e5bb8768dd18c16beaaaa09298bf586b275\",\"rowAccessor\":{\"managedAllocatedBytes\":40,\"elapsedTicks\":10262,\"checksum\":10077200},\"matView\":{\"managedAllocatedBytes\":10440,\"elapsedTicks\":59110,\"checksum\":10077200},\"readOnlyMatView\":{\"managedAllocatedBytes\":12840,\"elapsedTicks\":64148,\"checksum\":10077200}}",
+      "stdoutSha256": "b26b0f944c7171a77f420a772e13679780ae8ec453ed66f6de70eef7415af57e",
+      "stderr": "",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    },
+    {
+      "round": 3,
+      "scenario": "scenario",
+      "targetFramework": "net10.0",
+      "nativeDllCount": 43,
+      "apiAssemblySha256": "1fcfe9558ffddf1b0dae709be159fd3e9a415b04958eadff729ea78869396959",
+      "harnessSha256": "e58bd57398cc117309282f3fa2ff9988363b1262415d8542f4f1283f2cc9229b",
+      "stdoutJson": "{\"status\":\"measured\",\"targetFramework\":\"net10.0\",\"packageVersion\":\"5.1.0\",\"openCvVersion\":\"5.1.0\",\"iterations\":100,\"video\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"frameCount\":3,\"rows\":24,\"columns\":32,\"codec\":\"MJPG\",\"fileBytes\":6288,\"fileSha256\":\"3137a5dc45d1dadf29aee22d2eb140a55c31fe240a80fe66dd4cc069fe27fd56\",\"metric\":{\"managedAllocatedBytes\":1306496,\"elapsedTicks\":17984495,\"checksum\":46555200,\"baselineWorkingSetBytes\":40230912,\"peakWorkingSetBytes\":42708992}},\"dnn\":{\"targetFramework\":\"net10.0\",\"iterations\":100,\"modelBytes\":147,\"modelSha256\":\"326793cdb2fc2da739a715c3f3ff71d09779b389ad29e56bbfccc4313e900744\",\"outputName\":\"output\",\"outputChecksum\":1000000,\"profileTickCount\":1400,\"profileLayerCount\":1,\"weightsBytes\":0,\"blobBytes\":16,\"metric\":{\"managedAllocatedBytes\":384896,\"elapsedTicks\":4126801,\"checksum\":1000000,\"baselineWorkingSetBytes\":44691456,\"peakWorkingSetBytes\":44929024}},\"limitations\":[\"Elapsed ticks and process working-set values are runner-specific regression evidence.\",\"WorkingSet64 is the Windows process RSS-equivalent used by this benchmark; it is sampled between operations.\",\"The video path uses a temporary MJPG AVI and exercises file-backed VideoIO, not camera or network backends.\",\"The DNN path uses the fixed 147-byte identity ONNX fixture and the OpenCV CPU backend.\"]}",
+      "stdoutSha256": "d2dd90156fd52cb788e0ebea07935dfe18a8f3b166dc513f98fd92a88ae86407",
+      "stderr": "[ WARN:0@1.939] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now\r\n",
+      "stderrSha256": "1ec5693442a385d3b9be51c673f57b0594939013a6022f7c37a4c88e4b579a3d",
+      "isolation": {
+        "pathRestricted": true,
+        "runtimeOverridesRemoved": true,
+        "dotnetOverridesRemoved": true,
+        "payloadVerified": true
+      }
+    }
+  ],
+  "metrics": {
+    "codec/encodeByteArray": {
+      "managedAllocatedBytes": 37640,
+      "elapsedTicks": 69418
+    },
+    "codec/encodeBufferWriter": {
+      "managedAllocatedBytes": 40840,
+      "elapsedTicks": 69722
+    },
+    "codec/encodeBufferWriterReused": {
+      "managedAllocatedBytes": 3240,
+      "elapsedTicks": 69213
+    },
+    "codec/decodeByteArray": {
+      "managedAllocatedBytes": 7240,
+      "elapsedTicks": 65756
+    },
+    "codec/decodeSpanWithPreflight": {
+      "managedAllocatedBytes": 60840,
+      "elapsedTicks": 53284
+    },
+    "codec/decodeStreamWithPreflight": {
+      "managedAllocatedBytes": 8296040,
+      "elapsedTicks": 79181
+    },
+    "typedMat/net8.0/rowAccessor": {
+      "managedAllocatedBytes": 40,
+      "elapsedTicks": 9837
+    },
+    "typedMat/net8.0/matView": {
+      "managedAllocatedBytes": 10440,
+      "elapsedTicks": 67137
+    },
+    "typedMat/net8.0/readOnlyMatView": {
+      "managedAllocatedBytes": 12840,
+      "elapsedTicks": 73234
+    },
+    "typedMat/net10.0/rowAccessor": {
+      "managedAllocatedBytes": 40,
+      "elapsedTicks": 11263
+    },
+    "typedMat/net10.0/matView": {
+      "managedAllocatedBytes": 10440,
+      "elapsedTicks": 59110
+    },
+    "typedMat/net10.0/readOnlyMatView": {
+      "managedAllocatedBytes": 12840,
+      "elapsedTicks": 69238
+    },
+    "video/net10.0": {
+      "managedAllocatedBytes": 1306496,
+      "elapsedTicks": 18503690,
+      "peakWorkingSetBytes": 43012096
+    },
+    "dnn/net10.0": {
+      "managedAllocatedBytes": 385024,
+      "elapsedTicks": 4126801,
+      "peakWorkingSetBytes": 45215744
+    }
+  },
+  "thresholds": {
+    "elapsedTicksPercent": 20,
+    "managedAllocatedBytesPercent": 10,
+    "peakWorkingSetBytesPercent": 10
+  },
+  "limits": {
+    "historical50Comparison": false,
+    "crossRidValidated": false,
+    "stablePreviewApisPromoted": false,
+    "finalReleaseApproved": false
+  },
+  "limitations": [
+    "Three independent processes per harness, each with 100 warmed iterations; summaries are per-metric medians.",
+    "This initializes the OpenCV 5.1 Windows x64 Full baseline. Historical 5.0 measurements use different native bytes and are not a regression comparator.",
+    "Comparisons require identical runner, SDK/runtimes, workloads and exact runtime package/DLL hashes; thresholds are elapsed +20%, allocation +10%, sampled peak working set +10%.",
+    "Video uses a three-frame MJPG AVI, and DNN uses the fixed 147-byte identity ONNX model on CPU. Camera, network, GPU, large models and other RIDs remain unmeasured.",
+    "WorkingSet64 is sampled between operations, not a native allocator high-water mark; microbenchmark timings are runner-specific and do not establish stable API promotion."
+  ]
+}

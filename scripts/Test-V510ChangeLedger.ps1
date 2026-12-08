@@ -85,6 +85,20 @@ foreach ($peRow in $packagePeRows) {
 }
 $expectedScopes = @('Directory.Build.props','src/OpenCvSharp.Native','src/OpenCvSharp','tests/OpenCvSharp.Tests','scripts/Build-OpenCV.ps1','scripts/Build-Native.ps1','scripts/Apply-OpenCvSourcePatches.ps1','scripts/New-RuntimeInputArtifact.ps1','scripts/Test-WindowsRuntimePeClosure.ps1')
 if (($build.sourceInputSet.paths -join '|') -cne ($expectedScopes -join '|')) { throw '5.1 source input scope drifted.' }
+$managedEvolution = Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/avif-icc-5.1.0-evidence.json') -PathType Leaf
+if ($managedEvolution) {
+    # The new managed-only measurement must match today's complete managed/test
+    # source set. The old native build retains its actual immutable Git inputs.
+    $python = Get-Command python3, python -CommandType Application -ErrorAction SilentlyContinue |
+        Where-Object { $_.Source -notmatch '[\\/]WindowsApps[\\/]' } | Select-Object -First 1
+    $executable = if ($null -ne $python) { $python.Source } elseif ($IsWindows) { Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' }
+    if (-not $executable -or -not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'Python 3 is required for the exact managed transition proof.' }
+    $summary = & $executable (Join-Path $repo 'scripts/Test-AvifIcc51Evidence.py') --repository-root $repo --original-build-summary
+    if ($LASTEXITCODE -ne 0) { throw 'Current managed transition or original build fingerprint failed.' }
+    $original = ($summary -join "`n") | ConvertFrom-Json
+    if ($original.fileCount -ne $build.sourceInputSet.fileCount -or $original.sha256 -cne $build.sourceInputSet.sha256) { throw 'Original build inputs differ from their immutable Git source.' }
+}
+else {
 $inputPaths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-standard -- @expectedScopes | Sort-Object -Unique -CaseSensitive)
 if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate 5.1 source input files.' }
 [Array]::Sort($inputPaths, [StringComparer]::Ordinal)
@@ -97,10 +111,12 @@ $rows = foreach ($inputPath in $inputPaths) {
 }
 $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.UTF8Encoding]::new($false).GetBytes(($rows -join "`n") + "`n"))).ToLowerInvariant()
 if ($inputPaths.Count -ne $build.sourceInputSet.fileCount -or $digest -cne $build.sourceInputSet.sha256) { throw '5.1 build evidence is stale for the current source input set.' }
+}
 if ($build.sourceCommit -cnotmatch '^[0-9a-f]{40}$') { throw '5.1 build source commit is missing or invalid.' }
 & git -C $repo merge-base --is-ancestor $build.sourceCommit HEAD 2>$null
 if ($LASTEXITCODE -ne 0) { throw '5.1 build source commit is not an ancestor of HEAD.' }
-Assert-Reviewed51HistoricalScope $repo $build.sourceCommit $expectedScopes
+$nativeBuildScopes = if ($managedEvolution) { @($expectedScopes | Where-Object { $_ -cnotin @('src/OpenCvSharp','tests/OpenCvSharp.Tests') }) } else { $expectedScopes }
+Assert-Reviewed51HistoricalScope $repo $build.sourceCommit $nativeBuildScopes
 if (@($build.wrapperProfiles).Count -ne 2) { throw '5.1 source build evidence requires Full and Mini wrappers.' }
 foreach ($profile in $build.wrapperProfiles) {
     $exports = if ($profile.profile -ceq 'full') { 2669 } elseif ($profile.profile -ceq 'mini') { 527 } else { throw 'Unknown build profile.' }
@@ -211,4 +227,5 @@ if ($fedoraEntry.Count -ne 1 -or $fedoraEntry[0].evidence -cnotcontains 'scripts
     $fedora.coverage.nativeCtestPassed -ne 6 -or $fedora.coverage.managedExecutions -ne 4 -or $fedora.coverage.genericLinuxBaselineClaimed -or
     $fedora.coverage.completeThirdPartyLicenseReview -or $fedora.coverage.releaseApproved) { throw '5.1 Fedora source/package evidence scope drifted.' }
 Write-Host "V510_CHANGE_LEDGER_OK entries=$(@($ledger.entries).Count) from=$($ledger.fromVersion) to=$($ledger.toVersion) native_abi=$($ledger.nativeAbiVersion)"
-Write-Host "OPENCV_510_SOURCE_BUILD_EVIDENCE_OK input_files=$($inputPaths.Count) full_exports=2669 mini_exports=527 native_ctest=6 managed=4180 historical_catalog=5.0.0 parser_slices=73 calibration_schur_bit=27"
+$buildInputCount = if ($managedEvolution) { $original.fileCount } else { $inputPaths.Count }
+Write-Host "OPENCV_510_SOURCE_BUILD_EVIDENCE_OK input_files=$buildInputCount full_exports=2669 mini_exports=527 native_ctest=6 managed=4180 historical_catalog=5.0.0 parser_slices=73 calibration_schur_bit=27 managed_transition=$managedEvolution"

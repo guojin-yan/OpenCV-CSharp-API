@@ -2,6 +2,7 @@
 param(
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
     [string]$CandidatePath = '',
+    [string]$BaselinePath = 'packaging/performance/perf-001-5.1.0-baseline.json',
     [switch]$RequirePackageArtifacts
 )
 Set-StrictMode -Version Latest
@@ -9,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Performance51.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $schema = Join-Path $repo 'packaging/performance/perf-001-5.1.0-baseline.schema.json'
-$baselineJson = Get-Content -LiteralPath (Join-Path $repo 'packaging/performance/perf-001-5.1.0-baseline.json') -Raw
+$baselineJson = Get-Content -LiteralPath (Resolve-ModernApi51Path -RepositoryRoot $repo -Path $BaselinePath) -Raw
 $baseline = $baselineJson | ConvertFrom-Json
 $sourceSet = Get-Performance51SourceSet -RepositoryRoot $repo
 $historicalSourceSets = @{}
@@ -147,4 +148,5 @@ if (-not [string]::IsNullOrWhiteSpace($CandidatePath)) {
     if ((Get-Performance51WorkloadIdentity -Record $baseline) -cne (Get-Performance51WorkloadIdentity -Record $candidate)) { throw 'Regression comparison workloads differ.' }
     Assert-Performance51Comparison -Baseline $baseline -Candidate $candidate -RepositoryRoot $repo
 }
-Write-Host "PERFORMANCE_51_EVIDENCE_OK source=$($baseline.sourceCommit) runs=12 metrics=14 repetitions=3 iterations=100 dlls=43 negative_fixtures=$($negativeCases.Count + 3) initial_baseline=true historical_comparison=false"
+$comparisonComplete = -not [string]::IsNullOrWhiteSpace($CandidatePath)
+Write-Host "PERFORMANCE_51_EVIDENCE_OK source=$($baseline.sourceCommit) runs=12 metrics=14 repetitions=3 iterations=100 dlls=43 negative_fixtures=$($negativeCases.Count + 3) same_version_comparison=$comparisonComplete historical_50_comparison=false"

@@ -22,11 +22,12 @@ $expected = @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/New-RuntimeInput
     'scripts/Test-WindowsX6451Evidence.ps1', 'scripts/Test-WindowsX8651Evidence.ps1', 'scripts/Test-WindowsArm6451Evidence.ps1',
     'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch') | Sort-Object -CaseSensitive
 Require (($manifest.changedInputs.path -join '|') -ceq ($expected -join '|')) 'The reviewed historical transition scope drifted.'
-# These three evidence guards subsequently separated the independent Android job
-# from historical Linux workflows. Keep the original transition manifest and
-# receipt bytes intact; bind this later guard-only review to its previous commit.
+# These evidence guards separate later Android workflow and managed AVIF
+# measurements from the immutable native build. Preserve the original manifest
+# and receipt bytes; bind each later guard to its exact reviewed predecessor.
 $guardReviewCommit = '8748ee87fde9a226789ffafeefd11ca530d07a22'
 $guardReviewHashes = @{
+    'scripts/Test-V510ChangeLedger.ps1' = '3fb17556f21707b892fdcb41c7848aa8992a19194637478caf396aeccf1b2356'
     'scripts/Test-GenericLinuxArm64Hosted51Evidence.ps1' = '910539b3ca3f714705f74cc792c561c06a313c532f89bb5bea28bf2a756f3ac4'
     'scripts/Test-GenericLinuxHosted51Evidence.ps1' = '462f574fc3cb2e79ab1fae44ceecd44b8e610a7d168c3611a66db4d32738a69c'
     'scripts/Test-LifecycleRefreshHosted51Evidence.ps1' = '0ccc58f7d1d69be675db17f7b2792b11b969d10c5f05c1fda88d242a4fc1d8ea'

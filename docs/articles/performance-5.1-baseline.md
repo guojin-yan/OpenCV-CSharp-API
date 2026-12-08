@@ -32,3 +32,11 @@ The committed baseline is immutable. The guard verifies the exact run inventory,
 These are small, runner-specific workloads. Video covers a three-frame MJPG AVI, rather than camera/network backends; DNN covers the identity model on CPU. `WorkingSet64` is sampled between operations and is not the native allocator high-water mark. Cross-RID performance, large images/models and stable API promotion remain open.
 
 5.1 性能证据绑定当前 Windows x64 Full 包的全部 43 个 DLL、干净源码提交、程序集、固定输入和 runner。四组 harness 各在三个独立进程中执行 100 次，保存全部十二份原始输出，并从中重算十四组中位数指标；证据校验已接入 project invariants 与 release closeout。复用 writer 的托管分配为每 100 次 3,240 bytes，Stream preflight 为 8,296,040 bytes，Typed Mat view 仍有明确的分配开销。5.1 ONNX 新引擎的 profile/memory 诊断变化与上游 target warning 均保留；CPU 推理 checksum 正确不代表 GPU 支持。旧 5.0 报告保留为历史，不能直接作为新 runtime 的性能比较基线；本次建立 5.1 初始基线，不宣称已完成跨版本性能回归评估或跨平台验收。
+
+## AVIF ICC Same-Environment Comparison
+
+The historical baseline remains unchanged. Windows moved from build 26200 to 26300, so its comparison with the AVIF ICC candidate was rejected before thresholds. The original parser at `446f711` was then measured again on build 26300 in a separate clean checkout. The [before measurement](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/performance/perf-001-avif-icc-5.1.0-before.json) and [candidate measurement](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/performance/perf-001-avif-icc-5.1.0-after.json) each retain 12 actual outputs and 14 metric groups. The existing runner, package, workload and +20%/+10%/+10% regression checks all pass. This compares two OpenCV 5.1 managed implementations on one Windows x64 runner, without changing the original native DLLs or historical 5.0 evidence.
+
+```powershell
+./scripts/Test-Performance51Evidence.ps1 -BaselinePath packaging/performance/perf-001-avif-icc-5.1.0-before.json -CandidatePath packaging/performance/perf-001-avif-icc-5.1.0-after.json
+```

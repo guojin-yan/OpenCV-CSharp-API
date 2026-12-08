@@ -1,5 +1,10 @@
 # Release Candidate Closeout
 
+
+AVIF 主图 ICC 预检现已完成：只计入主图关联的唯一非空 `prof`/`rICC` 存储字节，完整支持的关联可证明 ICC 缺省；空、截断、未知和重复声明保持 unknown。实际 916-byte AVIF 携带 588-byte sRGB profile，Pillow/libavif 独立解码验证像素与 ICC 原字节。相同 36 个用例在旧解析器失败 13 个，修复后 net8/net10 各 36/36、完整预检各 938/938、15 TFM 构建零警告错误；当前源码 Modern API 76/76、Typed Mat 27/27 和隔离 mutation 36/36 通过。见 `packaging/codec/avif-icc-5.1.0-evidence.json`。该证据明确区分当前 managed 源码与历史 native build 原始输入，公开 API/ABI 保持不变；native AVIF、ICC 内容有效性及完整 metadata 仍待单独验证。
+
+Windows 从 build 26200 升级到 26300 后，原性能比较正确拒绝环境不匹配。保留原 baseline；在当前同一环境为修复前 `446f711` 和修复后 `5b9b1e4` 分别实际执行 12 次测量，14 组指标按原 +20% 时间、+10% 托管分配/采样 working set 阈值比较通过。两份 `perf-001-avif-icc-5.1.0-{before,after}.json` 明确保留各自源码、43 DLL 原包和 runner 身份；此结果仅覆盖当前 Windows x64 固定 workload。
+
 The current candidate is a local, deterministic preflight only. The generated record is `packaging/release/local-release-candidate-closeout.json`; `scripts/Test-ReleaseCandidateFinalCloseout.ps1` verifies its source-set digest, evidence hashes, API/ABI baselines, support contract, and fail-closed release states. Candidate identity is derived only from the normalized source-set SHA-256, so committing an already verified source set does not invalidate the record through a changing Git HEAD.
 
 The current 5.1.0 preview deliveries include Windows x64/ARM64 and Linux x64/ARM64 Full/Mini, Windows x86 Full, Alpine and Fedora Linux previews, and Android x64/x86 Full/Mini. Successful hosted security rebuilds and package consumers are recorded in the [runtime security evidence](runtime-licenses.md). Each receipt retains its own executed source commit and package hashes. The nine global release blockers remain open; the historical 5.0.0 procedures and dated measurements below retain their original scope.

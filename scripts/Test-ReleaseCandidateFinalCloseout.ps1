@@ -1052,6 +1052,13 @@ function Get-ExpectedEvidencePaths {
         "packaging/performance/video-dnn-benchmark-evidence.schema.json",
         "packaging/performance/perf-001-regression-baseline.json",
         "packaging/performance/perf-001-regression-baseline.schema.json",
+        "packaging/codec/avif-icc-5.1.0-evidence.json",
+        "packaging/codec/avif-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/avif-icc-5.1.0/evidence.zip",
+        "scripts/Test-AvifIcc51Evidence.ps1",
+        "scripts/Test-AvifIcc51Evidence.py",
+        "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
+        "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
         "packaging/performance/perf-001-5.1.0-baseline.schema.json",
         "packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.json",
@@ -2786,6 +2793,15 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentPerformance51Baseline.Path -ceq 'packaging/performance/perf-001-5.1.0-baseline.json' -and
         $revision.CurrentPerformance51Baseline.Sha256 -ceq $currentPerformanceHash -and $revision.HistoricalPerformanceRevision -ceq '5.0.0' -and
         -not $revision.CurrentPerformanceHistoricalComparisonClaimed) -Issue 'Final closeout 5.1 performance measurement boundary drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAvifIcc51Evidence.Path -ceq 'packaging/codec/avif-icc-5.1.0-evidence.json' -and
+        $revision.CurrentAvifIcc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/avif-icc-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentAvifIcc51ManagedValidated -and -not $revision.CurrentAvifIcc51NativeValidated -and
+        $revision.CurrentAvifIcc51OriginalNativeBuildPreserved) -Issue 'Final closeout AVIF ICC managed transition boundary drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAvifIcc51PerformanceBefore.Path -ceq 'packaging/performance/perf-001-avif-icc-5.1.0-before.json' -and
+        $revision.CurrentAvifIcc51PerformanceBefore.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/performance/perf-001-avif-icc-5.1.0-before.json')).Sha256 -and
+        $revision.CurrentAvifIcc51PerformanceAfter.Path -ceq 'packaging/performance/perf-001-avif-icc-5.1.0-after.json' -and
+        $revision.CurrentAvifIcc51PerformanceAfter.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/performance/perf-001-avif-icc-5.1.0-after.json')).Sha256 -and
+        $revision.CurrentAvifIcc51SameVersionPerformanceCompared) -Issue 'Final closeout AVIF ICC paired performance evidence drifted'
     $currentDnnHash = (Get-FileHash -LiteralPath (Join-Path $repo 'compatibility/opencv-5.1.0/dnn-upstream-summary.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentDnnParserSlice.Path -ceq 'compatibility/opencv-5.1.0/dnn-upstream-summary.json' -and $revision.CurrentDnnParserSlice.Sha256 -ceq $currentDnnHash -and $revision.CurrentDnnParserDeclarationCount -eq 185 -and -not $revision.CurrentDnnCompleteCppParityClaimed -and $revision.HistoricalCatalogMapCount -eq 73) -Issue 'Final closeout 5.1 DNN parser refresh boundary drifted'
     $refresh51Path = Join-Path $repo 'compatibility/opencv-5.1.0/upstream-map-refresh-summary.json'
@@ -3468,6 +3484,41 @@ Assert-FixtureRejected -Name 'Android x86 5.1 receipt hash drift' -ExpectedIssue
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAndroid51X86PreviewEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing AVIF ICC managed execution' -ExpectedIssue 'AVIF ICC managed transition' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAvifIcc51ManagedValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'AVIF ICC preflight promoted to native validation' -ExpectedIssue 'AVIF ICC managed transition' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAvifIcc51NativeValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'AVIF native build source promoted' -ExpectedIssue 'AVIF ICC managed transition' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAvifIcc51OriginalNativeBuildPreserved = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'AVIF ICC performance hash drift' -ExpectedIssue 'AVIF ICC paired performance' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAvifIcc51PerformanceAfter.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing AVIF ICC paired performance comparison' -ExpectedIssue 'AVIF ICC paired performance' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAvifIcc51SameVersionPerformanceCompared = $false
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

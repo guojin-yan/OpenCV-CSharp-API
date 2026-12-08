@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "implementationCommit",
+    "beforeCommit",
+    "managedSourceSet",
+    "originalBuildSource",
+    "changedManagedInputs",
+    "limits",
+    "generatorInputs",
+    "files",
+    "archive"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-avif-primary-icc-managed-transition"
+    },
+    "implementationCommit": {
+      "const": "5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035"
+    },
+    "beforeCommit": {
+      "const": "446f711c3ba5f67a908a6a41083b16b4ab1bdfa9"
+    },
+    "managedSourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "fileCount",
+        "sha256"
+      ],
+      "properties": {
+        "paths": {
+          "const": [
+            "Directory.Build.props",
+            "src/OpenCvSharp",
+            "tests/OpenCvSharp.Tests"
+          ]
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "originalBuildSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "fileCount",
+        "sha256"
+      ],
+      "properties": {
+        "commit": {
+          "const": "a6e43db7e8df4ffb66405deae65042b72c4b8026"
+        },
+        "fileCount": {
+          "const": 1190
+        },
+        "sha256": {
+          "const": "f6c1cb86906b33fc6177bcec2823f98fbf54f015bd801ea3052cac83f37c3f91"
+        }
+      }
+    },
+    "changedManagedInputs": {
+      "const": [
+        "src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Avif.cs",
+        "src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/AvifIccPreflightTests.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/AvifPrimaryItemPreflightTests.cs"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeBinariesRebuilt",
+        "historicalBuildReexecuted",
+        "nativeAvifValidated",
+        "iccContentsValidated",
+        "completeMetadataValidated",
+        "finalReleaseSbomApproved",
+        "publicationAllowed"
+      ],
+      "properties": {
+        "nativeBinariesRebuilt": {
+          "const": false
+        },
+        "historicalBuildReexecuted": {
+          "const": false
+        },
+        "nativeAvifValidated": {
+          "const": false
+        },
+        "iccContentsValidated": {
+          "const": false
+        },
+        "completeMetadataValidated": {
+          "const": false
+        },
+        "finalReleaseSbomApproved": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        }
+      }
+    },
+    "generatorInputs": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]+$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]+$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]+$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

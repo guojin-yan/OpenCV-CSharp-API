@@ -56,6 +56,11 @@ function Invoke-InvariantGuard {
 
 $guards = @(
     [pscustomobject]@{
+        Name = "OpenCV 5.1 AVIF primary ICC managed transition evidence"
+        Script = Join-Path $repo "scripts/Test-AvifIcc51Evidence.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Version-neutral naming"
         Script = Join-Path $repo "scripts/Test-VersionNeutralNaming.ps1"
         Arguments = @("-RepoRoot", $repo)
@@ -393,7 +398,7 @@ $guards = @(
     [pscustomobject]@{
         Name = "OpenCV 5.1 package-bound performance evidence"
         Script = Join-Path $repo "scripts/Test-Performance51Evidence.ps1"
-        Arguments = @("-RepositoryRoot", $repo)
+        Arguments = @("-RepositoryRoot", $repo, "-BaselinePath", "packaging/performance/perf-001-avif-icc-5.1.0-before.json", "-CandidatePath", "packaging/performance/perf-001-avif-icc-5.1.0-after.json")
     },
     [pscustomobject]@{
         Name = "OpenCV ELF SONAME workflow compatibility"

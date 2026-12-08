@@ -1182,6 +1182,13 @@ function Get-Record {
         "packaging/performance/video-dnn-benchmark-evidence.schema.json",
         "packaging/performance/perf-001-regression-baseline.json",
         "packaging/performance/perf-001-regression-baseline.schema.json",
+        "packaging/codec/avif-icc-5.1.0-evidence.json",
+        "packaging/codec/avif-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/avif-icc-5.1.0/evidence.zip",
+        "scripts/Test-AvifIcc51Evidence.ps1",
+        "scripts/Test-AvifIcc51Evidence.py",
+        "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
+        "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
         "packaging/performance/perf-001-5.1.0-baseline.schema.json",
         "packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.json",
@@ -2665,6 +2672,13 @@ function Get-Record {
             CurrentPackagePeClosureEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-package-pe-closure-evidence.json"
             CurrentPackagePeClosure51Validated = $true
             CurrentPerformance51Baseline = Get-FileEvidence -RelativePath "packaging/performance/perf-001-5.1.0-baseline.json"
+            CurrentAvifIcc51Evidence = Get-FileEvidence -RelativePath "packaging/codec/avif-icc-5.1.0-evidence.json"
+            CurrentAvifIcc51ManagedValidated = $true
+            CurrentAvifIcc51NativeValidated = $false
+            CurrentAvifIcc51OriginalNativeBuildPreserved = $true
+            CurrentAvifIcc51PerformanceBefore = Get-FileEvidence -RelativePath "packaging/performance/perf-001-avif-icc-5.1.0-before.json"
+            CurrentAvifIcc51PerformanceAfter = Get-FileEvidence -RelativePath "packaging/performance/perf-001-avif-icc-5.1.0-after.json"
+            CurrentAvifIcc51SameVersionPerformanceCompared = $true
             CurrentLocalLinux51Preview = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.json"
             CurrentLocalLinux51PreviewValidated = $true
             CurrentElfWorkflowEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-elf-workflow-evidence.json"
