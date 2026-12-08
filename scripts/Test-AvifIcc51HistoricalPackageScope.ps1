@@ -18,6 +18,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create isolated historical-package mutation checkout.' }
     Assert-AvifIcc51HistoricalPackageScope $fixture $revision
     Assert-AvifIcc51HistoricalPackageScope $fixture '3ede853449affee0f79ff08b02d518a81dfdd65a'
+    Assert-AvifIcc51HistoricalPackageScope $fixture '39c73be01bb1a568d9db4051f75ca1516bdfae51'
     Reject { Assert-AvifIcc51HistoricalPackageScope $fixture '446f711c3ba5f67a908a6a41083b16b4ab1bdfa9' }
     foreach ($path in @(
         'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Avif.cs',
@@ -53,7 +54,7 @@ try {
     }
     finally { [IO.File]::WriteAllBytes($receipt, $bytes) }
     Assert-AvifIcc51HistoricalPackageScope $fixture $revision
-    Write-Host "AVIF_ICC_51_HISTORICAL_PACKAGE_SCOPE_OK package_sources=2 negative_fixtures=$rejected historical_native_rules_unchanged=true old_packages_rebuilt=false"
+    Write-Host "AVIF_ICC_51_HISTORICAL_PACKAGE_SCOPE_OK package_sources=3 negative_fixtures=$rejected historical_native_rules_unchanged=true old_packages_rebuilt=false"
 }
 finally {
     $absolute = [IO.Path]::GetFullPath($fixture)

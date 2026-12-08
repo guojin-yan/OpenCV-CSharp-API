@@ -2,8 +2,9 @@
 # The later AVIF receipt measures today's complete managed/test source set.
 # Keep this explicit bridge separate from the general historical-build rules.
 function Assert-AvifIcc51HistoricalPackageScope([string]$RepositoryRoot, [string]$Revision) {
-    $accepted = @('b623dd44a32b4ab8a998a48b3f9536d18bce6eb6', '3ede853449affee0f79ff08b02d518a81dfdd65a')
-    if ($Revision -cnotin $accepted) { throw 'Unreviewed generic Linux package source identity.' }
+    $accepted = @('b623dd44a32b4ab8a998a48b3f9536d18bce6eb6', '3ede853449affee0f79ff08b02d518a81dfdd65a',
+        '39c73be01bb1a568d9db4051f75ca1516bdfae51')
+    if ($Revision -cnotin $accepted) { throw 'Unreviewed historical package source identity.' }
     $scopes = @('src', 'Directory.Build.props', 'LICENSE', 'nuget', 'packaging/runtime/JYPPX.OpenCV.runtime', 'packaging/runtime/patches')
     $managed = @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Avif.cs', 'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs')
     & git -C $RepositoryRoot merge-base --is-ancestor $Revision HEAD 2>$null

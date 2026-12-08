@@ -6,6 +6,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'LocalPackageSbom51.Common.ps1')
+. (Join-Path $PSScriptRoot 'HistoricalBuild51.Common.ps1')
+. (Join-Path $PSScriptRoot 'AvifIcc51History.Common.ps1')
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $recordPath = Join-Path $repo 'packaging/release/opencv-5.1.0-local-sbom-evidence.json'
 $schemaPath = Join-Path $repo 'packaging/release/opencv-5.1.0-local-sbom-evidence.schema.json'
@@ -18,6 +20,12 @@ $expectedSource = Get-LocalPackageSbom51SourceSet -RepositoryRoot $repo
 # Git objects. Original package/SPDX bytes remain independently bound below.
 $historicalConsumer = 'scripts/Test-GitHubPackConsumerRestoreSurface.ps1'
 $historicalInputs = @($historicalConsumer, 'scripts/New-ReleasePackageSbom.ps1')
+$managedAvifInputs = @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Avif.cs', 'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs')
+if ($record.sourceCommit -cne '39c73be01bb1a568d9db4051f75ca1516bdfae51') { throw 'Unreviewed original local SBOM source.' }
+# Original SPDX/package identities stay tied to their actual producer. Today's
+# managed-only AVIF change requires its independent complete-source measurement.
+Assert-AvifIcc51HistoricalPackageScope $repo $record.sourceCommit
+$historicalInputs += $managedAvifInputs
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
 if (@($changedInputs | Where-Object { $_ -cnotin $historicalInputs }).Count -eq 0) {
