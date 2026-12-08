@@ -1780,6 +1780,11 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview/evidence.zip",
+        "packaging/release/opencv-5.1.0-final173-source-validation-evidence.json",
+        "packaging/release/opencv-5.1.0-final173-source-validation-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-final173-source-validation/evidence.zip",
+        "scripts/Test-ProjectInvariant173Evidence.py",
+        "scripts/Test-ProjectInvariant173Evidence.ps1",
         "packaging/release/opencv-5.1.0-final165-source-validation-evidence.json",
         "packaging/release/opencv-5.1.0-final165-source-validation/evidence.zip",
         "scripts/RuntimeInput51History.Common.ps1",
@@ -2715,6 +2720,12 @@ function Test-Record {
     $currentBuildHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-source-build-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     $currentPackageConsumerHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-package-consumer-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     $currentPackagePeClosureHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-package-pe-closure-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+    Assert-True -List $List -Condition ($revision.Complete173SourceValidationEvidence.Path -ceq 'packaging/release/opencv-5.1.0-final173-source-validation-evidence.json' -and
+        $revision.Complete173SourceValidationEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-final173-source-validation-evidence.json')).Sha256 -and
+        $revision.Complete173ExecutedSourceCommit -ceq '1823fc4c73f71821b03478a787c05601310a45da' -and
+        $revision.Complete173ExecutedSourceTree -ceq 'a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a' -and
+        $revision.Complete173GuardsPerPlatform -eq 173 -and ($revision.Complete173Platforms -join '|') -ceq 'windows|linux' -and
+        -not $revision.LaterRevisionComplete173Claimed -and -not $revision.Complete173PublicationAllowed) -Issue 'Final closeout complete 173 source execution boundary drifted'
     $currentPerformanceHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/performance/perf-001-5.1.0-baseline.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     $currentLinuxHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     Assert-True -List $List -Condition ($revision.CurrentLocalLinux51Preview.Path -ceq 'packaging/runtime/opencv-5.1.0-local-linux-preview-evidence.json' -and
@@ -3526,6 +3537,34 @@ Assert-FixtureRejected -Name 'missing AVIF ICC paired performance comparison' -E
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentAvifIcc51SameVersionPerformanceCompared = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing complete173 platform' -ExpectedIssue 'complete 173 source execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.Complete173Platforms = @("windows")
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'complete173 source drift' -ExpectedIssue 'complete 173 source execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.Complete173ExecutedSourceCommit = '0' * 40
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'complete173 promoted to later source' -ExpectedIssue 'complete 173 source execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.LaterRevisionComplete173Claimed = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'complete173 promoted to release authorization' -ExpectedIssue 'complete 173 source execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.Complete173PublicationAllowed = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

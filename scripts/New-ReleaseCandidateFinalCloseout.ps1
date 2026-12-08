@@ -1909,6 +1909,11 @@ function Get-Record {
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-android-x86-preview/evidence.zip",
+        "packaging/release/opencv-5.1.0-final173-source-validation-evidence.json",
+        "packaging/release/opencv-5.1.0-final173-source-validation-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-final173-source-validation/evidence.zip",
+        "scripts/Test-ProjectInvariant173Evidence.py",
+        "scripts/Test-ProjectInvariant173Evidence.ps1",
         "packaging/release/opencv-5.1.0-final165-source-validation-evidence.json",
         "packaging/release/opencv-5.1.0-final165-source-validation/evidence.zip",
         "scripts/RuntimeInput51History.Common.ps1",
@@ -2674,6 +2679,13 @@ function Get-Record {
         OpenCvRevision = "5.1.0"
         RevisionValidation = [ordered]@{
             CurrentBuildEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-source-build-evidence.json"
+            Complete173SourceValidationEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-final173-source-validation-evidence.json"
+            Complete173ExecutedSourceCommit = "1823fc4c73f71821b03478a787c05601310a45da"
+            Complete173ExecutedSourceTree = "a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a"
+            Complete173GuardsPerPlatform = 173
+            Complete173Platforms = @("windows", "linux")
+            LaterRevisionComplete173Claimed = $false
+            Complete173PublicationAllowed = $false
             CurrentPackageConsumerEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-package-consumer-evidence.json"
             CurrentPackageConsumer51Validated = $true
             CurrentPackagePeClosureEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-package-pe-closure-evidence.json"

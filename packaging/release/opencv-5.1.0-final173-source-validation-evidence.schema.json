@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "executedSourceCommit",
+    "executedSourceTree",
+    "guardsPerPlatform",
+    "platforms",
+    "aggregateScript",
+    "sourceSet",
+    "limits",
+    "globalReleaseGates",
+    "docfx",
+    "files",
+    "archive"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-complete-ordered-173-suites"
+    },
+    "executedSourceCommit": {
+      "const": "1823fc4c73f71821b03478a787c05601310a45da"
+    },
+    "executedSourceTree": {
+      "const": "a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a"
+    },
+    "guardsPerPlatform": {
+      "const": 173
+    },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windows",
+        "linux"
+      ],
+      "properties": {
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceCommit",
+            "sourceTree",
+            "platform",
+            "guards",
+            "completeOrderedSuite",
+            "singleUninterruptedInvocation",
+            "elapsedSeconds",
+            "startedAt",
+            "endedAt",
+            "rawLog"
+          ],
+          "properties": {
+            "sourceCommit": {
+              "const": "1823fc4c73f71821b03478a787c05601310a45da"
+            },
+            "sourceTree": {
+              "const": "a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a"
+            },
+            "platform": {
+              "enum": [
+                "win32",
+                "linux"
+              ]
+            },
+            "guards": {
+              "const": 173
+            },
+            "completeOrderedSuite": {
+              "const": true
+            },
+            "singleUninterruptedInvocation": {
+              "const": true
+            },
+            "elapsedSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startedAt": {
+              "type": "string"
+            },
+            "endedAt": {
+              "type": "string"
+            },
+            "rawLog": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "linux": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceCommit",
+            "sourceTree",
+            "platform",
+            "guards",
+            "completeOrderedSuite",
+            "singleUninterruptedInvocation",
+            "elapsedSeconds",
+            "startedAt",
+            "endedAt",
+            "rawLog"
+          ],
+          "properties": {
+            "sourceCommit": {
+              "const": "1823fc4c73f71821b03478a787c05601310a45da"
+            },
+            "sourceTree": {
+              "const": "a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a"
+            },
+            "platform": {
+              "enum": [
+                "win32",
+                "linux"
+              ]
+            },
+            "guards": {
+              "const": 173
+            },
+            "completeOrderedSuite": {
+              "const": true
+            },
+            "singleUninterruptedInvocation": {
+              "const": true
+            },
+            "elapsedSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startedAt": {
+              "type": "string"
+            },
+            "endedAt": {
+              "type": "string"
+            },
+            "rawLog": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "aggregateScript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "sourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FileCount",
+        "Sha256"
+      ],
+      "properties": {
+        "FileCount": {
+          "const": 4012
+        },
+        "Sha256": {
+          "const": "b9a6f7865ae1fbb607f1b676b8188eafb068a11592baa81c0c2d19d7e0c9ce42"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeRebuildClaimed",
+        "newReleasePackageSetClaimed",
+        "newPlatformExecutionCoverageClaimed",
+        "activeSupportPromoted",
+        "allReleaseGatesComplete",
+        "publicationAllowed",
+        "laterSourceRevisionFullSuiteClaimed"
+      ],
+      "properties": {
+        "nativeRebuildClaimed": {
+          "const": false
+        },
+        "newReleasePackageSetClaimed": {
+          "const": false
+        },
+        "newPlatformExecutionCoverageClaimed": {
+          "const": false
+        },
+        "activeSupportPromoted": {
+          "const": false
+        },
+        "allReleaseGatesComplete": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        },
+        "laterSourceRevisionFullSuiteClaimed": {
+          "const": false
+        }
+      }
+    },
+    "globalReleaseGates": {
+      "const": 9
+    },
+    "docfx": {
+      "const": {
+        "errors": 0,
+        "existingWarnings": 41,
+        "newWarnings": 0
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
