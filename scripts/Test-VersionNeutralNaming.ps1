@@ -3,6 +3,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'RepositoryScan.Common.ps1')
 
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
     $RepoRoot = Join-Path $PSScriptRoot ".."
@@ -250,17 +251,12 @@ function Get-ScannableFiles {
         [string]$Directory
     )
 
-    foreach ($item in Get-ChildItem -LiteralPath $Directory -Force) {
-        if ($item.PSIsContainer) {
-            if (-not (Test-IsIgnoredPath -Path $item.FullName)) {
-                Get-ScannableFiles -Directory $item.FullName
-            }
-
-            continue
-        }
-
-        if (-not (Test-IsIgnoredPath -Path $item.FullName)) {
-            $item
+    # Match the consumer guard's tracked + nonignored untracked text scope.
+    # Keep the separate filesystem path walk below, including binary paths.
+    foreach ($relativePath in Get-RepositoryScanInputPaths -RepositoryRoot $Directory) {
+        $fullPath = Join-Path $Directory $relativePath
+        if ([IO.File]::Exists($fullPath) -and -not (Test-IsIgnoredPath -Path $fullPath)) {
+            [IO.FileInfo]::new($fullPath)
         }
     }
 }
@@ -307,10 +303,15 @@ foreach ($item in $pathItems) {
 $files = Get-ScannableFiles -Directory $repo
 $activeContentMatchCount = 0
 $contextualFixedMajorContentReferenceCount = 0
+$archiveFilesSkipped = 0
 
 foreach ($file in $files) {
     $relativePath = Get-RepositoryRelativePath -Path $file.FullName
     if (Test-IsIgnoredContentPath -RelativePath $relativePath) {
+        continue
+    }
+    if (Test-RepositoryScanArchive -Path $file.FullName) {
+        $archiveFilesSkipped++
         continue
     }
 
@@ -392,3 +393,4 @@ if ($violations.Count -gt 0) {
 Write-Host "Version-neutral naming guard passed. Suspicious fixed-major content/path identity patterns: 0."
 Write-Host "Allowed compatibility fixed-major active-content references: $activeContentMatchCount."
 Write-Host "Contextual fixed-major include-tree references: $contextualFixedMajorContentReferenceCount."
+Write-Host "Validated archive containers excluded from text decoding: $archiveFilesSkipped. Outer path checks retained."

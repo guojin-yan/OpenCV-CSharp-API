@@ -4,6 +4,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'RepositoryScan.Common.ps1')
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 
@@ -81,27 +82,7 @@ function Test-IsIgnoredPath {
 }
 
 function Get-ScannableFilesFromGit {
-    $relativeFiles = [System.Collections.Generic.List[string]]::new()
-
-    $trackedFiles = & git -C $repo ls-files -- $scanRelativePaths
-    if ($LASTEXITCODE -ne 0) {
-        throw "Failed to enumerate tracked consumer-facing files."
-    }
-
-    foreach ($trackedFile in $trackedFiles) {
-        $relativeFiles.Add($trackedFile)
-    }
-
-    $untrackedFiles = & git -C $repo ls-files --others --exclude-standard -- $scanRelativePaths
-    if ($LASTEXITCODE -ne 0) {
-        throw "Failed to enumerate untracked consumer-facing files."
-    }
-
-    foreach ($untrackedFile in $untrackedFiles) {
-        $relativeFiles.Add($untrackedFile)
-    }
-
-    foreach ($relativeFile in ($relativeFiles | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Sort-Object -Unique)) {
+    foreach ($relativeFile in Get-RepositoryScanInputPaths -RepositoryRoot $repo -Paths $scanRelativePaths) {
         $normalizedRelativeFile = $relativeFile -replace "/", [System.IO.Path]::DirectorySeparatorChar
         $fullName = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($repo, $normalizedRelativeFile))
 
@@ -154,8 +135,13 @@ $files = $files |
     Sort-Object FullName -Unique
 
 $fixedMajorContextualReferenceCount = 0
+$archiveFilesSkipped = 0
 
 foreach ($file in $files) {
+    if (Test-RepositoryScanArchive -Path $file.FullName) {
+        $archiveFilesSkipped++
+        continue
+    }
     $relativePath = Get-RepositoryRelativePath -Path $file.FullName
     $lineNumber = 0
 
@@ -209,3 +195,4 @@ if ($violations.Count -gt 0) {
 Write-Host "Consumer-facing naming guard passed."
 Write-Host "Consumer-facing files scanned: $($files.Count)."
 Write-Host "Fixed-major compatibility references with explicit context: $fixedMajorContextualReferenceCount."
+Write-Host "Validated archive containers excluded from text decoding: $archiveFilesSkipped."

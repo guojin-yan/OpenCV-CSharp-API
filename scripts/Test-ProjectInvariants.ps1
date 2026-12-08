@@ -56,6 +56,11 @@ function Invoke-InvariantGuard {
 
 $guards = @(
     [pscustomobject]@{
+        Name = "Repository archive text and metadata scan scope"
+        Script = Join-Path $repo "scripts/Test-RepositoryScanScope.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "OpenCV 5.1 AVIF primary ICC managed transition evidence"
         Script = Join-Path $repo "scripts/Test-AvifIcc51Evidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)

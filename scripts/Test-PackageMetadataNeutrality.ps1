@@ -4,6 +4,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'RepositoryScan.Common.ps1')
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $fixedMajorManagedIdentity = "Open" + "Cv5Sharp"
@@ -409,7 +410,7 @@ $archivedConsumerProjectPaths = @(
     'packaging/runtime/opencv-5.1.0-hosted-windows-x64/mini/consumer/aot/Consumer.csproj'
 )
 $runtimeProjectFiles = @(
-    Get-ChildItem -LiteralPath (Join-Path $repo "packaging/runtime") -Recurse -File -Filter "*.csproj" |
+    Get-RepositoryMetadataFiles -Directory (Join-Path $repo "packaging/runtime") -Extensions @('.csproj') |
         Where-Object {
             $_.FullName -notmatch '[\\/](bin|obj)[\\/]' -and
                 (Get-RepositoryRelativePath -Path $_.FullName) -cnotin $archivedConsumerProjectPaths
@@ -497,8 +498,7 @@ foreach ($surface in @(
 }
 
 $projectFiles = @(
-    Get-ChildItem -LiteralPath $repo -Recurse -File -Include "*.csproj", "*.props", "*.targets", "*.nuspec" |
-        Where-Object { $_.FullName -notmatch "\\(bin|obj|artifacts|packages)\\" } |
+    Get-RepositoryMetadataFiles -Directory $repo |
         Sort-Object FullName
 )
 
