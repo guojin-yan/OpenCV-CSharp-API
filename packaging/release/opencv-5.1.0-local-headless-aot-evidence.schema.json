@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local headless NativeAOT exact-package execution evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "status",
+    "sourceBaseCommit",
+    "packageSourceCommit",
+    "packageRunId",
+    "coverage",
+    "limits",
+    "parentEvidence",
+    "archive",
+    "sourceInputs",
+    "files"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-local-headless-51-aot-evidence"
+    },
+    "sourceBaseCommit": {
+      "const": "7aba4c8f5373f58f9aacd59f0e391de69a4838ca"
+    },
+    "packageSourceCommit": {
+      "const": "6f9402c0e02c122a270ba73fcbb1aa657960e19b"
+    },
+    "packageRunId": {
+      "const": 47758350699
+    },
+    "coverage": {
+      "const": {
+        "publishes": 2,
+        "executions": 6,
+        "distributions": 3,
+        "pngImages": 6,
+        "mjpgFrames": 18,
+        "guiNegativeChecks": 36,
+        "fullOnnxInferences": 6,
+        "fullNativeFiles": 49,
+        "miniNativeFiles": 19,
+        "publishWarnings": 0
+      }
+    },
+    "limits": {
+      "const": {
+        "upstreamRebuilt": false,
+        "packagesRepacked": false,
+        "hostedAotValidated": false,
+        "cameraNetworkValidated": false,
+        "timedOutBackendRecoveryValidated": false,
+        "arm64Validated": false,
+        "activeIdentityPromoted": false,
+        "publicationAllowed": false,
+        "allRidsRemediated": false,
+        "completeThirdPartyReview": false,
+        "finalReleaseSbomApproved": false
+      }
+    },
+    "parentEvidence": {
+      "$ref": "#/$defs/file"
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -1717,6 +1717,14 @@ function Get-ExpectedEvidencePaths {
         ".github/workflows/fedora-51-security-rebuild.yml",
         ".github/workflows/headless-51-preview.yml",
         "scripts/HostedLinux51Headless.py",
+        "packaging/release/opencv-5.1.0-local-headless-aot-evidence.json",
+        "packaging/release/opencv-5.1.0-local-headless-aot-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-local-headless-aot/evidence.zip",
+        "scripts/Headless51Aot.py",
+        "scripts/Test-Headless51AotEvidence.py",
+        "scripts/Test-Headless51AotEvidence.ps1",
+        "tools/HeadlessAotPackageSmoke/Program.cs",
+        "tools/HeadlessAotPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
@@ -2860,6 +2868,12 @@ function Test-Record {
         $revision.CurrentHostedAndroid51X86PreviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-android-x86-preview-evidence.json')).Sha256 -and
         $revision.CurrentHostedAndroid51PhysicalDeviceValidated -eq $false -and
         $revision.CurrentHostedAndroid51NativeAotValidated -eq $false) -Issue 'Final closeout Android x86 5.1 emulator evidence must retain its measured scope'
+    Assert-True -List $List -Condition ($revision.CurrentLocalLinux51HeadlessAotValidated -eq $true -and
+        $revision.CurrentLocalLinux51HeadlessAotEvidence.Path -ceq 'packaging/release/opencv-5.1.0-local-headless-aot-evidence.json' -and
+        $revision.CurrentLocalLinux51HeadlessAotEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-local-headless-aot-evidence.json')).Sha256 -and
+        $revision.CurrentHostedLinux51HeadlessAotValidated -eq $false -and
+        $revision.CurrentHeadlessAotPackageWideCompatibilityClaimed -eq $false -and
+        $revision.CurrentHeadlessActiveIdentityPromoted -eq $false) -Issue 'Final closeout local headless AOT evidence must retain hosted and package-wide boundaries'
     Assert-True -List $List -Condition ($revision.CurrentHostedLinux51HeadlessValidated -eq $true -and
         $revision.CurrentHostedLinux51HeadlessEvidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json' -and
         $revision.CurrentHostedLinux51HeadlessEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json')).Sha256 -and
@@ -3391,6 +3405,34 @@ Assert-FixtureRejected -Name 'headless CLR execution promoted to NativeAOT' -Exp
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedLinux51HeadlessNativeAotValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing local headless AOT execution' -ExpectedIssue 'Headless AOT evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLocalLinux51HeadlessAotValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'local headless AOT receipt hash drift' -ExpectedIssue 'Headless AOT evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLocalLinux51HeadlessAotEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'local headless AOT promoted to hosted' -ExpectedIssue 'Headless AOT evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHostedLinux51HeadlessAotValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'fixed headless AOT promoted to package-wide compatibility' -ExpectedIssue 'Headless AOT evidence' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentHeadlessAotPackageWideCompatibilityClaimed = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

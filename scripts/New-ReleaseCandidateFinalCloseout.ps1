@@ -1846,6 +1846,14 @@ function Get-Record {
         ".github/workflows/fedora-51-security-rebuild.yml",
         ".github/workflows/headless-51-preview.yml",
         "scripts/HostedLinux51Headless.py",
+        "packaging/release/opencv-5.1.0-local-headless-aot-evidence.json",
+        "packaging/release/opencv-5.1.0-local-headless-aot-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-local-headless-aot/evidence.zip",
+        "scripts/Headless51Aot.py",
+        "scripts/Test-Headless51AotEvidence.py",
+        "scripts/Test-Headless51AotEvidence.ps1",
+        "tools/HeadlessAotPackageSmoke/Program.cs",
+        "tools/HeadlessAotPackageSmoke/consumer.csproj.in",
         "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.schema.json",
         "packaging/release/opencv-5.1.0-hosted-linux-headless/evidence.zip",
@@ -2771,6 +2779,10 @@ function Get-Record {
             CurrentX64Preview51ActiveIdentityPromoted = $false
             CurrentFedora44ActiveIdentityPromoted = $false
             CurrentCompleteSourceLicenseReviewClaimed = $false
+            CurrentLocalLinux51HeadlessAotValidated = $true
+            CurrentLocalLinux51HeadlessAotEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-local-headless-aot-evidence.json"
+            CurrentHostedLinux51HeadlessAotValidated = $false
+            CurrentHeadlessAotPackageWideCompatibilityClaimed = $false
             CurrentHostedLinux51HeadlessValidated = $true
             CurrentHostedLinux51HeadlessEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-linux-headless-evidence.json"
             CurrentHostedLinux51HeadlessCameraNetworkValidated = $false
