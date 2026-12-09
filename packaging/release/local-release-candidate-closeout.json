@@ -1,10 +1,28 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/51f072fa60556a58",
-  "SourceIdentity": "sha256:51f072fa60556a582d294d386047815be5ccbe3827a9d6a24b03cfef735784da",
+  "CandidateId": "local-closeout/sha256/d851a3def0c551a9",
+  "SourceIdentity": "sha256:d851a3def0c551a9512f1def3e533f856fa121888f8399ae48baade39e4e80ec",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
+    "CurrentTypedMat51PackageLifetimeEvidence": {
+      "Path": "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
+      "Sha256": "d6b5d1c54931239cce3c4fc8fd948185ccc5890618808b3323766df4037498ef",
+      "Length": 32068
+    },
+    "CurrentTypedMat51NativeVerifiedFrameworks": [
+      "netcoreapp3.1",
+      "net5.0",
+      "net6.0",
+      "net7.0",
+      "net8.0",
+      "net9.0",
+      "net10.0"
+    ],
+    "CurrentTypedMat51CompileOnlyFrameworks": [],
+    "CurrentTypedMat51StablePromotionAllowed": false,
+    "CurrentTypedMat51CrossRidExecutionClaimed": false,
+    "CurrentTypedMat51EolSupportAdded": false,
     "CurrentBuildEvidence": {
       "Path": "packaging/runtime/opencv-5.1.0-source-build-evidence.json",
       "Sha256": "46bb692a8fe0df2cae5bc7b3d32bc860e4f9ceb68602122fd6dc4f4022645dc7",
@@ -385,8 +403,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4017,
-    "Sha256": "51f072fa60556a582d294d386047815be5ccbe3827a9d6a24b03cfef735784da",
+    "FileCount": 4024,
+    "Sha256": "d851a3def0c551a9512f1def3e533f856fa121888f8399ae48baade39e4e80ec",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5613,8 +5631,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "691a41671e7064430c04a2a6d5d5293fe4a0774822679213aa0cf5f6e1072106",
-      "Length": 224901
+      "Sha256": "f9af60130738b0a5a223de0004936ceef3f2a5643c768796f6fa8bf5eff815d7",
+      "Length": 226242
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6253,8 +6271,8 @@
     },
     {
       "Path": "docs/articles/release-candidate-closeout.md",
-      "Sha256": "9bcaebea33ac33051694c93463843bf262150927f30940dc158abda985742536",
-      "Length": 97680
+      "Sha256": "11d4f4c7e3cb2c705841dfbf86cf8205445464b5e01e04a6ef723733550d6301",
+      "Length": 98681
     },
     {
       "Path": "docs/articles/rgbd-upstream-parity-guide.md",
@@ -6493,8 +6511,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "652dfe5794f94172c13706b4056ba29ae2a7213f54765d57545def1e24fe1db0",
-      "Length": 45058
+      "Sha256": "5f0b15845241590b2cb1d0f4f8c8933f72343ba29f0430ef235a245c802266b8",
+      "Length": 46792
     },
     {
       "Path": "docs/releases/README.md",
@@ -6678,13 +6696,28 @@
     },
     {
       "Path": "packaging/performance/typed-mat-owner-lifetime-matrix.json",
-      "Sha256": "297d6aaf6da06ecd4d966325f105743e14e4622cd10416e5a29ea89690fc5e19",
-      "Length": 6972
+      "Sha256": "bd8e57113d20e65529b50dae942bfaa1dd5d8ce9da9a25496959cda945a5c5c8",
+      "Length": 8187
     },
     {
       "Path": "packaging/performance/typed-mat-owner-lifetime-matrix.schema.json",
-      "Sha256": "cbe22db4cfd88a6c3101a6225f07ff9310aee02f78653570e7c4dc8f6f3f041e",
-      "Length": 3646
+      "Sha256": "50680b5bb432bc8000a11dcbcd27180016baf03f99fff03ff0d10aad43ced8a4",
+      "Length": 3772
+    },
+    {
+      "Path": "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
+      "Sha256": "d6b5d1c54931239cce3c4fc8fd948185ccc5890618808b3323766df4037498ef",
+      "Length": 32068
+    },
+    {
+      "Path": "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
+      "Sha256": "d60baca8016c518c418ec36ec7bbf3de1054a5e31053052dfac2eafce0839f65",
+      "Length": 4554
+    },
+    {
+      "Path": "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+      "Sha256": "a06339e9c5ff63a955d5b17957d83603078e22e0c7261739779cf514b6a53fc9",
+      "Length": 16915915
     },
     {
       "Path": "packaging/performance/typed-mat-target-framework-evidence.json",
@@ -10837,14 +10870,19 @@
       "Length": 12194
     },
     {
+      "Path": "scripts/Measure-TypedMat51PackageLifetime.ps1",
+      "Sha256": "0ea79638edc38e827b97550a2b41ee8797d1af58a5bae9f3167473454e5a78e6",
+      "Length": 1443
+    },
+    {
       "Path": "scripts/Measure-TypedMatNativeLifetime.ps1",
       "Sha256": "aaac73f605bd2be2e8afc30259dafb4ac553302b876aba13d95faeb50bf25918",
       "Length": 10357
     },
     {
       "Path": "scripts/Measure-TypedMatOwnerLifetimeMatrix.ps1",
-      "Sha256": "99cff042aa8765e33ddfc058e49a7cec5b7586b8832b1ec73df97a7612c0e4fe",
-      "Length": 6381
+      "Sha256": "87a2d2a63c8641b51af40c9c76252872384035c9e62a5dadb2055c255639ee14",
+      "Length": 7113
     },
     {
       "Path": "scripts/Measure-VideoDnnBenchmark.ps1",
@@ -10938,8 +10976,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "8b5ce9b6dc9b7e1f65449fb31bae6e549b2ffa62ab42d27c403deb1a1145789a",
-      "Length": 315554
+      "Sha256": "2342a17fffd11dc94f1353cdbc31df7deccc9e0c776f8e620edad93bd40ca56e",
+      "Length": 316526
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11933,8 +11971,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "a3593f0d49bf75b79e668abc5f38cbbeffe9cd8f084f9b24577670e52297def2",
-      "Length": 338555
+      "Sha256": "372baed26b7e36475aa9950bd0c5030e71f035e59ab7bf38407a833959f8e733",
+      "Length": 341358
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12063,8 +12101,8 @@
     },
     {
       "Path": "scripts/Test-TypedMatOwnerLifetimeMatrix.ps1",
-      "Sha256": "476673334b6320d833b62e9c387341d59eef02aa96adef52481792fc5bf4dc73",
-      "Length": 7229
+      "Sha256": "1c75090554ef3a55e073386dab92f10bb7cf604f943c6f3f37982f3538834e93",
+      "Length": 8668
     },
     {
       "Path": "scripts/Test-TypedMatTargetFrameworks.ps1",
@@ -12237,6 +12275,11 @@
       "Length": 2695
     },
     {
+      "Path": "scripts/TypedMatLifetime51Evidence.py",
+      "Sha256": "4905f9df096985ff1cb48cbe87f6391646bc89f5fede5480d363efe95d769836",
+      "Length": 27254
+    },
+    {
       "Path": "scripts/Windows51Security.Common.ps1",
       "Sha256": "a51b2720bab427068c44b2591f1ec4a753e897976450649d52d60c05327c6cfd",
       "Length": 12565
@@ -12245,6 +12288,16 @@
       "Path": "scripts/WindowsBuildInputRetention.Common.ps1",
       "Sha256": "cab1e95eb0ae60c479000e725ec1a2f51e8567875cd8a1d02a6acf64ba6ce278",
       "Length": 16072
+    },
+    {
+      "Path": "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
+      "Sha256": "1ab79e6064affd1578cd2ee64885cb1882e3f8587d1ca0d2f281f91947cbc27f",
+      "Length": 849
+    },
+    {
+      "Path": "scripts/fixtures/typed-mat-lifetime51/Program.cs",
+      "Sha256": "c96346ec63e6b12db082b200c3812e733cdf5ecbcf3538a8d6273753aa8f3f9b",
+      "Length": 7297
     },
     {
       "Path": "src/OpenCvSharp.Native/generated/native_abi_manifest.txt",

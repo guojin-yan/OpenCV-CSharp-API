@@ -1474,6 +1474,13 @@ function Get-ExpectedEvidencePaths {
         "packaging/performance/typed-mat-native-lifetime-evidence-5.1.0.schema.json",
         "packaging/performance/typed-mat-owner-lifetime-matrix.json",
         "packaging/performance/typed-mat-owner-lifetime-matrix.schema.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+        "scripts/Measure-TypedMat51PackageLifetime.ps1",
+        "scripts/TypedMatLifetime51Evidence.py",
+        "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
+        "scripts/fixtures/typed-mat-lifetime51/Program.cs",
         "packaging/performance/typed-mat-target-framework-evidence.json",
         "packaging/performance/typed-mat-target-framework-evidence.schema.json",
         "packaging/video/runtime-async-video-contract.json",
@@ -2716,6 +2723,11 @@ function Test-Record {
     Assert-True -List $List -Condition (-not [bool]$Record.PrivateKeyMaterialPresent -and -not [bool]$Record.SecretMaterialPresent -and [bool]$Record.Deterministic) -Issue "Final closeout must exclude secrets and remain deterministic"
 
     $revision = $Record.RevisionValidation
+    Assert-True -List $List -Condition ($revision.CurrentTypedMat51PackageLifetimeEvidence.Path -ceq 'packaging/performance/typed-mat-package-lifetime-5.1.0.json' -and
+        $revision.CurrentTypedMat51PackageLifetimeEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/performance/typed-mat-package-lifetime-5.1.0.json')).Sha256 -and
+        ($revision.CurrentTypedMat51NativeVerifiedFrameworks -join '|') -ceq 'netcoreapp3.1|net5.0|net6.0|net7.0|net8.0|net9.0|net10.0' -and
+        @($revision.CurrentTypedMat51CompileOnlyFrameworks).Count -eq 0 -and -not $revision.CurrentTypedMat51StablePromotionAllowed -and
+        -not $revision.CurrentTypedMat51CrossRidExecutionClaimed -and -not $revision.CurrentTypedMat51EolSupportAdded) -Issue 'Final closeout Typed Mat package lifetime scope drifted'
     Assert-True -List $List -Condition ($revision.LocalBuildRid -ceq 'win-x64' -and $revision.HistoricalUpstreamMapRevision -ceq '5.0.0' -and $revision.HistoricalSupportEvidenceRevision -ceq '5.0.0' -and -not $revision.CurrentRevisionMultiRidValidated -and -not $revision.CurrentRevisionUpstreamParityClaimed) -Issue 'Final closeout 5.1 revision evidence boundary drifted'
     $currentBuildHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-source-build-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
     $currentPackageConsumerHash = (Get-FileHash -LiteralPath (Join-Path $repo 'packaging/runtime/opencv-5.1.0-package-consumer-evidence.json') -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -2984,6 +2996,30 @@ Assert-FixtureRejected -Name "Protobuf candidates falsely remediated" -ExpectedI
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentProtobuf51OriginalCandidateRemediated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Typed Mat stable promotion" -ExpectedIssue "Typed Mat package lifetime scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTypedMat51StablePromotionAllowed = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Typed Mat missing framework" -ExpectedIssue "Typed Mat package lifetime scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTypedMat51NativeVerifiedFrameworks = @('net8.0','net9.0','net10.0')
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Typed Mat EOL support promotion" -ExpectedIssue "Typed Mat package lifetime scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTypedMat51EolSupportAdded = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "Typed Mat forged receipt" -ExpectedIssue "Typed Mat package lifetime scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTypedMat51PackageLifetimeEvidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "source hash drift" -ExpectedIssue "source-set digest" -Action {

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenCV 5.1.0 seven target-framework exact-package MatView lifetime execution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "managedSourceCommit", "managedImplementationCommit", "nativeBuildSourceCommit", "configuration", "frameworks", "cases", "runner", "generatorInputs", "testInputs", "managedPackage", "nativeArchive", "nativePayload", "assertionDependencies", "consumers", "files", "archive", "limits", "limitations"],
+  "properties": {
+    "$schema": {"const": "typed-mat-package-lifetime-5.1.0.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-seven-tfm-package-lifetime"},
+    "managedSourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "managedImplementationCommit": {"const": "5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035"},
+    "nativeBuildSourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "configuration": {"const": "Release"},
+    "frameworks": {"const": ["netcoreapp3.1", "net5.0", "net6.0", "net7.0", "net8.0", "net9.0", "net10.0"]},
+    "cases": {"type": "array", "minItems": 9, "maxItems": 9, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "runner": {
+      "type": "object", "additionalProperties": false, "required": ["os", "architecture", "dotnetSdk"],
+      "properties": {"os": {"const": "Windows"}, "architecture": {"const": "x64"}, "dotnetSdk": {"type": "string", "pattern": "^10\\.0\\.[0-9]+$"}}
+    },
+    "generatorInputs": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/file"}},
+    "testInputs": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/file"}},
+    "managedPackage": {"$ref": "#/$defs/file"},
+    "nativeArchive": {
+      "type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256", "fullProfileEntryPrefix"],
+      "properties": {"path": {"const": "artifacts/OpenCV-CSharp-API-5.1.0-win-x64-local.zip"}, "bytes": {"const": 56778640}, "sha256": {"const": "0e8979f9b9fc9d634ed45df1725002a5e03bda55799b46af186a241e8839cfb5"}, "fullProfileEntryPrefix": {"const": "opencv-5.1.0-win-x64/full/"}}
+    },
+    "nativePayload": {"type": "array", "minItems": 43, "maxItems": 43, "items": {"$ref": "#/$defs/native"}},
+    "assertionDependencies": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "object", "additionalProperties": false, "required": ["id", "version", "entry", "assembly", "package"], "properties": {"id": {"type": "string"}, "version": {"type": "string"}, "entry": {"type": "string"}, "assembly": {"$ref": "#/$defs/file"}, "package": {"$ref": "#/$defs/file"}}}
+    },
+    "consumers": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {"type": "object", "additionalProperties": false, "required": ["framework", "runtime", "result"], "properties": {"framework": {"type": "string"}, "runtime": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}, "result": {"$ref": "#/$defs/file"}}}
+    },
+    "files": {"type": "array", "minItems": 100, "items": {"$ref": "#/$defs/file"}},
+    "archive": {"$ref": "#/$defs/file"},
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stablePromotionAllowed", "activeSupportPromoted", "crossRidExecutionClaimed", "eolFrameworkSupportAdded", "nativeRebuilt", "newProductPackageBuilt", "longRunningLeakAbsenceProven", "publicationAllowed"],
+      "properties": {"stablePromotionAllowed": {"const": false}, "activeSupportPromoted": {"const": false}, "crossRidExecutionClaimed": {"const": false}, "eolFrameworkSupportAdded": {"const": false}, "nativeRebuilt": {"const": false}, "newProductPackageBuilt": {"const": false}, "longRunningLeakAbsenceProven": {"const": false}, "publicationAllowed": {"const": false}}
+    },
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "native": {"type": "object", "additionalProperties": false, "required": ["name", "bytes", "sha256"], "properties": {"name": {"type": "string", "pattern": "\\.dll$"}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+  }
+}

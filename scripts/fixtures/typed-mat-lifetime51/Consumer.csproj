@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(MeasuredFramework)</TargetFramework>
+    <RuntimeFrameworkVersion>$(MeasuredRuntime)</RuntimeFrameworkVersion>
+    <RollForward>Disable</RollForward>
+    <ApplyPatches>false</ApplyPatches>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Reference Include="JYPPX.OpenCV.CSharp.API" HintPath="dependencies/JYPPX.OpenCV.CSharp.API.dll" />
+    <Reference Include="xunit.assert" HintPath="dependencies/xunit.assert.dll" />
+    <Reference Include="xunit.core" HintPath="dependencies/xunit.core.dll" />
+    <Reference Include="xunit.abstractions" HintPath="dependencies/xunit.abstractions.dll" />
+  </ItemGroup>
+</Project>

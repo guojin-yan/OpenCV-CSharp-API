@@ -22,8 +22,8 @@ $rows = @($evidence.frameworks)
 if ($rows.Count -ne 15 -or (@($rows | ForEach-Object { [string]$_.framework }) -join '|') -cne ($frameworks -join '|')) { throw 'Typed Mat owner/lifetime matrix framework order drifted.' }
 if ([bool]$evidence.policy.stablePromotionAllowed -or [bool]$evidence.summary.stablePromotionAllowed) { throw 'Typed Mat owner/lifetime matrix must not allow stable promotion.' }
 $legacy = @('net46','net461','net462','net47','net471','net472','net48','net481')
-$verified = @('net8.0','net9.0','net10.0')
-$compileOnly = @('netcoreapp3.1','net5.0','net6.0','net7.0')
+$verified = @('netcoreapp3.1','net5.0','net6.0','net7.0','net8.0','net9.0','net10.0')
+$compileOnly = @()
 foreach ($row in $rows) {
     $framework = [string]$row.framework
     if ($legacy -contains $framework) {
@@ -40,7 +40,7 @@ $native51SchemaPath = Join-Path $repo 'packaging/performance/typed-mat-native-li
 foreach ($path in @($native51Path,$native51SchemaPath)) { if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "OpenCV 5.1 Typed Mat lifetime evidence is missing: $path" } }
 if (-not (Test-Json -LiteralPath $native51Path -SchemaFile $native51SchemaPath -ErrorAction Stop)) { throw 'OpenCV 5.1 Typed Mat lifetime evidence failed schema validation.' }
 $native51 = Get-Content -LiteralPath $native51Path -Raw | ConvertFrom-Json
-if ([string]$native51.sourceCommit -cne [string]$evidence.sourceCommit -or [string]$native51.packageVersion -cne '5.1.0' -or [string]$native51.runtime.openCvVersion -cne '5.1.0' -or [int]$native51.runtime.nativeAbiVersion -ne 1 -or [int]$native51.runtime.nativeModuleFiles -ne 42 -or -not [bool]$native51.test.nativeSmokeEnabled) { throw 'OpenCV 5.1 Typed Mat runtime identity drifted.' }
+if ([string]$native51.sourceCommit -cne '5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035' -or [string]$native51.packageVersion -cne '5.1.0' -or [string]$native51.runtime.openCvVersion -cne '5.1.0' -or [int]$native51.runtime.nativeAbiVersion -ne 1 -or [int]$native51.runtime.nativeModuleFiles -ne 42 -or -not [bool]$native51.test.nativeSmokeEnabled) { throw 'OpenCV 5.1 historical Typed Mat runtime identity drifted.' }
 $measuredFrameworks = @($native51.test.targetFrameworks)
 if ($measuredFrameworks.Count -ne 3 -or (@($measuredFrameworks | ForEach-Object { [string]$_.framework }) -join '|') -cne 'net8.0|net9.0|net10.0') { throw 'OpenCV 5.1 Typed Mat native lifetime framework scope drifted.' }
 foreach ($measured in $measuredFrameworks) {
@@ -64,4 +64,15 @@ foreach ($binding in @(
     $payload = @($native51.runtime.nativePayload | Where-Object name -CEQ $binding.name)[0]
     if ([string]$native51.runtime.($binding.field) -cne [string]$payload.sha256) { throw "Typed Mat runtime digest binding drifted: $($binding.field)." }
 }
-Write-Host "TYPED_MAT_OWNER_LIFETIME_MATRIX_OK source_commit=$($evidence.sourceCommit) frameworks=15 legacy_excluded=8 compile_only=4 native_verified=3 stable_promotion_allowed=false"
+$packagePath = Join-Path $repo 'packaging/performance/typed-mat-package-lifetime-5.1.0.json'
+if (-not (Test-Json -LiteralPath $packagePath -SchemaFile (Join-Path $repo 'packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json') -ErrorAction Stop)) { throw 'Typed Mat package lifetime evidence failed schema validation.' }
+$package = Get-Content -LiteralPath $packagePath -Raw | ConvertFrom-Json
+if ([string]$package.managedSourceCommit -cne [string]$evidence.sourceCommit -or [string]$package.managedImplementationCommit -cne [string]$native51.sourceCommit -or
+    (@($package.frameworks) -join '|') -cne ($verified -join '|')) { throw 'Typed Mat package lifetime source/framework binding drifted.' }
+$python = Get-Command python3, python -CommandType Application -ErrorAction SilentlyContinue |
+    Where-Object { $_.Source -notmatch '[\\/]WindowsApps[\\/]' } | Select-Object -First 1
+$executable = if ($null -ne $python) { $python.Source } elseif ($IsWindows) { Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' }
+if (-not $executable -or -not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'Python 3 is required for package lifetime proof.' }
+& $executable (Join-Path $repo 'scripts/TypedMatLifetime51Evidence.py') --repository-root $repo
+if ($LASTEXITCODE -ne 0) { throw 'Typed Mat seven-TFM actual package lifetime proof failed.' }
+Write-Host "TYPED_MAT_OWNER_LIFETIME_MATRIX_OK source_commit=$($evidence.sourceCommit) frameworks=15 legacy_excluded=8 compile_only=0 native_verified=7 stable_promotion_allowed=false"

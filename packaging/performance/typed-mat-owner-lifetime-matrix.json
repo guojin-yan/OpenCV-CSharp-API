@@ -2,22 +2,21 @@
   "$schema": "typed-mat-owner-lifetime-matrix.schema.json",
   "schemaVersion": 1,
   "status": "reviewed",
-  "sourceCommit": "5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035",
+  "sourceCommit": "5dd2cc3ac2f54228dbc0ab74bab6745b027a82b0",
   "policy": {
     "previewStatus": "conditional-preview",
     "stablePromotionAllowed": false,
     "ownerModel": "borrowed-view-retains-mat-owner",
     "nativeLifetimeEvidenceFrameworks": [
+      "netcoreapp3.1",
+      "net5.0",
+      "net6.0",
+      "net7.0",
       "net8.0",
       "net9.0",
       "net10.0"
     ],
-    "compileOnlyFrameworks": [
-      "netcoreapp3.1",
-      "net5.0",
-      "net6.0",
-      "net7.0"
-    ],
+    "compileOnlyFrameworks": [],
     "legacyExcludedFrameworks": [
       "net46",
       "net461",
@@ -98,33 +97,33 @@
       "framework": "netcoreapp3.1",
       "surface": "span-preview",
       "compileEvidence": "release-build",
-      "ownerReview": "reviewed",
-      "lifetimeEvidence": "compile-only",
-      "rationale": "Conditional Span preview compiles on this TFM; a matching .NET runtime is not installed for owner/lifetime execution."
+      "ownerReview": "native-verified",
+      "lifetimeEvidence": "native-verified",
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net5.0",
       "surface": "span-preview",
       "compileEvidence": "release-build",
-      "ownerReview": "reviewed",
-      "lifetimeEvidence": "compile-only",
-      "rationale": "Conditional Span preview compiles on this TFM; a matching .NET runtime is not installed for owner/lifetime execution."
+      "ownerReview": "native-verified",
+      "lifetimeEvidence": "native-verified",
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net6.0",
       "surface": "span-preview",
       "compileEvidence": "release-build",
-      "ownerReview": "reviewed",
-      "lifetimeEvidence": "compile-only",
-      "rationale": "Conditional Span preview compiles on this TFM; a matching .NET runtime is not installed for owner/lifetime execution."
+      "ownerReview": "native-verified",
+      "lifetimeEvidence": "native-verified",
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net7.0",
       "surface": "span-preview",
       "compileEvidence": "release-build",
-      "ownerReview": "reviewed",
-      "lifetimeEvidence": "compile-only",
-      "rationale": "Conditional Span preview compiles on this TFM; a matching .NET runtime is not installed for owner/lifetime execution."
+      "ownerReview": "native-verified",
+      "lifetimeEvidence": "native-verified",
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net8.0",
@@ -132,7 +131,7 @@
       "compileEvidence": "release-build",
       "ownerReview": "native-verified",
       "lifetimeEvidence": "native-verified",
-      "rationale": "Conditional Span preview with native owner/header lifetime cases verified on the exact OpenCV 5.1.0 Windows x64 Full runtime artifact."
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net9.0",
@@ -140,7 +139,7 @@
       "compileEvidence": "release-build",
       "ownerReview": "native-verified",
       "lifetimeEvidence": "native-verified",
-      "rationale": "Conditional Span preview with native owner/header lifetime cases verified on the exact OpenCV 5.1.0 Windows x64 Full runtime artifact."
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     },
     {
       "framework": "net10.0",
@@ -148,25 +147,26 @@
       "compileEvidence": "release-build",
       "ownerReview": "native-verified",
       "lifetimeEvidence": "native-verified",
-      "rationale": "Conditional Span preview with native owner/header lifetime cases verified on the exact OpenCV 5.1.0 Windows x64 Full runtime artifact."
+      "rationale": "All nine unchanged owner/header lifetime Fact bodies passed using this exact delivered 5.1.0 package TFM assembly, a matching CLR with roll-forward disabled, and the original Windows x64 Full 43-DLL artifact. Local execution does not add ongoing EOL runtime support."
     }
   ],
   "summary": {
     "frameworkCount": 15,
     "legacyExcludedCount": 8,
-    "compileOnlyCount": 4,
-    "nativeVerifiedCount": 3,
+    "compileOnlyCount": 0,
+    "nativeVerifiedCount": 7,
     "stablePromotionAllowed": false
   },
   "evidence": {
     "targetFrameworkCompilation": "packaging/performance/typed-mat-target-framework-evidence.json",
     "nativeLifetime": "packaging/performance/typed-mat-native-lifetime-evidence.json",
     "benchmark": "packaging/performance/codec-typed-mat-benchmark-evidence.json",
-    "nativeLifetime51": "packaging/performance/typed-mat-native-lifetime-evidence-5.1.0.json"
+    "nativeLifetime51": "packaging/performance/typed-mat-native-lifetime-evidence-5.1.0.json",
+    "packageLifetime51": "packaging/performance/typed-mat-package-lifetime-5.1.0.json"
   },
   "limitations": [
     "All 15 package target frameworks have Release compilation evidence; legacy frameworks intentionally exclude the Span preview surface.",
-    "Native owner/lifetime execution is verified only on Windows x64 net8.0, net9.0 and net10.0 against the exact OpenCV 5.1.0 Full runtime payload; remaining Span-preview TFMs are compile-only.",
-    "The matrix keeps MatView and ReadOnlyMatView conditional preview contracts; stable promotion remains false until remaining preview TFM and broader runner review are closed."
+    "Native owner/lifetime execution is verified on Windows x64 for all seven Span-preview TFMs using each matching CLR and exact package assembly; no Span-preview TFM remains compile-only. Earlier three-TFM TRX evidence is preserved separately.",
+    "The matrix keeps MatView and ReadOnlyMatView conditional preview contracts. Broader runner, cross-RID and long-running lifetime review remain open; local historical CLR execution does not add ongoing EOL runtime support."
   ]
 }

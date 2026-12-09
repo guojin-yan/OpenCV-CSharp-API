@@ -1604,6 +1604,13 @@ function Get-Record {
         "packaging/performance/typed-mat-native-lifetime-evidence-5.1.0.schema.json",
         "packaging/performance/typed-mat-owner-lifetime-matrix.json",
         "packaging/performance/typed-mat-owner-lifetime-matrix.schema.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
+        "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+        "scripts/Measure-TypedMat51PackageLifetime.ps1",
+        "scripts/TypedMatLifetime51Evidence.py",
+        "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
+        "scripts/fixtures/typed-mat-lifetime51/Program.cs",
         "packaging/performance/typed-mat-target-framework-evidence.json",
         "packaging/performance/typed-mat-target-framework-evidence.schema.json",
         "packaging/video/runtime-async-video-contract.json",
@@ -2678,6 +2685,12 @@ function Get-Record {
         SourceIdentity = "sha256:$($sourceSet.Sha256)"
         OpenCvRevision = "5.1.0"
         RevisionValidation = [ordered]@{
+            CurrentTypedMat51PackageLifetimeEvidence = Get-FileEvidence -RelativePath "packaging/performance/typed-mat-package-lifetime-5.1.0.json"
+            CurrentTypedMat51NativeVerifiedFrameworks = @('netcoreapp3.1','net5.0','net6.0','net7.0','net8.0','net9.0','net10.0')
+            CurrentTypedMat51CompileOnlyFrameworks = @()
+            CurrentTypedMat51StablePromotionAllowed = $false
+            CurrentTypedMat51CrossRidExecutionClaimed = $false
+            CurrentTypedMat51EolSupportAdded = $false
             CurrentBuildEvidence = Get-FileEvidence -RelativePath "packaging/runtime/opencv-5.1.0-source-build-evidence.json"
             Complete173SourceValidationEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-final173-source-validation-evidence.json"
             Complete173ExecutedSourceCommit = "1823fc4c73f71821b03478a787c05601310a45da"

@@ -1,0 +1,980 @@
+{
+  "$schema": "typed-mat-package-lifetime-5.1.0.schema.json",
+  "schemaVersion": 1,
+  "status": "verified-seven-tfm-package-lifetime",
+  "managedSourceCommit": "5dd2cc3ac2f54228dbc0ab74bab6745b027a82b0",
+  "managedImplementationCommit": "5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035",
+  "nativeBuildSourceCommit": "a6e43db7e8df4ffb66405deae65042b72c4b8026",
+  "configuration": "Release",
+  "frameworks": [
+    "netcoreapp3.1",
+    "net5.0",
+    "net6.0",
+    "net7.0",
+    "net8.0",
+    "net9.0",
+    "net10.0"
+  ],
+  "cases": [
+    "TypedViewReadsWritesAndCopiesRegisteredPixelsWhenNativeRuntimeIsAvailable",
+    "TypedViewSupportsRowsOfNonContinuousRoiWhenNativeRuntimeIsAvailable",
+    "TypedViewRejectsUnregisteredAndMismatchedTypesWhenNativeRuntimeIsAvailable",
+    "TypedViewAndOwnerDisposalInvalidateFutureAccessWhenNativeRuntimeIsAvailable",
+    "TypedViewDoesNotAllowMatrixHeaderChangesWhenNativeRuntimeIsAvailable",
+    "TypedViewCloneAndMatCopyPreserveTheViewedRoiWhenNativeRuntimeIsAvailable",
+    "TypedViewCopyToValidatesDestinationBeforeNativeRuntimeWhenNativeRuntimeIsAvailable",
+    "ReadOnlyTypedViewReadsAndCopiesWithoutWriteSurfaceWhenNativeRuntimeIsAvailable",
+    "ReadOnlyTypedViewRejectsDisposedOwnerAndHeaderChangesWhenNativeRuntimeIsAvailable"
+  ],
+  "runner": {
+    "os": "Windows",
+    "architecture": "x64",
+    "dotnetSdk": "10.0.401"
+  },
+  "generatorInputs": [
+    {
+      "path": "scripts/Measure-TypedMat51PackageLifetime.ps1",
+      "bytes": 1443,
+      "sha256": "0ea79638edc38e827b97550a2b41ee8797d1af58a5bae9f3167473454e5a78e6"
+    },
+    {
+      "path": "scripts/TypedMatLifetime51Evidence.py",
+      "bytes": 27254,
+      "sha256": "4905f9df096985ff1cb48cbe87f6391646bc89f5fede5480d363efe95d769836"
+    },
+    {
+      "path": "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
+      "bytes": 849,
+      "sha256": "1ab79e6064affd1578cd2ee64885cb1882e3f8587d1ca0d2f281f91947cbc27f"
+    },
+    {
+      "path": "scripts/fixtures/typed-mat-lifetime51/Program.cs",
+      "bytes": 7297,
+      "sha256": "c96346ec63e6b12db082b200c3812e733cdf5ecbcf3538a8d6273753aa8f3f9b"
+    },
+    {
+      "path": "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
+      "bytes": 4554,
+      "sha256": "d60baca8016c518c418ec36ec7bbf3de1054a5e31053052dfac2eafce0839f65"
+    }
+  ],
+  "testInputs": [
+    {
+      "path": "tests/OpenCvSharp.Tests/Core/MatViewTests.cs",
+      "bytes": 7666,
+      "sha256": "e55de9332ba62304990e8ad75bb8d8c35b94a0d3f278024cfb46f14cb8f89217"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/TestEnvironment.cs",
+      "bytes": 3181,
+      "sha256": "f8aa1167f2db79361422527259b1126ba33cdd8e9a2d0e26b0a6688ea3cbc5c7"
+    }
+  ],
+  "managedPackage": {
+    "path": "artifacts/avif-icc51/packages/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+    "bytes": 11926474,
+    "sha256": "b72f73c76c433a1655163cbb37271bc2203be06871025e3649bd260e15b76123"
+  },
+  "nativeArchive": {
+    "path": "artifacts/OpenCV-CSharp-API-5.1.0-win-x64-local.zip",
+    "bytes": 56778640,
+    "sha256": "0e8979f9b9fc9d634ed45df1725002a5e03bda55799b46af186a241e8839cfb5",
+    "fullProfileEntryPrefix": "opencv-5.1.0-win-x64/full/"
+  },
+  "nativePayload": [
+    {
+      "name": "JYPPX.OpenCV.Native.dll",
+      "bytes": 1894912,
+      "sha256": "df3bb6b53e1d67d081eb984ff0e71817a892904808ff829533f43be2d7c66656"
+    },
+    {
+      "name": "opencv_alphamat510.dll",
+      "bytes": 466944,
+      "sha256": "6d84d33cd04b583645b6326b3144cdc37c0cae06c83f323cf47d342c801c161d"
+    },
+    {
+      "name": "opencv_bgsegm510.dll",
+      "bytes": 410624,
+      "sha256": "338a2b66744291181ef7529201e837ea847813b4631127a4550928d221f406b4"
+    },
+    {
+      "name": "opencv_bioinspired510.dll",
+      "bytes": 275968,
+      "sha256": "3af58fc0b458d5096984c85b6bb46a2a06f49ce53bc151560039c625e3d231b4"
+    },
+    {
+      "name": "opencv_calib510.dll",
+      "bytes": 1124864,
+      "sha256": "ff19683bd993c15af40df58b0daa8ae75561029697ac203a9353801fe1df23d7"
+    },
+    {
+      "name": "opencv_core510.dll",
+      "bytes": 10464256,
+      "sha256": "6888f84e2b2ebe707e0a093ef2b3be9f500ea8bab1b60eea7a468060635be403"
+    },
+    {
+      "name": "opencv_dnn510.dll",
+      "bytes": 15418880,
+      "sha256": "6b1d0a3eee3ef20c57affaeb188b77a3ee81a3421b52927cbe6c608eb9c06efc"
+    },
+    {
+      "name": "opencv_face510.dll",
+      "bytes": 1117696,
+      "sha256": "00f950bb0083a5a6d7194a663ee549e3465be407ff0987db2f5c901817ab98ed"
+    },
+    {
+      "name": "opencv_features510.dll",
+      "bytes": 1451008,
+      "sha256": "f7c2098d547baa39567edc1f29d73a519bf0631b1b77bf31b99b3bed7b297413"
+    },
+    {
+      "name": "opencv_flann510.dll",
+      "bytes": 703488,
+      "sha256": "45d860283c0f8494bcdc5e6d495e0e6a13755a6108e8510b8a769763c4f3a549"
+    },
+    {
+      "name": "opencv_fuzzy510.dll",
+      "bytes": 171520,
+      "sha256": "e5ac5cf387a6dedfe7cb8af1909383497da109719b7f8bafb61ecb09e991f966"
+    },
+    {
+      "name": "opencv_geometry510.dll",
+      "bytes": 5060096,
+      "sha256": "a6b5a7f54568cee502d1ab36502ff50b2d915582f146fc8de2adc04ab0dcca8b"
+    },
+    {
+      "name": "opencv_hfs510.dll",
+      "bytes": 450560,
+      "sha256": "80b6f288e1647f11ebcc8ecaca6c308458e341898b9430e42b9c15e45c82d49e"
+    },
+    {
+      "name": "opencv_highgui510.dll",
+      "bytes": 695296,
+      "sha256": "3096edc4110df7fc5e2e0444e6da43fa894bab6ac1e1d931b87718a050b651e5"
+    },
+    {
+      "name": "opencv_img_hash510.dll",
+      "bytes": 234496,
+      "sha256": "54bb857911633adb6ba36156b31cc1d49fb1e26915761555f8d585303ad7b744"
+    },
+    {
+      "name": "opencv_imgcodecs510.dll",
+      "bytes": 3518976,
+      "sha256": "d64f7347a182b2a64817db661a74ff827ad97c72c040273501f946eb2d10e382"
+    },
+    {
+      "name": "opencv_imgproc510.dll",
+      "bytes": 10991104,
+      "sha256": "7a9e3c382f6013521f08e037810a2e7b5a8fe1cfd9c763c509a79fcd76198b1e"
+    },
+    {
+      "name": "opencv_intensity_transform510.dll",
+      "bytes": 403968,
+      "sha256": "74fb147fe3f98c633faa7d0cc6fc800fdb232a543a62ccaa7c4a0ed2557ebf0b"
+    },
+    {
+      "name": "opencv_line_descriptor510.dll",
+      "bytes": 395776,
+      "sha256": "648a5eeb941641273193205352499e481fd4271c6554d592743818997d438fdf"
+    },
+    {
+      "name": "opencv_ml510.dll",
+      "bytes": 1047040,
+      "sha256": "e52a4ef734a69a496a6ca17ad7d3ca7d5c7586b3b377bc467fa5cf56f246fa39"
+    },
+    {
+      "name": "opencv_objdetect510.dll",
+      "bytes": 2650624,
+      "sha256": "33cfde5e4c6632f343118e0bea50d8ff4f472e93e9ad0b59d48925182a6c6579"
+    },
+    {
+      "name": "opencv_optflow510.dll",
+      "bytes": 1091584,
+      "sha256": "c446e2eb0dd1797d448967d6b8b7e3f582e519e859754f75bff716aa4231bf68"
+    },
+    {
+      "name": "opencv_phase_unwrapping510.dll",
+      "bytes": 161792,
+      "sha256": "2412985667bb425abd8755611e49ef51a2febd3c50ce539083be489542f31b7a"
+    },
+    {
+      "name": "opencv_photo510.dll",
+      "bytes": 1440768,
+      "sha256": "75cdfabe2dab880da68d1096bcd4ca24625452db0c250d5540c62bb678d1332c"
+    },
+    {
+      "name": "opencv_plot510.dll",
+      "bytes": 141824,
+      "sha256": "df310dbcbcb457dfefda832e6d0ec677a658c72b4b0f96cf8ce383eb5377831b"
+    },
+    {
+      "name": "opencv_ptcloud510.dll",
+      "bytes": 2217472,
+      "sha256": "271c50525455600367099feebf0d997a78c99a15af3fcff4d32faa040d240bb5"
+    },
+    {
+      "name": "opencv_quality510.dll",
+      "bytes": 217600,
+      "sha256": "0f4bb129cd699c3d172def174399ac92e00779e5a899a5d9da4cb3021107b1b2"
+    },
+    {
+      "name": "opencv_rapid510.dll",
+      "bytes": 230912,
+      "sha256": "5eaaa901e1ac26ac651cf7b3770b5a92f11ebd331adebd0fa73566149182736c"
+    },
+    {
+      "name": "opencv_reg510.dll",
+      "bytes": 243712,
+      "sha256": "fdf9fafff7cb3bf012597fee79d424f7c3480501ea2b589485d44d1a9b86df74"
+    },
+    {
+      "name": "opencv_saliency510.dll",
+      "bytes": 325632,
+      "sha256": "b6d4c4ec48c38760b04c76fbdc1fbda130be5616b87c7c3a58a64db7ca33dace"
+    },
+    {
+      "name": "opencv_shape510.dll",
+      "bytes": 334848,
+      "sha256": "c5c009361fab5e9a27b01c1099a036915d1eae7a2557803391b706ccd5a0e182"
+    },
+    {
+      "name": "opencv_stereo510.dll",
+      "bytes": 334848,
+      "sha256": "58922e789a19989540b083401fe0cd3bb65c45fbb43738242f6c751282362a3f"
+    },
+    {
+      "name": "opencv_stitching510.dll",
+      "bytes": 1683456,
+      "sha256": "1c34321ef1a5775f199eae97d5eaaa090df766c932afa24530fb82ae925252be"
+    },
+    {
+      "name": "opencv_structured_light510.dll",
+      "bytes": 227840,
+      "sha256": "5d7d32217bcd822acd00b073ccb1d06036455704978a9a1edd262a5649c601f3"
+    },
+    {
+      "name": "opencv_surface_matching510.dll",
+      "bytes": 805376,
+      "sha256": "568ba584938bb88185407349f1edb09e2619a251d9ccd945a60484b260e4d4a0"
+    },
+    {
+      "name": "opencv_tracking510.dll",
+      "bytes": 2908672,
+      "sha256": "ac184d08d971a079fe9f53a6be443cb1fd850fad8c0ec3d3b66a7bdc6a6437a2"
+    },
+    {
+      "name": "opencv_video510.dll",
+      "bytes": 1256960,
+      "sha256": "5888b99835e548972ead58e732da8b8cf0bfe46c9c8065c7ee4b207d8d325f69"
+    },
+    {
+      "name": "opencv_videoio510.dll",
+      "bytes": 1007104,
+      "sha256": "4140341b2cd0599e283257a2bb23b10752f2f9854405ebfc34acc9a97a5f66b5"
+    },
+    {
+      "name": "opencv_xfeatures2d510.dll",
+      "bytes": 3503616,
+      "sha256": "63d6b6f471bc1973426d4e5b9abe04cf829da61e25ec06d7e6a234ba8f1f3af1"
+    },
+    {
+      "name": "opencv_ximgproc510.dll",
+      "bytes": 2313216,
+      "sha256": "693d752859c9adfc92b67d94be9c3ce8bec967c4c082323fd3f02b4ff09dedae"
+    },
+    {
+      "name": "opencv_xobjdetect510.dll",
+      "bytes": 571904,
+      "sha256": "65678a14328b84ef4ba2431a373a37b710c56e8230de47c7de65b47c573223b7"
+    },
+    {
+      "name": "opencv_xphoto510.dll",
+      "bytes": 1028608,
+      "sha256": "a53ac3f7360e30209cc711689821331c925fda4ee7b64b5f43e3d39e9dbb6440"
+    },
+    {
+      "name": "opencv_xstereo510.dll",
+      "bytes": 413696,
+      "sha256": "054e543e492b464e7fee1a3d7b26a6a414125b7c8175dab3449b57bb4b1a2de6"
+    }
+  ],
+  "assertionDependencies": [
+    {
+      "id": "xunit.assert",
+      "version": "2.9.3",
+      "entry": "lib/netstandard1.1/xunit.assert.dll",
+      "assembly": {
+        "path": "xunit.assert.dll",
+        "bytes": 169168,
+        "sha256": "c9bcdc4f5ed4f02811ce01dac973278d2337ed30523fc014040e62c5a716afba"
+      },
+      "package": {
+        "path": "xunit.assert.2.9.3.nupkg",
+        "bytes": 246078,
+        "sha256": "bc760e75ef1b775d293a6afb89301836d3e5a87cec265e31dedd430ee61d0c20"
+      }
+    },
+    {
+      "id": "xunit.extensibility.core",
+      "version": "2.9.3",
+      "entry": "lib/netstandard1.1/xunit.core.dll",
+      "assembly": {
+        "path": "xunit.core.dll",
+        "bytes": 70352,
+        "sha256": "2f7feeec8c6dec7df684c25fb80aadb292b963d09723460f03d53c5ad2088acc"
+      },
+      "package": {
+        "path": "xunit.extensibility.core.2.9.3.nupkg",
+        "bytes": 298787,
+        "sha256": "99ca555fe9b447b1747aff426819db6a2f60b6ee0655caa28c4b91a9ef3d0f48"
+      }
+    },
+    {
+      "id": "xunit.abstractions",
+      "version": "2.0.3",
+      "entry": "lib/netstandard2.0/xunit.abstractions.dll",
+      "assembly": {
+        "path": "xunit.abstractions.dll",
+        "bytes": 21928,
+        "sha256": "3166dc70323fb30ccf1cedb0fe86f2ad122c46d254542342d90386efc4c9285c"
+      },
+      "package": {
+        "path": "xunit.abstractions.2.0.3.nupkg",
+        "bytes": 75155,
+        "sha256": "d03d72fc2df8880448f7a81bddb00e1bcb5c18f323c7e7cc69b4cfa727469403"
+      }
+    }
+  ],
+  "consumers": [
+    {
+      "framework": "netcoreapp3.1",
+      "runtime": "3.1.32",
+      "result": {
+        "path": "netcoreapp3.1/result.json",
+        "bytes": 14935,
+        "sha256": "5f15b5d71a842b4e4c33c026719d17b121024f296687fcb88c9421e7181e2521"
+      }
+    },
+    {
+      "framework": "net5.0",
+      "runtime": "5.0.17",
+      "result": {
+        "path": "net5.0/result.json",
+        "bytes": 14308,
+        "sha256": "d0535611c3515a97557731098269daa61e764ad9ec7e8fcc51be43b5903ecb44"
+      }
+    },
+    {
+      "framework": "net6.0",
+      "runtime": "6.0.36",
+      "result": {
+        "path": "net6.0/result.json",
+        "bytes": 14305,
+        "sha256": "9a7c12e00e080db72fa362e22e1e25443c12edc450cb28ccc99f074bb2c320c8"
+      }
+    },
+    {
+      "framework": "net7.0",
+      "runtime": "7.0.20",
+      "result": {
+        "path": "net7.0/result.json",
+        "bytes": 14305,
+        "sha256": "aa511aa9f25407cf8d860f33f47bb8d05f94d28da4c5a02c8633134ba267c69a"
+      }
+    },
+    {
+      "framework": "net8.0",
+      "runtime": "8.0.31",
+      "result": {
+        "path": "net8.0/result.json",
+        "bytes": 14304,
+        "sha256": "372fae198d154254a039482faf306de7b6904e0a2fd7a07869f895ef6149ef07"
+      }
+    },
+    {
+      "framework": "net9.0",
+      "runtime": "9.0.20",
+      "result": {
+        "path": "net9.0/result.json",
+        "bytes": 14305,
+        "sha256": "28ccc9194d59ce961fa1f3d5d6f0c082be31d4c3f27eb190f69c111d0b19cd7b"
+      }
+    },
+    {
+      "framework": "net10.0",
+      "runtime": "10.0.12",
+      "result": {
+        "path": "net10.0/result.json",
+        "bytes": 14398,
+        "sha256": "1e3aa9268b56fd08a03596688f79d178afaffb3b566d8a37e709f71f868f7964"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dependencies/xunit.abstractions.2.0.3.nupkg",
+      "bytes": 75155,
+      "sha256": "d03d72fc2df8880448f7a81bddb00e1bcb5c18f323c7e7cc69b4cfa727469403"
+    },
+    {
+      "path": "dependencies/xunit.abstractions.dll",
+      "bytes": 21928,
+      "sha256": "3166dc70323fb30ccf1cedb0fe86f2ad122c46d254542342d90386efc4c9285c"
+    },
+    {
+      "path": "dependencies/xunit.assert.2.9.3.nupkg",
+      "bytes": 246078,
+      "sha256": "bc760e75ef1b775d293a6afb89301836d3e5a87cec265e31dedd430ee61d0c20"
+    },
+    {
+      "path": "dependencies/xunit.assert.dll",
+      "bytes": 169168,
+      "sha256": "c9bcdc4f5ed4f02811ce01dac973278d2337ed30523fc014040e62c5a716afba"
+    },
+    {
+      "path": "dependencies/xunit.core.dll",
+      "bytes": 70352,
+      "sha256": "2f7feeec8c6dec7df684c25fb80aadb292b963d09723460f03d53c5ad2088acc"
+    },
+    {
+      "path": "dependencies/xunit.extensibility.core.2.9.3.nupkg",
+      "bytes": 298787,
+      "sha256": "99ca555fe9b447b1747aff426819db6a2f60b6ee0655caa28c4b91a9ef3d0f48"
+    },
+    {
+      "path": "environment/dotnet-runtimes.txt",
+      "bytes": 2478,
+      "sha256": "c1dd1a693cc7d8d3ea06a6b4cb20b105a023ed3858aebb66abcbaac35abefd29"
+    },
+    {
+      "path": "environment/dotnet-sdk.txt",
+      "bytes": 10,
+      "sha256": "3db6bca4b50618b2e0d2d55d23b3d0541fe039ab6f731df0e9c47317b400ce52"
+    },
+    {
+      "path": "net10.0/Consumer.deps.json",
+      "bytes": 1944,
+      "sha256": "c8260e2e06facf00a7755d92a55924825bebef17d2363e58a786b89ff7ef0583"
+    },
+    {
+      "path": "net10.0/Consumer.dll",
+      "bytes": 32768,
+      "sha256": "ed925d96ebef8390a30984232f1055db8004b63f8019fef2ac9013512759fba5"
+    },
+    {
+      "path": "net10.0/Consumer.runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "64f6e92559a3ff326652a277bceee9745d0fe35cde800954bec2d5e16aae7fdd"
+    },
+    {
+      "path": "net10.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2325504,
+      "sha256": "7e822a1aefa70b4164b4a0a346f5a577feff1a8dcd07fef7d28908b32bca662f"
+    },
+    {
+      "path": "net10.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "ffd7796b5753964ce9b61f8db1174849165724acb46da10985c8112b257ab613"
+    },
+    {
+      "path": "net10.0/build.execution.json",
+      "bytes": 362,
+      "sha256": "2dd328e91708f51a573315a2e22ef9ab8bdd1acbec5d0272bf886fb4945ea652"
+    },
+    {
+      "path": "net10.0/build.log",
+      "bytes": 177,
+      "sha256": "c16ea93c77a3746743c919546b5b4393d25f9e9fa305fd233d5921441f228f02"
+    },
+    {
+      "path": "net10.0/input.json",
+      "bytes": 7932,
+      "sha256": "285e685ca7f94ba5aba3daf749ca755a6905f43de49cd38902443e98bd783913"
+    },
+    {
+      "path": "net10.0/restore.execution.json",
+      "bytes": 319,
+      "sha256": "ed5baa7313a45b3e3bcc6919dcb274a2d37b31d67386bcd0664ff5735c14a90f"
+    },
+    {
+      "path": "net10.0/restore.log",
+      "bytes": 125,
+      "sha256": "176b7c7d781cd422eceed7249cee37ea3398c5c5b30c972c93fbc7f5f45d1300"
+    },
+    {
+      "path": "net10.0/result.json",
+      "bytes": 14398,
+      "sha256": "1e3aa9268b56fd08a03596688f79d178afaffb3b566d8a37e709f71f868f7964"
+    },
+    {
+      "path": "net10.0/run.execution.json",
+      "bytes": 464,
+      "sha256": "3463018d58f60be894085b7c632f1a10d1f2b5be38fdaffe737555e6069bc3ed"
+    },
+    {
+      "path": "net10.0/run.log",
+      "bytes": 1659,
+      "sha256": "048ca8a54e02a4ee78f28b4042d5b417dfa9814de16ef2c1a631b3bff6f353fd"
+    },
+    {
+      "path": "net5.0/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "18b40226e3886470de65f4c11f410a8e45f117a9efa153b6252ed2569cdaa896"
+    },
+    {
+      "path": "net5.0/Consumer.dll",
+      "bytes": 33280,
+      "sha256": "9a1c96e4a87b63c3fae5e1ab240dbbcd0a47096e212b215cc3fd909bf1adf6c9"
+    },
+    {
+      "path": "net5.0/Consumer.runtimeconfig.json",
+      "bytes": 285,
+      "sha256": "5ef9f176f5b8291c997343321105ada268713b05daaee73ce368fb49cac2fc7f"
+    },
+    {
+      "path": "net5.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 1707520,
+      "sha256": "8a613cc6a160ade385df7e03b9efd5d5b807d08c121ec61f74c0ca6036fd14f8"
+    },
+    {
+      "path": "net5.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "a76e136739c41fb6ccb52f169b429ce20f2d3c9ff1add510f155aa777ae84836"
+    },
+    {
+      "path": "net5.0/build.execution.json",
+      "bytes": 360,
+      "sha256": "6cd7daa08aeacb78fb2be865e1e5d683276797102a1afa166936167c6c874144"
+    },
+    {
+      "path": "net5.0/build.log",
+      "bytes": 979,
+      "sha256": "e25b1c6d805e1b113daeea14e2142405aaeea06673913bcae482eb48cf6d9f26"
+    },
+    {
+      "path": "net5.0/input.json",
+      "bytes": 7928,
+      "sha256": "4857d446f19a25988422ecd4330a1e51a63805fa58c231971be4a031360698d0"
+    },
+    {
+      "path": "net5.0/restore.execution.json",
+      "bytes": 316,
+      "sha256": "8b78988edb6d43a8611818bc9483aa48c75ff8b91369637196e48c24b20defe0"
+    },
+    {
+      "path": "net5.0/restore.log",
+      "bytes": 926,
+      "sha256": "524ade4fd8ca6f12cb396258d533e720c55c3ab1803f68c34a88e79b92f11ea6"
+    },
+    {
+      "path": "net5.0/result.json",
+      "bytes": 14308,
+      "sha256": "d0535611c3515a97557731098269daa61e764ad9ec7e8fcc51be43b5903ecb44"
+    },
+    {
+      "path": "net5.0/run.execution.json",
+      "bytes": 460,
+      "sha256": "7a09d800f93be83945d66af86614c0f0c2a33c09723c48623b56a63a7c2d00f2"
+    },
+    {
+      "path": "net5.0/run.log",
+      "bytes": 1657,
+      "sha256": "3d65ce0524f9f3ae278d0b45492052c08e75a2d93ab914269007972b3ba0ee50"
+    },
+    {
+      "path": "net6.0/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "1bbbec600f7fa9b0c6626cca97edd77b79b01dc9d73c395474bdda758ed0d190"
+    },
+    {
+      "path": "net6.0/Consumer.dll",
+      "bytes": 33280,
+      "sha256": "f114595aee9fcbf23359af8bfca12ab91cfab1e50168f15c7cdd5262b665f4d0"
+    },
+    {
+      "path": "net6.0/Consumer.runtimeconfig.json",
+      "bytes": 285,
+      "sha256": "b488658312cd42f76119787ba8e7ae6c7df9650c675ce0740da7fb975b194c3a"
+    },
+    {
+      "path": "net6.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 1709568,
+      "sha256": "b56febfa9fc7d45d0aadc81af0f629d5b62b8e72a5ce29739a54948a0c1fb2e0"
+    },
+    {
+      "path": "net6.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "910700c96f856e868c0c7b8eede4675e38fd809cc23d90a2f246b8c2fa33d1cb"
+    },
+    {
+      "path": "net6.0/build.execution.json",
+      "bytes": 360,
+      "sha256": "c3c7a048373a378867e0d328417f579e2755d3ea1fac57bad3fdeb2a73d577a5"
+    },
+    {
+      "path": "net6.0/build.log",
+      "bytes": 979,
+      "sha256": "e944898bdd2451a9abaf9dd4cd5497b5ebd39484511b544e3ac73b62f9ea7243"
+    },
+    {
+      "path": "net6.0/input.json",
+      "bytes": 7928,
+      "sha256": "c9f2452edb2a428c95c38700f670b1afb5caf8f7c704084fcd246a160dbed317"
+    },
+    {
+      "path": "net6.0/restore.execution.json",
+      "bytes": 317,
+      "sha256": "77e13f2b6e4becaa67622a4312298ab268be6affae634148a45ce0d1b05d0bfa"
+    },
+    {
+      "path": "net6.0/restore.log",
+      "bytes": 926,
+      "sha256": "2a3b5db497bcafffc47a4d7bc4f4e01e4b157cc800a964c820d0299fae45df74"
+    },
+    {
+      "path": "net6.0/result.json",
+      "bytes": 14305,
+      "sha256": "9a7c12e00e080db72fa362e22e1e25443c12edc450cb28ccc99f074bb2c320c8"
+    },
+    {
+      "path": "net6.0/run.execution.json",
+      "bytes": 460,
+      "sha256": "21d82f865016b84842c5557081f4cbb5d132699b07b89d5b09a9a5c1d44117b1"
+    },
+    {
+      "path": "net6.0/run.log",
+      "bytes": 1657,
+      "sha256": "f844baaf6d2afef18407c33fc2f0834cc9d16268622002cc85575d164d396657"
+    },
+    {
+      "path": "net7.0/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "2aa699c1297953931808455f8847fd3604c6d4bd5c1ae4d839f6877121e43311"
+    },
+    {
+      "path": "net7.0/Consumer.dll",
+      "bytes": 33280,
+      "sha256": "1809fc8132363f6d08cc839d63240d9d5b12100fbe26053aeed392b57aa381c4"
+    },
+    {
+      "path": "net7.0/Consumer.runtimeconfig.json",
+      "bytes": 285,
+      "sha256": "45f3dc81be7ecffc9e51556a76b123524037d3a8876bf710225b3ba533145a8d"
+    },
+    {
+      "path": "net7.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2293760,
+      "sha256": "698c18469fcbfaa5c97012ae7e79dea7611efdc768b3a215b04b0f91d51f5763"
+    },
+    {
+      "path": "net7.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "cc1a87720b8c2455dd334365f53605343282a733b8fe0f4abe4e0c0a6d6fcc47"
+    },
+    {
+      "path": "net7.0/build.execution.json",
+      "bytes": 360,
+      "sha256": "14363b5277ce71bd9e632d158963657119763c2908619a8578a8097c262e166d"
+    },
+    {
+      "path": "net7.0/build.log",
+      "bytes": 979,
+      "sha256": "ca04d686479c5e2e12c5283ab4aa0279908ab8f791ae57dc7aadf3e728299415"
+    },
+    {
+      "path": "net7.0/input.json",
+      "bytes": 7928,
+      "sha256": "f7f747791bf3c6d531f563d216e2237de3a736635a1eee3908620bc4a3598c6f"
+    },
+    {
+      "path": "net7.0/restore.execution.json",
+      "bytes": 315,
+      "sha256": "7f88b98abf2a361d4aef9f75d5309d51eccb0bf224a37874f24270107e4ad627"
+    },
+    {
+      "path": "net7.0/restore.log",
+      "bytes": 926,
+      "sha256": "fea82c35b72a5dced57dae6ad62b9a036a0014d3c954ee07a76a41533f9acde8"
+    },
+    {
+      "path": "net7.0/result.json",
+      "bytes": 14305,
+      "sha256": "aa511aa9f25407cf8d860f33f47bb8d05f94d28da4c5a02c8633134ba267c69a"
+    },
+    {
+      "path": "net7.0/run.execution.json",
+      "bytes": 460,
+      "sha256": "eb1f671602048de30a281a16d098db9487ecbc0d544d2989496c776caf7a6f36"
+    },
+    {
+      "path": "net7.0/run.log",
+      "bytes": 1657,
+      "sha256": "e3944a9c0cb7706a5b47051341252924b8ebda2419c0a7cf46744d29ba6b20e9"
+    },
+    {
+      "path": "net8.0/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "9aa3096a62771301dbf465fa4cff157cc6845e4df4fbb5cfca375e4219321522"
+    },
+    {
+      "path": "net8.0/Consumer.dll",
+      "bytes": 32768,
+      "sha256": "a36c3f74f24ce6fe66f58d0dae13ba693104aab3db80cb4b863ae06923055a74"
+    },
+    {
+      "path": "net8.0/Consumer.runtimeconfig.json",
+      "bytes": 372,
+      "sha256": "5bb9db50e04aecb3fa71c82fff79c22566e6e33e5fd5919684f7bf2e8323f82e"
+    },
+    {
+      "path": "net8.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2327040,
+      "sha256": "8f5933e0a92718fa1aaf4df05596f90e4feeb8493cc2a943b64ccaf5b6c7569a"
+    },
+    {
+      "path": "net8.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "e17a9c568ec51d1c27e17fd12a98c8323fd42d58796a250a21f84dbaace7fce1"
+    },
+    {
+      "path": "net8.0/build.execution.json",
+      "bytes": 360,
+      "sha256": "12a74e5cccd0ce1d597a65d433bfe1efb425f1fbfec303acb315334f2f26c7d6"
+    },
+    {
+      "path": "net8.0/build.log",
+      "bytes": 175,
+      "sha256": "d9918e02508b3e417c2b0da8a27cbca933831e34ab4bfbc32201a6ae8fcf59f3"
+    },
+    {
+      "path": "net8.0/input.json",
+      "bytes": 7928,
+      "sha256": "c8b670d5efe227dcb05a275394d11e6c259a420b5f99bdd29b50751936bc3acd"
+    },
+    {
+      "path": "net8.0/restore.execution.json",
+      "bytes": 317,
+      "sha256": "5dc5812f6b14b49ff02ca8557d36374aab196703576763f105e021513a00f577"
+    },
+    {
+      "path": "net8.0/restore.log",
+      "bytes": 124,
+      "sha256": "9fb6212440d4cf83c1e8104d9d9410ec3b3d63b84c90a0fc506dd478bf0988e1"
+    },
+    {
+      "path": "net8.0/result.json",
+      "bytes": 14304,
+      "sha256": "372fae198d154254a039482faf306de7b6904e0a2fd7a07869f895ef6149ef07"
+    },
+    {
+      "path": "net8.0/run.execution.json",
+      "bytes": 460,
+      "sha256": "2aeb44770f0750a1b56e3655aa88878f97eff767db68af974b254ce6b2d42531"
+    },
+    {
+      "path": "net8.0/run.log",
+      "bytes": 1657,
+      "sha256": "0beef33901b8eee03f85458c562a79796d89c53c4f675747401c1c6e51042df1"
+    },
+    {
+      "path": "net9.0/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "a24400f680d016ee9f0f7c51a732d2785bda3ba6e39b0a8cf659a9ec040f7e51"
+    },
+    {
+      "path": "net9.0/Consumer.dll",
+      "bytes": 32768,
+      "sha256": "7413a1e87101c5969f2eb9ab4773fd2e20f463754ce947b1de68cfcd4bb1f871"
+    },
+    {
+      "path": "net9.0/Consumer.runtimeconfig.json",
+      "bytes": 372,
+      "sha256": "91af4d4163099492d6fbc3c4a4b66b3380a42febb7f62d2961ee9f86d148b1c2"
+    },
+    {
+      "path": "net9.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2326016,
+      "sha256": "353ce232680815addcfe6c699eae56d21f404f58b03d30ca6b2eb7ec485bf691"
+    },
+    {
+      "path": "net9.0/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "0453a06aa35c0c4f2607ab9e942bba704323b1fecfe4270a056eb347b26366cc"
+    },
+    {
+      "path": "net9.0/build.execution.json",
+      "bytes": 360,
+      "sha256": "a9ec0bbec9cb4feabd1decb16a90b05dea8b260f611801aa013ad50bf3abff29"
+    },
+    {
+      "path": "net9.0/build.log",
+      "bytes": 175,
+      "sha256": "bd97a5a37422d060efb10fd4bb29ba6830b4480e5aec006ef5b21834e0cffa25"
+    },
+    {
+      "path": "net9.0/input.json",
+      "bytes": 7928,
+      "sha256": "af19420a6bddce45bbabd0099e1fb0af8e8a73c77377bd5de52f4ca4025f1055"
+    },
+    {
+      "path": "net9.0/restore.execution.json",
+      "bytes": 317,
+      "sha256": "0c0ee550879083cfcfc9b882548e9468cb3d8a5e3ddff6d0771b2afa80a02dcf"
+    },
+    {
+      "path": "net9.0/restore.log",
+      "bytes": 124,
+      "sha256": "2fe0a40a57ded0b842d74fa31484b8d823026c69b0202b733dd831c1974c21ff"
+    },
+    {
+      "path": "net9.0/result.json",
+      "bytes": 14305,
+      "sha256": "28ccc9194d59ce961fa1f3d5d6f0c082be31d4c3f27eb190f69c111d0b19cd7b"
+    },
+    {
+      "path": "net9.0/run.execution.json",
+      "bytes": 460,
+      "sha256": "d5f676db25c44302e8b40aef9040c49875e996e568d72dffd85030917203cfc6"
+    },
+    {
+      "path": "net9.0/run.log",
+      "bytes": 1657,
+      "sha256": "2c4d015ba27e1119519862e3193b91981a1aecc6c968d10a4eeb62f2dd154250"
+    },
+    {
+      "path": "netcoreapp3.1/Consumer.deps.json",
+      "bytes": 1942,
+      "sha256": "8cdb2e0e934f9c0efa95455fc64390f2443b79ce0424c3d7791afd4ea3750902"
+    },
+    {
+      "path": "netcoreapp3.1/Consumer.dll",
+      "bytes": 33280,
+      "sha256": "37b80d5a5c7016f256ae03238cf5f8b58224a65008cf67540e85be7ef8f06964"
+    },
+    {
+      "path": "netcoreapp3.1/Consumer.runtimeconfig.json",
+      "bytes": 292,
+      "sha256": "dc8a3147b0d1a89554b301b31351c8f30c06d6ca96ee8ab1d29a2b0e7fad2510"
+    },
+    {
+      "path": "netcoreapp3.1/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 1708032,
+      "sha256": "8b5f5f71505ab58f058dd0e21af60ac043dfba41ce301f3403e46b9d206e1401"
+    },
+    {
+      "path": "netcoreapp3.1/System.Private.CoreLib.dll.sha256",
+      "bytes": 66,
+      "sha256": "0b5387805a7e6fbcf2e317b61546d12a4706e483792235119305a25c4f3b0750"
+    },
+    {
+      "path": "netcoreapp3.1/build.execution.json",
+      "bytes": 367,
+      "sha256": "6a130b19fc450565bd15e45d88539768133f91a0fd1bb057996420c6764214d2"
+    },
+    {
+      "path": "netcoreapp3.1/build.log",
+      "bytes": 1021,
+      "sha256": "c9d20799f4708d1dfcdf6dcd08b52e0e333ad8d53e2b94aa22dae49c62bcc0f2"
+    },
+    {
+      "path": "netcoreapp3.1/input.json",
+      "bytes": 7935,
+      "sha256": "95b1fc188005dacc93c3acf3e5f303f22c31910e9fc851f84e5a618463487897"
+    },
+    {
+      "path": "netcoreapp3.1/restore.execution.json",
+      "bytes": 322,
+      "sha256": "511a11e37e7d9f7c775563cf7a5145df5dca23ab45a5a4008d298325db0bcd83"
+    },
+    {
+      "path": "netcoreapp3.1/restore.log",
+      "bytes": 961,
+      "sha256": "4d8420d116190637214bce401efad8852593e34a6f6e1d95fb7dd712b5660755"
+    },
+    {
+      "path": "netcoreapp3.1/result.json",
+      "bytes": 14935,
+      "sha256": "5f15b5d71a842b4e4c33c026719d17b121024f296687fcb88c9421e7181e2521"
+    },
+    {
+      "path": "netcoreapp3.1/run.execution.json",
+      "bytes": 488,
+      "sha256": "575841523712c79c9e94e5a6d6084f1bf0814adc645882ed5ddbccb61a88e591"
+    },
+    {
+      "path": "netcoreapp3.1/run.log",
+      "bytes": 1664,
+      "sha256": "2744123008076a157aae2325d62fcf32a28d5f4aaad5448fb0fb479abf4dbe56"
+    },
+    {
+      "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "bytes": 11926474,
+      "sha256": "b72f73c76c433a1655163cbb37271bc2203be06871025e3649bd260e15b76123"
+    },
+    {
+      "path": "package/JYPPX.OpenCV.CSharp.API.nuspec",
+      "bytes": 1640,
+      "sha256": "441e1f0a91a0b48e933734728cdec86b7c11e3bbdfa1ca8b979d0abdad79d907"
+    },
+    {
+      "path": "package/entries.json",
+      "bytes": 5883,
+      "sha256": "19641d9a90305b77ba3975f27a4ca1a7ae39f3d2c6cb4acbded3228dc9ced30d"
+    },
+    {
+      "path": "source/packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
+      "bytes": 4554,
+      "sha256": "d60baca8016c518c418ec36ec7bbf3de1054a5e31053052dfac2eafce0839f65"
+    },
+    {
+      "path": "source/scripts/Measure-TypedMat51PackageLifetime.ps1",
+      "bytes": 1443,
+      "sha256": "0ea79638edc38e827b97550a2b41ee8797d1af58a5bae9f3167473454e5a78e6"
+    },
+    {
+      "path": "source/scripts/TypedMatLifetime51Evidence.py",
+      "bytes": 27254,
+      "sha256": "4905f9df096985ff1cb48cbe87f6391646bc89f5fede5480d363efe95d769836"
+    },
+    {
+      "path": "source/scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
+      "bytes": 849,
+      "sha256": "1ab79e6064affd1578cd2ee64885cb1882e3f8587d1ca0d2f281f91947cbc27f"
+    },
+    {
+      "path": "source/scripts/fixtures/typed-mat-lifetime51/Program.cs",
+      "bytes": 7297,
+      "sha256": "c96346ec63e6b12db082b200c3812e733cdf5ecbcf3538a8d6273753aa8f3f9b"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/Core/MatViewTests.cs",
+      "bytes": 7666,
+      "sha256": "e55de9332ba62304990e8ad75bb8d8c35b94a0d3f278024cfb46f14cb8f89217"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/TestEnvironment.cs",
+      "bytes": 3181,
+      "sha256": "f8aa1167f2db79361422527259b1126ba33cdd8e9a2d0e26b0a6688ea3cbc5c7"
+    }
+  ],
+  "limits": {
+    "stablePromotionAllowed": false,
+    "activeSupportPromoted": false,
+    "crossRidExecutionClaimed": false,
+    "eolFrameworkSupportAdded": false,
+    "nativeRebuilt": false,
+    "newProductPackageBuilt": false,
+    "longRunningLeakAbsenceProven": false,
+    "publicationAllowed": false
+  },
+  "limitations": [
+    "Seven matching historical/current CLR versions on local Windows x64; EOL runtime execution does not add ongoing framework support.",
+    "Existing xUnit Fact bodies are invoked directly with the original xUnit assertions; this is not a VSTest/TRX run.",
+    "The delivered managed package and original 43-DLL Full native artifact are reused unchanged; conditional preview, cross-RID, long-running leak review and publication boundaries remain."
+  ],
+  "archive": {
+    "path": "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+    "bytes": 16915915,
+    "sha256": "a06339e9c5ff63a955d5b17957d83603078e22e0c7261739779cf514b6a53fc9"
+  }
+}
