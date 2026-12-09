@@ -1,6 +1,6 @@
 # Runtime Licenses
 
-The [libpng stream lifecycle review and follow-up](libpng-5.1-stream-review.md) retain the CVE-2026-46675 advisory, exact upstream fix and actual source bindings. Default integration and fresh Windows/Linux x64 Full/Mini candidates are now measured separately: 12 native CTests, six valid-PNG/state checks against actual rebuilt libraries and eight package consumers pass. The four new candidates retain original notices and add the patch, current provenance and SPDX file inventories. Complete component attribution and final SBOM approval remain open; historical packages keep their original bytes.
+The [libpng review and follow-up](libpng-5.1-stream-review.md) retain the CVE-2026-46675 advisory, exact fix and actual source bindings. Local Windows/Linux x64 candidates pass twelve CTests, six valid-PNG/state checks against actual rebuilt libraries and eight consumers. The separate hosted Windows x64 run 48233730659 at `2b3942a` passes complete 173-source checks, independent Full/Mini builds, six CTests, four managed and two NativeAOT consumers. Three same-run original packages have candidate SPDX file inventories. Direct hosted static-library state checks, remaining RIDs, complete attribution and final SBOM approval retain their separate gates; historical packages keep their original bytes.
 
 Runtime packages include this project's license, the OpenCV license, and third-party license files exported by the OpenCV install tree.
 

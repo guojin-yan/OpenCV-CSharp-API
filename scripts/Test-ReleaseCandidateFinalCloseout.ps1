@@ -1480,6 +1480,11 @@ function Get-ExpectedEvidencePaths {
         "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
         "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64/evidence.zip",
+        "scripts/HostedLibPng51X64Evidence.py",
+        "scripts/Test-HostedLibPng51X64Evidence.ps1",
         "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt/evidence.zip",
         "scripts/LibPng51HostedHistory.py",
         "scripts/Test-LibPng51HostedHistory.ps1",
@@ -2759,7 +2764,12 @@ function Test-Record {
         $revision.CurrentLibPng51DefaultRuntimeEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json')).Sha256 -and
         $revision.CurrentLibPng51IsolatedLibraryControlsValidated -and $revision.CurrentLibPng51ProductionDefaultIntegrated -and
         $revision.CurrentLibPng51RuntimePackagesRebuilt -and $revision.CurrentLibPng51LocalCandidatePackageCount -eq 4 -and
-        $revision.CurrentLibPng51LocalPackageConsumerRuns -eq 8 -and -not $revision.CurrentLibPng51HostedRuntimeFixValidated -and
+        $revision.CurrentLibPng51LocalPackageConsumerRuns -eq 8 -and $revision.CurrentLibPng51HostedRuntimeFixValidated -and
+        $revision.CurrentLibPng51HostedX64Evidence.Path -ceq 'packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json' -and
+        $revision.CurrentLibPng51HostedX64Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json')).Sha256 -and
+        $revision.CurrentLibPng51HostedX64ManagedExecutions -eq 4 -and $revision.CurrentLibPng51HostedX64AotExecutions -eq 2 -and
+        $revision.CurrentLibPng51HostedX64ExecutedSource -ceq '2b3942afbf7da13bb6526cd9146699acc734bf64' -and
+        -not $revision.CurrentLibPng51HostedX64StaticLibraryControlMeasured -and
         -not $revision.CurrentLibPng51HistoricalPackagesRemediated -and -not $revision.CurrentLibPng51AllRidsRemediated -and
         -not $revision.CurrentLibPng51ManagedExploitabilityDemonstrated -and
         -not $revision.CurrentLibPng51AllComponentsReviewed) -Issue 'Final closeout libpng isolated review scope drifted'
@@ -3007,11 +3017,13 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     throw "Final release closeout record was not found: $recordPath"
 }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Final closeout libpng review proof failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51RuntimeEvidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Libpng default runtime evidence failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51HostedHistory.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
-if (-not $?) { throw 'Final closeout libpng review proof failed.' }
+& (Join-Path $repo 'scripts/Test-HostedLibPng51X64Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
 
@@ -3066,6 +3078,18 @@ Assert-FixtureRejected -Name "libpng historical packages promoted" -ExpectedIssu
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentLibPng51HistoricalPackagesRemediated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng hosted x64 evidence erased" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51HostedX64Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng hosted static probe inferred" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51HostedX64StaticLibraryControlMeasured = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "libpng managed exploitability promoted" -ExpectedIssue "libpng isolated review scope" -Action {

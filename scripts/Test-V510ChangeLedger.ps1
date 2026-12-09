@@ -234,6 +234,17 @@ if ($libpngEntry.Count -ne 1 -or $libpngEntry[0].evidence -cnotcontains 'scripts
     $libpng.coverage.nativeCtest -ne 12 -or $libpng.coverage.packageConsumerRuns -ne 8 -or
     $libpng.limits.publicationAllowed -or $libpng.limits.hostedValidated -or $libpng.limits.allRidsRemediated -or
     $libpng.limits.historicalPackagesRemediated -or $libpng.limits.completeComponentReview) { throw '5.1 libpng default runtime evidence/ledger scope drifted.' }
+$hostedLibPngEntry = @($ledger.entries | Where-Object id -CEQ 'V510-HOSTED-LIBPNG-X64')
+$hostedLibPng = Get-Content (Join-Path $repo 'packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json') -Raw | ConvertFrom-Json
+if ($hostedLibPngEntry.Count -ne 1 -or $hostedLibPngEntry[0].evidence -cnotcontains 'scripts/Test-HostedLibPng51X64Evidence.ps1' -or
+    $hostedLibPng.status -cne 'verified-hosted-win-x64-default-libpng-builds' -or $hostedLibPng.runId -ne 48233730659 -or
+    $hostedLibPng.executedSourceCommit -cne '2b3942afbf7da13bb6526cd9146699acc734bf64' -or
+    $hostedLibPng.coverage.nativeCtest -ne 6 -or $hostedLibPng.coverage.managedConsumers -ne 4 -or
+    $hostedLibPng.coverage.aotConsumers -ne 2 -or $hostedLibPng.coverage.hostedInvariantGuards -ne 173 -or
+    $hostedLibPng.limits.publicationAllowed -or $hostedLibPng.limits.allRidsRemediated -or
+    $hostedLibPng.limits.actualHostedStaticLibraryControlMeasured -or $hostedLibPng.limits.completeComponentReview) {
+    throw '5.1 hosted libpng x64 evidence/ledger scope drifted.'
+}
 Write-Host "V510_CHANGE_LEDGER_OK entries=$(@($ledger.entries).Count) from=$($ledger.fromVersion) to=$($ledger.toVersion) native_abi=$($ledger.nativeAbiVersion)"
 $buildInputCount = if ($managedEvolution) { $original.fileCount } else { $inputPaths.Count }
 Write-Host "OPENCV_510_SOURCE_BUILD_EVIDENCE_OK input_files=$buildInputCount full_exports=2669 mini_exports=527 native_ctest=6 managed=4180 historical_catalog=5.0.0 parser_slices=73 calibration_schur_bit=27 managed_transition=$managedEvolution"

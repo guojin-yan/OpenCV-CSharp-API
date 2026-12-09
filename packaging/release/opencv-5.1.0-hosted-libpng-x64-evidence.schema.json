@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Current hosted Windows x64 default libpng patch builds and same-run managed/AOT consumers",
+  "type": "object", "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "runId", "executedSourceCommit", "artifactDirectory", "coverage", "limits", "openReleaseGates", "generatorInputs", "references", "artifacts", "variants", "files", "archive"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-hosted-libpng-x64-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-hosted-win-x64-default-libpng-builds"},
+    "runId": {"const": 48233730659},
+    "executedSourceCommit": {"const": "2b3942afbf7da13bb6526cd9146699acc734bf64"},
+    "artifactDirectory": {"const": "artifacts/hosted-libpng51-x64"},
+    "coverage": {"type": "object", "minProperties": 13, "maxProperties": 13},
+    "limits": {"type": "object", "minProperties": 13, "maxProperties": 13, "additionalProperties": {"const": false}},
+    "openReleaseGates": {"const": 9},
+    "generatorInputs": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "references": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "artifacts": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "object"}},
+    "variants": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+    "files": {"type": "array", "minItems": 150, "items": {"$ref": "#/$defs/file"}},
+    "archive": {"$ref": "#/$defs/file"}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+}

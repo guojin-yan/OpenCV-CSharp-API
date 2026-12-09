@@ -1610,6 +1610,11 @@ function Get-Record {
         "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
         "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
         "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-x64/evidence.zip",
+        "scripts/HostedLibPng51X64Evidence.py",
+        "scripts/Test-HostedLibPng51X64Evidence.ps1",
         "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt/evidence.zip",
         "scripts/LibPng51HostedHistory.py",
         "scripts/Test-LibPng51HostedHistory.ps1",
@@ -2722,7 +2727,12 @@ function Get-Record {
             CurrentLibPng51RuntimePackagesRebuilt = $true
             CurrentLibPng51LocalCandidatePackageCount = 4
             CurrentLibPng51LocalPackageConsumerRuns = 8
-            CurrentLibPng51HostedRuntimeFixValidated = $false
+            CurrentLibPng51HostedRuntimeFixValidated = $true
+            CurrentLibPng51HostedX64Evidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json"
+            CurrentLibPng51HostedX64ManagedExecutions = 4
+            CurrentLibPng51HostedX64AotExecutions = 2
+            CurrentLibPng51HostedX64ExecutedSource = '2b3942afbf7da13bb6526cd9146699acc734bf64'
+            CurrentLibPng51HostedX64StaticLibraryControlMeasured = $false
             CurrentLibPng51HistoricalPackagesRemediated = $false
             CurrentLibPng51AllRidsRemediated = $false
             CurrentLibPng51ManagedExploitabilityDemonstrated = $false
