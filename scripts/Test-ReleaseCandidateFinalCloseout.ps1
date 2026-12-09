@@ -1478,6 +1478,20 @@ function Get-ExpectedEvidencePaths {
         "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
         "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime/evidence.zip",
+        "packaging/release/opencv-5.1.0-libpng-default-flow-evolution.json",
+        "scripts/Build-LibPng51Runtime.ps1",
+        "scripts/Measure-LibPng51RuntimeProbe.py",
+        "scripts/Measure-LibPng51BuildBinding.py",
+        "scripts/New-LibPng51RuntimeCandidates.py",
+        "scripts/Invoke-LibPng51LinuxConsumer.ps1",
+        "scripts/LibPng51RuntimeEvidence.py",
+        "scripts/Test-LibPng51RuntimeEvidence.ps1",
+        "scripts/LibPng51DefaultHistory.py",
+        "scripts/LibPng51DefaultHistory.Common.ps1",
+        "scripts/Test-LibPng51DefaultFlowHistory.ps1",
         "packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
         "packaging/release/opencv-5.1.0-libpng-review/evidence.zip",
         "packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
@@ -2737,8 +2751,13 @@ function Test-Record {
     $revision = $Record.RevisionValidation
     Assert-True -List $List -Condition ($revision.CurrentLibPng51ReviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-review-evidence.json' -and
         $revision.CurrentLibPng51ReviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-review-evidence.json')).Sha256 -and
-        $revision.CurrentLibPng51IsolatedLibraryControlsValidated -and -not $revision.CurrentLibPng51ProductionDefaultIntegrated -and
-        -not $revision.CurrentLibPng51RuntimePackagesRebuilt -and -not $revision.CurrentLibPng51ManagedExploitabilityDemonstrated -and
+        $revision.CurrentLibPng51DefaultRuntimeEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json' -and
+        $revision.CurrentLibPng51DefaultRuntimeEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json')).Sha256 -and
+        $revision.CurrentLibPng51IsolatedLibraryControlsValidated -and $revision.CurrentLibPng51ProductionDefaultIntegrated -and
+        $revision.CurrentLibPng51RuntimePackagesRebuilt -and $revision.CurrentLibPng51LocalCandidatePackageCount -eq 4 -and
+        $revision.CurrentLibPng51LocalPackageConsumerRuns -eq 8 -and -not $revision.CurrentLibPng51HostedRuntimeFixValidated -and
+        -not $revision.CurrentLibPng51HistoricalPackagesRemediated -and -not $revision.CurrentLibPng51AllRidsRemediated -and
+        -not $revision.CurrentLibPng51ManagedExploitabilityDemonstrated -and
         -not $revision.CurrentLibPng51AllComponentsReviewed) -Issue 'Final closeout libpng isolated review scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentTypedMat51PackageLifetimeEvidence.Path -ceq 'packaging/performance/typed-mat-package-lifetime-5.1.0.json' -and
         $revision.CurrentTypedMat51PackageLifetimeEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/performance/typed-mat-package-lifetime-5.1.0.json')).Sha256 -and
@@ -2984,6 +3003,8 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     throw "Final release closeout record was not found: $recordPath"
 }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
+& (Join-Path $repo 'scripts/Test-LibPng51RuntimeEvidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Libpng default runtime evidence failed.' }
 if (-not $?) { throw 'Final closeout libpng review proof failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
@@ -3017,16 +3038,28 @@ Assert-FixtureRejected -Name "Protobuf candidates falsely remediated" -ExpectedI
     $fixture.RevisionValidation.CurrentProtobuf51OriginalCandidateRemediated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
-Assert-FixtureRejected -Name "libpng review promoted to runtime remediation" -ExpectedIssue "libpng isolated review scope" -Action {
+Assert-FixtureRejected -Name "libpng actual runtime rebuild erased" -ExpectedIssue "libpng isolated review scope" -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
-    $fixture.RevisionValidation.CurrentLibPng51RuntimePackagesRebuilt = $true
+    $fixture.RevisionValidation.CurrentLibPng51RuntimePackagesRebuilt = $false
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "libpng proof erased" -ExpectedIssue "libpng isolated review scope" -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentLibPng51ReviewEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng new runtime proof erased" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51DefaultRuntimeEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng historical packages promoted" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51HistoricalPackagesRemediated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "libpng managed exploitability promoted" -ExpectedIssue "libpng isolated review scope" -Action {

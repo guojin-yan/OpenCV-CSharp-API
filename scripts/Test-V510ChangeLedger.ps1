@@ -226,6 +226,14 @@ if ($fedoraEntry.Count -ne 1 -or $fedoraEntry[0].evidence -cnotcontains 'scripts
     $fedora.hostedValidated -or $fedora.activeIdentityPromoted -or $fedora.coverage.independentUpstreamBuilds -ne 2 -or
     $fedora.coverage.nativeCtestPassed -ne 6 -or $fedora.coverage.managedExecutions -ne 4 -or $fedora.coverage.genericLinuxBaselineClaimed -or
     $fedora.coverage.completeThirdPartyLicenseReview -or $fedora.coverage.releaseApproved) { throw '5.1 Fedora source/package evidence scope drifted.' }
+$libpngEntry = @($ledger.entries | Where-Object id -CEQ 'V510-LIBPNG-DEFAULT-RUNTIME')
+$libpng = Get-Content (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json') -Raw | ConvertFrom-Json
+if ($libpngEntry.Count -ne 1 -or $libpngEntry[0].evidence -cnotcontains 'scripts/Test-LibPng51RuntimeEvidence.ps1' -or
+    $libpng.status -cne 'verified-default-flow-and-local-x64-runtime-candidates' -or
+    -not $libpng.coverage.defaultFlowIntegrated -or $libpng.coverage.runtimePackages -ne 4 -or
+    $libpng.coverage.nativeCtest -ne 12 -or $libpng.coverage.packageConsumerRuns -ne 8 -or
+    $libpng.limits.publicationAllowed -or $libpng.limits.hostedValidated -or $libpng.limits.allRidsRemediated -or
+    $libpng.limits.historicalPackagesRemediated -or $libpng.limits.completeComponentReview) { throw '5.1 libpng default runtime evidence/ledger scope drifted.' }
 Write-Host "V510_CHANGE_LEDGER_OK entries=$(@($ledger.entries).Count) from=$($ledger.fromVersion) to=$($ledger.toVersion) native_abi=$($ledger.nativeAbiVersion)"
 $buildInputCount = if ($managedEvolution) { $original.fileCount } else { $inputPaths.Count }
 Write-Host "OPENCV_510_SOURCE_BUILD_EVIDENCE_OK input_files=$buildInputCount full_exports=2669 mini_exports=527 native_ctest=6 managed=4180 historical_catalog=5.0.0 parser_slices=73 calibration_schur_bit=27 managed_transition=$managedEvolution"

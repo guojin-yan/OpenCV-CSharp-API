@@ -35,6 +35,7 @@ function Get-Historical51Transition([string]$RepositoryRoot, [string]$Path) {
     }
     $entry = $entries[0]
     $current = [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Path))
+    $current = ConvertTo-LibPng51PreviousBuildText $RepositoryRoot $Path $current
     $before = Read-Historical51GitText $RepositoryRoot $manifest.baselineCommit $Path
     if ((Get-Historical51TextHash $current) -cne $entry.currentCanonicalSha256 -or
         (Get-Historical51TextHash $before) -cne $entry.baselineCanonicalSha256) {
@@ -51,6 +52,8 @@ function Assert-Reviewed51HistoricalText([string]$RepositoryRoot, [string]$Path,
     $current = [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Path))
     $executed = (ConvertTo-Historical51CanonicalText $ExecutedText).TrimEnd() + "`n"
     if (((ConvertTo-Historical51CanonicalText $current).TrimEnd() + "`n") -ceq $executed) { return }
+    $previous = ConvertTo-LibPng51PreviousBuildText $RepositoryRoot $Path $current
+    if (((ConvertTo-Historical51CanonicalText $previous).TrimEnd() + "`n") -ceq $executed) { return }
     $transition = Get-Historical51Transition $RepositoryRoot $Path
     if ($null -eq $transition -or
         ((ConvertTo-Historical51CanonicalText $transition.Before).TrimEnd() + "`n") -cne $executed) {
@@ -65,6 +68,10 @@ function Assert-Reviewed51HistoricalScope([string]$RepositoryRoot, [string]$Revi
     $untracked = @(& git -C $RepositoryRoot ls-files --others --exclude-standard -- @Scopes)
     if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate historical build scope.' }
     foreach ($path in @($changed + $untracked | Sort-Object -Unique)) {
+        if ($path -ceq 'packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch') {
+            if ((Get-FileHash -LiteralPath (Join-Path $RepositoryRoot $path)).Hash.ToLowerInvariant() -cne 'd43e95a5478bdc07e4e4d02f4baea2d4a0655810caecf5e0bfe797084b23ac50') { throw 'Unreviewed added libpng source patch.' }
+            continue
+        }
         if ($path -ceq 'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch') {
             # This reviewed addition did not exist in old packages. Its presence
             # must never turn an old binary into a remediated build claim.
@@ -86,3 +93,4 @@ function Get-Reviewed51HistoricalSourceRows([string]$RepositoryRoot, [string[]]$
             sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
     }
 }
+. (Join-Path $PSScriptRoot 'LibPng51DefaultHistory.Common.ps1')

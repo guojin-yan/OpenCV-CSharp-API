@@ -335,6 +335,12 @@ $protobufSourcePatch = if ($OpenCvVersion -eq '5.1.0') {
 }
 else { $null }
 if ($null -ne $protobufSourcePatch) { $auditedSourcePatches.Add($protobufSourcePatch) }
+$libPngSourcePatch = if ($OpenCvVersion -eq '5.1.0') {
+    & (Join-Path $PSScriptRoot 'Apply-LibPng51StreamPatch.ps1') `
+        -OpenCvSourceDir $openCvSourcePath -OpenCvVersion $OpenCvVersion -CheckOnly | ConvertFrom-Json
+}
+else { $null }
+if ($null -ne $libPngSourcePatch) { $auditedSourcePatches.Add($libPngSourcePatch) }
 
 $outputRootCandidate = if ([System.IO.Path]::IsPathRooted($OutputRoot)) {
     $OutputRoot
@@ -522,7 +528,7 @@ $manifest = [ordered]@{
     OpenCvSourcePatchEvidence = $OpenCvSourcePatchEvidence
     OpenCvSourcePatches = @($auditedSourcePatches)
     OpenCvSourcePatchTools = @(if ($OpenCvVersion -eq '5.1.0') {
-        foreach ($tool in @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Apply-Protobuf51SecurityPatch.ps1')) {
+        foreach ($tool in @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Apply-Protobuf51SecurityPatch.ps1', 'scripts/Apply-LibPng51StreamPatch.ps1')) {
             $toolText = [IO.File]::ReadAllText((Join-Path $repoRoot $tool)).Replace("`r`n", "`n")
             [ordered]@{ Path = $tool; CanonicalBytes = [Text.Encoding]::UTF8.GetByteCount($toolText);
                 CanonicalSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($toolText))).ToLowerInvariant() }

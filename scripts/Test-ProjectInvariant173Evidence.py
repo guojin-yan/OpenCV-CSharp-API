@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import zipfile
+from LibPng51DefaultHistory import matches as matches_libpng_history
 
 COMMIT = '1823fc4c73f71821b03478a787c05601310a45da'
 TREE = 'a08c05ed37b6331c43b2c4ea8037b2a7bdb2ed2a'
@@ -70,7 +71,7 @@ def validate(record, files, repo, inputs, fingerprint):
     require(record['aggregateScript']==row('scripts/Test-ProjectInvariants.ps1',canonical(aggregate)), 'Aggregate binding differs')
     require(record['sourceSet']==fingerprint,'Whole executed source fingerprint differs')
     for name in EXECUTED:
-        require(canonical((repo/'scripts'/name).read_bytes())==canonical(inputs['scripts/'+name]),
+        require(matches_libpng_history(repo,'scripts/'+name,inputs['scripts/'+name]),
                 'Current executed validation tool changed after execution')
     require(not git(repo,'diff','--name-only',COMMIT,'--','Directory.Build.props','src','tests','tools').strip(),
             'Product source changed after the recorded complete suite')

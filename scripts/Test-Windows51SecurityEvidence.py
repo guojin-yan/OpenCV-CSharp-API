@@ -11,6 +11,7 @@ import struct
 import subprocess
 import zipfile
 from pathlib import Path
+from LibPng51DefaultHistory import projected as libpng_previous, matches as libpng_matches
 
 spec = importlib.util.spec_from_file_location("retained_hosted", Path(__file__).with_name("Test-HostedProtobuf51Evidence.py"))
 old = importlib.util.module_from_spec(spec)
@@ -33,7 +34,7 @@ EXECUTED_TOOLS = sorted([WORKFLOW, "scripts/Collect-Windows51SecurityBuild.ps1",
 
 
 def tool_rows(repo):
-    return [row(old.canonical((repo / p).read_bytes()), p) for p in TOOLS]
+    return [row(old.canonical(libpng_previous(repo, p, (repo / p).read_bytes())), p) for p in TOOLS]
 
 
 def measured(files, path, expected):
@@ -184,7 +185,7 @@ def validate(record, repo, data, require_artifacts=False):
                 {"scripts/Apply-Protobuf51SecurityPatch.ps1", "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch"} <= {r["path"] for r in inputs["sourceInputs"]}, "Producer source/patch inputs differ")
         for r in inputs["sourceInputs"]:
             b = measured(files, "executed/" + r["path"], r)
-            require(old.canonical(b) == old.canonical((repo / r["path"]).read_bytes()), "Executed producer input drift")
+            require(libpng_matches(repo, r["path"], b), "Executed producer input drift")
         build = read(base + "producer/security/build.json")
         measured(files, base + "producer/producer.json", build["producer"])
         require(build["packages"] == producer["packages"] and build["nativeFiles"] == producer["nativeFiles"], "Security package binding differs")

@@ -1608,6 +1608,20 @@ function Get-Record {
         "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
         "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-libpng-default-runtime/evidence.zip",
+        "packaging/release/opencv-5.1.0-libpng-default-flow-evolution.json",
+        "scripts/Build-LibPng51Runtime.ps1",
+        "scripts/Measure-LibPng51RuntimeProbe.py",
+        "scripts/Measure-LibPng51BuildBinding.py",
+        "scripts/New-LibPng51RuntimeCandidates.py",
+        "scripts/Invoke-LibPng51LinuxConsumer.ps1",
+        "scripts/LibPng51RuntimeEvidence.py",
+        "scripts/Test-LibPng51RuntimeEvidence.ps1",
+        "scripts/LibPng51DefaultHistory.py",
+        "scripts/LibPng51DefaultHistory.Common.ps1",
+        "scripts/Test-LibPng51DefaultFlowHistory.ps1",
         "packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
         "packaging/release/opencv-5.1.0-libpng-review/evidence.zip",
         "packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
@@ -2699,8 +2713,14 @@ function Get-Record {
         RevisionValidation = [ordered]@{
             CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
             CurrentLibPng51IsolatedLibraryControlsValidated = $true
-            CurrentLibPng51ProductionDefaultIntegrated = $false
-            CurrentLibPng51RuntimePackagesRebuilt = $false
+            CurrentLibPng51DefaultRuntimeEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json"
+            CurrentLibPng51ProductionDefaultIntegrated = $true
+            CurrentLibPng51RuntimePackagesRebuilt = $true
+            CurrentLibPng51LocalCandidatePackageCount = 4
+            CurrentLibPng51LocalPackageConsumerRuns = 8
+            CurrentLibPng51HostedRuntimeFixValidated = $false
+            CurrentLibPng51HistoricalPackagesRemediated = $false
+            CurrentLibPng51AllRidsRemediated = $false
             CurrentLibPng51ManagedExploitabilityDemonstrated = $false
             CurrentLibPng51AllComponentsReviewed = $false
             CurrentTypedMat51PackageLifetimeEvidence = Get-FileEvidence -RelativePath "packaging/performance/typed-mat-package-lifetime-5.1.0.json"

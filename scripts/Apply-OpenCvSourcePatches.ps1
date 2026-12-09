@@ -41,14 +41,46 @@ else {
     throw "OpenCV photo CCM source patch precondition failed: original=$originalCount patched=$patchedCount."
 }
 
-# Validate the photo precondition first. The security helper rejects unexpected
-# Protobuf bytes before mutation, so either invalid input leaves the photo intact.
+# Stage every security change before writing any original input. A bad libpng
+# input must not leave an otherwise valid Protobuf/photo tree partially patched.
 $securityEvidence = $null
+$libPngEvidence = $null
 if ($OpenCvVersion -eq '5.1.0') {
-    $securityEvidence = & (Join-Path $PSScriptRoot 'Apply-Protobuf51SecurityPatch.ps1') `
-        -OpenCvSourceDir $sourceDir -OpenCvVersion $OpenCvVersion | ConvertFrom-Json
+    $staging = Join-Path ([IO.Path]::GetTempPath()) ('opencv-source-patches-' + [Guid]::NewGuid().ToString('N'))
+    $securityTargets = @('3rdparty/protobuf/src/google/protobuf/extension_set_inl.h',
+        '3rdparty/protobuf/src/google/protobuf/wire_format.cc', '3rdparty/protobuf/src/google/protobuf/wire_format_lite.h',
+        '3rdparty/protobuf/src/google/protobuf/stubs/common.h', '3rdparty/libpng/png.h', '3rdparty/libpng/pngrutil.c')
+    $savedInputs = @{}
+    try {
+        foreach ($name in $securityTargets) {
+            $file = Join-Path $sourceDir $name
+            $savedInputs[$name] = [IO.File]::ReadAllBytes($file)
+            $copy = Join-Path $staging $name
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($copy))
+            [IO.File]::WriteAllBytes($copy, $savedInputs[$name])
+        }
+        $securityEvidence = & (Join-Path $PSScriptRoot 'Apply-Protobuf51SecurityPatch.ps1') `
+            -OpenCvSourceDir $staging -OpenCvVersion $OpenCvVersion | ConvertFrom-Json
+        $libPngEvidence = & (Join-Path $PSScriptRoot 'Apply-LibPng51StreamPatch.ps1') `
+            -OpenCvSourceDir $staging -OpenCvVersion $OpenCvVersion | ConvertFrom-Json
+        $savedInputs[$targetRelativePath] = [IO.File]::ReadAllBytes($targetPath)
+        try {
+            foreach ($name in $securityTargets) { [IO.File]::WriteAllBytes((Join-Path $sourceDir $name), [IO.File]::ReadAllBytes((Join-Path $staging $name))) }
+            if ($applyPhoto) { [IO.File]::WriteAllText($targetPath, $text.Replace($original, $patched), [Text.UTF8Encoding]::new($false)) }
+        }
+        catch {
+            foreach ($name in $savedInputs.Keys) { [IO.File]::WriteAllBytes((Join-Path $sourceDir $name), $savedInputs[$name]) }
+            throw
+        }
+    }
+    finally {
+        $resolved = [IO.Path]::GetFullPath($staging)
+        $parent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+        if (-not $resolved.StartsWith($parent, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolved) -notmatch '^opencv-source-patches-[a-f0-9]{32}$') { throw 'Unsafe source staging cleanup.' }
+        if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
+    }
 }
-if ($applyPhoto) {
+elseif ($applyPhoto) {
     $text = $text.Replace($original, $patched)
     [System.IO.File]::WriteAllText($targetPath, $text, [System.Text.UTF8Encoding]::new($false))
 }
@@ -69,7 +101,7 @@ $evidence = [ordered]@{
 Write-Host "OPENCV_SOURCE_PATCH_OK path=$patchRelativePath sha256=$patchSha256 target=$targetRelativePath"
 # Emit one JSON value last for both PowerShell pipelines and shell tail -n 1.
 if ($null -ne $securityEvidence) {
-    ConvertTo-Json -InputObject @($evidence, $securityEvidence) -Depth 8 -Compress
+    ConvertTo-Json -InputObject @($evidence, $securityEvidence, $libPngEvidence) -Depth 8 -Compress
 }
 else {
     $evidence | ConvertTo-Json -Compress

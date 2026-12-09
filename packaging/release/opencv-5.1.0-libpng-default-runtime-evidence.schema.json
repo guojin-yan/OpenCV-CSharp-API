@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Default libpng patch flow and actually rebuilt Windows/Linux x64 candidates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "buildBaseCommit", "worktreeChangesIncluded", "coverage", "limits", "openReleaseGates", "managed", "managedAssemblies", "generatorInputs", "references", "files", "archive"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-libpng-default-runtime-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-default-flow-and-local-x64-runtime-candidates"},
+    "buildBaseCommit": {"const": "848854416a20954645a02cc3a51d0f3ac5ed04a4"},
+    "worktreeChangesIncluded": {"const": true},
+    "coverage": {"type": "object", "additionalProperties": false,
+      "required": ["platforms", "upstreamBuilds", "runtimePackages", "nativeCtest", "actualLibraryPngDecodes", "actualLibraryDetachedStates", "packageConsumerRuns", "defaultFlowNegativeFixturesPerPlatform", "historyNegativeFixturesPerPlatform", "defaultFlowIntegrated", "currentCandidatesRemediated"],
+      "properties": {"platforms": {"const": 2}, "upstreamBuilds": {"const": 2}, "runtimePackages": {"const": 4}, "nativeCtest": {"const": 12}, "actualLibraryPngDecodes": {"const": 6}, "actualLibraryDetachedStates": {"const": 6}, "packageConsumerRuns": {"const": 8}, "defaultFlowNegativeFixturesPerPlatform": {"const": 14}, "historyNegativeFixturesPerPlatform": {"const": 31}, "defaultFlowIntegrated": {"const": true}, "currentCandidatesRemediated": {"const": true}}},
+    "limits": {"type": "object", "minProperties": 13, "maxProperties": 13, "additionalProperties": {"const": false}},
+    "openReleaseGates": {"const": 9},
+    "managed": {"$ref": "#/$defs/file"},
+    "managedAssemblies": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/file"}},
+    "generatorInputs": {"type": "array", "minItems": 30, "items": {"$ref": "#/$defs/file"}},
+    "references": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "files": {"type": "array", "minItems": 100, "items": {"$ref": "#/$defs/file"}},
+    "archive": {"$ref": "#/$defs/file"}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+}

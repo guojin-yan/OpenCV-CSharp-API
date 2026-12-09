@@ -11,11 +11,16 @@ $root = Join-Path ([IO.Path]::GetTempPath()) ('opencv-default51-fixtures-' + [Gu
 [void][IO.Directory]::CreateDirectory($root)
 $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $repo 'packaging/release/opencv-5.1.0-protobuf-security/source-review.zip'))
 $targets = @('extension_set_inl.h', 'wire_format.cc', 'wire_format_lite.h', 'stubs/common.h') | ForEach-Object { '3rdparty/protobuf/src/google/protobuf/' + $_ }
+$pngZip = [IO.Compression.ZipFile]::OpenRead((Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-review/evidence.zip'))
+$pngTargets = @('3rdparty/libpng/png.h','3rdparty/libpng/pngrutil.c')
 $photo = 'modules/photo/src/ccm/ccm.cpp'
 $apply = Join-Path $repo 'scripts/Apply-OpenCvSourcePatches.ps1'
 $artifact = Join-Path $repo 'scripts/New-RuntimeInputArtifact.ps1'
 $inputPaths = @('scripts/Apply-OpenCvSourcePatches.ps1', 'scripts/Apply-Protobuf51SecurityPatch.ps1',
     'scripts/Build-OpenCV.ps1', 'scripts/New-RuntimeInputArtifact.ps1', 'scripts/HistoricalBuild51.Common.ps1',
+    'scripts/LibPng51DefaultHistory.Common.ps1', 'scripts/LibPng51DefaultHistory.py',
+    'packaging/release/opencv-5.1.0-libpng-default-flow-evolution.json',
+    'scripts/Apply-LibPng51StreamPatch.ps1', 'packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch',
     'scripts/Test-Default51SourcePatchFlow.ps1', 'packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch')
 $testedInputs = @($inputPaths | Sort-Object -CaseSensitive | ForEach-Object {
     $text = ConvertTo-Historical51CanonicalText ([IO.File]::ReadAllText((Join-Path $repo $_)))
@@ -34,12 +39,18 @@ function Fixture([string]$Name, [bool]$CrLf = $false) {
         if ($CrLf) { $text = $text.Replace("`n", "`r`n") }
         Put (Join-Path $source $name) $text
     }
+    foreach ($name in $pngTargets) {
+        $reader = [IO.StreamReader]::new($pngZip.GetEntry('original/' + $name).Open())
+        try { $text = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        if ($CrLf) { $text = $text.Replace("`n", "`r`n") }
+        Put (Join-Path $source $name) $text
+    }
     Put (Join-Path $source $photo) "    RGBBase_& cs;`n"
     Put (Join-Path $source 'LICENSE') 'OpenCV license fixture (not a distributable binary)'
     return $source
 }
 function Fingerprint([string]$Source) {
-    @(@($targets) + @($photo) | ForEach-Object { (Get-FileHash -LiteralPath (Join-Path $Source $_)).Hash }) -join '|'
+    @(@($targets) + @($pngTargets) + @($photo) | ForEach-Object { (Get-FileHash -LiteralPath (Join-Path $Source $_)).Hash }) -join '|'
 }
 function Reject([scriptblock]$Operation) {
     $rejected = $false
@@ -51,12 +62,12 @@ try {
     foreach ($lineEnding in @('LF', 'CRLF')) {
         $source = Fixture $lineEnding ($lineEnding -ceq 'CRLF')
         $patches = @(& $apply -OpenCvSourceDir $source | ConvertFrom-Json)
-        if ($patches.Count -ne 2 -or $patches[1].Cve -cne 'CVE-2022-1941' -or $patches[1].Status -cne 'applied') { throw 'Default patch closure is incomplete.' }
+        if ($patches.Count -ne 3 -or $patches[2].Cve -cne 'CVE-2026-46675' -or $patches[2].Status -cne 'applied' -or $patches[1].Cve -cne 'CVE-2022-1941' -or $patches[1].Status -cne 'applied') { throw 'Default patch closure is incomplete.' }
         $before = Fingerprint $source
         $again = @(& $apply -OpenCvSourceDir $source | ConvertFrom-Json)
-        if ($again[1].Status -cne 'already-applied' -or (Fingerprint $source) -cne $before) { throw 'Default patch application is not idempotent.' }
+        if ($again[1].Status -cne 'already-applied' -or $again[2].Status -cne 'already-applied' -or (Fingerprint $source) -cne $before) { throw 'Default patch application is not idempotent.' }
         $tail = @(& $apply -OpenCvSourceDir $source 6>&1 | Select-Object -Last 1 | ConvertFrom-Json)
-        if ($tail.Count -ne 2 -or $tail[1].Cve -cne 'CVE-2022-1941') { throw 'Shell tail does not receive the complete JSON patch evidence.' }
+        if ($tail.Count -ne 3 -or $tail[2].Cve -cne 'CVE-2026-46675' -or $tail[1].Cve -cne 'CVE-2022-1941') { throw 'Shell tail does not receive the complete JSON patch evidence.' }
     }
     $legacy = Join-Path $root '5.0.0'
     Put (Join-Path $legacy $photo) '    RGBBase_& cs;'
@@ -90,13 +101,26 @@ try {
         if ($bad -cne 'photo') { Put (Join-Path $source $photo) "    RGBBase_& cs;`n" }
         if ((Fingerprint $source) -cne $before) { throw 'Rejected patch application changed source.' }
     }
+    foreach ($badPng in @('version','drift')) {
+        $source = Fixture "bad-png-$badPng"
+        $file = Join-Path $source $(if ($badPng -ceq 'version') { $pngTargets[0] } else { $pngTargets[1] })
+        [IO.File]::AppendAllText($file,'/* unreviewed libpng input */')
+        $before = Fingerprint $source
+        Reject { & $apply -OpenCvSourceDir $source }
+        if ((Fingerprint $source) -cne $before) { throw 'libpng rejection partially patched Protobuf/photo input.' }
+        $null = & (Join-Path $repo 'scripts/Apply-Protobuf51SecurityPatch.ps1') -OpenCvSourceDir $source
+        Put (Join-Path $source $photo) '    RGBBase_ cs;'
+        $before = Fingerprint $source
+        Reject { & $artifact -Rid win-x64 -RuntimeProfile mini -NativeRuntimeDir $native -OpenCvRuntimeDir $native -OpenCvSourceDir $source -OutputRoot $out }
+        if ((Fingerprint $source) -cne $before -or -not (Test-Path -LiteralPath $sentinel)) { throw 'libpng artifact rejection modified source or existing output.' }
+    }
     foreach ($profile in @('full', 'mini')) {
         $source = Join-Path $root 'LF'
         & $artifact -Rid win-x64 -RuntimeProfile $profile -NativeRuntimeDir $native -OpenCvRuntimeDir $native `
             -OpenCvSourceDir $source -OpenCvContribSourceDir $contrib -OutputRoot $out
         $provenance = Get-Content (Join-Path $out "win-x64-$profile/runtime-input.provenance.json") -Raw | ConvertFrom-Json
-        if ($provenance.OpenCvSourcePatches.Count -ne 2 -or -not $provenance.OpenCvSourcePatches[1].CheckOnly -or
-            $provenance.OpenCvSourcePatches[1].Targets.Count -ne 3 -or $provenance.OpenCvSourcePatchTools.Count -ne 2) { throw 'Runtime input provenance omits validated security inputs.' }
+        if ($provenance.OpenCvSourcePatches.Count -ne 3 -or $provenance.OpenCvSourcePatches[2].Cve -cne 'CVE-2026-46675' -or -not $provenance.OpenCvSourcePatches[2].CheckOnly -or -not $provenance.OpenCvSourcePatches[1].CheckOnly -or
+            $provenance.OpenCvSourcePatches[1].Targets.Count -ne 3 -or $provenance.OpenCvSourcePatchTools.Count -ne 3) { throw 'Runtime input provenance omits validated security inputs.' }
         foreach ($tool in $provenance.OpenCvSourcePatchTools) {
             if ((Get-Historical51TextHash ([IO.File]::ReadAllText((Join-Path $repo $tool.Path)))) -cne $tool.CanonicalSha256) { throw 'Provenance tool hash mismatch.' }
         }
@@ -126,7 +150,13 @@ if(NOT extension STREQUAL "54935d04afab2bd448d8637447fbdf3443c60f48718fed9d27b6a
    NOT lite STREQUAL "b0917bc93e9c7cbc2e6109a5f3f7891ec4f6825c5e893327539e3bb4bb5949d2")
   message(FATAL_ERROR "Security patch did not precede configure")
 endif()
-file(WRITE "${CMAKE_BINARY_DIR}/patch-order-verified.txt" "three reviewed hashes checked before configure completed")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/libpng/pngrutil.c" png)
+string(REPLACE "\r\n" "\n" png "${png}")
+string(SHA256 png "${png}")
+if(NOT png STREQUAL "1a493c2e753105bf3a6532156427386cc90f1702db62d69b96b8d90b02a837fe")
+  message(FATAL_ERROR "libpng patch did not precede configure")
+endif()
+file(WRITE "${CMAKE_BINARY_DIR}/patch-order-verified.txt" "four reviewed security hashes checked before configure completed")
 install(FILES "${CMAKE_BINARY_DIR}/patch-order-verified.txt" DESTINATION .)
 '@
     Put (Join-Path $source 'CMakeLists.txt') $cmake
@@ -152,7 +182,7 @@ install(FILES "${CMAKE_BINARY_DIR}/patch-order-verified.txt" DESTINATION .)
         if ((Get-Historical51TextHash ([IO.File]::ReadAllText((Join-Path $repo $inputFile.path)))) -cne $inputFile.sha256) { throw 'Flow inputs changed during execution.' }
     }
     $result = [ordered]@{ schemaVersion = 1; openCvVersion = '5.1.0'; status = 'passed'; platform = if ($IsWindows) { 'windows' } else { 'linux' };
-        lineEndings = 2; idempotence = $true; legacy50Compatible = $true; runtimeProfiles = @('full', 'mini');
+        libpngIntegrated = $true; patchCount = 3; lineEndings = 2; idempotence = $true; legacy50Compatible = $true; runtimeProfiles = @('full', 'mini');
         rejectedInputs = $negative; rejectedInputsPreserveSourceAndOutput = $true; describeOnlyPreservesSource = $true;
         realBuildEntrypoint = $true; realCMakeOrderingFixture = $true; freshOpenCvBuild = $false; binariesValidatedByThisFixture = $false;
         sourceInputs = $testedInputs; fixtureSourceArchiveSha256 = (Get-FileHash (Join-Path $repo 'packaging/release/opencv-5.1.0-protobuf-security/source-review.zip')).Hash.ToLowerInvariant() }
@@ -160,6 +190,7 @@ install(FILES "${CMAKE_BINARY_DIR}/patch-order-verified.txt" DESTINATION .)
     Write-Host "DEFAULT_51_SOURCE_PATCH_FLOW_OK line_endings=2 profiles=2 negatives=$negative real_cmake_ordering=true fresh_opencv_build=false"
 }
 finally {
+    $pngZip.Dispose()
     $zip.Dispose()
     $full = [IO.Path]::GetFullPath($root)
     $parent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar

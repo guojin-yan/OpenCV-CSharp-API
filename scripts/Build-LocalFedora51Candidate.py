@@ -36,8 +36,10 @@ def output(*args):
 def validated_source_changes(repo, source):
     output("pwsh", "-NoProfile", "-File", str(repo / "scripts/Apply-Protobuf51SecurityPatch.ps1"),
            "-OpenCvSourceDir", str(source), "-CheckOnly")
+    output("pwsh", "-NoProfile", "-File", str(repo / "scripts/Apply-LibPng51StreamPatch.ps1"),
+           "-OpenCvSourceDir", str(source), "-CheckOnly")
     modified = sorted(output("git", "-C", str(source), "diff", "--name-only").splitlines())
-    expected = sorted(["modules/photo/src/ccm/ccm.cpp"] + [
+    expected = sorted(["modules/photo/src/ccm/ccm.cpp", "3rdparty/libpng/pngrutil.c"] + [
         "3rdparty/protobuf/src/google/protobuf/" + name
         for name in ("extension_set_inl.h", "wire_format.cc", "wire_format_lite.h")])
     if modified != expected:

@@ -9,6 +9,7 @@ import re
 import subprocess
 import zipfile
 from pathlib import Path
+from LibPng51DefaultHistory import projected as libpng_previous, matches as libpng_matches
 
 PREFIX = "packaging/release/opencv-5.1.0-hosted-protobuf"
 RECORD = PREFIX + "-evidence.json"
@@ -44,7 +45,7 @@ def canonical(data):
 
 
 def tool_rows(repo):
-    return [row(canonical((repo / p).read_bytes()), p) for p in TOOLS]
+    return [row(canonical(libpng_previous(repo, p, (repo / p).read_bytes())), p) for p in TOOLS]
 
 
 def unzip(data):
@@ -135,7 +136,7 @@ def validate(record, repo, data, require_artifacts=False):
         require(inputs["sourceInputs"] == read(profile + "/consumer/inputs.json")["sourceInputs"], "Consumer source inputs differ")
         for r in inputs["sourceInputs"] + context["sourceInputs"]:
             raw = measured(files, "executed/" + r["path"], r)
-            require(canonical((repo / r["path"]).read_bytes()) == canonical(raw), "Executed production input changed: " + r["path"])
+            require(libpng_matches(repo, r["path"], raw), "Executed production input changed: " + r["path"])
         required_security_inputs = {"scripts/Apply-Protobuf51SecurityPatch.ps1", "packaging/runtime/patches/opencv-5.1.0-protobuf-cve-2022-1941.patch"}
         require(required_security_inputs <= {r["path"] for r in inputs["sourceInputs"]}, "Hosted producer omitted patch inputs")
         native = audit.unique(producer["nativeFiles"], "path")
