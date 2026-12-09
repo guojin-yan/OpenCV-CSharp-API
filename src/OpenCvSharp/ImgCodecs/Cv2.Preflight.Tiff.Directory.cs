@@ -35,6 +35,8 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
             int pageCount = 0, commonWidth = 0, commonHeight = 0, commonDepth = 0, commonChannels = 0;
             bool uniformSize = true, uniformDepth = true, uniformChannels = true, cumulativeKnown = true;
             long cumulative = 0;
+            long iccBytes = 0;
+            bool iccKnown = true;
             while (ifd != 0)
             {
                 if (pageCount == maxDirectoriesInspected || ifd < (ulong)headerSize || ifd > (ulong)data.Length ||
@@ -51,6 +53,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 int seenFacts = 0;
                 int width = 0, height = 0, channels = 0, depth = 0;
                 bool widthKnown = false, heightKnown = false, channelsKnown = false, depthKnown = false;
+                bool iccSeen = false;
                 int bitsOffset = 0;
                 ulong bitsCount = 0;
                 ushort bitsType = 0;
@@ -62,6 +65,10 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                     int valueOffset;
                     if (!TryReadTiffValueRange(data, entryOffset, type, count, littleEndian, bigTiff, out valueOffset))
                         return default(TiffFacts);
+                    // These directories are not part of the inspected main page chain. Do not
+                    // infer ICC absence or a complete sum from an unexpanded directory tree.
+                    if (tag == 330 || tag == 34665 || tag == 34853 || tag == 40965 || type == 13 || type == 18)
+                        iccKnown = false;
                     int fact = tag == 256 ? 1 : tag == 257 ? 2 : tag == 258 ? 4 : tag == 277 ? 8 : 0;
                     // Native readers may select the first duplicate or process it again. No
                     // last-tag-wins value is a trustworthy size/channel/storage admission fact.
@@ -86,6 +93,20 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                         channelsKnown = type == 3 && count == 1;
                         if (channelsKnown) channels = ReadTiff16(data, valueOffset, littleEndian);
                         channelsKnown = channelsKnown && channels > 0;
+                    }
+                    else if (tag == 34675)
+                    {
+                        // ICCPROFILE stores an opaque, nonempty UNDEFINED byte sequence.
+                        // Count each page's declaration even when pages share the same storage.
+                        // Duplicate or wrong-typed tags retain unknown ICC without erasing the
+                        // independently established dimensions, sample layout, or page count.
+                        if (iccSeen || type != 7 || count == 0) iccKnown = false;
+                        iccSeen = true;
+                        if (iccKnown)
+                        {
+                            try { iccBytes = checked(iccBytes + (long)count); }
+                            catch (OverflowException) { iccKnown = false; }
+                        }
                     }
                 }
                 if (bitsType == 3 && bitsCount > 0 && bitsCount <= ushort.MaxValue &&
@@ -115,7 +136,8 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 PageCount = pageCount, PageCountKnown = true,
                 CumulativePixelCount = cumulativeKnown ? cumulative : 0, CumulativePixelCountKnown = cumulativeKnown,
                 BitDepth = uniformDepth ? commonDepth : 0, BitDepthKnown = uniformDepth,
-                Channels = uniformChannels ? commonChannels : 0, ChannelsKnown = uniformChannels
+                Channels = uniformChannels ? commonChannels : 0, ChannelsKnown = uniformChannels,
+                Metadata = new MetadataFacts { IccProfileBytes = iccKnown ? iccBytes : 0, IccProfileSizeKnown = iccKnown }
             };
         }
 

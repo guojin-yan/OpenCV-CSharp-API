@@ -15,6 +15,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
             public bool BitDepthKnown;
             public int Channels;
             public bool ChannelsKnown;
+            public MetadataFacts Metadata;
         }
 
         private static TiffFacts ReadTiffFacts(byte[] data)
