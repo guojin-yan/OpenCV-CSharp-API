@@ -34,4 +34,12 @@ The receipt retains original TRX, source/consumer bytes, actual package and load
 
 ## Promotion and rollback
 
+### Queue claim serialization correction
+
+The subsequent internal fix serializes a full-queue observation with claiming the oldest dropped frame. Previously, a consumer could take frame0 after a failed write, before the producer removed frame1; the consumer then received `[0, 2]`. The controlled full-queue decision now owns frame0 before a consumer can claim frame1, producing `[1, 2]`. Cancellation drains use the same claim lock. The dropped frame's `Dispose` still executes outside that lock, so blocking release cannot retain the consumer lock or bypass the shutdown deadline.
+
+后续修正使用同一已编译测试程序集对照原包和修复包：原包32项中仅受控drop/claim竞争回归失败，修复包在Windows/Linux的.NET8/10各32/32、零跳过。另一个新增用例在DropOldest释放旧帧阻塞时，确认consumer仍能读取独立排队帧，关闭超时仍保留原owner。15TFM打包及四组Windows Full/Mini真实包消费者通过，复核624帧像素和128轮完整/提前结束会话。来源和候选SPDX绑定本次修复包；原始30项原型证据保持原源码与原包身份。
+
+Queue correction evidence: [retained old/new package comparison](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/video/async-queue-5.1.0-evidence.json). Run `pwsh -NoProfile -File scripts/Test-AsyncQueue51Evidence.ps1` from a complete checkout. This remains an internal prototype; the correction introduces no public API or native ABI changes.
+
 Public async API promotion, arbitrary backend EOF/error diagnosis, stream callback/leave-open handling, camera/network cancellation, broader RID execution and native memory bounds remain open under the [owner ADR](async-video-owner-adr.md). Revert the internal types and their exact historical transition together to roll back; retain original receipts and candidate package identities. The existing 24 product delivery archives keep their original bytes.

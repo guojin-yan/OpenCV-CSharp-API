@@ -1137,6 +1137,13 @@ function Get-Record {
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
         "docs/articles/async-file-video-prototype.md",
+        "scripts/AsyncQueue51History.py",
+        "scripts/AsyncQueue51Evidence.py",
+        "scripts/Test-AsyncQueue51Evidence.ps1",
+        "packaging/video/async-queue-5.1.0-evolution.json",
+        "packaging/video/async-queue-5.1.0-evidence.json",
+        "packaging/video/async-queue-5.1.0-evidence.schema.json",
+        "packaging/video/async-queue-5.1.0/evidence.zip",
         "src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
         "src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs",
         "tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
@@ -2803,6 +2810,10 @@ function Get-Record {
             CurrentAsyncFile51InternalPrototypeValidated = $true
             CurrentAsyncFile51PublicApiPromoted = $false
             CurrentAsyncFile51NativeReadInterruptibilityProven = $false
+            CurrentAsyncQueue51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-queue-5.1.0-evidence.json"
+            CurrentAsyncQueue51InternalSerializationValidated = $true
+            CurrentAsyncQueue51PublicApiPromoted = $false
+            CurrentAsyncQueue51NativeRebuilt = $false
             CurrentAvifIcc51ManagedValidated = $true
             CurrentAvifIcc51NativeValidated = $false
             CurrentAvifIcc51OriginalNativeBuildPreserved = $true

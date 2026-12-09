@@ -1008,6 +1008,13 @@ function Get-ExpectedEvidencePaths {
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
         "docs/articles/async-file-video-prototype.md",
+        "scripts/AsyncQueue51History.py",
+        "scripts/AsyncQueue51Evidence.py",
+        "scripts/Test-AsyncQueue51Evidence.ps1",
+        "packaging/video/async-queue-5.1.0-evolution.json",
+        "packaging/video/async-queue-5.1.0-evidence.json",
+        "packaging/video/async-queue-5.1.0-evidence.schema.json",
+        "packaging/video/async-queue-5.1.0/evidence.zip",
         "src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
         "src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs",
         "tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
@@ -2911,6 +2918,10 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAsyncQueue51Evidence.Path -ceq 'packaging/video/async-queue-5.1.0-evidence.json' -and
+        $revision.CurrentAsyncQueue51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-queue-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentAsyncQueue51InternalSerializationValidated -and -not $revision.CurrentAsyncQueue51PublicApiPromoted -and
+        -not $revision.CurrentAsyncQueue51NativeRebuilt) -Issue 'Final closeout internal async queue serialization scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentAsyncFile51Evidence.Path -ceq 'packaging/video/async-file-5.1.0-evidence.json' -and
         $revision.CurrentAsyncFile51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-file-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAsyncFile51InternalPrototypeValidated -and -not $revision.CurrentAsyncFile51PublicApiPromoted -and
@@ -3072,6 +3083,8 @@ if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
+& (Join-Path $repo 'scripts/Test-AsyncQueue51Evidence.ps1') -RepositoryRoot $repo
+if ($LASTEXITCODE -ne 0) { throw 'Async queue serialization evidence failed.' }
 & (Join-Path $repo 'scripts/Test-AsyncVideo51Evidence.ps1') -RepositoryRoot $repo
 if ($LASTEXITCODE -ne 0) { throw 'Internal async file video evidence failed.' }
 & (Join-Path $repo 'scripts/Test-TiffIcc51Evidence.ps1') -RepositoryRoot $repo
@@ -3816,6 +3829,31 @@ Assert-FixtureRejected -Name 'async evidence hash drift' -ExpectedIssue 'interna
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentAsyncFile51Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'missing queue serialization measurement' -ExpectedIssue 'internal async queue serialization' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncQueue51InternalSerializationValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'queue fix public promotion' -ExpectedIssue 'internal async queue serialization' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncQueue51PublicApiPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'queue fix native rebuild promotion' -ExpectedIssue 'internal async queue serialization' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncQueue51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'queue receipt hash drift' -ExpectedIssue 'internal async queue serialization' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncQueue51Evidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
