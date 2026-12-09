@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-internal-async-drop-claim-serialization",
+  "baselineCommit": "fdf7ed2a1b0d6ee674d29bdea1e81dc08ff09e8d",
+  "implementationCommit": "5d3acac9685955d6e4f06e78c4e9204651b99f65",
+  "managedSourceSet": {
+    "paths": [
+      "Directory.Build.props",
+      "src/OpenCvSharp",
+      "tests/OpenCvSharp.Tests"
+    ],
+    "fileCount": 1053,
+    "sha256": "beeea424869c3d0e4cc6bc9a50d472d0d4e4effb92ce881b952899636beaebb9"
+  },
+  "managedPackage": {
+    "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+    "bytes": 11983415,
+    "sha256": "1569e73629fc23bef5ed1af6b2b4a841df58f6da7c5dc99db504dc19c9d6fd04"
+  },
+  "baselinePackage": {
+    "path": "previous-managed.nupkg",
+    "bytes": 11983065,
+    "sha256": "1ea01c1d5047267cb0a73d0b960dc50f91867115a2c970efacece21ac5742cd7"
+  },
+  "candidateSpdx": {
+    "path": "spdx/managed.spdx.json",
+    "bytes": 29114,
+    "sha256": "389214d1db35ef7e3503b7f22bcb9eb9ef927ae43d82b13c6e22426efd68f275"
+  },
+  "historicalReferences": [
+    {
+      "path": "packaging/video/async-file-5.1.0-evidence.json",
+      "bytes": 13131,
+      "sha256": "7d7115a3e5fb79bc9f76ec677cb3690e096c747d7dd0e4875b663022d1bf5c1f"
+    }
+  ],
+  "generatorInputs": [
+    {
+      "path": "scripts/AsyncQueue51History.py",
+      "bytes": 4827,
+      "sha256": "c647cdb26bd07038eaf8df20540066bd20893c72b3f2c3bdb235abb800a7e7ae"
+    },
+    {
+      "path": "scripts/AsyncQueue51Evidence.py",
+      "bytes": 16847,
+      "sha256": "bf6e9deca56b5f460c04fe827c383d1754c57500db8a105fe865f07ad02f7dfb"
+    },
+    {
+      "path": "scripts/Test-AsyncQueue51Evidence.ps1",
+      "bytes": 1040,
+      "sha256": "df549025efbcd82f1b7b8b623c36804671568193b23519438262d8130f81e11a"
+    },
+    {
+      "path": "scripts/fixtures/async-video51-consumer/Consumer.csproj",
+      "bytes": 562,
+      "sha256": "baf1771f6b77cf1308c939e7b24b12c11b740e0879430746d8154445879f01ac"
+    },
+    {
+      "path": "scripts/fixtures/async-video51-consumer/Program.cs",
+      "bytes": 6022,
+      "sha256": "f03d988953ba057ab0ce1e10006e1d6dea7eb96457c5b05ca5fe46920838cc55"
+    },
+    {
+      "path": "packaging/video/async-queue-5.1.0-evolution.json",
+      "bytes": 1516,
+      "sha256": "23750a09f0344e702fa857db6c79b5617034a78e6b55ab39e2c9f251e7fe7585"
+    },
+    {
+      "path": "packaging/video/async-queue-5.1.0-evidence.schema.json",
+      "bytes": 3656,
+      "sha256": "d34430fed3cc1fdb4b27f6c475bd70cf880f1d80cb592ded83794f728502d60b"
+    },
+    {
+      "path": "scripts/AsyncVideo51History.py",
+      "bytes": 5905,
+      "sha256": "6d714ceb3c33908fad3624a0ed01b5fc7934e019888b1fd1a8d542558921eb86"
+    },
+    {
+      "path": "scripts/AsyncVideo51Evidence.py",
+      "bytes": 17729,
+      "sha256": "808386502d071d0b34b78e77c247ec2f490878c18a54e8adba82596bac04671c"
+    }
+  ],
+  "files": [
+    {
+      "path": "assemblies/net10.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2343936,
+      "sha256": "fb27f84c6521b8ba60791291d4fd76b785916d1ed8d1542e40641c8f6e139bcc"
+    },
+    {
+      "path": "assemblies/net10.0/OpenCvSharp.Tests.dll",
+      "bytes": 2092544,
+      "sha256": "4cc59e18e23910b00b5c1937b16bb70520b04d35afcb25d584e2e28b8d2b9c90"
+    },
+    {
+      "path": "assemblies/net8.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2345472,
+      "sha256": "0f11c758be0d9402a85c47d94b9433917d32a80f4285f1ba44ee184e1e5c12fc"
+    },
+    {
+      "path": "assemblies/net8.0/OpenCvSharp.Tests.dll",
+      "bytes": 2092032,
+      "sha256": "fdd34b034fd948928e079dc7a4d71a14076812dc966e77d77faf8c5a3146b557"
+    },
+    {
+      "path": "baseline/api.dll",
+      "bytes": 2345472,
+      "sha256": "19bd09971d73c45724d3bcfb57e1a4ccc4b6b8620b533d98c8270e28527abe42"
+    },
+    {
+      "path": "baseline/test-source.cs",
+      "bytes": 26815,
+      "sha256": "97826913856728f1715a60ea7155a9e9043e4d75711c7ec6672cab25351f39cb"
+    },
+    {
+      "path": "baseline/tests.dll",
+      "bytes": 2092032,
+      "sha256": "fdd34b034fd948928e079dc7a4d71a14076812dc966e77d77faf8c5a3146b557"
+    },
+    {
+      "path": "consumers/execution.json",
+      "bytes": 41279,
+      "sha256": "95ea0a8f6903d33d1ee731970bba26004a398fb5339921f4c06bc9b9430761ea"
+    },
+    {
+      "path": "consumers/full-net10.0/build.log",
+      "bytes": 460,
+      "sha256": "16441c9529db6cfe8b9fe42bbd1b9eb1b588d69aa56f58f8a72d9b7ec9b6eb84"
+    },
+    {
+      "path": "consumers/full-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net10.0/stdout.json",
+      "bytes": 7918,
+      "sha256": "be04cbfe208f21d555ae9578bc0e20206688b79cf0360ab17affb0977671f28d"
+    },
+    {
+      "path": "consumers/full-net8.0/build.log",
+      "bytes": 458,
+      "sha256": "2ec9ca22d135c273ec7d00dae3a44fe37b4c9ee2959ff2c31953a7e5666aeacf"
+    },
+    {
+      "path": "consumers/full-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net8.0/stdout.json",
+      "bytes": 7881,
+      "sha256": "832ba38734203487992f3673d737b9a281f9cb8041a5beb199dfbbfb389d64c4"
+    },
+    {
+      "path": "consumers/mini-net10.0/build.log",
+      "bytes": 462,
+      "sha256": "1fa568f1c71268a5ae0fe3981816816d7eaae6091a652731753d00b42d9aba11"
+    },
+    {
+      "path": "consumers/mini-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net10.0/stdout.json",
+      "bytes": 4728,
+      "sha256": "708d9faaea3bd253a900d3166ce2f76e1d3f24d77d0a9fdafd42732fae719396"
+    },
+    {
+      "path": "consumers/mini-net8.0/build.log",
+      "bytes": 460,
+      "sha256": "d331aac256c119b63c1a74a9ea4d0eff6b4dc2f0fa1ac96bdd028d1a9670285d"
+    },
+    {
+      "path": "consumers/mini-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net8.0/stdout.json",
+      "bytes": 4713,
+      "sha256": "64588820d1185d50445fcf22d00708efab44cc154b44cf39e63038ea064f8aab"
+    },
+    {
+      "path": "logs/api-baseline.log",
+      "bytes": 178,
+      "sha256": "cc8c46a087579a80078adaabf08c176476e90629d52ba9dc5a60203137541f1a"
+    },
+    {
+      "path": "logs/baseline-package.json",
+      "bytes": 491,
+      "sha256": "e2e31c3f9c931328eb87dc93b3f8b6b42ce11dc9a785f9b81edb5cf6b5ba6d84"
+    },
+    {
+      "path": "logs/before-package.log",
+      "bytes": 1153,
+      "sha256": "dab4134629540dc9234245b81b47c6b098de2c762478a4eee61b482e541dbaa5"
+    },
+    {
+      "path": "logs/linux-net10.0.log",
+      "bytes": 298,
+      "sha256": "770a17aa382786c2562c32f6cae60c592f35b579601bee62d8b2770f5db56096"
+    },
+    {
+      "path": "logs/linux-net8.0.log",
+      "bytes": 1064,
+      "sha256": "9831175b30ecf9a1d05af6ff56419a46daf74d1d69d0af917b583aeb232e89a3"
+    },
+    {
+      "path": "logs/pack.log",
+      "bytes": 3373,
+      "sha256": "799590a855ba9e6b17f9c848bcac6cd9a01c1e2d3d28e098392e2d4cb5ac5810"
+    },
+    {
+      "path": "logs/package-unit-execution.json",
+      "bytes": 1698,
+      "sha256": "0879667e654ddfb38b4ae7bc5300a27e7fe7294de4d84f269bf773d6308ed26d"
+    },
+    {
+      "path": "logs/spdx.log",
+      "bytes": 754,
+      "sha256": "69de11e86b93d6d3db10bc73460fe1a22ab936701945b26e727390cd6f103e8e"
+    },
+    {
+      "path": "logs/windows-net10.0.log",
+      "bytes": 404,
+      "sha256": "96bed7338878b999aeb69fff17ecfb3b9bb38d7b4096d78c817d43e864e8d2db"
+    },
+    {
+      "path": "logs/windows-net8.0.log",
+      "bytes": 402,
+      "sha256": "c307de7fe0738dd6b5777a555087f6ce96aca6d8fa5a322d47b19d80a37915e7"
+    },
+    {
+      "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "bytes": 11983415,
+      "sha256": "1569e73629fc23bef5ed1af6b2b4a841df58f6da7c5dc99db504dc19c9d6fd04"
+    },
+    {
+      "path": "review-tools/packaging/video/async-queue-5.1.0-evidence.schema.json",
+      "bytes": 3656,
+      "sha256": "d34430fed3cc1fdb4b27f6c475bd70cf880f1d80cb592ded83794f728502d60b"
+    },
+    {
+      "path": "review-tools/packaging/video/async-queue-5.1.0-evolution.json",
+      "bytes": 1516,
+      "sha256": "23750a09f0344e702fa857db6c79b5617034a78e6b55ab39e2c9f251e7fe7585"
+    },
+    {
+      "path": "review-tools/scripts/AsyncQueue51Evidence.py",
+      "bytes": 16847,
+      "sha256": "bf6e9deca56b5f460c04fe827c383d1754c57500db8a105fe865f07ad02f7dfb"
+    },
+    {
+      "path": "review-tools/scripts/AsyncQueue51History.py",
+      "bytes": 4827,
+      "sha256": "c647cdb26bd07038eaf8df20540066bd20893c72b3f2c3bdb235abb800a7e7ae"
+    },
+    {
+      "path": "review-tools/scripts/AsyncVideo51Evidence.py",
+      "bytes": 17729,
+      "sha256": "808386502d071d0b34b78e77c247ec2f490878c18a54e8adba82596bac04671c"
+    },
+    {
+      "path": "review-tools/scripts/AsyncVideo51History.py",
+      "bytes": 5905,
+      "sha256": "6d714ceb3c33908fad3624a0ed01b5fc7934e019888b1fd1a8d542558921eb86"
+    },
+    {
+      "path": "review-tools/scripts/Test-AsyncQueue51Evidence.ps1",
+      "bytes": 1040,
+      "sha256": "df549025efbcd82f1b7b8b623c36804671568193b23519438262d8130f81e11a"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/async-video51-consumer/Consumer.csproj",
+      "bytes": 562,
+      "sha256": "baf1771f6b77cf1308c939e7b24b12c11b740e0879430746d8154445879f01ac"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/async-video51-consumer/Program.cs",
+      "bytes": 6022,
+      "sha256": "f03d988953ba057ab0ce1e10006e1d6dea7eb96457c5b05ca5fe46920838cc55"
+    },
+    {
+      "path": "source/src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
+      "bytes": 18811,
+      "sha256": "e33a3c030b7f6a2f9e82f4dbac432f7405d8b0b84624acfab6753032f17b8e19"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
+      "bytes": 26815,
+      "sha256": "97826913856728f1715a60ea7155a9e9043e4d75711c7ec6672cab25351f39cb"
+    },
+    {
+      "path": "spdx/managed.spdx.json",
+      "bytes": 29114,
+      "sha256": "389214d1db35ef7e3503b7f22bcb9eb9ef927ae43d82b13c6e22426efd68f275"
+    },
+    {
+      "path": "tests/before-package.trx",
+      "bytes": 52374,
+      "sha256": "133af359783e8999dd7b69da92deae7abc2d6ddb5bdce3b8ac7183d7f4ebecf2"
+    },
+    {
+      "path": "tests/linux-net10.0.trx",
+      "bytes": 47290,
+      "sha256": "91e003a4d634d694b937df268a705d041536506cb4a9d2b4381294811cd44387"
+    },
+    {
+      "path": "tests/linux-net8.0.trx",
+      "bytes": 47225,
+      "sha256": "0a3ca9206a9a830bc9ff5d020432b14adf7a0d820710ead0643ef408d8e49488"
+    },
+    {
+      "path": "tests/windows-net10.0.trx",
+      "bytes": 50663,
+      "sha256": "ddb3100db6e4ab3f6e0ea0c00e0272efa9c3d267fb2960151e6f1fc9e19dceb4"
+    },
+    {
+      "path": "tests/windows-net8.0.trx",
+      "bytes": 50598,
+      "sha256": "8eae80813cc7d8d29d85f135b023344a8a3ae45d6db497f535c7a93632802600"
+    }
+  ],
+  "coverage": {
+    "unitCasesPerFramework": 32,
+    "unitPlatforms": [
+      "windows",
+      "linux"
+    ],
+    "unitStressSessionsPerFramework": 256,
+    "baselineCases": 32,
+    "baselineFailures": 1,
+    "controlledDropClaimRegressions": 1,
+    "blockedDropDisposalChecks": 1,
+    "managedFrameworks": 15,
+    "modernFrameworks": 7,
+    "legacyFrameworksExcluded": 8,
+    "windowsPackageConsumers": 4,
+    "nativeFrameValidations": 624,
+    "nativeStressSessions": 128,
+    "nativeExecutionPlatforms": [
+      "windows-x64"
+    ]
+  },
+  "limits": {
+    "publicApiPromoted": false,
+    "nativeRebuilt": false,
+    "nativeReadInterruptibilityProven": false,
+    "cameraNetworkValidated": false,
+    "generalFalseReadMeansEof": false,
+    "legacyAsyncApiAdded": false,
+    "nativeAllocationBoundProven": false,
+    "allRidsValidated": false,
+    "completeCurrentInvariantSuiteClaimed": false,
+    "finalSbomApproved": false,
+    "publicationAllowed": false
+  },
+  "archive": {
+    "path": "packaging/video/async-queue-5.1.0/evidence.zip",
+    "bytes": 15818962,
+    "sha256": "c9786f4b0fb7e4b07a3e3fb4c3190b6e6d8a4d0779b2c7e771e14f34232c6433"
+  }
+}

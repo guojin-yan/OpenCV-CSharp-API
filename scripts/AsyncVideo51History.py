@@ -32,16 +32,31 @@ def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
 def snapshot(files):
     rows=[row(n,canonical(b)) for n,b in sorted(files.items())]
     return dict(paths=SCOPES,fileCount=len(rows),sha256=sha(''.join(r['path']+'|'+str(r['bytes'])+'|'+r['sha256']+'\n' for r in rows).encode()))
-def current_sources(repo):
+class EvolutionRows(dict):
+    queue_fix = None
+
+def queue_transition(repo):
+    if not (Path(repo)/'packaging/video/async-queue-5.1.0-evolution.json').is_file():return None
+    from AsyncQueue51History import transition as checked
+    return checked(repo)
+
+def prior_queue(repo,path,raw,rows):
+    if rows is None:return raw
+    from AsyncQueue51History import previous as prior
+    return prior(repo,path,raw,rows)
+
+def current_sources(repo,queue_rows=None):
+    if queue_rows is None:queue_rows=queue_transition(repo)
     names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(names)==len(set(names)),'Unique async managed inputs required')
-    return {n:(Path(repo)/n).read_bytes() for n in names}
+    return {n:prior_queue(repo,n,(Path(repo)/n).read_bytes(),queue_rows) for n in names}
 @lru_cache(maxsize=4)
 def archived_snapshot(repo,commit):
     with zipfile.ZipFile(io.BytesIO(git(repo,'archive','--format=zip',commit,'--',*SCOPES))) as z:
         return snapshot({n:z.read(n) for n in z.namelist() if not n.endswith('/')})
 def transition(repo,record=None):
     repo=Path(repo);raw=(repo/TABLE).read_bytes()
+    queue_rows=queue_transition(repo)
     require(sha(canonical(raw))==TABLE_SHA256,'Reviewed async evolution table changed')
     table=json.loads(raw)
     require(table['baselineCommit']==BASE and table['implementationCommit']==IMPLEMENTATION and
@@ -52,7 +67,7 @@ def transition(repo,record=None):
     for entry in rows:
         added=entry['path'] in MANAGED
         old=b'' if added else canonical(git(repo,'show',BASE+':'+entry['path']))
-        now=canonical((repo/entry['path']).read_bytes())
+        now=canonical(prior_queue(repo,entry['path'],(repo/entry['path']).read_bytes(),queue_rows))
         require(entry['added'] is added and sha(old)==entry['baselineCanonicalSha256'] and
           sha(now)==entry['currentCanonicalSha256'],'Unreviewed async input: '+entry['path'])
     scopes=['Directory.Build.props','src','tests/OpenCvSharp.Tests']
@@ -63,13 +78,15 @@ def transition(repo,record=None):
     require(record['status']=='verified-internal-async-file-ownership-prototype' and
       record['baselineCommit']==BASE and record['implementationCommit']==IMPLEMENTATION and
       record['limits']==LIMITS,'Current async prototype measurement or scope is missing')
-    require(record['managedSourceSet']==snapshot(current_sources(repo))==archived_snapshot(str(repo),IMPLEMENTATION),
+    require(record['managedSourceSet']==snapshot(current_sources(repo,queue_rows))==archived_snapshot(str(repo),IMPLEMENTATION),
       'Current managed source differs from measured async implementation')
-    require(record['generatorInputs']==[row(n,canonical((repo/n).read_bytes())) for n in OWN],
+    require(record['generatorInputs']==[row(n,canonical(prior_queue(repo,n,(repo/n).read_bytes(),queue_rows))) for n in OWN],
       'Current async review tools differ from measured inputs')
-    return {entry['path']:entry for entry in rows}
+    result=EvolutionRows({entry['path']:entry for entry in rows});result.queue_fix=queue_rows
+    return result
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
+    raw=prior_queue(repo,path,raw,getattr(rows,'queue_fix',None))
     if path not in rows:return raw
     entry=rows[path]
     require(sha(canonical(raw))==entry['currentCanonicalSha256'],'Current async projection input changed: '+path)

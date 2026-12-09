@@ -8,7 +8,7 @@ import struct
 import zipfile
 from xml.etree import ElementTree as E
 from AsyncVideo51History import (BASE,IMPLEMENTATION,PREFIX,TABLE,MANAGED,OWN,LIMITS,
- canonical,sha,row,git,snapshot,current_sources,transition,require)
+ canonical,sha,row,git,snapshot,current_sources,transition,require,prior_queue)
 
 REFERENCE='packaging/codec/tiff-icc-5.1.0-evidence.json'
 MODERN=['netcoreapp3.1','net5.0','net6.0','net7.0','net8.0','net9.0','net10.0']
@@ -44,12 +44,13 @@ def avi_jpegs(raw):
 
 def validate(record,files,repo):
     require(record['schemaVersion']==1,'Async evidence schema version differs')
-    transition(repo,record)
+    history=transition(repo,record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())],'Async proof inventory differs')
     for name in MANAGED:
-        require(files['source/'+name]==canonical((repo/name).read_bytes())==canonical(git(repo,'show',IMPLEMENTATION+':'+name)),
+        require(files['source/'+name]==canonical(prior_queue(repo,name,(repo/name).read_bytes(),history.queue_fix))==canonical(git(repo,'show',IMPLEMENTATION+':'+name)),
                 'Measured async implementation source differs')
-    for name in OWN:require(files['review-tools/'+name]==canonical((repo/name).read_bytes()),'Measured async review tools differ')
+    for name in OWN:require(files['review-tools/'+name]==canonical(prior_queue(repo,name,(repo/name).read_bytes(),history.queue_fix)),
+                          'Measured async review tools differ')
     cohorts=[trx(files['tests/'+platform+'-'+tfm+'.trx']) for platform in ['windows','linux'] for tfm in ['net8.0','net10.0']]
     require(all(c==cohorts[0] for c in cohorts),'Windows/Linux ownership cohorts differ')
     for tfm in ['net8.0','net10.0']:
