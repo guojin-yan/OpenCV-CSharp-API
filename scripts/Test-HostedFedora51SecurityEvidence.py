@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 import HostedFedora51Security as h
 import Linux51Security as s
+from LibPng51HostedHistory import historical_tool, producer_inputs
 
 RUN = 47021153735
 COMMIT = 'dd131b0ee1c63b11f6175ba02f17a14ade5aee2c'
@@ -32,7 +33,7 @@ def git(repo, name):
 
 
 def own(repo):
-    return [s.row((repo / p).read_bytes().replace(b'\r\n', b'\n'), p) for p in OWN]
+    return [s.row(historical_tool(repo, p).replace(b'\r\n', b'\n'), p) for p in OWN]
 
 
 def archive_row(path, name):
@@ -86,7 +87,7 @@ def validate(record, repo, data, originals=False):
     s.require(b'python3|' in snapshot['source/packages.log'] and b'gcc-c++|' in snapshot['source/packages.log'] and b'ninja-build|' in snapshot['source/packages.log'], 'Actual Fedora build RPM inventory differs')
     s.fixed_probe(json.loads(snapshot['probe/probe.stdout.json']))
     s.require(not snapshot['probe/probe.stderr.log'], 'Unexpected producer probe diagnostic')
-    s.require(producer['sourceInputs'] == h.sources(repo), 'Actual Fedora build/pack source set differs')
+    s.require(producer['sourceInputs'] == producer_inputs(repo, h.sources(repo)), 'Actual Fedora build/pack source set differs')
     for row in producer['sourceInputs'] + build['sourceInputs']:
         s.require(row == s.row(git(repo, row['path']), row['path']), 'Executed Fedora source differs from Git')
     provenance = json.loads(snapshot['runtime-input.provenance.json'])

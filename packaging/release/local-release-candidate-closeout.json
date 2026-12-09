@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/6d0e95612ae87055",
-  "SourceIdentity": "sha256:6d0e95612ae870558b5bd71c797e99b1d15ada8d61f09b5a4a059ce603d09642",
+  "CandidateId": "local-closeout/sha256/e99bdc7e5eeb1a46",
+  "SourceIdentity": "sha256:e99bdc7e5eeb1a46785ba33463821338a7531574de19da2d81b4f75b2d3701a1",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentLibPng51ReviewEvidence": {
@@ -423,8 +423,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4050,
-    "Sha256": "6d0e95612ae870558b5bd71c797e99b1d15ada8d61f09b5a4a059ce603d09642",
+    "FileCount": 4054,
+    "Sha256": "e99bdc7e5eeb1a46785ba33463821338a7531574de19da2d81b4f75b2d3701a1",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5651,8 +5651,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "9fa827560d8fafe5b3fcef27f953f617f2142bc8f3c9b139ab8b74cb01056384",
-      "Length": 228686
+      "Sha256": "105a4e49388e564a2fda4dac3e340f8ac1f46fda26063824c197ffa4dcd71529",
+      "Length": 229532
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6156,8 +6156,8 @@
     },
     {
       "Path": "docs/articles/libpng-5.1-stream-review.md",
-      "Sha256": "c272c1184cdbe51d5790e88d8257f3b31c80dee51bdbc1f7fcd1a64a7fc410ed",
-      "Length": 6236
+      "Sha256": "672a695431146d6bc177e2610088d39ac86c621edd55a1839c84c9942131258a",
+      "Length": 7141
     },
     {
       "Path": "docs/articles/line-descriptor-guide.md",
@@ -6923,6 +6923,16 @@
       "Path": "packaging/release/opencv-5.1.0-hosted-fedora-security/evidence.zip",
       "Sha256": "93a80d9357e97bf273a93520f2d1881663e9ed2a28e969e3466eeca07d967a05",
       "Length": 17569460
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt.json",
+      "Sha256": "07c8293ffe48c095eb2945fa7fdd804e1dce87b5e8441b924d8b3b6de361188c",
+      "Length": 4581
+    },
+    {
+      "Path": "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt/evidence.zip",
+      "Sha256": "a783a3218522e36baf91c6248df6611a49a638c0b93b0880a16436d3b4c5304e",
+      "Length": 193728
     },
     {
       "Path": "packaging/release/opencv-5.1.0-hosted-linux-arm64-security-aot-evidence.json",
@@ -10800,6 +10810,11 @@
       "Length": 2427
     },
     {
+      "Path": "scripts/LibPng51HostedHistory.py",
+      "Sha256": "9e1b68b43ed867e95ad1b486bc137564b131b261132ab67431d0042c74d3f879",
+      "Length": 11497
+    },
+    {
       "Path": "scripts/LibPng51ReviewEvidence.py",
       "Sha256": "b07314206a7eb7237193cf4d2d42f466ada996c0968daa5f56c378d424a732da",
       "Length": 16689
@@ -11091,8 +11106,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "6ab476c0dcb3b3645e1c0e84cb9322c089ead02106460f9be216fd2ba0df00f7",
-      "Length": 318966
+      "Sha256": "34c08d2bfca172a6175b0061f55091eafe87a854b208102b276a074989d57117",
+      "Length": 319218
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11576,8 +11591,8 @@
     },
     {
       "Path": "scripts/Test-HostedAlpine51SecurityEvidence.py",
-      "Sha256": "3a1e29e38784a12f30e604c84ed9e5b12ad02be9e05869dc17de48f29e0dc6fc",
-      "Length": 34718
+      "Sha256": "d25d820d6910dd312abfa53a76d324a4d5b7d51460c6cf7e6c2ea2592aa00ab7",
+      "Length": 34809
     },
     {
       "Path": "scripts/Test-HostedAlpine51SecurityWorkflow.ps1",
@@ -11596,8 +11611,8 @@
     },
     {
       "Path": "scripts/Test-HostedFedora51SecurityEvidence.py",
-      "Sha256": "3dd95ee9ca7afafe6374130ead1ef6075f9f82b2dfcee80f90286aeebb89f137",
-      "Length": 35466
+      "Sha256": "3bce63494dd30d001de05be6cc5b4d467b51b1cb6125281ed0cb80d3a11eab74",
+      "Length": 35557
     },
     {
       "Path": "scripts/Test-HostedFedora51SecurityWorkflow.ps1",
@@ -11666,8 +11681,8 @@
     },
     {
       "Path": "scripts/Test-HostedLinux51HeadlessEvidence.py",
-      "Sha256": "3e9338e6636acb25410415b2ef68eb6482c4a14dacb75f58dd0ff4f5eb0e2921",
-      "Length": 24947
+      "Sha256": "03cb3f5823420bc2b0d87214a4991462e9ec4252f459ed188d6c00044d172ded",
+      "Length": 25030
     },
     {
       "Path": "scripts/Test-HostedLinux51HeadlessWorkflow.ps1",
@@ -11813,6 +11828,11 @@
       "Path": "scripts/Test-LibPng51DefaultFlowHistory.ps1",
       "Sha256": "5d3d0f8e085d08fcc9557a67cd79b45270f593353f1024c71552c3063aa28d89",
       "Length": 3956
+    },
+    {
+      "Path": "scripts/Test-LibPng51HostedHistory.ps1",
+      "Sha256": "030cc2ef9cad145cbdf646eb1204e3429d9e112150602f0e52a3a7b4efb71ff5",
+      "Length": 878
     },
     {
       "Path": "scripts/Test-LibPng51ReviewEvidence.ps1",
@@ -12106,8 +12126,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "2e049a56f22cdbe412374d9cea9d32ab1ef57674300c8bb757e9a2f0825eb7d0",
-      "Length": 346470
+      "Sha256": "1ede4966561b27826d6fefaf2af3c2f43f35ba68540b914e4716a53bcc19c792",
+      "Length": 346875
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",

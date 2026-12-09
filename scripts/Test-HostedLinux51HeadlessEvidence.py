@@ -17,6 +17,7 @@ import zlib
 import zipfile
 
 import Linux51Security as s
+from LibPng51HostedHistory import historical_tool
 
 COMMIT = '6f9402c0e02c122a270ba73fcbb1aa657960e19b'
 RUN = 47758350699
@@ -50,7 +51,7 @@ def git(repo,name):
 
 
 def own(repo):
-    return [s.row((repo/name).read_bytes().replace(b'\r\n',b'\n'),name) for name in OWN]
+    return [s.row(historical_tool(repo,name).replace(b'\r\n',b'\n'),name) for name in OWN]
 
 
 def inventory(files):
@@ -161,7 +162,7 @@ def validate(record,repo,files):
         s.require(b'100% tests passed, 0 tests failed out of 3' in files['producer/headless/'+profile+'-ctest.log'],
                   'Three actual profile CTests required')
     snapshot=unzip(files['producer/base/security/inputs.zip'])
-    s.validate_snapshot(read('producer/base/security/build.json'),files['producer/base/security/inputs.zip'],repo)
+    s.validate_snapshot(read('producer/base/security/build.json'),files['producer/base/security/inputs.zip'],s.repository_at_commit(repo,COMMIT))
     s.require(len(s.archive_objects(snapshot['library/liblibprotobuf.a']))==42,'Actual fixed Protobuf object set differs')
     for name,digest in s.FIXED.items():
         s.require(s.sha(snapshot['source/'+name].replace(b'\r\n',b'\n'))==digest,'Actual fixed source differs')

@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 import HostedAlpine51Security as h
 import Linux51Security as s
+from LibPng51HostedHistory import historical_tool, producer_inputs
 
 RUN = 46852665017
 COMMIT = 'c7066370bb94a31350cd676194a95d31cec34ec3'
@@ -32,7 +33,7 @@ def git(repo, name):
 
 
 def own(repo):
-    return [s.row((repo / p).read_bytes().replace(b'\r\n', b'\n'), p) for p in OWN]
+    return [s.row(historical_tool(repo, p).replace(b'\r\n', b'\n'), p) for p in OWN]
 
 
 def archive_row(path, name):
@@ -83,7 +84,7 @@ def validate(record, repo, data, originals=False):
     h.validate_compile_graph(build, snapshot)
     s.fixed_probe(json.loads(snapshot['probe/probe.stdout.json']))
     s.require(not snapshot['probe/probe.stderr.log'], 'Unexpected producer probe diagnostic')
-    s.require(producer['sourceInputs'] == h.sources(repo), 'Actual Alpine build/pack source set differs')
+    s.require(producer['sourceInputs'] == producer_inputs(repo, h.sources(repo)), 'Actual Alpine build/pack source set differs')
     for row in producer['sourceInputs'] + build['sourceInputs']:
         s.require(row == s.row(git(repo, row['path']), row['path']), 'Executed Alpine source differs from Git')
     provenance = json.loads(snapshot['runtime-input.provenance.json'])

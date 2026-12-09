@@ -1479,6 +1479,10 @@ function Get-ExpectedEvidencePaths {
         "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
         "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
         "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt.json",
+        "packaging/release/opencv-5.1.0-hosted-libpng-first-attempt/evidence.zip",
+        "scripts/LibPng51HostedHistory.py",
+        "scripts/Test-LibPng51HostedHistory.ps1",
         "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.schema.json",
         "packaging/release/opencv-5.1.0-libpng-default-runtime/evidence.zip",
         "packaging/release/opencv-5.1.0-libpng-default-flow-evolution.json",
@@ -3005,6 +3009,8 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
 & (Join-Path $repo 'scripts/Test-LibPng51RuntimeEvidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Libpng default runtime evidence failed.' }
+& (Join-Path $repo 'scripts/Test-LibPng51HostedHistory.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Final closeout libpng review proof failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
