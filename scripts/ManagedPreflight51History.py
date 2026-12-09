@@ -55,6 +55,9 @@ def transition(repo):
     if tiff is not None:
         from TiffIcc51History import MANAGED as tiff_managed
         expected.update(tiff_managed)
+        if getattr(tiff,'async_video',None) is not None:
+            from AsyncVideo51History import MANAGED as async_managed
+            expected.update(async_managed)
     if sorted(set(changed+added))!=sorted(expected):raise ValueError('Unreviewed managed/native/test transition')
     result=EvolutionRows({r['path']:r for r in rows});result.tiff=tiff
     return result

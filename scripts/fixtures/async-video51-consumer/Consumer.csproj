@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <!-- Existing test friend access exercises the packaged internal prototype. -->
+    <AssemblyName>OpenCvSharp.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JYPPX.OpenCV.CSharp.API" Version="5.1.0" />
+    <PackageReference Include="$(AsyncRuntimePackageId)" Version="5.1.0" />
+  </ItemGroup>
+</Project>

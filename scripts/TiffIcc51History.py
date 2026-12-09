@@ -36,10 +36,25 @@ def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
 def snapshot(files):
     rows=[row(n,canonical(b)) for n,b in sorted(files.items())]
     return dict(paths=SCOPES,fileCount=len(rows),sha256=sha(''.join(r['path']+'|'+str(r['bytes'])+'|'+r['sha256']+'\n' for r in rows).encode()))
-def current_sources(repo):
+class EvolutionRows(dict):
+    async_video = None
+
+def async_transition(repo):
+    if not (Path(repo)/'packaging/video/async-file-5.1.0-evolution.json').is_file():return None
+    from AsyncVideo51History import transition as checked
+    return checked(repo)
+
+def prior_async(repo,path,raw,rows):
+    if rows is None:return raw
+    from AsyncVideo51History import previous as prior
+    return prior(repo,path,raw,rows)
+
+def current_sources(repo,async_rows=None):
+    if async_rows is None:async_rows=async_transition(repo)
     names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(names)==len(set(names)),'Unique current managed inputs required')
-    return {n:(Path(repo)/n).read_bytes() for n in names}
+    values={n:prior_async(repo,n,(Path(repo)/n).read_bytes(),async_rows) for n in names}
+    return {n:b for n,b in values.items() if b is not None}
 @lru_cache(maxsize=4)
 def archived_snapshot(repo,commit):
     with zipfile.ZipFile(io.BytesIO(git(repo,'archive','--format=zip',commit,'--',*SCOPES))) as archive:
@@ -47,6 +62,7 @@ def archived_snapshot(repo,commit):
 
 def transition(repo,record=None):
     repo=Path(repo)
+    async_rows=async_transition(repo)
     raw=(repo/TABLE).read_bytes()
     require(sha(canonical(raw))==TABLE_SHA256,'Reviewed TIFF evolution table changed')
     table=json.loads(raw)
@@ -58,25 +74,32 @@ def transition(repo,record=None):
     rows=table['managedInputs']+table['verifierInputs']
     for entry in rows:
         old=b'' if entry['added'] else canonical(git(repo,'show',BASE+':'+entry['path']))
-        now=canonical((repo/entry['path']).read_bytes())
+        now=canonical(prior_async(repo,entry['path'],(repo/entry['path']).read_bytes(),async_rows))
         require(entry['added']==(entry['path']==MANAGED[-1]) and sha(old)==entry['baselineCanonicalSha256'] and
                 sha(now)==entry['currentCanonicalSha256'],'Unreviewed TIFF input: '+entry['path'])
     scopes=['Directory.Build.props','src','tests/OpenCvSharp.Tests']
     changed=git(repo,'diff','--name-only',BASE,'--',*scopes).decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--',*scopes).decode().splitlines()
-    require(sorted(set(changed+added))==sorted(MANAGED),'Unreviewed managed/native/test addition after TIFF baseline')
+    expected=set(MANAGED)
+    if async_rows is not None:
+        from AsyncVideo51History import MANAGED as async_managed
+        expected.update(async_managed)
+    require(sorted(set(changed+added))==sorted(expected),'Unreviewed managed/native/test addition after TIFF baseline')
     if record is None:record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     require(record['status']=='verified-tiff-stored-icc-managed-admission' and
             record['implementationCommit']==IMPLEMENTATION and record['baselineCommit']==BASE and
             record['limits']==LIMITS,'Current TIFF measurement or scope is missing')
-    require(record['managedSourceSet']==snapshot(current_sources(repo))==archived_snapshot(str(repo),IMPLEMENTATION),
+    require(record['managedSourceSet']==snapshot(current_sources(repo,async_rows))==archived_snapshot(str(repo),IMPLEMENTATION),
             'Current managed source differs from measured TIFF implementation')
-    require(record['generatorInputs']==[row(n,canonical((repo/n).read_bytes())) for n in OWN],
+    require(record['generatorInputs']==[row(n,canonical(prior_async(repo,n,(repo/n).read_bytes(),async_rows))) for n in OWN],
             'Current TIFF review tools differ from measured inputs')
-    return {entry['path']:entry for entry in rows}
+    result=EvolutionRows({entry['path']:entry for entry in rows});result.async_video=async_rows
+    return result
 
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
+    raw=prior_async(repo,path,raw,getattr(rows,'async_video',None))
+    if raw is None:return None
     if path not in rows:return raw
     entry=rows[path]
     require(sha(canonical(raw))==entry['currentCanonicalSha256'],'Current TIFF projection input changed: '+path)

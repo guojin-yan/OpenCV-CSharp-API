@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Internal async file video ownership measurement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "implementationCommit",
+    "baselineCommit",
+    "managedPackage",
+    "candidateSpdx",
+    "archive",
+    "limits",
+    "coverage",
+    "managedSourceSet",
+    "generatorInputs",
+    "historicalReferences",
+    "files"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-internal-async-file-ownership-prototype"
+    },
+    "implementationCommit": {
+      "const": "af9fe3e89313feffc95401cccf1798b7a3051299"
+    },
+    "baselineCommit": {
+      "const": "5ea1c2b40d83c0d250c27da1f5efbce13b74fc3a"
+    },
+    "managedPackage": {
+      "$ref": "#/$defs/file"
+    },
+    "candidateSpdx": {
+      "$ref": "#/$defs/file"
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "limits": {
+      "const": {
+        "publicApiPromoted": false,
+        "nativeRebuilt": false,
+        "nativeReadInterruptibilityProven": false,
+        "cameraNetworkValidated": false,
+        "generalFalseReadMeansEof": false,
+        "legacyAsyncApiAdded": false,
+        "nativeAllocationBoundProven": false,
+        "allRidsValidated": false,
+        "completeCurrentInvariantSuiteClaimed": false,
+        "finalSbomApproved": false,
+        "publicationAllowed": false
+      }
+    },
+    "coverage": {
+      "const": {
+        "unitCasesPerFramework": 30,
+        "unitPlatforms": [
+          "windows",
+          "linux"
+        ],
+        "stressSessionsPerUnitFramework": 256,
+        "managedFrameworks": 15,
+        "modernFrameworks": 7,
+        "legacyFrameworksExcluded": 8,
+        "windowsPackageConsumers": 4,
+        "nativeFrameValidations": 624,
+        "nativeStressSessions": 128,
+        "nativeExecutionPlatforms": [
+          "windows-x64"
+        ]
+      }
+    },
+    "managedSourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "fileCount",
+        "sha256"
+      ],
+      "properties": {
+        "paths": {
+          "const": [
+            "Directory.Build.props",
+            "src/OpenCvSharp",
+            "tests/OpenCvSharp.Tests"
+          ]
+        },
+        "fileCount": {
+          "const": 1053
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "generatorInputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "historicalReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "files": {
+      "type": "array",
+      "minItems": 50,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

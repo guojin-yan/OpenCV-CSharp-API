@@ -35,11 +35,19 @@ if (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/tiff-icc-5.1.0-evol
     $historicalInputs += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.cs',
         'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.Directory.cs')
 }
+$asyncAddedInputs = @()
+if (Test-Path -LiteralPath (Join-Path $repo 'packaging/video/async-file-5.1.0-evolution.json')) {
+    # The preceding complete-source verifier validates these exact additions.
+    # They did not exist in this immutable package's source set.
+    $asyncAddedInputs = @('src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs', 'src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs')
+}
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
-if (@($changedInputs | Where-Object { $_ -cnotin $historicalInputs }).Count -eq 0) {
+if (@($changedInputs | Where-Object { $_ -cnotin ($historicalInputs + $asyncAddedInputs) }).Count -eq 0) {
     $paths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-standard -- @($expectedSource.paths))
     if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate measured SBOM source inputs.' }
+    $paths = [string[]]@($paths | Where-Object { $_ -cnotin $asyncAddedInputs })
+    $expectedSource.fileCount = $paths.Count
     [Array]::Sort($paths, [StringComparer]::Ordinal)
     $rows = foreach ($inputPath in $paths) {
         $inputBytes = if ($inputPath -cin $historicalInputs) {
@@ -64,7 +72,7 @@ function Assert-LocalSbomRecord {
     if (-not (Test-Json -Json ($Record | ConvertTo-Json -Depth 25) -SchemaFile $schemaPath -ErrorAction Stop)) { throw 'Local package SBOM evidence schema failed.' }
     & git -C $repo merge-base --is-ancestor ([string]$Record.sourceCommit) HEAD 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Local SBOM source is not an ancestor of HEAD.' }
-    & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($expectedSource.paths) @($historicalInputs | ForEach-Object { ":(exclude)$_" })
+    & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($expectedSource.paths) @(($historicalInputs + $asyncAddedInputs) | ForEach-Object { ":(exclude)$_" })
     if ($LASTEXITCODE -ne 0) { throw 'Local SBOM source inputs differ from the measured commit.' }
     if (($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($expectedSource | ConvertTo-Json -Depth 5 -Compress) -or
         ($Record.nativePackageConsumerEvidence | ConvertTo-Json -Compress) -cne ($bindings.reference | ConvertTo-Json -Compress)) { throw 'Local SBOM source inputs/native evidence binding drifted.' }

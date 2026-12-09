@@ -8,7 +8,7 @@ import re
 import zipfile
 from xml.etree import ElementTree as E
 from TiffIcc51History import (BASE,IMPLEMENTATION,PREFIX,MANAGED,OWN,LIMITS,
-                              canonical,sha,row,git,snapshot,current_sources,transition)
+                              canonical,sha,row,git,snapshot,current_sources,transition,prior_async)
 
 BASELINE_ASSEMBLY_SHA256='aeb1e69a3fb0ba74bd80674a11e0a50c35dc3c549aabfa990e0b14962fbde350'
 PIXEL8='8cdb5cc80064f314ad94d67b318eb1a726ff4e4515c449a1c7323f7e02fec971'
@@ -49,14 +49,15 @@ def validate(record,files,repo):
     require(record['schemaVersion']==1 and record['status']=='verified-tiff-stored-icc-managed-admission' and
             record['implementationCommit']==IMPLEMENTATION and record['baselineCommit']==BASE and
             record['limits']==LIMITS,'TIFF source, status, or release boundary differs')
-    transition(repo,record)
+    history=transition(repo,record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())],'Retained TIFF proof inventory differs')
     for name in MANAGED:
         require(files['source/'+name]==canonical((repo/name).read_bytes()),'Measured TIFF source differs: '+name)
     for name in MANAGED[:-1]:
         require(files['before/'+name]==canonical(git(repo,'show',BASE+':'+name)),'Actual pre-fix TIFF source differs')
     for name in OWN:
-        require(files['review-tools/'+name]==canonical((repo/name).read_bytes()),'Retained review tool differs')
+        require(files['review-tools/'+name]==canonical(prior_async(repo,name,(repo/name).read_bytes(),history.async_video)),
+                'Retained review tool differs')
     require(sha(files['control/baseline-api.dll'])==BASELINE_ASSEMBLY_SHA256,'Actual baseline assembly differs')
     before,names=trx(files['tests/before.trx'])
     require(before==dict(total=30,executed=30,passed=13,failed=17,notExecuted=0) and

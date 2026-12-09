@@ -19,6 +19,11 @@ function Assert-AvifIcc51HistoricalPackageScope([string]$RepositoryRoot, [string
         $managed += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.cs',
             'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.Directory.cs')
     }
+    if (Test-Path -LiteralPath (Join-Path $RepositoryRoot 'packaging/video/async-file-5.1.0-evolution.json')) {
+        # The AVIF verifier transitively checks the complete async measurement and
+        # exact source transition before these added internal sources are projected out.
+        $managed += @('src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs', 'src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs')
+    }
     & git -C $RepositoryRoot merge-base --is-ancestor $Revision HEAD 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Historical package source is not an ancestor of HEAD.' }
     & git -C $RepositoryRoot diff --quiet $Revision '446f711c3ba5f67a908a6a41083b16b4ab1bdfa9' -- src
