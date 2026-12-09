@@ -2,7 +2,9 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 using JYPPX.OpenCvSharp.VideoIO;
 
@@ -54,6 +56,82 @@ public class AsyncVideoPrototypeTests
         Assert.Equal(4, reader.Dropped);
         Assert.Equal(6, reader.Produced);
         AssertReleased(source);
+    }
+
+    [Fact]
+    public async Task DropOldest_full_decision_cannot_race_a_consumer_claim()
+    {
+        using var begin = new ManualResetEventSlim();
+        var source = new ProbeSource(3);
+        source.ReadOverride = (index, _) =>
+        {
+            begin.Wait();
+            return index < 3 ? AsyncVideoRead<ProbeFrame>.Success(source.NewFrame(index)) :
+                AsyncVideoRead<ProbeFrame>.End(AsyncVideoEndReason.Eof);
+        };
+        var reader = Start(source, new AsyncVideoOptions(2, AsyncVideoQueuePolicy.DropOldest));
+        // Pause exactly after a full TryWrite, before the producer decides which frame
+        // to drop. This substitutes only the channel, leaving the real pump unchanged.
+        var field = typeof(AsyncVideoEnumerator<ProbeFrame>).GetField("frames", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var gate = typeof(AsyncVideoEnumerator<ProbeFrame>).GetField("gate", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(reader)!;
+        using var channel = new PausingChannel((Channel<ProbeFrame>)field.GetValue(reader)!);
+        field.SetValue(reader, channel);
+        var ids = new List<int>();
+        Task<bool>? claim = null;
+        try
+        {
+            begin.Set();
+            await channel.FullWrite.Task.WaitAsync(Deadline);
+            // No timing assumption: if the producer did not serialize the decision,
+            // a consumer can claim frame0 while it is paused. Correct code holds gate.
+            if (Monitor.TryEnter(gate))
+            {
+                try { claim = reader.MoveNextAsync().AsTask(); }
+                finally { Monitor.Exit(gate); }
+            }
+            channel.Resume.Set();
+            if (claim != null && await claim.WaitAsync(Deadline))
+            { ids.Add(reader.Current.Index); reader.Current.Dispose(); }
+            while (await reader.MoveNextAsync())
+            { ids.Add(reader.Current.Index); reader.Current.Dispose(); }
+        }
+        finally { begin.Set(); channel.Resume.Set(); await reader.DisposeAsync(); }
+        AssertReleased(source);
+        Assert.Equal(new[] { 1, 2 }, ids);
+        Assert.Equal(1, reader.Dropped);
+        Assert.Equal(0, channel.ReaderClaimsWhileWriterPaused);
+        Assert.Equal(3, reader.Produced);
+    }
+
+    [Fact]
+    public async Task DropOldest_releases_dropped_frame_outside_the_consumer_lock()
+    {
+        using var release = new ManualResetEventSlim();
+        var dropping = Signal();
+        var source = new ProbeSource(0);
+        source.ReadOverride = (index, _) => index < 3
+            ? AsyncVideoRead<ProbeFrame>.Success(source.NewFrame(index,
+                index == 0 ? () => { dropping.TrySetResult(true); release.Wait(); } : null))
+            : AsyncVideoRead<ProbeFrame>.End(AsyncVideoEndReason.Eof);
+        var reader = Start(source, new AsyncVideoOptions(2, AsyncVideoQueuePolicy.DropOldest,
+            shutdownTimeout: TimeSpan.FromMilliseconds(40)));
+        try
+        {
+            await dropping.Task.WaitAsync(Deadline);
+            // The old owner is still in Dispose; the independently queued frame1
+            // must remain consumable, and shutdown must retain its own deadline.
+            Assert.True(await Task.Run(() => reader.MoveNextAsync().AsTask()).WaitAsync(Deadline));
+            Assert.Equal(1, reader.Current.Index); reader.Current.Dispose();
+            await Assert.ThrowsAsync<TimeoutException>(() => reader.DisposeAsync().AsTask().WaitAsync(Deadline));
+            Assert.True(reader.IsShutdownPending);
+            Assert.Equal(0, source.DisposeCalls);
+        }
+        finally { release.Set(); await reader.ProducerCompletion.WaitAsync(Deadline); }
+        await Until(() => !reader.IsShutdownPending);
+        AssertReleased(source);
+        Assert.Equal(1, reader.Yielded);
+        Assert.Equal(1, reader.Dropped);
+        Assert.Equal(1, reader.Discarded);
     }
 
     [Fact]
@@ -409,6 +487,42 @@ public class AsyncVideoPrototypeTests
         internal int Index { get; }
         internal int DisposeCalls => Volatile.Read(ref disposed);
         public void Dispose() { Interlocked.Increment(ref disposed); onDispose?.Invoke(); }
+    }
+    private sealed class PausingChannel : Channel<ProbeFrame>, IDisposable
+    {
+        internal readonly TaskCompletionSource<bool> FullWrite = Signal();
+        internal readonly ManualResetEventSlim Resume = new();
+        private int paused, injected, readerClaims;
+        internal int ReaderClaimsWhileWriterPaused => Volatile.Read(ref readerClaims);
+        internal PausingChannel(Channel<ProbeFrame> channel)
+        { Reader = new ObservedReader(this, channel.Reader); Writer = new PausedWriter(this, channel.Writer); }
+        public void Dispose() => Resume.Dispose();
+        private sealed class PausedWriter(PausingChannel owner, ChannelWriter<ProbeFrame> writer) : ChannelWriter<ProbeFrame>
+        {
+            public override bool TryWrite(ProbeFrame item)
+            {
+                bool written = writer.TryWrite(item);
+                if (!written && Interlocked.Exchange(ref owner.injected, 1) == 0)
+                {
+                    Volatile.Write(ref owner.paused, 1); owner.FullWrite.TrySetResult(true);
+                    if (!owner.Resume.Wait(Deadline)) throw new TimeoutException("Controlled full-write pause was not released.");
+                    Volatile.Write(ref owner.paused, 0);
+                }
+                return written;
+            }
+            public override bool TryComplete(Exception? error = null) => writer.TryComplete(error);
+            public override ValueTask<bool> WaitToWriteAsync(CancellationToken cancellationToken = default) => writer.WaitToWriteAsync(cancellationToken);
+        }
+        private sealed class ObservedReader(PausingChannel owner, ChannelReader<ProbeFrame> reader) : ChannelReader<ProbeFrame>
+        {
+            public override Task Completion => reader.Completion;
+            public override bool TryRead(out ProbeFrame item)
+            {
+                if (Volatile.Read(ref owner.paused) != 0) Interlocked.Increment(ref owner.readerClaims);
+                return reader.TryRead(out item!);
+            }
+            public override ValueTask<bool> WaitToReadAsync(CancellationToken cancellationToken = default) => reader.WaitToReadAsync(cancellationToken);
+        }
     }
     private sealed class ProbeSource : IAsyncVideoSource<ProbeFrame>
     {

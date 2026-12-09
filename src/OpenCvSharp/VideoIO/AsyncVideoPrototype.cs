@@ -154,7 +154,12 @@ namespace JYPPX.OpenCvSharp.VideoIO
         }
         private void DrainQueue()
         {
-            while (frames.Reader.TryRead(out T? frame)) DisposeFrame(frame, false);
+            while (true)
+            {
+                T? frame;
+                lock (gate) { if (!frames.Reader.TryRead(out frame)) return; }
+                DisposeFrame(frame, false);
+            }
         }
         private void BeginStopActions()
         {
@@ -239,12 +244,25 @@ namespace JYPPX.OpenCvSharp.VideoIO
                     {
                         while (true)
                         {
-                            stopToken.ThrowIfCancellationRequested();
-                            if (frames.Writer.TryWrite(owned)) { owned = null!; break; }
+                            bool written;
+                            T? old = null;
+                            lock (gate)
+                            {
+                                stopToken.ThrowIfCancellationRequested();
+                                written = frames.Writer.TryWrite(owned);
+                                // One decision owns both the full observation and the dropped
+                                // frame. A consumer or cancellation drain cannot open a slot
+                                // between them and cause an unnecessary second removal.
+                                if (!written && options.Policy == AsyncVideoQueuePolicy.DropOldest)
+                                    frames.Reader.TryRead(out old);
+                            }
+                            if (written) { owned = null!; break; }
                             if (options.Policy == AsyncVideoQueuePolicy.DropNewest) { DisposeFrame(owned, true); owned = null!; break; }
                             if (options.Policy == AsyncVideoQueuePolicy.DropOldest)
                             {
-                                if (frames.Reader.TryRead(out T? old)) DisposeFrame(old, true);
+                                // Release callbacks may block or reenter. The claimed frame
+                                // belongs to the producer; keep disposal outside the queue lock.
+                                if (old != null) DisposeFrame(old, true);
                             }
                             else if (!frames.Writer.WaitToWriteAsync(stopToken).AsTask().GetAwaiter().GetResult())
                                 throw new InvalidOperationException("The frame queue closed while its producer was active.");
