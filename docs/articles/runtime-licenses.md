@@ -1,5 +1,7 @@
 # Runtime Licenses
 
+The [libpng stream lifecycle review](libpng-5.1-stream-review.md) binds the vendored 1.6.57 source to actual Windows/Linux build inputs, retains the primary CVE-2026-46675 advisory and upstream fix, and verifies isolated patched libraries with valid PNG controls. The reviewed OpenCV sequential reader reads image rows before ending the read. Default-flow integration and runtime-package rebuilds remain pending; the review does not mark delivered packages remediated.
+
 Runtime packages include this project's license, the OpenCV license, and third-party license files exported by the OpenCV install tree.
 
 runtime 包包含本项目许可证、OpenCV 许可证，以及 OpenCV 安装树导出的第三方许可证文件。

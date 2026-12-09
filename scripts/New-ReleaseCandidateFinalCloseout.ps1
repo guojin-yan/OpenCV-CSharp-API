@@ -1607,6 +1607,18 @@ function Get-Record {
         "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+        "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-libpng-review/evidence.zip",
+        "packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
+        "scripts/Apply-LibPng51StreamPatch.ps1",
+        "scripts/Test-LibPng51StreamPatch.ps1",
+        "scripts/Test-LibPng51ReviewEvidence.ps1",
+        "scripts/LibPng51ReviewEvidence.py",
+        "scripts/fixtures/libpng51-stream/CMakeLists.txt",
+        "scripts/fixtures/libpng51-stream/stream_state.c",
+        "scripts/fixtures/libpng51-stream/run-controls.py",
+        "docs/articles/libpng-5.1-stream-review.md",
         "scripts/Measure-TypedMat51PackageLifetime.ps1",
         "scripts/TypedMatLifetime51Evidence.py",
         "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
@@ -2685,6 +2697,12 @@ function Get-Record {
         SourceIdentity = "sha256:$($sourceSet.Sha256)"
         OpenCvRevision = "5.1.0"
         RevisionValidation = [ordered]@{
+            CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
+            CurrentLibPng51IsolatedLibraryControlsValidated = $true
+            CurrentLibPng51ProductionDefaultIntegrated = $false
+            CurrentLibPng51RuntimePackagesRebuilt = $false
+            CurrentLibPng51ManagedExploitabilityDemonstrated = $false
+            CurrentLibPng51AllComponentsReviewed = $false
             CurrentTypedMat51PackageLifetimeEvidence = Get-FileEvidence -RelativePath "packaging/performance/typed-mat-package-lifetime-5.1.0.json"
             CurrentTypedMat51NativeVerifiedFrameworks = @('netcoreapp3.1','net5.0','net6.0','net7.0','net8.0','net9.0','net10.0')
             CurrentTypedMat51CompileOnlyFrameworks = @()

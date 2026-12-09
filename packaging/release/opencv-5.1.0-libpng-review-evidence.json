@@ -1,0 +1,1709 @@
+{
+  "$schema": "opencv-5.1.0-libpng-review-evidence.schema.json",
+  "schemaVersion": 1,
+  "status": "reviewed-source-with-benign-patched-library-controls",
+  "reviewBaseCommit": "cd85711ec2058c3abfa5b7f43af7ab0d7b5607c2",
+  "upstreamOpenCvCommit": "e4f78fbcf1a773fbed69e14500e8b734963eb585",
+  "libpngVersion": "1.6.57",
+  "advisory": "GHSA-qvg3-h654-xq3j / CVE-2026-46675",
+  "fixCommit": "aa77ef38c17ab2fc1b41bec09fb973c6a386641d",
+  "generatorInputs": [
+    {
+      "path": "scripts/Apply-LibPng51StreamPatch.ps1",
+      "bytes": 3817,
+      "sha256": "73e99cd93ce306a4cdb9c044eeec3424b4a6745b8a3586b3adc666c649b0c1e4"
+    },
+    {
+      "path": "scripts/Test-LibPng51StreamPatch.ps1",
+      "bytes": 4189,
+      "sha256": "fcdbfaab2834cbac639518a2404bdb4fe80559275ef71f4862372c6670834c48"
+    },
+    {
+      "path": "scripts/Test-LibPng51ReviewEvidence.ps1",
+      "bytes": 1237,
+      "sha256": "201dde3b20753ac68879ea8ae089cff82329bbe3ffa0d6567e1ac609cc5f56a2"
+    },
+    {
+      "path": "scripts/LibPng51ReviewEvidence.py",
+      "bytes": 16689,
+      "sha256": "b07314206a7eb7237193cf4d2d42f466ada996c0968daa5f56c378d424a732da"
+    },
+    {
+      "path": "scripts/fixtures/libpng51-stream/CMakeLists.txt",
+      "bytes": 1177,
+      "sha256": "62b1e1e53ff9e1838804a7cbd81e5a881dbcc17f33efa8f05855621fb6f58158"
+    },
+    {
+      "path": "scripts/fixtures/libpng51-stream/stream_state.c",
+      "bytes": 2352,
+      "sha256": "8908a697e4b8e257ad71db98019c88e02797914f35cfbb4e6c18421a74267618"
+    },
+    {
+      "path": "scripts/fixtures/libpng51-stream/run-controls.py",
+      "bytes": 2788,
+      "sha256": "31ef53f8cd58a584cff6fc5724d26a5bb4019cd8a8c984c36aae8c3a160ae46b"
+    },
+    {
+      "path": "packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
+      "bytes": 4533,
+      "sha256": "d43e95a5478bdc07e4e4d02f4baea2d4a0655810caecf5e0bfe797084b23ac50"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
+      "bytes": 3321,
+      "sha256": "90fede002c065fdb2b522881a556e78c5b8066a282a973c011b1efdd99841019"
+    }
+  ],
+  "references": [
+    {
+      "path": "packaging/release/opencv-5.1.0-windows-components-evidence.json",
+      "bytes": 411996,
+      "sha256": "820949675f7744d0a47aa63c501ea2dbbc5cc41f93f779b5dbcff3f3318d8424"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-windows-components/full-graph.json.gz",
+      "bytes": 1939185,
+      "sha256": "2ca6e2f72e420321c0111754084a8424e3c419ad894ad6bab36b36ac5d952587"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-windows-components/mini-graph.json.gz",
+      "bytes": 759888,
+      "sha256": "8945a19ad77341cddfdf1facdc110aa44ff39a0d44f32ebfb5c13104511ce941"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-linux-thirdparty-evidence.json",
+      "bytes": 6614883,
+      "sha256": "8e66c3afb16931a8a74d39327e2a6cbbc0e51a73fd9016a0be6133ed3e59aadb"
+    }
+  ],
+  "sourceBindings": {
+    "windowsFull": {
+      "runId": "46502898256",
+      "sourceCommit": "854ad54d70d2f22764c4b9a1f9f491dc22be1dbf",
+      "source": {
+        "path": "roots/opencv/3RDPARTY/LIBPNG/PNGRUTIL.C",
+        "retained": true,
+        "bytes": 156961,
+        "sha256": "a987b8a49f3b8a3ebc3e9edd2ee22ed0aa91d006a39b9fb153caf310ade482da",
+        "toolchain": false
+      }
+    },
+    "windowsMini": {
+      "runId": "46502898256",
+      "sourceCommit": "854ad54d70d2f22764c4b9a1f9f491dc22be1dbf",
+      "source": {
+        "path": "roots/opencv/3RDPARTY/LIBPNG/PNGRUTIL.C",
+        "retained": true,
+        "bytes": 156961,
+        "sha256": "a987b8a49f3b8a3ebc3e9edd2ee22ed0aa91d006a39b9fb153caf310ade482da",
+        "toolchain": false
+      }
+    },
+    "linuxFull": {
+      "source": {
+        "path": "/workspace/opencv-source/opencv-5.1.0/3rdparty/libpng/pngrutil.c",
+        "bytes": 152278,
+        "sha256": "748f956c603df9bafeaf82ad23f5d9ce57e2d7b0be21a68868eba46615cf8ddc"
+      },
+      "gitObject": {
+        "path": "/workspace/opencv-source/opencv-5.1.0/3rdparty/libpng/pngrutil.c",
+        "gitBlob": "3a35fe9de2d9e09a15e1ea32a45d558f09f05952",
+        "sha256": "748f956c603df9bafeaf82ad23f5d9ce57e2d7b0be21a68868eba46615cf8ddc"
+      },
+      "archive": {
+        "path": "3rdparty/lib/liblibpng.a",
+        "bytes": 519524,
+        "sha256": "0eaa573adb8eae60b557b4b39ba504f656ff1fbfb981cbd4296a50ce28d42d0b",
+        "objects": [
+          "3rdparty/libpng/CMakeFiles/libpng.dir/intel/filter_sse2_intrinsics.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/intel/intel_init.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/png.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngerror.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngget.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngmem.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngpread.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngread.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngrio.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngrtran.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngrutil.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngset.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngtrans.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngwio.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngwrite.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngwtran.c.o",
+          "3rdparty/libpng/CMakeFiles/libpng.dir/pngwutil.c.o"
+        ],
+        "archiveMembers": [
+          "png.c.o",
+          "pngerror.c.o",
+          "pngget.c.o",
+          "pngmem.c.o",
+          "pngpread.c.o",
+          "pngread.c.o",
+          "pngrio.c.o",
+          "pngrtran.c.o",
+          "pngrutil.c.o",
+          "pngset.c.o",
+          "pngtrans.c.o",
+          "pngwio.c.o",
+          "pngwrite.c.o",
+          "pngwtran.c.o",
+          "pngwutil.c.o",
+          "intel_init.c.o",
+          "filter_sse2_intrinsics.c.o"
+        ],
+        "objectBytesVerified": true
+      }
+    }
+  },
+  "controls": [
+    {
+      "platform": "windows",
+      "state": "original",
+      "cases": 3,
+      "lifecycleContractFailures": 3,
+      "pixelsVerified": true,
+      "result": {
+        "path": "windows/original-run.stdout.log",
+        "bytes": 561,
+        "sha256": "18284ddf47c59578c962471285fb39c6bf7264fd5548aa861ac5d892493c2d4f"
+      }
+    },
+    {
+      "platform": "windows",
+      "state": "patched",
+      "cases": 3,
+      "lifecycleContractFailures": 0,
+      "pixelsVerified": true,
+      "result": {
+        "path": "windows/patched-run.stdout.log",
+        "bytes": 552,
+        "sha256": "2d65ca31d8ce49aa10f555b8767dfbd2566bc7b407f94f082f2eeb791cef2c61"
+      }
+    },
+    {
+      "platform": "linux",
+      "state": "original",
+      "cases": 3,
+      "lifecycleContractFailures": 3,
+      "pixelsVerified": true,
+      "result": {
+        "path": "linux/original-run.stdout.log",
+        "bytes": 560,
+        "sha256": "cfa5a34bea82b5ad62d43083d0ed3e6cc21bf91380b3d9f05279807a8c86a052"
+      }
+    },
+    {
+      "platform": "linux",
+      "state": "patched",
+      "cases": 3,
+      "lifecycleContractFailures": 0,
+      "pixelsVerified": true,
+      "result": {
+        "path": "linux/patched-run.stdout.log",
+        "bytes": 551,
+        "sha256": "6f1398fb20eafdff853643617ed90212cdb867725a6ddd52b2343f90f9812d51"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "executed/packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
+      "bytes": 3321,
+      "sha256": "90fede002c065fdb2b522881a556e78c5b8066a282a973c011b1efdd99841019"
+    },
+    {
+      "path": "executed/packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
+      "bytes": 4533,
+      "sha256": "d43e95a5478bdc07e4e4d02f4baea2d4a0655810caecf5e0bfe797084b23ac50"
+    },
+    {
+      "path": "executed/scripts/Apply-LibPng51StreamPatch.ps1",
+      "bytes": 3817,
+      "sha256": "73e99cd93ce306a4cdb9c044eeec3424b4a6745b8a3586b3adc666c649b0c1e4"
+    },
+    {
+      "path": "executed/scripts/LibPng51ReviewEvidence.py",
+      "bytes": 16689,
+      "sha256": "b07314206a7eb7237193cf4d2d42f466ada996c0968daa5f56c378d424a732da"
+    },
+    {
+      "path": "executed/scripts/Test-LibPng51ReviewEvidence.ps1",
+      "bytes": 1237,
+      "sha256": "201dde3b20753ac68879ea8ae089cff82329bbe3ffa0d6567e1ac609cc5f56a2"
+    },
+    {
+      "path": "executed/scripts/Test-LibPng51StreamPatch.ps1",
+      "bytes": 4189,
+      "sha256": "fcdbfaab2834cbac639518a2404bdb4fe80559275ef71f4862372c6670834c48"
+    },
+    {
+      "path": "executed/scripts/fixtures/libpng51-stream/CMakeLists.txt",
+      "bytes": 1177,
+      "sha256": "62b1e1e53ff9e1838804a7cbd81e5a881dbcc17f33efa8f05855621fb6f58158"
+    },
+    {
+      "path": "executed/scripts/fixtures/libpng51-stream/run-controls.py",
+      "bytes": 2788,
+      "sha256": "31ef53f8cd58a584cff6fc5724d26a5bb4019cd8a8c984c36aae8c3a160ae46b"
+    },
+    {
+      "path": "executed/scripts/fixtures/libpng51-stream/stream_state.c",
+      "bytes": 2352,
+      "sha256": "8908a697e4b8e257ad71db98019c88e02797914f35cfbb4e6c18421a74267618"
+    },
+    {
+      "path": "fixtures/iccp.png",
+      "bytes": 447,
+      "sha256": "f29a4f4e03458d6bd6ad74130e31ffe20c447e14fae7dbb693beb2a143f1be65"
+    },
+    {
+      "path": "fixtures/itxt.png",
+      "bytes": 126,
+      "sha256": "fd603f12749bd2fae330c38b58d6f34abd52a5092358572052c3b081ee308b21"
+    },
+    {
+      "path": "fixtures/ztxt.png",
+      "bytes": 117,
+      "sha256": "7373e1e6e852185f281e1101b0f9fff114874c84759bb92044e75fe53c4318d8"
+    },
+    {
+      "path": "inputs/advisories.json",
+      "bytes": 122723,
+      "sha256": "e3f35577e8f43b634e27263b7755b5aa3c3e1622c87c0e1e92ccea2901ea491d"
+    },
+    {
+      "path": "inputs/advisory.json",
+      "bytes": 8360,
+      "sha256": "d4b380878917f8a3125de15000613304a2f65f3ade08d7edbc0abe7faae28b11"
+    },
+    {
+      "path": "inputs/fix.json",
+      "bytes": 7876,
+      "sha256": "77c417fd34f017bba4152cbba3340964c639bc33536e004c288dd806fa0de708"
+    },
+    {
+      "path": "inputs/official-source-inputs.json",
+      "bytes": 12461,
+      "sha256": "accd45ae675226ae2237c0b10f3a9f823bf62eca5ecec3e27fb2a64761a2000b"
+    },
+    {
+      "path": "inputs/requests.json",
+      "bytes": 878,
+      "sha256": "f356968d969ca706cbd9e8a03c2533c1cfb3ec85ce4090146537c41209e8afd9"
+    },
+    {
+      "path": "inputs/upstream.patch",
+      "bytes": 4469,
+      "sha256": "dded9c3cd0106f078a73559abaa713dd8712c9c12c0335d92fcf6ce9258ad7a4"
+    },
+    {
+      "path": "linux/original-build.execution.json",
+      "bytes": 210,
+      "sha256": "c4e57e977beeba847658127240954141cbd8edd7dae56e9359d4bcebd25e5591"
+    },
+    {
+      "path": "linux/original-build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/original-build.stdout.log",
+      "bytes": 2921,
+      "sha256": "5037e0c44852b573471a6e5fe7a55877818d297a75146df03a5f6666d782922b"
+    },
+    {
+      "path": "linux/original-configure.execution.json",
+      "bytes": 316,
+      "sha256": "ed4184a6c5ada9e9c656530899365c397f08991ce670daf044d8614e3fbcb8f1"
+    },
+    {
+      "path": "linux/original-configure.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/original-configure.stdout.log",
+      "bytes": 373,
+      "sha256": "0d11a6d5a2ae73765b701453cc620a3569bda8e8e592ee16a18966edd312ca4d"
+    },
+    {
+      "path": "linux/original-run.execution.json",
+      "bytes": 293,
+      "sha256": "bd468000c6c088b7e66c5f60c161fbec5d93230a35ad80ef412988947bff0d58"
+    },
+    {
+      "path": "linux/original-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/original-run.stdout.log",
+      "bytes": 560,
+      "sha256": "cfa5a34bea82b5ad62d43083d0ed3e6cc21bf91380b3d9f05279807a8c86a052"
+    },
+    {
+      "path": "linux/original/CMakeCache.txt",
+      "bytes": 12360,
+      "sha256": "7f650413f1de595c554018b91ecd8f86b41b57e1d8353319aae6f7b54d71a038"
+    },
+    {
+      "path": "linux/original/CMakeFiles/3.22.1/CMakeCCompiler.cmake",
+      "bytes": 2441,
+      "sha256": "e226df1b454d69c8a4cdf53fc6c03ccdd621608d14eefe53d00aba36b1490d9c"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/build.make",
+      "bytes": 31382,
+      "sha256": "655533dd91754e2c58b3dee4b3ae24de16cc8b15ff9c10b27d2e5b44e1a82e60"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/flags.make",
+      "bytes": 417,
+      "sha256": "d18ce18de969ff2a8a8bfab73b3eeee69ee63a3a4c465a3e26909c57f7c8a0fb"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/link.txt",
+      "bytes": 1007,
+      "sha256": "d3d2b9e9c1cf242c4051dce6331dc09cdac7130b9ed52cb03fdb17ecaacef780"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/png.c.o",
+      "bytes": 59224,
+      "sha256": "c4842350beb90a66facb1ba0617de23bdca82ea5e272836010e3ee7628d47793"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngerror.c.o",
+      "bytes": 13176,
+      "sha256": "f2d69c3e16d813772544e4415dc9a0bc90b267cb9fc4c5cc7c61ed363df408ed"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngget.c.o",
+      "bytes": 15384,
+      "sha256": "cda9335a5335d1b289ccf57579267af1858d4d870b8fdfe28f014c202b30350d"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngmem.c.o",
+      "bytes": 4640,
+      "sha256": "88d3d60628097af4694e8da70d47daec98ce453a621c4e2412b46b1b5310dbc2"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngpread.c.o",
+      "bytes": 16704,
+      "sha256": "70cc1c6a77360712c8173c2c30129222ab8c9f7484f1344f13eb2cf1921b1b2f"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngread.c.o",
+      "bytes": 48696,
+      "sha256": "cf601b4b295b72f29b1431715153091930658e60d8df2322c87c4194dd8626da"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrio.c.o",
+      "bytes": 2352,
+      "sha256": "968edecd70a4225a603ded771042b56dddf0b0bbdfa155538fd149baecdb6101"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrtran.c.o",
+      "bytes": 47960,
+      "sha256": "77c478fc295da52b0e88c4c274ddaf99970574f3cd4dc02b867eaf7f1da62194"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrutil.c.o",
+      "bytes": 58008,
+      "sha256": "aeffdd2c524a4dbdf2742ff47acc928eb2c497abc5cbf59ecf4bcac5afac3cf1"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngset.c.o",
+      "bytes": 27384,
+      "sha256": "4a9c7669f85ff5a60cf2659f9fceae23a30fd29f15adcefcd649e8795d4d4296"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngtrans.c.o",
+      "bytes": 14288,
+      "sha256": "aaf56c7be6bd493e1914c87c7e7fa5b1d04c9bc4959c838150b7aba1c7d4d051"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwio.c.o",
+      "bytes": 2656,
+      "sha256": "eec821a265e37681ee32f7ad08491e94db55a705e4abe1b9ee759b46c0f49529"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwrite.c.o",
+      "bytes": 30768,
+      "sha256": "7f805dbcab461beb3937fd49a601b55fa9c7866e0a3ba134cf9e0ffceabef4ec"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwtran.c.o",
+      "bytes": 11672,
+      "sha256": "495b07d9710642360520de45d95cab2c105cbbd640839b63c2ce8f9677a96f64"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwutil.c.o",
+      "bytes": 48856,
+      "sha256": "a41a9ce65dfc66bd14936e649270387907c3d0b4a91429565f6d65623fd16498"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/build.make",
+      "bytes": 30992,
+      "sha256": "94ada8938240131dafbef3b06dea704cfe6b7183bd2a31adb73f60aefc0b31bc"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/flags.make",
+      "bytes": 312,
+      "sha256": "f1e5e187db4aaf7498b27d5b686a6b7523ec260a79d2a7b6c203e1b4b00e14d0"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/link.txt",
+      "bytes": 988,
+      "sha256": "7d4500e67d76ba039a78f41b2f18446261f91cc8e61f5d95d371769a048eb7ef"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/adler32.c.o",
+      "bytes": 3800,
+      "sha256": "0c7f93df90e5a41ee28e5ae918eacca7a076e633b6452f0dc7360e03b3260442"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/compress.c.o",
+      "bytes": 2944,
+      "sha256": "663ce268e85877f40be1d2584c3734a776bd89e1e4978c04b1c8aeca4a910a4a"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/crc32.c.o",
+      "bytes": 15488,
+      "sha256": "fefd4f421566014eff34abf7e1dc6c8ec996863c81cb1423e4d2ca07e4329f0e"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/deflate.c.o",
+      "bytes": 29080,
+      "sha256": "4251b7ae35780a08465655e1386b65860cd4d3dfe8b0407c80c4c280bfd0f71e"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzclose.c.o",
+      "bytes": 1440,
+      "sha256": "f63b70fe9334fe14154705dd4b5bd0984cd86267f5268c56c6188664e6d56751"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzlib.c.o",
+      "bytes": 10080,
+      "sha256": "b720159b25a314aac38638a7888a238d0359a217717b98eb4f5544a24f51ca62"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzread.c.o",
+      "bytes": 10272,
+      "sha256": "63a1fb431aec64309afb2af0f3ecffbcfb690b8caa82ee860133084aa8db9187"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzwrite.c.o",
+      "bytes": 10656,
+      "sha256": "24fff518a13da8847039fb93b7314a4eb0782262dce5162ec505bf2ae6c71516"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/infback.c.o",
+      "bytes": 9400,
+      "sha256": "69b41f62cfe3f3c7c91268dc996e76a7308a6164a83a719cecae03707d25cb45"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inffast.c.o",
+      "bytes": 4720,
+      "sha256": "6979cfdda19f3d9f5930d90783f138a1b404362bd902515e81d12bc7de054ab3"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inflate.c.o",
+      "bytes": 21792,
+      "sha256": "bb075e58d9e111c8b0b42d3557aeb3d09520a599ef68a7d1b598a9ebf7d370e6"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inftrees.c.o",
+      "bytes": 8584,
+      "sha256": "5fc85e6a215ef2b3c8155f72ebe05b5f142635bccff2e926f86fc608e1c01d3a"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/trees.c.o",
+      "bytes": 16896,
+      "sha256": "ef15b485de14a88a29bdd686c86b92d0e2c2a6d4bae9207efbc3a8f1ef4593f5"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/uncompr.c.o",
+      "bytes": 2840,
+      "sha256": "87df4699f8283806a4a26cdc72bd9a36664cf66da86813395e8521c81f4b7407"
+    },
+    {
+      "path": "linux/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/zutil.c.o",
+      "bytes": 2688,
+      "sha256": "d1f49ac46a1758af0d587dd9f608c9f5763d5f24067e1e2dc67dca775fde4f40"
+    },
+    {
+      "path": "linux/original/CMakeFiles/stream_state.dir/build.make",
+      "bytes": 4750,
+      "sha256": "2d47f2d68ab240dffb7454d527894dc0d0760d2cba8f724b9cf839308a6cd72d"
+    },
+    {
+      "path": "linux/original/CMakeFiles/stream_state.dir/flags.make",
+      "bytes": 351,
+      "sha256": "be354330a3de4e86db71a6e305d911f7088321f4ebd9754bac0f150cfd38041f"
+    },
+    {
+      "path": "linux/original/CMakeFiles/stream_state.dir/link.txt",
+      "bytes": 125,
+      "sha256": "78fe28a8db2ec576cde70f5e1c57eb733665c139e7a912a1b15540c0d857d74d"
+    },
+    {
+      "path": "linux/original/CMakeFiles/stream_state.dir/stream_state.c.o",
+      "bytes": 4752,
+      "sha256": "e4746106da76132c5e0c36a1915bf6037865008f793247709c0c0024bd68d10f"
+    },
+    {
+      "path": "linux/original/libreview_png.a",
+      "bytes": 411458,
+      "sha256": "54190bc93e711b46d8c8095671b86e84f7c324b6fc0d9b1df0922e6365e6c1ea"
+    },
+    {
+      "path": "linux/original/libreview_zlib.a",
+      "bytes": 153470,
+      "sha256": "7a70893f3b9c4a72064a557a0498789ce5aa4d2b80794b63e2ccc9202f9f0121"
+    },
+    {
+      "path": "linux/original/stream_state",
+      "bytes": 361240,
+      "sha256": "72b8605a65dfcc88869ea0d8c30150152dd9a0a1acfba9e8223fec26b9639e75"
+    },
+    {
+      "path": "linux/original/zconf.h",
+      "bytes": 16955,
+      "sha256": "cb7c2c84211473b4699223edd363d3207b43b9578e739b5bf638f42204ea6e0f"
+    },
+    {
+      "path": "linux/patched-build.execution.json",
+      "bytes": 209,
+      "sha256": "8237b58df9fd8bd0cdff3cc03fc74ff6a29da8344cd3414cc467788c5d6a900d"
+    },
+    {
+      "path": "linux/patched-build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/patched-build.stdout.log",
+      "bytes": 2891,
+      "sha256": "bce3e20188a1f308e0d4699d5ca8e8fc5c889ad463513d18a76a1606ec92078f"
+    },
+    {
+      "path": "linux/patched-configure.execution.json",
+      "bytes": 314,
+      "sha256": "a6149c2337d9448061e1ab9b1cd0e0dc8851c6d5e6b1fc9d823dfb171549fd03"
+    },
+    {
+      "path": "linux/patched-configure.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/patched-configure.stdout.log",
+      "bytes": 372,
+      "sha256": "1c13370022689c479a076726c2b2edc16ef1a44d4747b5d696ff99ccaeeefdc9"
+    },
+    {
+      "path": "linux/patched-run.execution.json",
+      "bytes": 292,
+      "sha256": "746d4f1e0b5f2d341421a57eb5a287b5c27bb73a0fa34a3197b683535e6738d0"
+    },
+    {
+      "path": "linux/patched-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux/patched-run.stdout.log",
+      "bytes": 551,
+      "sha256": "6f1398fb20eafdff853643617ed90212cdb867725a6ddd52b2343f90f9812d51"
+    },
+    {
+      "path": "linux/patched/CMakeCache.txt",
+      "bytes": 12356,
+      "sha256": "faf2206458ab3f33f84874097ddc065b07fff2b916c435d072b28f92c5718bef"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/3.22.1/CMakeCCompiler.cmake",
+      "bytes": 2441,
+      "sha256": "e226df1b454d69c8a4cdf53fc6c03ccdd621608d14eefe53d00aba36b1490d9c"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/build.make",
+      "bytes": 31076,
+      "sha256": "66699c1fb0bdc08dd7b354d70a4bfa0d433211bf35276aa9783831dce2866a95"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/flags.make",
+      "bytes": 414,
+      "sha256": "0cdfd2d22ea9df3ca60af6a856e32dba85a6c88472d0ab6be7da442fa0a05771"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/link.txt",
+      "bytes": 992,
+      "sha256": "ff5a4bae63fb5d2c04f56f94822f6b158a47ae82e803b0c3e78cd1e24a757cc4"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/png.c.o",
+      "bytes": 59224,
+      "sha256": "c4842350beb90a66facb1ba0617de23bdca82ea5e272836010e3ee7628d47793"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngerror.c.o",
+      "bytes": 13176,
+      "sha256": "f2d69c3e16d813772544e4415dc9a0bc90b267cb9fc4c5cc7c61ed363df408ed"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngget.c.o",
+      "bytes": 15384,
+      "sha256": "cda9335a5335d1b289ccf57579267af1858d4d870b8fdfe28f014c202b30350d"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngmem.c.o",
+      "bytes": 4640,
+      "sha256": "88d3d60628097af4694e8da70d47daec98ce453a621c4e2412b46b1b5310dbc2"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngpread.c.o",
+      "bytes": 16704,
+      "sha256": "70cc1c6a77360712c8173c2c30129222ab8c9f7484f1344f13eb2cf1921b1b2f"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngread.c.o",
+      "bytes": 48696,
+      "sha256": "cf601b4b295b72f29b1431715153091930658e60d8df2322c87c4194dd8626da"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrio.c.o",
+      "bytes": 2352,
+      "sha256": "968edecd70a4225a603ded771042b56dddf0b0bbdfa155538fd149baecdb6101"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrtran.c.o",
+      "bytes": 47960,
+      "sha256": "77c478fc295da52b0e88c4c274ddaf99970574f3cd4dc02b867eaf7f1da62194"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrutil.c.o",
+      "bytes": 58360,
+      "sha256": "b0a15d0bc1638f5d49e280c62c0104bd9a6ce0be56f7401c3b026ad59561d073"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngset.c.o",
+      "bytes": 27384,
+      "sha256": "4a9c7669f85ff5a60cf2659f9fceae23a30fd29f15adcefcd649e8795d4d4296"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngtrans.c.o",
+      "bytes": 14288,
+      "sha256": "aaf56c7be6bd493e1914c87c7e7fa5b1d04c9bc4959c838150b7aba1c7d4d051"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwio.c.o",
+      "bytes": 2656,
+      "sha256": "eec821a265e37681ee32f7ad08491e94db55a705e4abe1b9ee759b46c0f49529"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwrite.c.o",
+      "bytes": 30768,
+      "sha256": "7f805dbcab461beb3937fd49a601b55fa9c7866e0a3ba134cf9e0ffceabef4ec"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwtran.c.o",
+      "bytes": 11672,
+      "sha256": "495b07d9710642360520de45d95cab2c105cbbd640839b63c2ce8f9677a96f64"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwutil.c.o",
+      "bytes": 48856,
+      "sha256": "a41a9ce65dfc66bd14936e649270387907c3d0b4a91429565f6d65623fd16498"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/build.make",
+      "bytes": 30686,
+      "sha256": "61fb3fc297483422ee59f0a3abcb34d193406d4068c8862aa42cd9c3b899eab8"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/flags.make",
+      "bytes": 310,
+      "sha256": "b8f611b4009fa11b1e870bc5da56a3f9f72a0a20916f7c298350eeb05ac317ce"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/link.txt",
+      "bytes": 973,
+      "sha256": "fd78d9dbeaafae91e85c1edc8cf404f78efd9f9a6fe8725769e83d943c21484b"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/adler32.c.o",
+      "bytes": 3800,
+      "sha256": "0c7f93df90e5a41ee28e5ae918eacca7a076e633b6452f0dc7360e03b3260442"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/compress.c.o",
+      "bytes": 2944,
+      "sha256": "663ce268e85877f40be1d2584c3734a776bd89e1e4978c04b1c8aeca4a910a4a"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/crc32.c.o",
+      "bytes": 15488,
+      "sha256": "fefd4f421566014eff34abf7e1dc6c8ec996863c81cb1423e4d2ca07e4329f0e"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/deflate.c.o",
+      "bytes": 29080,
+      "sha256": "4251b7ae35780a08465655e1386b65860cd4d3dfe8b0407c80c4c280bfd0f71e"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzclose.c.o",
+      "bytes": 1440,
+      "sha256": "f63b70fe9334fe14154705dd4b5bd0984cd86267f5268c56c6188664e6d56751"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzlib.c.o",
+      "bytes": 10080,
+      "sha256": "b720159b25a314aac38638a7888a238d0359a217717b98eb4f5544a24f51ca62"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzread.c.o",
+      "bytes": 10272,
+      "sha256": "63a1fb431aec64309afb2af0f3ecffbcfb690b8caa82ee860133084aa8db9187"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzwrite.c.o",
+      "bytes": 10656,
+      "sha256": "24fff518a13da8847039fb93b7314a4eb0782262dce5162ec505bf2ae6c71516"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/infback.c.o",
+      "bytes": 9400,
+      "sha256": "69b41f62cfe3f3c7c91268dc996e76a7308a6164a83a719cecae03707d25cb45"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inffast.c.o",
+      "bytes": 4720,
+      "sha256": "6979cfdda19f3d9f5930d90783f138a1b404362bd902515e81d12bc7de054ab3"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inflate.c.o",
+      "bytes": 21792,
+      "sha256": "bb075e58d9e111c8b0b42d3557aeb3d09520a599ef68a7d1b598a9ebf7d370e6"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inftrees.c.o",
+      "bytes": 8584,
+      "sha256": "5fc85e6a215ef2b3c8155f72ebe05b5f142635bccff2e926f86fc608e1c01d3a"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/trees.c.o",
+      "bytes": 16896,
+      "sha256": "ef15b485de14a88a29bdd686c86b92d0e2c2a6d4bae9207efbc3a8f1ef4593f5"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/uncompr.c.o",
+      "bytes": 2840,
+      "sha256": "87df4699f8283806a4a26cdc72bd9a36664cf66da86813395e8521c81f4b7407"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/zutil.c.o",
+      "bytes": 2688,
+      "sha256": "d1f49ac46a1758af0d587dd9f608c9f5763d5f24067e1e2dc67dca775fde4f40"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/stream_state.dir/build.make",
+      "bytes": 4743,
+      "sha256": "822426f6b01730b01a6a584986713fc85219bb0553b5d80eb8a50a01cbccf3fa"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/stream_state.dir/flags.make",
+      "bytes": 348,
+      "sha256": "a108e53c756f5e36d30d5e984938f2fe98680eaba438b938f79a53c0bb1b522f"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/stream_state.dir/link.txt",
+      "bytes": 125,
+      "sha256": "78fe28a8db2ec576cde70f5e1c57eb733665c139e7a912a1b15540c0d857d74d"
+    },
+    {
+      "path": "linux/patched/CMakeFiles/stream_state.dir/stream_state.c.o",
+      "bytes": 4752,
+      "sha256": "e4746106da76132c5e0c36a1915bf6037865008f793247709c0c0024bd68d10f"
+    },
+    {
+      "path": "linux/patched/libreview_png.a",
+      "bytes": 411810,
+      "sha256": "963baba2af595f0d5ebc0808c43be5b4d7265d081bb83854ae0aed15a3343d2e"
+    },
+    {
+      "path": "linux/patched/libreview_zlib.a",
+      "bytes": 153470,
+      "sha256": "7a70893f3b9c4a72064a557a0498789ce5aa4d2b80794b63e2ccc9202f9f0121"
+    },
+    {
+      "path": "linux/patched/stream_state",
+      "bytes": 361240,
+      "sha256": "dc89a8a622b7bb8d908d7385ddd52ecbc4541bf70dd4ec25330125fc9cedd7e8"
+    },
+    {
+      "path": "linux/patched/zconf.h",
+      "bytes": 16955,
+      "sha256": "cb7c2c84211473b4699223edd363d3207b43b9578e739b5bf638f42204ea6e0f"
+    },
+    {
+      "path": "original/3rdparty/libpng/CHANGES",
+      "bytes": 317692,
+      "sha256": "a8216c2029b7685e5c78cb5d208ff0ddac24717684c7fe69d751bd440e7455d3"
+    },
+    {
+      "path": "original/3rdparty/libpng/CMakeLists.txt",
+      "bytes": 11493,
+      "sha256": "7bef2eb71b827ce645dd348e5f7684ad044a9788515e9ead2ace7f4a3cf01391"
+    },
+    {
+      "path": "original/3rdparty/libpng/LICENSE",
+      "bytes": 5345,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+    },
+    {
+      "path": "original/3rdparty/libpng/README",
+      "bytes": 9485,
+      "sha256": "513658508b1c663bd2cfa814d4de84f0ef6d1bf7d7ff5e84c5f58fb3d3215774"
+    },
+    {
+      "path": "original/3rdparty/libpng/png.c",
+      "bytes": 135428,
+      "sha256": "7b22839d97f4de65cc3cfaf1115a1888c6bbc25cd1109820b5546cc95ca032db"
+    },
+    {
+      "path": "original/3rdparty/libpng/png.h",
+      "bytes": 148525,
+      "sha256": "c1a2804226f10b6019e782f04543a514ac8888ee9ca39db93ba9cbe0649bc46a"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngconf.h",
+      "bytes": 22673,
+      "sha256": "2c630d2fcac727097acd2333299e26236ae1b5f068e6c3ef68fbfad6826f6032"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngdebug.h",
+      "bytes": 5342,
+      "sha256": "923e849bded3f15a74fa943ed87b423d88ba5699feeed214872fea09997c44fc"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngerror.c",
+      "bytes": 26366,
+      "sha256": "6e8f475172d8c1e34982f4fa4130042110d5591dccdf95723345c2a7e5c7f761"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngget.c",
+      "bytes": 37561,
+      "sha256": "3098a692f096c58b9c0f039fbfd38c29b0a86c464a498a9c775c22698a2bec95"
+    },
+    {
+      "path": "original/3rdparty/libpng/pnginfo.h",
+      "bytes": 10964,
+      "sha256": "95fd19c965b86c6f279e426b9ee42c62e83af41a372b51fe8feb52a3427cb44d"
+    },
+    {
+      "path": "original/3rdparty/libpng/pnglibconf.h",
+      "bytes": 7906,
+      "sha256": "f2878e12e63d929ddc3e9eff4829093d2d38797f1d142b604359dd8e8cc63c98"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngmem.c",
+      "bytes": 8574,
+      "sha256": "2dcf91e5f7d4aaa11c53cdac246223f405e5cc3e1c7ccccb7a40650c41465b56"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngpread.c",
+      "bytes": 28098,
+      "sha256": "230e4e01a9748922a33a936d1c4a2f599d61fc6425b49270197949fd3f38443e"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngpriv.h",
+      "bytes": 94057,
+      "sha256": "44f9ecf9664767ec55632f900bb6d59f81b63d24f0039258813695ef428f7c48"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngread.c",
+      "bytes": 143404,
+      "sha256": "2a2c02673c7dcd6853f3efe8cc16c893df3f7bdffe7b53abde835e7c6e4c6fc3"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngrio.c",
+      "bytes": 3898,
+      "sha256": "3c710643f274fd2b4aa2bc154c9dc53a512edae773dda1434f205fb005f2e93e"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngrtran.c",
+      "bytes": 172702,
+      "sha256": "d46b299b5c25d87e4b3c56693635eb58bb108dbbc1f0048151c030880922a003"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngrutil.c",
+      "bytes": 152278,
+      "sha256": "748f956c603df9bafeaf82ad23f5d9ce57e2d7b0be21a68868eba46615cf8ddc"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngset.c",
+      "bytes": 60382,
+      "sha256": "59b8e464113235447540a3e542660967a9ebc8dca7716eae8494cd59ddcf66c8"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngstruct.h",
+      "bytes": 19190,
+      "sha256": "46b48213ed1691ddb989cfa7844a272e13fe7a7eb67a97037ca96d76b242bac4"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngtrans.c",
+      "bytes": 26220,
+      "sha256": "38aa34b51567a06428b15be16c5819e6f2ae0d3bfce4e1f777ae6242f74eb6d4"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngwio.c",
+      "bytes": 5588,
+      "sha256": "a25def3351807ed3f2e12a02a7801d4208f0033516185f4ad524d804d2f00ce3"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngwrite.c",
+      "bytes": 78819,
+      "sha256": "85533196464e11d7ee4602fc19c887bd3923636cff7c44c8c0dab97624a17797"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngwtran.c",
+      "bytes": 15336,
+      "sha256": "6355098f20b9058ab607cebd01f3130c61ac858dceb339c3a7d83407c1067b94"
+    },
+    {
+      "path": "original/3rdparty/libpng/pngwutil.c",
+      "bytes": 80258,
+      "sha256": "a6e725ce8439edadea1e1f5092c4bcbf101d0a63cff0906271af6aceef89dfd3"
+    },
+    {
+      "path": "original/3rdparty/zlib/CMakeLists.txt",
+      "bytes": 2907,
+      "sha256": "a0e937901d9a04381a2780b12de1fbcda35e851361e0f595f3ab5d255af75d0a"
+    },
+    {
+      "path": "original/3rdparty/zlib/ChangeLog",
+      "bytes": 86330,
+      "sha256": "c6f42df0f27486db922d633e7a70757b56c6cd9f742f21af419d232649efbede"
+    },
+    {
+      "path": "original/3rdparty/zlib/LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "original/3rdparty/zlib/README",
+      "bytes": 5291,
+      "sha256": "4026d921213bb2e311d8d42b44ef53361c102d5d45ae32f93f8e52eaee8d068f"
+    },
+    {
+      "path": "original/3rdparty/zlib/adler32.c",
+      "bytes": 4964,
+      "sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211"
+    },
+    {
+      "path": "original/3rdparty/zlib/compress.c",
+      "bytes": 3639,
+      "sha256": "41f1c7ad886012571cd481a2b1b6a83812e5125e90d995e298fde34d6c015614"
+    },
+    {
+      "path": "original/3rdparty/zlib/crc32.c",
+      "bytes": 29735,
+      "sha256": "da37f3483e77c20f64c28cf55d62d7bed9d62af33eb401be906835d84539b9c9"
+    },
+    {
+      "path": "original/3rdparty/zlib/crc32.h",
+      "bytes": 591749,
+      "sha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e"
+    },
+    {
+      "path": "original/3rdparty/zlib/deflate.c",
+      "bytes": 83286,
+      "sha256": "ea9ca4eb51b1a71aaf214b99f4a9fab177253d6268cae8e4c26d44d1812e52c2"
+    },
+    {
+      "path": "original/3rdparty/zlib/deflate.h",
+      "bytes": 14213,
+      "sha256": "21f4ea0973dab272fb26e93305ccf8628c8dc07e6c5df09a9861825b1920ba5d"
+    },
+    {
+      "path": "original/3rdparty/zlib/gzclose.c",
+      "bytes": 668,
+      "sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40"
+    },
+    {
+      "path": "original/3rdparty/zlib/gzguts.h",
+      "bytes": 7088,
+      "sha256": "db7690315cda93c0742701365d5218932ff0e2e6b8713c95019553502ada7d2b"
+    },
+    {
+      "path": "original/3rdparty/zlib/gzlib.c",
+      "bytes": 17510,
+      "sha256": "d5222ecd3799f712e6f5060f6fcd6772c1a110a2b974b0df834148b3d4bbc800"
+    },
+    {
+      "path": "original/3rdparty/zlib/gzread.c",
+      "bytes": 22870,
+      "sha256": "f78b0e3ca54c103fb49e037c554e12cf31cf77603367f14a84fedfff53b4a124"
+    },
+    {
+      "path": "original/3rdparty/zlib/gzwrite.c",
+      "bytes": 22774,
+      "sha256": "48576d7514edae5f8f43d81e132504f07ea59d83f6374202ad658e74a6b00098"
+    },
+    {
+      "path": "original/3rdparty/zlib/infback.c",
+      "bytes": 21139,
+      "sha256": "bf9788af31e08a4242fc9d36bc0ce1a7a667bbfd9edc51ff26146195ee2e528a"
+    },
+    {
+      "path": "original/3rdparty/zlib/inffast.c",
+      "bytes": 12982,
+      "sha256": "f96787a11bb7131ffd2221fb40db27f6a5a1dfb12f59c0bc388807010749c34a"
+    },
+    {
+      "path": "original/3rdparty/zlib/inffast.h",
+      "bytes": 422,
+      "sha256": "05cc5dc9ff1da7b8b52a4bd8bda0d8a5c236a2f39efe84b941516ea13857e6c5"
+    },
+    {
+      "path": "original/3rdparty/zlib/inffixed.h",
+      "bytes": 5968,
+      "sha256": "fd7c4b1dbdacb283421d0675744aaecda44e840e183b5131448bac94564f6adb"
+    },
+    {
+      "path": "original/3rdparty/zlib/inflate.c",
+      "bytes": 52328,
+      "sha256": "37afa34e29338464d2d498d9cd291bf86f37aefe4276c5c344deeb78b3c2e638"
+    },
+    {
+      "path": "original/3rdparty/zlib/inflate.h",
+      "bytes": 6683,
+      "sha256": "e6a43bd0e24ab2cf5fa1dca630859e9a2f6a721f033f75faf179f5c0299e4fe2"
+    },
+    {
+      "path": "original/3rdparty/zlib/inftrees.c",
+      "bytes": 16672,
+      "sha256": "f7ee9ce5925fc9d1579c76e574feed85f5ca4ccddc446a7795578854bbc65743"
+    },
+    {
+      "path": "original/3rdparty/zlib/inftrees.h",
+      "bytes": 3003,
+      "sha256": "d3a7ea301d8ec514823d052a2e42af4636bc81a0cf07052f526030f208068fb8"
+    },
+    {
+      "path": "original/3rdparty/zlib/trees.c",
+      "bytes": 41030,
+      "sha256": "a16217d5ea6d8342ff08afe5207b1dab620f05610e121dda55b4f9aae9de4f68"
+    },
+    {
+      "path": "original/3rdparty/zlib/trees.h",
+      "bytes": 8472,
+      "sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d"
+    },
+    {
+      "path": "original/3rdparty/zlib/uncompr.c",
+      "bytes": 3711,
+      "sha256": "953f5381650838d507b01499790bd64524433ea6ea29ea9325bf542af10cfe7d"
+    },
+    {
+      "path": "original/3rdparty/zlib/zconf.h.in",
+      "bytes": 16955,
+      "sha256": "cb7c2c84211473b4699223edd363d3207b43b9578e739b5bf638f42204ea6e0f"
+    },
+    {
+      "path": "original/3rdparty/zlib/zlib.h",
+      "bytes": 103848,
+      "sha256": "818667d6ab6a37fe7469cb06a7f0cb2c2cb2f2c948a03e5accf1a4a74bf3020a"
+    },
+    {
+      "path": "original/3rdparty/zlib/zutil.c",
+      "bytes": 7454,
+      "sha256": "1279908a15580224a2c1f377555ffdd150327fed71801aa77fc35978dcb741c8"
+    },
+    {
+      "path": "original/3rdparty/zlib/zutil.h",
+      "bytes": 8512,
+      "sha256": "a12243cc6d338ffad0c8e3500fbc05bc7fdcdc25a469393b1c2f7e5df307fff3"
+    },
+    {
+      "path": "original/modules/imgcodecs/src/grfmt_png.cpp",
+      "bytes": 70798,
+      "sha256": "30cfe167a72b3739a198df5e4a2d4bfab4ceca52f2b18f89a1cca033f70b39ae"
+    },
+    {
+      "path": "original/modules/imgcodecs/src/grfmt_png.hpp",
+      "bytes": 9189,
+      "sha256": "0a4596d1718d5f508b130cc3069a8e868168c4e39efb2a465cd1cd272e7ece14"
+    },
+    {
+      "path": "patched/3rdparty/libpng/pngrutil.c",
+      "bytes": 157106,
+      "sha256": "3e93b85d8541336ea2a5094b6e1faba653712a8d1faca3531f997824abb394b7"
+    },
+    {
+      "path": "windows/original-build.execution.json",
+      "bytes": 236,
+      "sha256": "32a9406db80aee2a9d6f2cf74bcfed4d9cc82f9ef559e7a12b28727dfe81e1e0"
+    },
+    {
+      "path": "windows/original-build.stderr.log",
+      "bytes": 94,
+      "sha256": "f2828859ed6592a1ee15449986b4fb9620a21ae8100408f4a68bf9dc479def81"
+    },
+    {
+      "path": "windows/original-build.stdout.log",
+      "bytes": 3403,
+      "sha256": "605c06e091209b02acaf9c692f5aba1e0b09240b08b6c5bb87ca12da9b8acc97"
+    },
+    {
+      "path": "windows/original-configure.execution.json",
+      "bytes": 360,
+      "sha256": "680dbd206f96e6a283fc3ac6aa7defc13c3f5f0e2fffea7a47848ef7f44e7aef"
+    },
+    {
+      "path": "windows/original-configure.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "windows/original-configure.stdout.log",
+      "bytes": 495,
+      "sha256": "0a41ef6bfaba158dfddd34d5e51f27b71ae4165e34b7d4e90a9191760df245c8"
+    },
+    {
+      "path": "windows/original-run.execution.json",
+      "bytes": 350,
+      "sha256": "c6917cc678c578cf0b2af8de980888fa9ff701a5e68fce1534153a1cc50bdf20"
+    },
+    {
+      "path": "windows/original-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "windows/original-run.stdout.log",
+      "bytes": 561,
+      "sha256": "18284ddf47c59578c962471285fb39c6bf7264fd5548aa861ac5d892493c2d4f"
+    },
+    {
+      "path": "windows/original/CMakeCache.txt",
+      "bytes": 13734,
+      "sha256": "1fec1f3c2a2b19106a6de3b7cc1261afe3fe232a6d5709e572c63894f2c36ea3"
+    },
+    {
+      "path": "windows/original/CMakeFiles/4.3.0-rc1/CMakeCCompiler.cmake",
+      "bytes": 3320,
+      "sha256": "66a8e0357f9d1530ab0be98259c5e9f1671d77503ef4871ac8324b11ce5fe16c"
+    },
+    {
+      "path": "windows/original/CMakeFiles/4.3.0-rc1/CompilerIdC/CMakeCCompilerId.obj",
+      "bytes": 1956,
+      "sha256": "4fdef43f3a7392c7857a90f53f27d016b60270c6f72d5d7af7a3f3716c310bff"
+    },
+    {
+      "path": "windows/original/CMakeFiles/ShowIncludes/main.obj",
+      "bytes": 640,
+      "sha256": "82fe838341ef07c1fd82e92eed5e8e142479508fab36df960ba58375a160b997"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/build.make",
+      "bytes": 39417,
+      "sha256": "08bf3f58fbc342d5fbc6228377a76b0f77fc0cd01e050161d8d4d2454ceea655"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/flags.make",
+      "bytes": 584,
+      "sha256": "9f40431c3af5e8de51d064263cf1a8ca5874b5dd60da68489a31120bef7dd303"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/png.c.obj",
+      "bytes": 76025,
+      "sha256": "d63b043ad75801e976cd6c79ea16fa5b90a1b409d03c048b67fb814af49873eb"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngerror.c.obj",
+      "bytes": 20185,
+      "sha256": "983e3165df10fef37e3bd173fbc28889b1c624d62dae0b79032addd2a282bfac"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngget.c.obj",
+      "bytes": 20466,
+      "sha256": "fad6b3ac46a01c15bce72c6a23cfb49d0fe9412cfe2cd2c3c3aa9c36b34773ea"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngmem.c.obj",
+      "bytes": 8638,
+      "sha256": "dadc7e2fc7a56458d69aa38cc25baa386300beffa3452214dd58657066965272"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngpread.c.obj",
+      "bytes": 27311,
+      "sha256": "dd65940b33c291c432aa2916a1fa44dc3216a5b78b3ff1d8caa5a83715315ff0"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngread.c.obj",
+      "bytes": 71619,
+      "sha256": "b4742b2a4d156e3128308f23d27e068924abce19d50c0a73d62c0496ec0e2b74"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrio.c.obj",
+      "bytes": 2897,
+      "sha256": "80e453a05c3d9cd41c75203a20d697a47f684f65910aea907e3af8fed0e245e5"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrtran.c.obj",
+      "bytes": 67735,
+      "sha256": "3268d13d6adc327fb0b48fbc49010fd8e0c66e4eef8b43e5b0fd7f5947adb78a"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngrutil.c.obj",
+      "bytes": 86950,
+      "sha256": "6e9a828b6a7fb314e352406c2f9f20ad0675282c0748cc726a6ba406972e6af8"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngset.c.obj",
+      "bytes": 57385,
+      "sha256": "620dca9106f5295399bfa76e0b10029e610d18a850851900f0b6cd795a736d45"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngtrans.c.obj",
+      "bytes": 7791,
+      "sha256": "8dd61d17e98ce3d805665328176749b2c7fce08db7bd24b1e39e6a94b5c963cb"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwio.c.obj",
+      "bytes": 2906,
+      "sha256": "0915d8eb142f6bc365a085144cc2a966109edca121a3f06a6d2741a31e1ca4de"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwrite.c.obj",
+      "bytes": 53620,
+      "sha256": "f5530e60094f360422e80449ea35a64a478a84032c69577a171157abd5b22773"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwtran.c.obj",
+      "bytes": 5945,
+      "sha256": "c75bc3b157ffd1ef95db2b0755aa074bd5ca4c244b602552945907b23923272f"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_png.dir/original/3rdparty/libpng/pngwutil.c.obj",
+      "bytes": 76892,
+      "sha256": "09eadab99e4cafc7c3aadfddf12a68890a239e2f646d0708b4919195d1211f09"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/build.make",
+      "bytes": 39082,
+      "sha256": "d3653d7f9c5bc156e2de6e0f92ccab20726331682c83b44854e99a57af225e61"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/flags.make",
+      "bytes": 483,
+      "sha256": "fc2ade2f920218bb12eb48487895eab2ea93df5346f74bc126a356d80748e5b2"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/adler32.c.obj",
+      "bytes": 6334,
+      "sha256": "a5a93d9014bd2dbfc4ae1bfdd9e325e4b9d9121959404acbeb8adc7801bb0813"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/compress.c.obj",
+      "bytes": 4677,
+      "sha256": "1b6eeb9ba099824aba7d21ec55f65fa6a9d8c9001aeeb90d1c2c3049a521addd"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/crc32.c.obj",
+      "bytes": 19786,
+      "sha256": "ff5913616f16421c674d16dcf47c2de7b2a47157d69bcf1ed9601a296b1a202d"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/deflate.c.obj",
+      "bytes": 37514,
+      "sha256": "95f124787667536913f8c0c0c9268c398f69703729430784cfd72cba7c4d9539"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzclose.c.obj",
+      "bytes": 770,
+      "sha256": "2e21b89782541b6c3baed9c2a991f55b16a94fff1e1756a0b61bca4fbb11699b"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzlib.c.obj",
+      "bytes": 13738,
+      "sha256": "2ffe37935164637c1844252250e1a02ef0053e18e4a92b0e975ee7739919e28d"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzread.c.obj",
+      "bytes": 15919,
+      "sha256": "24a8c66f5e6178692df005cd1781e07f82f6ab36c1a7d1d56821fa976db85535"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/gzwrite.c.obj",
+      "bytes": 18802,
+      "sha256": "87ed545bc33b692d93c345d0b57ba24db56f95c71c1c79f32d97e4f6c11357a7"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/infback.c.obj",
+      "bytes": 11506,
+      "sha256": "e3b62ad3c4c6b570cb16fd1f32acf5356c9fe4fbc2bc7bb1fda78ed1c8274983"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inffast.c.obj",
+      "bytes": 2823,
+      "sha256": "5604769fa2b0ada97fc41a83742e84db264ea799c8c4ebc134c96653239fb7ed"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inflate.c.obj",
+      "bytes": 25628,
+      "sha256": "9d334469c4cc6823e84de3a153f31a24cb7cfc92850e213dd5e79a054cb71af5"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/inftrees.c.obj",
+      "bytes": 8095,
+      "sha256": "95431eb1ee24495f6cf72b98c22c49628d14ca8bb341874f9e2314580df6e9c5"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/trees.c.obj",
+      "bytes": 23539,
+      "sha256": "0345eca5d9761fa02e1e0f4215a87f62f88c7078218836b8625a0796494177c6"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/uncompr.c.obj",
+      "bytes": 10931,
+      "sha256": "92605ff50ff371edb380b752e882d235712b0c56a5cf57bf8cccf265efeea96a"
+    },
+    {
+      "path": "windows/original/CMakeFiles/review_zlib.dir/original/3rdparty/zlib/zutil.c.obj",
+      "bytes": 3026,
+      "sha256": "30adabc2cc771c5cd60b13b3908444bf551bc876445912740493bd42289b51d3"
+    },
+    {
+      "path": "windows/original/CMakeFiles/stream_state.dir/build.make",
+      "bytes": 5958,
+      "sha256": "590447005a34f2dcfd3ee20e374158e53a321a406082c7a44918d0dcf3536f98"
+    },
+    {
+      "path": "windows/original/CMakeFiles/stream_state.dir/flags.make",
+      "bytes": 492,
+      "sha256": "d2f4ad683e644bc2a2cec1144ad464e980f26571b42d0b6f753d6027ffbad73c"
+    },
+    {
+      "path": "windows/original/CMakeFiles/stream_state.dir/stream_state.c.obj",
+      "bytes": 5638,
+      "sha256": "6b4b563ef8969056cdffa29b3bfa5339770074f663b347aaffdc9c7c882d77d5"
+    },
+    {
+      "path": "windows/original/review_png.lib",
+      "bytes": 645972,
+      "sha256": "b4ae9aad6b0d531d9b0bcf598c0f9485cb980ec45c4e9e8ff9f604df6a7982f6"
+    },
+    {
+      "path": "windows/original/review_zlib.lib",
+      "bytes": 212976,
+      "sha256": "a858db523848b1dcdc805c756137539c67430b7a2468a5dd6f77c3b791c34cd6"
+    },
+    {
+      "path": "windows/original/stream_state.exe",
+      "bytes": 137728,
+      "sha256": "d593fff7e4ecc58087a0ea4bedc9023d5b6ec32085b1283d68cb622809952019"
+    },
+    {
+      "path": "windows/original/zconf.h",
+      "bytes": 16955,
+      "sha256": "cb7c2c84211473b4699223edd363d3207b43b9578e739b5bf638f42204ea6e0f"
+    },
+    {
+      "path": "windows/patched-build.execution.json",
+      "bytes": 235,
+      "sha256": "2274274c1e78a5c9b4c5882dadf434f73496f660ade24c49e9e6b8b9e18b85a7"
+    },
+    {
+      "path": "windows/patched-build.stderr.log",
+      "bytes": 94,
+      "sha256": "f2828859ed6592a1ee15449986b4fb9620a21ae8100408f4a68bf9dc479def81"
+    },
+    {
+      "path": "windows/patched-build.stdout.log",
+      "bytes": 3262,
+      "sha256": "440f520d7dbcc59095620d461af24a8a00f53a010014d911134f23fb71473b65"
+    },
+    {
+      "path": "windows/patched-configure.execution.json",
+      "bytes": 357,
+      "sha256": "2cabe9e2a84ae5da7910a44ae956dc9304708818bfcbc15134973adefabb09df"
+    },
+    {
+      "path": "windows/patched-configure.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "windows/patched-configure.stdout.log",
+      "bytes": 494,
+      "sha256": "30af4e38f78be4a9759056ca6f404cffbc7ba61b5909e52cd13355fdfa1753b0"
+    },
+    {
+      "path": "windows/patched-run.execution.json",
+      "bytes": 349,
+      "sha256": "34a3c23b0e9a97dba809d6514528dc01e2dd6a354fd12b40f1a6f9745d373bce"
+    },
+    {
+      "path": "windows/patched-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "windows/patched-run.stdout.log",
+      "bytes": 552,
+      "sha256": "2d65ca31d8ce49aa10f555b8767dfbd2566bc7b407f94f082f2eeb791cef2c61"
+    },
+    {
+      "path": "windows/patched/CMakeCache.txt",
+      "bytes": 13729,
+      "sha256": "8998936d7646755b943bdf5a6ca303cb97799b2ed8797966dfc1ba6e05eb62e3"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/4.3.0-rc1/CMakeCCompiler.cmake",
+      "bytes": 3320,
+      "sha256": "66a8e0357f9d1530ab0be98259c5e9f1671d77503ef4871ac8324b11ce5fe16c"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/4.3.0-rc1/CompilerIdC/CMakeCCompilerId.obj",
+      "bytes": 1956,
+      "sha256": "f1501546f12fd274d8eb7c8834c9f01f06e42ab1126a2cd48931ce36e71c196c"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/ShowIncludes/main.obj",
+      "bytes": 636,
+      "sha256": "599ee9080bc68010b75f163b5f357879fc2ad0ae923635d61ba3f1624f89ccec"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/build.make",
+      "bytes": 39112,
+      "sha256": "8e49bde91a014dd36b96095cf66b1b6b6b4d9d4e5fecb3de5432f1f558dfdef5"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/flags.make",
+      "bytes": 581,
+      "sha256": "a7f104e3ca4551b9d20ed01225810dee788eb88372e0bf0c67a712d82deb554d"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/png.c.obj",
+      "bytes": 76021,
+      "sha256": "d7ed33596966b01d19a700cd31fa23384a9a93334f9a42f19cee26464b218c41"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngerror.c.obj",
+      "bytes": 20181,
+      "sha256": "42095fcb8f7f3c0e1b9860f00bce894c26cdf6faab55c591d77a2b9568ef3c67"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngget.c.obj",
+      "bytes": 20466,
+      "sha256": "c916b5d5bdaff97b98f69c33703a6e31a16b631d7a264836ba146bb0f3ddde23"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngmem.c.obj",
+      "bytes": 8638,
+      "sha256": "119b46bdbbf74863e92a266dc604153bd4bf17b38851e5e04b2604c75adadba3"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngpread.c.obj",
+      "bytes": 27307,
+      "sha256": "5a02b6ddad93d5fe326cb04f7965bc8f88290fd4e64a1290c1c1e90747e06289"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngread.c.obj",
+      "bytes": 71615,
+      "sha256": "dda8174ba4272d456f172077b58ffdcac47b8d0a0749ff0f85affec2206eac9a"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrio.c.obj",
+      "bytes": 2897,
+      "sha256": "bc87b5f1665ee68514bedd688a6bebfdbae3d9f1a001cc8c06de83633db22d0c"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrtran.c.obj",
+      "bytes": 67731,
+      "sha256": "a44248220881111a16b974aceb2a81a72408870f5fab8427bca66ff290b07c8d"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngrutil.c.obj",
+      "bytes": 87230,
+      "sha256": "c2236b1eea7976f900428af7aec3c3bdcf02d4e2ab094935abcfbf24979fbe85"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngset.c.obj",
+      "bytes": 57385,
+      "sha256": "763bb2ffea2dcb61c08ac28e16d045c915d0968d92788a91cab146727b90e828"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngtrans.c.obj",
+      "bytes": 7787,
+      "sha256": "41e78ac7b006134e3954f9cc0d47d795abb25efb9f69247591a3dcd1b94e3ab6"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwio.c.obj",
+      "bytes": 2906,
+      "sha256": "aa07594a49271aa50d37b9635a437aa2f54a477d47c66252cb0340a1acab2e6f"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwrite.c.obj",
+      "bytes": 53616,
+      "sha256": "1ace18a5ccceb795f9ac745c8372bfa521251a7345b5d898d1ebe93bb08f9b3a"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwtran.c.obj",
+      "bytes": 5941,
+      "sha256": "ab22e896fafe29219b47f3c05615174c59f7805648e653d7c8015e869e80b3de"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_png.dir/patched/3rdparty/libpng/pngwutil.c.obj",
+      "bytes": 76888,
+      "sha256": "5b4f4f69b40e214b58d1a364fbecd71e86f3581037130c6630129a018a49a8c2"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/build.make",
+      "bytes": 38777,
+      "sha256": "243527586d292fb95625ce37b9c63b44b4ddea7518ab75ed21df06186090d63f"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/flags.make",
+      "bytes": 481,
+      "sha256": "17eede9d3265408c890946bfdadbdf7c528f93db23bd734a5635aaf73f93bfe2"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/adler32.c.obj",
+      "bytes": 6334,
+      "sha256": "e2da245b7e54c8018664622920845b9c94e1470b3c46655291d123b3da6f60ae"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/compress.c.obj",
+      "bytes": 4673,
+      "sha256": "5e1f8bc3012a50c242234f002ffc632fa065d67b088e8b74404ec43442aecf2c"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/crc32.c.obj",
+      "bytes": 19782,
+      "sha256": "337ec4fbcb8d6810e5ad941f8ed85b03a6309c972e88a3eff70b566698febc94"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/deflate.c.obj",
+      "bytes": 37514,
+      "sha256": "8bfd0ec9c51bed97da3209e299fd4b5fe3ccc9ca8245c7092e295e34ebd96550"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzclose.c.obj",
+      "bytes": 770,
+      "sha256": "45da7e786ddf01d4263f3ad88e046eebe1ad5d8e9d64ffe0599b92376c2709a8"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzlib.c.obj",
+      "bytes": 13734,
+      "sha256": "7f11524895afe31a5baf570a92a3a36cc9cd33b60d9ae9ea3b5aca7de6fc3c88"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzread.c.obj",
+      "bytes": 15919,
+      "sha256": "f46fbf4e3059a5bd1351a0d561b3549b8c7ad91ba5703cd1078cb18b6bce1e55"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/gzwrite.c.obj",
+      "bytes": 18802,
+      "sha256": "a3b942e215a2e5ae97d5aaed9b9a90e80fce14303ce2209e572d9f7e114934c0"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/infback.c.obj",
+      "bytes": 11506,
+      "sha256": "564abe43ded572879faf03da7bbcdeb0480d67d647ac8e2a4311b12b6acc6d27"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inffast.c.obj",
+      "bytes": 2823,
+      "sha256": "19650273ed6371258e29c9cb7a05f5be9c6e32e038b284c8fece75169cb89b2f"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inflate.c.obj",
+      "bytes": 25628,
+      "sha256": "fa15cd99a87e9d98ee5d0d75428239503bb5ae817290e8e5f23988e0b65ec684"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/inftrees.c.obj",
+      "bytes": 8091,
+      "sha256": "7aa7ddb35a6c7417bf95ab1758868991d6e4224c9f35f8f134f3431a1760cc5d"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/trees.c.obj",
+      "bytes": 23535,
+      "sha256": "d45376b600fbfd391ff99b0d71fc62e308875c6718f144a5c2d082cbd12d2975"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/uncompr.c.obj",
+      "bytes": 10931,
+      "sha256": "0e57169780f2d64a5aea3f3f6b11871e4a1a72bebbfd66b23c125235b43f36da"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/review_zlib.dir/patched/3rdparty/zlib/zutil.c.obj",
+      "bytes": 3022,
+      "sha256": "b69965f0750603b65143ad5eb57cf013ffd577f84b5f68b51d1a4b69ef87a03e"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/stream_state.dir/build.make",
+      "bytes": 5950,
+      "sha256": "4bf68aba1fc74c6e847de0a1ef19f58458ba5cd0556ce9ceb287b8f73e4c8dd5"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/stream_state.dir/flags.make",
+      "bytes": 489,
+      "sha256": "dea92cba19e0b8abd7246b7c54ac9c5f19c6f33443c10956db485a1998f8c520"
+    },
+    {
+      "path": "windows/patched/CMakeFiles/stream_state.dir/stream_state.c.obj",
+      "bytes": 5638,
+      "sha256": "21af91238070148e649350870497ee869fb563b3a1455edef51294010fcd1e71"
+    },
+    {
+      "path": "windows/patched/review_png.lib",
+      "bytes": 646202,
+      "sha256": "3c1520e1ce8ae768cafc9f2cdf26e3bd83fb652e6625824d7ca72470a972a2db"
+    },
+    {
+      "path": "windows/patched/review_zlib.lib",
+      "bytes": 212936,
+      "sha256": "40cf327ff7ff88196627af054fbd82989d380c2a21595bba3cb48670d113d85c"
+    },
+    {
+      "path": "windows/patched/stream_state.exe",
+      "bytes": 137728,
+      "sha256": "24497e88d34e7b9f9e12644b15d7e3234bee35caccb3e718a8487f017e676f10"
+    },
+    {
+      "path": "windows/patched/zconf.h",
+      "bytes": 16955,
+      "sha256": "cb7c2c84211473b4699223edd363d3207b43b9578e739b5bf638f42204ea6e0f"
+    }
+  ],
+  "limits": {
+    "invalidInputUsed": false,
+    "unsafeReadSequenceUsed": false,
+    "memoryCorruptionReproduced": false,
+    "managedExploitabilityDemonstrated": false,
+    "allCallPathsAudited": false,
+    "productionDefaultIntegrated": false,
+    "runtimePackagesRebuilt": false,
+    "historicalPackagesRemediated": false,
+    "allComponentsReviewed": false,
+    "releaseApproved": false,
+    "publicationAllowed": false
+  },
+  "limitations": [
+    "The vendored source version falls within the primary advisory range. The reviewed OpenCV sequential call site reads image rows first; this is not a complete audit of all consumers or proof of managed exploitability.",
+    "Original and patched isolated libraries decode three ordinary valid PNGs per platform. Internal state is compared without dereferencing stale buffers or using the affected read sequence; no memory-corruption reproducer is included.",
+    "The helper preserves libpng 1.6.57 version metadata and applies only the exact upstream stream-detachment fix. Default-flow integration, runtime-package rebuilds, all-RID consumers and broader component review remain follow-up work. Historical packages retain their original bytes."
+  ],
+  "archive": {
+    "path": "packaging/release/opencv-5.1.0-libpng-review/evidence.zip",
+    "bytes": 3754063,
+    "sha256": "9bc4eeb50ef5c2460c850f619bd0859938db6aace9ec7dd8ae5262500f53c39e"
+  }
+}

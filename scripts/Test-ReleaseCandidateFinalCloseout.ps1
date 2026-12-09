@@ -1477,6 +1477,18 @@ function Get-ExpectedEvidencePaths {
         "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0.schema.json",
         "packaging/performance/typed-mat-package-lifetime-5.1.0/evidence.zip",
+        "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
+        "packaging/release/opencv-5.1.0-libpng-review-evidence.schema.json",
+        "packaging/release/opencv-5.1.0-libpng-review/evidence.zip",
+        "packaging/runtime/patches/opencv-5.1.0-libpng-stream-detach.patch",
+        "scripts/Apply-LibPng51StreamPatch.ps1",
+        "scripts/Test-LibPng51StreamPatch.ps1",
+        "scripts/Test-LibPng51ReviewEvidence.ps1",
+        "scripts/LibPng51ReviewEvidence.py",
+        "scripts/fixtures/libpng51-stream/CMakeLists.txt",
+        "scripts/fixtures/libpng51-stream/stream_state.c",
+        "scripts/fixtures/libpng51-stream/run-controls.py",
+        "docs/articles/libpng-5.1-stream-review.md",
         "scripts/Measure-TypedMat51PackageLifetime.ps1",
         "scripts/TypedMatLifetime51Evidence.py",
         "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
@@ -2723,6 +2735,11 @@ function Test-Record {
     Assert-True -List $List -Condition (-not [bool]$Record.PrivateKeyMaterialPresent -and -not [bool]$Record.SecretMaterialPresent -and [bool]$Record.Deterministic) -Issue "Final closeout must exclude secrets and remain deterministic"
 
     $revision = $Record.RevisionValidation
+    Assert-True -List $List -Condition ($revision.CurrentLibPng51ReviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-review-evidence.json' -and
+        $revision.CurrentLibPng51ReviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-review-evidence.json')).Sha256 -and
+        $revision.CurrentLibPng51IsolatedLibraryControlsValidated -and -not $revision.CurrentLibPng51ProductionDefaultIntegrated -and
+        -not $revision.CurrentLibPng51RuntimePackagesRebuilt -and -not $revision.CurrentLibPng51ManagedExploitabilityDemonstrated -and
+        -not $revision.CurrentLibPng51AllComponentsReviewed) -Issue 'Final closeout libpng isolated review scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentTypedMat51PackageLifetimeEvidence.Path -ceq 'packaging/performance/typed-mat-package-lifetime-5.1.0.json' -and
         $revision.CurrentTypedMat51PackageLifetimeEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/performance/typed-mat-package-lifetime-5.1.0.json')).Sha256 -and
         ($revision.CurrentTypedMat51NativeVerifiedFrameworks -join '|') -ceq 'netcoreapp3.1|net5.0|net6.0|net7.0|net8.0|net9.0|net10.0' -and
@@ -2966,6 +2983,8 @@ function Assert-FixtureRejected {
 if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     throw "Final release closeout record was not found: $recordPath"
 }
+& (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Final closeout libpng review proof failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
 
@@ -2996,6 +3015,24 @@ Assert-FixtureRejected -Name "Protobuf candidates falsely remediated" -ExpectedI
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentProtobuf51OriginalCandidateRemediated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng review promoted to runtime remediation" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51RuntimePackagesRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng proof erased" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51ReviewEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name "libpng managed exploitability promoted" -ExpectedIssue "libpng isolated review scope" -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentLibPng51ManagedExploitabilityDemonstrated = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name "Typed Mat stable promotion" -ExpectedIssue "Typed Mat package lifetime scope" -Action {

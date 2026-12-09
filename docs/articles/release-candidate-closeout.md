@@ -1,5 +1,7 @@
 # Release Candidate Closeout
 
+The [libpng review](libpng-5.1-stream-review.md) is an additional build-bound component assessment. Its source helper and isolated Windows/Linux library controls preserve all existing package bytes. The canonical record keeps production integration, runtime-package remediation, managed exploitability and complete component review false. It neither clears the existing revision/SBOM gates nor adds a claim that delivered packages incorporate the reviewed upstream fix.
+
 Typed Mat now has local Windows x64 Full owner/lifetime execution on every Span-capable package TFM: netcoreapp3.1 and net5.0 through net10.0. The [seven-TFM receipt](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/performance/typed-mat-package-lifetime-5.1.0.json) binds the unchanged delivered managed package and original native build to seven matching CLR versions with roll-forward disabled, nine original Fact bodies per runtime, exact loaded API/native paths and bytes, retained build/process logs and 27 semantic rejection fixtures. The matrix contains eight legacy exclusions, zero compile-only entries and seven verified entries. The canonical record explicitly keeps stable promotion, cross-RID execution and ongoing EOL support false. Original three-TFM TRX evidence, twenty product delivery archives, prior full-suite receipts and nine global release gates retain their actual scope; these new targeted checks do not claim another complete 173-check invocation.
 
 

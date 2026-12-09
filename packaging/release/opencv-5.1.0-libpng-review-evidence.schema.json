@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Build-bound libpng stream lifecycle review and isolated upstream-fix controls",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "reviewBaseCommit", "upstreamOpenCvCommit", "libpngVersion", "advisory", "fixCommit", "generatorInputs", "references", "sourceBindings", "controls", "files", "archive", "limits", "limitations"],
+  "properties": {
+    "$schema": {"const": "opencv-5.1.0-libpng-review-evidence.schema.json"},
+    "schemaVersion": {"const": 1},
+    "status": {"const": "reviewed-source-with-benign-patched-library-controls"},
+    "reviewBaseCommit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "upstreamOpenCvCommit": {"const": "e4f78fbcf1a773fbed69e14500e8b734963eb585"},
+    "libpngVersion": {"const": "1.6.57"},
+    "advisory": {"const": "GHSA-qvg3-h654-xq3j / CVE-2026-46675"},
+    "fixCommit": {"const": "aa77ef38c17ab2fc1b41bec09fb973c6a386641d"},
+    "generatorInputs": {"type": "array", "minItems": 9, "items": {"$ref": "#/$defs/file"}},
+    "references": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "sourceBindings": {"type": "object", "additionalProperties": false, "required": ["windowsFull", "windowsMini", "linuxFull"], "properties": {"windowsFull": {"type": "object"}, "windowsMini": {"type": "object"}, "linuxFull": {"type": "object"}}},
+    "controls": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["platform", "state", "cases", "lifecycleContractFailures", "pixelsVerified", "result"], "properties": {"platform": {"enum": ["windows", "linux"]}, "state": {"enum": ["original", "patched"]}, "cases": {"const": 3}, "lifecycleContractFailures": {"enum": [0, 3]}, "pixelsVerified": {"const": true}, "result": {"$ref": "#/$defs/file"}}}},
+    "files": {"type": "array", "minItems": 100, "items": {"$ref": "#/$defs/file"}},
+    "archive": {"$ref": "#/$defs/file"},
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["invalidInputUsed", "unsafeReadSequenceUsed", "memoryCorruptionReproduced", "managedExploitabilityDemonstrated", "allCallPathsAudited", "productionDefaultIntegrated", "runtimePackagesRebuilt", "historicalPackagesRemediated", "allComponentsReviewed", "releaseApproved", "publicationAllowed"],
+      "properties": {"invalidInputUsed": {"const": false}, "unsafeReadSequenceUsed": {"const": false}, "memoryCorruptionReproduced": {"const": false}, "managedExploitabilityDemonstrated": {"const": false}, "allCallPathsAudited": {"const": false}, "productionDefaultIntegrated": {"const": false}, "runtimePackagesRebuilt": {"const": false}, "historicalPackagesRemediated": {"const": false}, "allComponentsReviewed": {"const": false}, "releaseApproved": {"const": false}, "publicationAllowed": {"const": false}}
+    },
+    "limitations": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+}
