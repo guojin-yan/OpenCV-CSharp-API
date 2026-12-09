@@ -27,10 +27,18 @@ def snapshot(files):
  return dict(paths=SCOPES,fileCount=len(rows),sha256=sha(''.join(r['path']+'|'+str(r['bytes'])+'|'+r['sha256']+'\n' for r in rows).encode()))
 def archived(repo,commit,scopes):
  with zipfile.ZipFile(io.BytesIO(git(repo,'archive','--format=zip',commit,'--',*scopes))) as z:return {n:z.read(n) for n in z.namelist() if not n.endswith('/')}
-def current(repo):
+def current(repo,history=None):
  names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
  require(len(names)==len(set(names)),'Unique managed source inputs required')
- return snapshot({n:(repo/n).read_bytes() for n in names})
+ values={n:measured(repo,n,history) for n in names}
+ return snapshot({n:b for n,b in values.items() if b is not None})
+
+def measured(repo,path,history=None):
+ raw=(repo/path).read_bytes()
+ if history is not None and getattr(history,'tiff',None) is not None:
+  from TiffIcc51History import previous
+  return previous(repo,path,raw,history.tiff)
+ return raw
 def unpack(raw):
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
   require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),'ZIP CRC or duplicate entries differ')
@@ -48,11 +56,11 @@ def trx(raw):
 def validate(record,files,repo):
  require(record['schemaVersion']==1 and record['status']=='verified-jp2-stored-icc-managed-admission' and record['implementationCommit']==IMPLEMENTATION
   and record['baselineCommit']==BASE and record['limits']==LIMITS,'JP2 managed scope/limits differ')
- transition(repo)
- require(record['generatorInputs']==[row(n,canonical((repo/n).read_bytes())) for n in OWN],'JP2 executed evidence tooling differs')
- require(record['managedSourceSet']==current(repo)==snapshot(archived(repo,IMPLEMENTATION,SCOPES)),'Current managed source differs from measured implementation')
+ history=transition(repo)
+ require(record['generatorInputs']==[row(n,canonical(measured(repo,n,history))) for n in OWN],'JP2 executed evidence tooling differs')
+ require(record['managedSourceSet']==current(repo,history)==snapshot(archived(repo,IMPLEMENTATION,SCOPES)),'Current managed source differs from measured implementation')
  require(record['files']==[row(n,b) for n,b in sorted(files.items())],'Retained proof inventory differs')
- for name in MANAGED:require(files['source/'+name]==canonical((repo/name).read_bytes()),'Actual JP2 source bytes differ')
+ for name in MANAGED:require(files['source/'+name]==canonical(measured(repo,name,history)),'Actual JP2 source bytes differ')
  for name in MANAGED[:-1]:require(files['before/'+name]==canonical(git(repo,'show',BASE+':'+name)),'Actual pre-fix parser differs')
  before,names=trx(files['tests/before.trx'])
  require(before==dict(total=37,executed=37,passed=19,failed=18,notExecuted=0),'Old JP2 regression cohort differs')

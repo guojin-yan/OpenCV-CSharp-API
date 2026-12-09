@@ -29,6 +29,12 @@ $historicalInputs += $managedAvifInputs
 if (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evolution.json')) {
     $historicalInputs += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs', 'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jpeg2000.cs')
 }
+if (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/tiff-icc-5.1.0-evolution.json')) {
+    # Assert-AvifIcc51HistoricalPackageScope already validates the complete
+    # current TIFF measurement. Keep this receipt's own original source bytes.
+    $historicalInputs += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.cs',
+        'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.Directory.cs')
+}
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
 if (@($changedInputs | Where-Object { $_ -cnotin $historicalInputs }).Count -eq 0) {

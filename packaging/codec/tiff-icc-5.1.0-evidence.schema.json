@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measured TIFF and BigTIFF stored ICC preflight and package consumer evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "implementationCommit", "baselineCommit", "managedSourceSet", "managedPackage", "nativeReference", "historicalReferences", "generatorInputs", "files", "limits", "archive"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-tiff-stored-icc-managed-admission"},
+    "implementationCommit": {"const": "4a06b22954eeb5ebbf74b2d8d932be03d63f6cda"},
+    "baselineCommit": {"const": "8011147df58bee0e9d44fd04ed0bc4827ecce5a4"},
+    "managedSourceSet": {"type": "object", "required": ["paths", "fileCount", "sha256"]},
+    "managedPackage": {"$ref": "#/$defs/file"},
+    "nativeReference": {"$ref": "#/$defs/file"},
+    "historicalReferences": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "generatorInputs": {"type": "array", "minItems": 11, "maxItems": 11, "items": {"$ref": "#/$defs/file"}},
+    "files": {"type": "array", "minItems": 45, "items": {"$ref": "#/$defs/file"}},
+    "limits": {"type": "object", "minProperties": 10, "maxProperties": 10, "additionalProperties": {"const": false}},
+    "archive": {"$ref": "#/$defs/file"}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {
+    "path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }}}
+}

@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-tiff-stored-icc-managed-admission",
+  "implementationCommit": "4a06b22954eeb5ebbf74b2d8d932be03d63f6cda",
+  "baselineCommit": "8011147df58bee0e9d44fd04ed0bc4827ecce5a4",
+  "managedSourceSet": {
+    "paths": [
+      "Directory.Build.props",
+      "src/OpenCvSharp",
+      "tests/OpenCvSharp.Tests"
+    ],
+    "fileCount": 1050,
+    "sha256": "cf9c8378af96f0d595134360506b07fe5c96481c12312d71bc6686f8f26a1e0e"
+  },
+  "managedPackage": {
+    "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+    "bytes": 11930311,
+    "sha256": "2ff49d8a4edcbdd588b80e1bc4fd73846dc0b00b8b2d78b8ae087f4e6fee3d05"
+  },
+  "nativeReference": {
+    "path": "packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json",
+    "bytes": 103325,
+    "sha256": "fd31631ebc32a3cf064da31731828477bcfcb5a11a006c01834ba1222fb8fb13"
+  },
+  "historicalReferences": [
+    {
+      "path": "packaging/codec/jp2-icc-5.1.0-evidence.json",
+      "bytes": 12211,
+      "sha256": "f4ebf5927634c1be7ec3a76875ac99850f8788f78554b2997eb8af1c1adeb7b2"
+    },
+    {
+      "path": "packaging/codec/avif-icc-5.1.0-evidence.json",
+      "bytes": 217564,
+      "sha256": "5f012a0882b2d4180dde2d64c0cdb734d047792a30b3973dc150ce4af0498963"
+    },
+    {
+      "path": "packaging/performance/typed-mat-package-lifetime-5.1.0.json",
+      "bytes": 32068,
+      "sha256": "d6b5d1c54931239cce3c4fc8fd948185ccc5890618808b3323766df4037498ef"
+    },
+    {
+      "path": "packaging/runtime/modern-api-5.1.0-evidence.json",
+      "bytes": 59796,
+      "sha256": "b323f85e7465209d72b7754ec2261f8379da8e98bf6716a035bd473d9d95fce9"
+    }
+  ],
+  "generatorInputs": [
+    {
+      "path": "scripts/TiffIcc51History.py",
+      "bytes": 5310,
+      "sha256": "8b29b2fa9a1c1d33521121576744a9346bf2273e820d846fb582c7f5011aea0e"
+    },
+    {
+      "path": "scripts/TiffIcc51Evidence.py",
+      "bytes": 15490,
+      "sha256": "5112d7fb7938e60f16c16d9a650bf4ab7b0202ba17969fe5d33abdcdf0351044"
+    },
+    {
+      "path": "scripts/Test-TiffIcc51Evidence.ps1",
+      "bytes": 1031,
+      "sha256": "b5d3b856333ed4a703aed05e02a7769cf21742f2342159fef30d3a3fe9419a0e"
+    },
+    {
+      "path": "scripts/fixtures/tiff-icc51-consumer/Consumer.csproj",
+      "bytes": 426,
+      "sha256": "d2a77aa47bc09f9b39477f22cdb6eb7192665f850a350dc125d1b08706e55a25"
+    },
+    {
+      "path": "scripts/fixtures/tiff-icc51-consumer/Program.cs",
+      "bytes": 4859,
+      "sha256": "4dde0c6a46443e6b9ad0aec0cf5a35e2b5d0c6e8112a2e6693d902f99ad4fa64"
+    },
+    {
+      "path": "packaging/codec/tiff-icc-5.1.0-evolution.json",
+      "bytes": 2648,
+      "sha256": "47e1c82474d5849b52b5bcc54837a01f7bcdca59cc0f9b869c738ff1813d504a"
+    },
+    {
+      "path": "packaging/codec/tiff-icc-5.1.0-evidence.schema.json",
+      "bytes": 1645,
+      "sha256": "41291aa9f44e80a35e57ed59de27256f9f3daf405cad54532371ca8623328716"
+    },
+    {
+      "path": "scripts/ManagedPreflight51History.py",
+      "bytes": 5449,
+      "sha256": "29f3c4fd9db1b204aba33e15dd272b5ab7de5f5f3a18ad10181d67c2d4d42256"
+    },
+    {
+      "path": "scripts/Jp2Icc51Evidence.py",
+      "bytes": 14211,
+      "sha256": "ecd36f9a8580d5f930f08c44db013e092292eb75e0bfb5886054b70618fcf5bd"
+    },
+    {
+      "path": "scripts/AvifIcc51History.Common.ps1",
+      "bytes": 3418,
+      "sha256": "ec0e6f830f238c241cc99ad4a2b52600ae4e19deec123b16baf896a56cf47677"
+    },
+    {
+      "path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
+      "bytes": 12868,
+      "sha256": "2123ed522cf812daeee5c81eeb575cadea99ec4f868daa80c22a9d3ade43fed7"
+    }
+  ],
+  "files": [
+    {
+      "path": "before/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.Directory.cs",
+      "bytes": 9312,
+      "sha256": "bab91a2c4c84ffcfada5c324a71085914e1dc23312cd993082eb064db778a90c"
+    },
+    {
+      "path": "before/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.cs",
+      "bytes": 2320,
+      "sha256": "5f0571b1b93c04f40508e01a5fa9879a0a6994e60bdd94babf8f205158ed99e2"
+    },
+    {
+      "path": "before/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs",
+      "bytes": 38386,
+      "sha256": "3efe9bf2fc7c6850af20fea22017922536945e15951e2d9b813c9ea5b80db3eb"
+    },
+    {
+      "path": "build/15-tfm.log",
+      "bytes": 3319,
+      "sha256": "7e322d0715ab9f316b12f53bf5b95d3718a69a5bba150cf9e8518f761fddc1bb"
+    },
+    {
+      "path": "build/api-baseline.log",
+      "bytes": 178,
+      "sha256": "cc8c46a087579a80078adaabf08c176476e90629d52ba9dc5a60203137541f1a"
+    },
+    {
+      "path": "consumers/execution.json",
+      "bytes": 35837,
+      "sha256": "c931661baa0ae1c48227c7eb97241c09e6512739da9e4b1d9797693b65678d36"
+    },
+    {
+      "path": "consumers/full-net10.0/build.log",
+      "bytes": 447,
+      "sha256": "2d91cf12a0863a24c777b0e9d6f61919eceb58f5d1e621b676656658d5d3c9c6"
+    },
+    {
+      "path": "consumers/full-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net10.0/stdout.json",
+      "bytes": 7352,
+      "sha256": "6ef53b9c88f4ca38453c0686fcfc6483ac6f7e348f21a63f1af4fa72fbd74234"
+    },
+    {
+      "path": "consumers/full-net8.0/build.log",
+      "bytes": 445,
+      "sha256": "0df227dafd47ae0a406bc970cf54cbcfa69eb48de7f26d3295f6029d995d01cb"
+    },
+    {
+      "path": "consumers/full-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net8.0/stdout.json",
+      "bytes": 7315,
+      "sha256": "2844f7bff36b450df842619d6cd3224dfba8168294ce618ed3efcd450539363c"
+    },
+    {
+      "path": "consumers/mini-net10.0/build.log",
+      "bytes": 447,
+      "sha256": "14f58eae12382898d579b55109a836c3e3992b81e1685c3c952a46df2d68f73c"
+    },
+    {
+      "path": "consumers/mini-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net10.0/stdout.json",
+      "bytes": 4195,
+      "sha256": "62eaba1a151ee85783c0f4f65bb529d416fa6c5f64666227ad968c7a8250af53"
+    },
+    {
+      "path": "consumers/mini-net8.0/build.log",
+      "bytes": 445,
+      "sha256": "baf683f079a12f3cfef06f3ed99697f1517a813d7fc4c2d5dcda57f4364bd5f8"
+    },
+    {
+      "path": "consumers/mini-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net8.0/stdout.json",
+      "bytes": 4180,
+      "sha256": "a455fe3709bf185f154ea67e5328c8e8eb7b1a2db315da7ca0d3505e54f31781"
+    },
+    {
+      "path": "control/Before.csproj",
+      "bytes": 759,
+      "sha256": "ce4c31a17e9c9c2bfcf56a32a3b10c18780788ae89da8ff10ddb12cf45526e43"
+    },
+    {
+      "path": "control/baseline-api.dll",
+      "bytes": 2327552,
+      "sha256": "aeb1e69a3fb0ba74bd80674a11e0a50c35dc3c549aabfa990e0b14962fbde350"
+    },
+    {
+      "path": "control/before.log",
+      "bytes": 28044,
+      "sha256": "d59823716944847bed7544b694bc9dbefb869e6159ede379c84c0c49f9dbcf07"
+    },
+    {
+      "path": "fixtures/audit.json",
+      "bytes": 4667,
+      "sha256": "5633fec9f04a7b0829211c826451c5eb000ab73e3c116abad7254b79c7d1b734"
+    },
+    {
+      "path": "fixtures/big-be-with-icc.tif",
+      "bytes": 2496,
+      "sha256": "58a9459769e6d9a624821b7d37627b52abc5b98859cf9ded28569bbbceb05ce0"
+    },
+    {
+      "path": "fixtures/big-be-without-icc.tif",
+      "bytes": 728,
+      "sha256": "009961b6c07fbe66bf58964078656ca52a56aa831bae66916cc7efbc96e44dc2"
+    },
+    {
+      "path": "fixtures/big-be.bgr",
+      "bytes": 72,
+      "sha256": "f801577e8f026848822e0b355d48028500cf8f0a67b5bc7226cf74b5f65f6bc1"
+    },
+    {
+      "path": "fixtures/big-le-with-icc.tif",
+      "bytes": 2432,
+      "sha256": "9b0d0ff66f14f5ff4122aaa2d34ef36c5d119ad9becad4d79b975117e928097f"
+    },
+    {
+      "path": "fixtures/big-le-without-icc.tif",
+      "bytes": 660,
+      "sha256": "e9dce7439d6fc4d12b73ad205ef64c2dcccf17d13dcafaea6275a9eb0b11a326"
+    },
+    {
+      "path": "fixtures/big-le.bgr",
+      "bytes": 36,
+      "sha256": "8cdb5cc80064f314ad94d67b318eb1a726ff4e4515c449a1c7323f7e02fec971"
+    },
+    {
+      "path": "fixtures/classic-be-with-icc.tif",
+      "bytes": 2044,
+      "sha256": "092f4c901ddf4904467fa7c4d8d3ae6fe542b9fa80909b7dc0b5175d080e0747"
+    },
+    {
+      "path": "fixtures/classic-be-without-icc.tif",
+      "bytes": 520,
+      "sha256": "ba04d87afdef18cc5da684ee2b5dbcf548ebdc2dd6a6c73a34b7a72ed1f02db6"
+    },
+    {
+      "path": "fixtures/classic-be.bgr",
+      "bytes": 72,
+      "sha256": "f801577e8f026848822e0b355d48028500cf8f0a67b5bc7226cf74b5f65f6bc1"
+    },
+    {
+      "path": "fixtures/classic-le-with-icc.tif",
+      "bytes": 1976,
+      "sha256": "9f2edfee05fff08c198426298808ab9a9dfa8221de7949873250ac3998abdaa6"
+    },
+    {
+      "path": "fixtures/classic-le-without-icc.tif",
+      "bytes": 452,
+      "sha256": "26cbde5504865a28acaf2b07cd96c2235215b4d96b6fc7af28ed3374af2ee941"
+    },
+    {
+      "path": "fixtures/classic-le.bgr",
+      "bytes": 36,
+      "sha256": "8cdb5cc80064f314ad94d67b318eb1a726ff4e4515c449a1c7323f7e02fec971"
+    },
+    {
+      "path": "fixtures/generate.py",
+      "bytes": 6517,
+      "sha256": "a528ce87b5e8e531ce3463b266e0e2cf92da0a6ff16a09972525c0cc386afcff"
+    },
+    {
+      "path": "fixtures/generation.log",
+      "bytes": 101,
+      "sha256": "5bca0092cf6c2c24bd76f240c834d589631352dcfb7ea1d31f19541d6642185f"
+    },
+    {
+      "path": "fixtures/profile.icc",
+      "bytes": 588,
+      "sha256": "ae5d6343dea7fd334b851c71cc34b8e6c7056c04dc550246fadd2a683b625754"
+    },
+    {
+      "path": "fixtures/tifffile-tool-install.log",
+      "bytes": 246,
+      "sha256": "0ca4b2506ead0ece2943d8935ecd2a0fd202dc5f8f0bfa76fc95c99de8c634e0"
+    },
+    {
+      "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "bytes": 11930311,
+      "sha256": "2ff49d8a4edcbdd588b80e1bc4fd73846dc0b00b8b2d78b8ae087f4e6fee3d05"
+    },
+    {
+      "path": "review-tools/packaging/codec/tiff-icc-5.1.0-evidence.schema.json",
+      "bytes": 1645,
+      "sha256": "41291aa9f44e80a35e57ed59de27256f9f3daf405cad54532371ca8623328716"
+    },
+    {
+      "path": "review-tools/packaging/codec/tiff-icc-5.1.0-evolution.json",
+      "bytes": 2648,
+      "sha256": "47e1c82474d5849b52b5bcc54837a01f7bcdca59cc0f9b869c738ff1813d504a"
+    },
+    {
+      "path": "review-tools/scripts/AvifIcc51History.Common.ps1",
+      "bytes": 3418,
+      "sha256": "ec0e6f830f238c241cc99ad4a2b52600ae4e19deec123b16baf896a56cf47677"
+    },
+    {
+      "path": "review-tools/scripts/Jp2Icc51Evidence.py",
+      "bytes": 14211,
+      "sha256": "ecd36f9a8580d5f930f08c44db013e092292eb75e0bfb5886054b70618fcf5bd"
+    },
+    {
+      "path": "review-tools/scripts/ManagedPreflight51History.py",
+      "bytes": 5449,
+      "sha256": "29f3c4fd9db1b204aba33e15dd272b5ab7de5f5f3a18ad10181d67c2d4d42256"
+    },
+    {
+      "path": "review-tools/scripts/Test-LocalPackageSbom51Evidence.ps1",
+      "bytes": 12868,
+      "sha256": "2123ed522cf812daeee5c81eeb575cadea99ec4f868daa80c22a9d3ade43fed7"
+    },
+    {
+      "path": "review-tools/scripts/Test-TiffIcc51Evidence.ps1",
+      "bytes": 1031,
+      "sha256": "b5d3b856333ed4a703aed05e02a7769cf21742f2342159fef30d3a3fe9419a0e"
+    },
+    {
+      "path": "review-tools/scripts/TiffIcc51Evidence.py",
+      "bytes": 15490,
+      "sha256": "5112d7fb7938e60f16c16d9a650bf4ab7b0202ba17969fe5d33abdcdf0351044"
+    },
+    {
+      "path": "review-tools/scripts/TiffIcc51History.py",
+      "bytes": 5310,
+      "sha256": "8b29b2fa9a1c1d33521121576744a9346bf2273e820d846fb582c7f5011aea0e"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/tiff-icc51-consumer/Consumer.csproj",
+      "bytes": 426,
+      "sha256": "d2a77aa47bc09f9b39477f22cdb6eb7192665f850a350dc125d1b08706e55a25"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/tiff-icc51-consumer/Program.cs",
+      "bytes": 4859,
+      "sha256": "4dde0c6a46443e6b9ad0aec0cf5a35e2b5d0c6e8112a2e6693d902f99ad4fa64"
+    },
+    {
+      "path": "source/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.Directory.cs",
+      "bytes": 10715,
+      "sha256": "3b90b020862b98557277f0528a93a48ac044bef5bc14824dcf12f15f96ccdcc3"
+    },
+    {
+      "path": "source/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Tiff.cs",
+      "bytes": 2363,
+      "sha256": "fb553a5cb572b504f24f8be142b4f9a9d4d014bee891e7e6363d782b16d6bf18"
+    },
+    {
+      "path": "source/src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs",
+      "bytes": 38370,
+      "sha256": "340be25a123ceecde683eadaac5ccf3cbd07f97cfcd5707ba8dbf5e2dfeb5698"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/ImgCodecs/TiffIccPreflightTests.cs",
+      "bytes": 13774,
+      "sha256": "79f90c6cfec095035579ec4690a0dead525b61e62e6b3620bf1920dda6c0cd20"
+    },
+    {
+      "path": "tests/before.trx",
+      "bytes": 104384,
+      "sha256": "29329cdc97fba02aded1e50723d5aca5522215bb0a83dea0eda18575d004046a"
+    },
+    {
+      "path": "tests/net10.0-preflight.trx",
+      "bytes": 1723041,
+      "sha256": "28aa1bc901f10268d970f4f6f4f63ffe0057e74887684a97baacae47b9e7eb7c"
+    },
+    {
+      "path": "tests/net10.0.trx",
+      "bytes": 49279,
+      "sha256": "98d6b4ca1423ebab7ce12f8635f1b6bd77cd1db4bacc477e9c87d7d6268f1898"
+    },
+    {
+      "path": "tests/net8.0-preflight.trx",
+      "bytes": 1720908,
+      "sha256": "9fedd46785c1b70382976869eed84640460c7f7b98041b295d873aa3ef0ec61f"
+    },
+    {
+      "path": "tests/net8.0.trx",
+      "bytes": 49218,
+      "sha256": "2d77b36b90bc659d85ccae539b9488d8ab3e04ecdd565f350ec313c1c9a0bdb3"
+    }
+  ],
+  "limits": {
+    "nativeRebuilt": false,
+    "historicalPackagesRebuilt": false,
+    "completeMetadataValidated": false,
+    "iccContentsValidated": false,
+    "nativeAllocationBoundProven": false,
+    "allColourConversionValidated": false,
+    "unexpandedDirectoryTreesValidated": false,
+    "completeCurrentInvariantSuiteClaimed": false,
+    "finalSbomApproved": false,
+    "publicationAllowed": false
+  },
+  "archive": {
+    "path": "packaging/codec/tiff-icc-5.1.0/evidence.zip",
+    "bytes": 13134362,
+    "sha256": "bdc0d2bea095adb0dacf760f7421c7fef8ba1cfa96ea80fee6901d0bb57fbc34"
+  }
+}

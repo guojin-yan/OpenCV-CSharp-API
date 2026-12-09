@@ -22,9 +22,21 @@ def canonical(raw):return (raw.decode('utf-8-sig').replace('\r\n','\n').replace(
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
 
+class EvolutionRows(dict):
+    tiff = None
+
+def prior_tiff(repo,path,raw,rows):
+    if rows is None:return raw
+    from TiffIcc51History import previous
+    return previous(repo,path,raw,rows)
+
 
 def transition(repo):
     repo=Path(repo);raw=(repo/TABLE).read_bytes()
+    tiff=None
+    if (repo/'packaging/codec/tiff-icc-5.1.0-evolution.json').is_file():
+        from TiffIcc51History import transition as tiff_transition
+        tiff=tiff_transition(repo)
     if sha(canonical(raw))!=TABLE_SHA256:raise ValueError('Reviewed managed evolution table changed')
     table=json.loads(raw)
     if table['baselineCommit']!=BASE or table['historicalPackagesRebuilt'] or table['nativeSourceChanged']:
@@ -33,18 +45,25 @@ def transition(repo):
     if [r['path'] for r in table['managedInputs']]!=MANAGED or [r['path'] for r in table['verifierInputs']]!=TOOLS:
         raise ValueError('Exact reviewed managed/verifier scope required')
     for row in rows:
-        current=canonical((repo/row['path']).read_bytes())
+        current=canonical(prior_tiff(repo,row['path'],(repo/row['path']).read_bytes(),tiff))
         old=b'' if row['added'] else canonical(git(repo,'show',BASE+':'+row['path']))
         if row['added']!=(row['path']==MANAGED[-1]) or sha(current)!=row['currentCanonicalSha256'] or sha(old)!=row['baselineCanonicalSha256']:
             raise ValueError('Unreviewed preflight input: '+row['path'])
     changed=git(repo,'diff','--name-only',BASE,'--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
-    if sorted(set(changed+added))!=sorted(MANAGED):raise ValueError('Unreviewed managed/native/test transition')
-    return {r['path']:r for r in rows}
+    expected=set(MANAGED)
+    if tiff is not None:
+        from TiffIcc51History import MANAGED as tiff_managed
+        expected.update(tiff_managed)
+    if sorted(set(changed+added))!=sorted(expected):raise ValueError('Unreviewed managed/native/test transition')
+    result=EvolutionRows({r['path']:r for r in rows});result.tiff=tiff
+    return result
 
 
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
+    raw=prior_tiff(repo,path,raw,getattr(rows,'tiff',None))
+    if raw is None:return None
     if path not in rows:return raw
     row=rows[path]
     if sha(canonical(raw))!=row['currentCanonicalSha256']:raise ValueError('Current preflight input differs: '+path)
