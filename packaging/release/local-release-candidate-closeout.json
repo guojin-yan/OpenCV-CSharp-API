@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/b167cd8bc00efbd0",
-  "SourceIdentity": "sha256:b167cd8bc00efbd0a512b7da6594ae8073b9c4558409b4cc6ba77954d5cd2627",
+  "CandidateId": "local-closeout/sha256/f1b483f62220c5a3",
+  "SourceIdentity": "sha256:f1b483f62220c5a378431631c93262e46da49077244b568e156b672e1b3d2ad2",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentLibPng51ReviewEvidence": {
@@ -109,6 +109,14 @@
     "CurrentTiffIcc51ManagedValidated": true,
     "CurrentTiffIcc51NativeRebuilt": false,
     "CurrentTiffIcc51CompleteMetadataValidated": false,
+    "CurrentAsyncFile51Evidence": {
+      "Path": "packaging/video/async-file-5.1.0-evidence.json",
+      "Sha256": "7d7115a3e5fb79bc9f76ec677cb3690e096c747d7dd0e4875b663022d1bf5c1f",
+      "Length": 13131
+    },
+    "CurrentAsyncFile51InternalPrototypeValidated": true,
+    "CurrentAsyncFile51PublicApiPromoted": false,
+    "CurrentAsyncFile51NativeReadInterruptibilityProven": false,
     "CurrentAvifIcc51ManagedValidated": true,
     "CurrentAvifIcc51NativeValidated": false,
     "CurrentAvifIcc51OriginalNativeBuildPreserved": true,
@@ -448,8 +456,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4080,
-    "Sha256": "b167cd8bc00efbd0a512b7da6594ae8073b9c4558409b4cc6ba77954d5cd2627",
+    "FileCount": 4093,
+    "Sha256": "f1b483f62220c5a378431631c93262e46da49077244b568e156b672e1b3d2ad2",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5676,8 +5684,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "7325694e8946867d133107d261b2546c3ad3ceb0f548203f13241874e75dbae0",
-      "Length": 233093
+      "Sha256": "964a3560d0e1017d8ab3060f03976bc37ca32e0b34d4e358694f15f907582156",
+      "Length": 234379
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5945,9 +5953,14 @@
       "Length": 18812
     },
     {
+      "Path": "docs/articles/async-file-video-prototype.md",
+      "Sha256": "534494baf10c57cebe1f33f2968ec5b082c2094f68839b0106bb6132cc058a86",
+      "Length": 4627
+    },
+    {
       "Path": "docs/articles/async-video-owner-adr.md",
-      "Sha256": "9148f4fe3873cea18c70025ca1ff47ca9f969249435ca321852ee9e382e21356",
-      "Length": 3177
+      "Sha256": "dbfdb7ec78b5c6fa38868e748dd8cf0e0cea4e9118f6c45fbeaf8f2a636c767d",
+      "Length": 3292
     },
     {
       "Path": "docs/articles/bioinspired-guide.md",
@@ -6561,8 +6574,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "be4bd26280b4cd1f54578b122bf524ecb25f911c09de3808a9e1083592176c1c",
-      "Length": 49072
+      "Sha256": "3806131d829d1ad9eee4685c0a4e52759230e948aa3168bfa7cdf25727a11f1f",
+      "Length": 49587
     },
     {
       "Path": "docs/releases/README.md",
@@ -6571,8 +6584,8 @@
     },
     {
       "Path": "docs/toc.yml",
-      "Sha256": "66c5da9f94eb105c92842302d66b36b0cc9eb1a3bc6a34367e520d3d71a44d82",
-      "Length": 20916
+      "Sha256": "8819c65f76b25d515188f79a2760dfcc388a95b37e6034bff9b5d78689b57b51",
+      "Length": 21015
     },
     {
       "Path": "nuget/logo.jpg",
@@ -10085,6 +10098,26 @@
       "Length": 3161
     },
     {
+      "Path": "packaging/video/async-file-5.1.0-evidence.json",
+      "Sha256": "7d7115a3e5fb79bc9f76ec677cb3690e096c747d7dd0e4875b663022d1bf5c1f",
+      "Length": 13131
+    },
+    {
+      "Path": "packaging/video/async-file-5.1.0-evidence.schema.json",
+      "Sha256": "64ea4538344a784f23d5ac1d66cdbf00ea298af8188ff3a8853a1e05028225cc",
+      "Length": 3406
+    },
+    {
+      "Path": "packaging/video/async-file-5.1.0-evolution.json",
+      "Sha256": "d8e71acfcc0da6b1b56b5d1d34a9b377957bfc305b159bf01639527b86582be7",
+      "Length": 2677
+    },
+    {
+      "Path": "packaging/video/async-file-5.1.0/evidence.zip",
+      "Sha256": "2c3d91adf0c706c873677df135957ebfc0aaf8d222465ccd744886885a490a0c",
+      "Length": 14540195
+    },
+    {
       "Path": "packaging/video/runtime-async-video-contract.json",
       "Sha256": "2a951edb2b1e3376398e8dde086e6a382d2f58f97a3cbcdb04ad1695654b57ef",
       "Length": 1887
@@ -10165,6 +10198,16 @@
       "Length": 5403
     },
     {
+      "Path": "scripts/AsyncVideo51Evidence.py",
+      "Sha256": "48eef94e14e719616be880146ea405421ed9ca81078346b0d53929bfda5a4362",
+      "Length": 17600
+    },
+    {
+      "Path": "scripts/AsyncVideo51History.py",
+      "Sha256": "1bbff34fdb18d07337068fc5cc0c0e76a32e82b999d1f5e7618765164ed0f5b6",
+      "Length": 5130
+    },
+    {
       "Path": "scripts/Audit-Linux51Arm64Runtime.py",
       "Sha256": "f6dd183809116b7b2d4f223f23771bb355e0822b61edec41fb92d6e4a8385c9e",
       "Length": 4985
@@ -10181,8 +10224,8 @@
     },
     {
       "Path": "scripts/AvifIcc51History.Common.ps1",
-      "Sha256": "ec0e6f830f238c241cc99ad4a2b52600ae4e19deec123b16baf896a56cf47677",
-      "Length": 3418
+      "Sha256": "56fe6ad434dbe270d35f06506d7f117559770fdbf774b2a6c974dc176d25b975",
+      "Length": 3834
     },
     {
       "Path": "scripts/Build-AndroidRuntimeInput.ps1",
@@ -10961,8 +11004,8 @@
     },
     {
       "Path": "scripts/ManagedPreflight51History.py",
-      "Sha256": "29f3c4fd9db1b204aba33e15dd272b5ab7de5f5f3a18ad10181d67c2d4d42256",
-      "Length": 5449
+      "Sha256": "ec27b71faa0b2c246c9c2d3b6a58a255051faa4de693f16301cb93dde39ba86f",
+      "Length": 5618
     },
     {
       "Path": "scripts/Measure-CapabilityProfileEvidence.ps1",
@@ -11206,8 +11249,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "20fca474d88bbc05df949bd4333118a4804f48e9b8f8a725166708dbbe738ae9",
-      "Length": 321689
+      "Sha256": "7add7f735051e373e7c8913ad317763cdf9de4c31fd2c542b606d63eee21562a",
+      "Length": 322752
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11373,6 +11416,11 @@
       "Path": "scripts/Test-ApiAbiBaselineContract.ps1",
       "Sha256": "db26cc30b7c2984bd2d7fc31a7c9ec2bdd5a7312ccb40286f022ae79914ea0ba",
       "Length": 104037
+    },
+    {
+      "Path": "scripts/Test-AsyncVideo51Evidence.ps1",
+      "Sha256": "a3a48f1a2a912347422f05407b4f35033bd26f8802816eb112f436ec1bd4c174",
+      "Length": 1044
     },
     {
       "Path": "scripts/Test-AsyncVideoOwnerContract.ps1",
@@ -12031,8 +12079,8 @@
     },
     {
       "Path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
-      "Sha256": "2123ed522cf812daeee5c81eeb575cadea99ec4f868daa80c22a9d3ade43fed7",
-      "Length": 12868
+      "Sha256": "6bafbb9520d996352af9ac7c0bc252cad3f8ae2f1f761c8004179504b09c0933",
+      "Length": 13435
     },
     {
       "Path": "scripts/Test-ManagedPackageIsolatedArtifactSurface.ps1",
@@ -12236,8 +12284,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "612fa647df29fdf50ade03f4c86a06eb09630ce9906436f79039525de1582883",
-      "Length": 353501
+      "Sha256": "b0b93a16a8eca5033dcaa962ec9f3472c208e9bd948a34451036e534759bea0f",
+      "Length": 356482
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12546,13 +12594,13 @@
     },
     {
       "Path": "scripts/TiffIcc51Evidence.py",
-      "Sha256": "5112d7fb7938e60f16c16d9a650bf4ab7b0202ba17969fe5d33abdcdf0351044",
-      "Length": 15490
+      "Sha256": "721a3e2145c0fbe2174d305782b21967a52733a8f98785a706f308cf1091abe8",
+      "Length": 15570
     },
     {
       "Path": "scripts/TiffIcc51History.py",
-      "Sha256": "8b29b2fa9a1c1d33521121576744a9346bf2273e820d846fb582c7f5011aea0e",
-      "Length": 5310
+      "Sha256": "ce9bae4023d415bb3883803c3237cf2e4957370169a142150e2c1ec2ad86c822",
+      "Length": 6343
     },
     {
       "Path": "scripts/TypedMatLifetime51Evidence.py",
@@ -12568,6 +12616,16 @@
       "Path": "scripts/WindowsBuildInputRetention.Common.ps1",
       "Sha256": "cab1e95eb0ae60c479000e725ec1a2f51e8567875cd8a1d02a6acf64ba6ce278",
       "Length": 16072
+    },
+    {
+      "Path": "scripts/fixtures/async-video51-consumer/Consumer.csproj",
+      "Sha256": "baf1771f6b77cf1308c939e7b24b12c11b740e0879430746d8154445879f01ac",
+      "Length": 562
+    },
+    {
+      "Path": "scripts/fixtures/async-video51-consumer/Program.cs",
+      "Sha256": "f03d988953ba057ab0ce1e10006e1d6dea7eb96457c5b05ca5fe46920838cc55",
+      "Length": 6022
     },
     {
       "Path": "scripts/fixtures/jp2-icc51-consumer/Consumer.csproj",
@@ -13125,6 +13183,16 @@
       "Length": 20232
     },
     {
+      "Path": "src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs",
+      "Sha256": "d40bc1f48c9334a7dbb68a531097426436d2638ed3b442a520352d0d714712dc",
+      "Length": 3730
+    },
+    {
+      "Path": "src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
+      "Sha256": "d2c8ba0a372758f9f7182294d9434ff26a5e0078ab8a7122e7e501c4b75df82a",
+      "Length": 17838
+    },
+    {
       "Path": "tests/OpenCvSharp.Tests/BioInspired/BioInspiredTests.cs",
       "Sha256": "07afe9f34f6c3c5d8e8b05829f169100ff7d88606c92f1be6d1532aa5c1b6dd3",
       "Length": 20000
@@ -13238,6 +13306,11 @@
       "Path": "tests/OpenCvSharp.Tests/Stitching/MotionEstimatorTests.cs",
       "Sha256": "4b678c85ba0069b4b8ecf7f59acd847f224b4ac667efbefd6e536ec8ef478dfe",
       "Length": 19642
+    },
+    {
+      "Path": "tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
+      "Sha256": "1409045d75a5484db8a4a7042d67e3b73cda89919f7bc07fa5ba77de472caa72",
+      "Length": 20682
     },
     {
       "Path": "tools/AlphaMatUpstreamMap/AlphaMatUpstreamMap.csproj",

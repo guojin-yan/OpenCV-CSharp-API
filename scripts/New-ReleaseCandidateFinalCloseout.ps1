@@ -1136,6 +1136,19 @@ function Get-Record {
         "docs/articles/video-upstream-parity-guide.md",
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
+        "docs/articles/async-file-video-prototype.md",
+        "src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
+        "src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs",
+        "tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
+        "packaging/video/async-file-5.1.0-evolution.json",
+        "packaging/video/async-file-5.1.0-evidence.json",
+        "packaging/video/async-file-5.1.0-evidence.schema.json",
+        "packaging/video/async-file-5.1.0/evidence.zip",
+        "scripts/AsyncVideo51History.py",
+        "scripts/AsyncVideo51Evidence.py",
+        "scripts/Test-AsyncVideo51Evidence.ps1",
+        "scripts/fixtures/async-video51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-video51-consumer/Program.cs",
         "docs/articles/v501-modern-api-preview-guide.md",
         "docs/articles/video-dnn-benchmark-baseline.md",
         "docs/articles/perf-001-regression-baseline.md",
@@ -2786,6 +2799,10 @@ function Get-Record {
             CurrentTiffIcc51ManagedValidated = $true
             CurrentTiffIcc51NativeRebuilt = $false
             CurrentTiffIcc51CompleteMetadataValidated = $false
+            CurrentAsyncFile51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-file-5.1.0-evidence.json"
+            CurrentAsyncFile51InternalPrototypeValidated = $true
+            CurrentAsyncFile51PublicApiPromoted = $false
+            CurrentAsyncFile51NativeReadInterruptibilityProven = $false
             CurrentAvifIcc51ManagedValidated = $true
             CurrentAvifIcc51NativeValidated = $false
             CurrentAvifIcc51OriginalNativeBuildPreserved = $true

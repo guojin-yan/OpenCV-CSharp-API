@@ -1007,6 +1007,19 @@ function Get-ExpectedEvidencePaths {
         "docs/articles/video-upstream-parity-guide.md",
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
+        "docs/articles/async-file-video-prototype.md",
+        "src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs",
+        "src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs",
+        "tests/OpenCvSharp.Tests/VideoIO/AsyncVideoPrototypeTests.cs",
+        "packaging/video/async-file-5.1.0-evolution.json",
+        "packaging/video/async-file-5.1.0-evidence.json",
+        "packaging/video/async-file-5.1.0-evidence.schema.json",
+        "packaging/video/async-file-5.1.0/evidence.zip",
+        "scripts/AsyncVideo51History.py",
+        "scripts/AsyncVideo51Evidence.py",
+        "scripts/Test-AsyncVideo51Evidence.ps1",
+        "scripts/fixtures/async-video51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-video51-consumer/Program.cs",
         "docs/articles/v501-modern-api-preview-guide.md",
         "docs/articles/video-dnn-benchmark-baseline.md",
         "docs/articles/perf-001-regression-baseline.md",
@@ -2898,6 +2911,10 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAsyncFile51Evidence.Path -ceq 'packaging/video/async-file-5.1.0-evidence.json' -and
+        $revision.CurrentAsyncFile51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-file-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentAsyncFile51InternalPrototypeValidated -and -not $revision.CurrentAsyncFile51PublicApiPromoted -and
+        -not $revision.CurrentAsyncFile51NativeReadInterruptibilityProven) -Issue 'Final closeout internal async file prototype scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentTiffIcc51Evidence.Path -ceq 'packaging/codec/tiff-icc-5.1.0-evidence.json' -and
         $revision.CurrentTiffIcc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/tiff-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentTiffIcc51ManagedValidated -and -not $revision.CurrentTiffIcc51NativeRebuilt -and
@@ -3055,6 +3072,8 @@ if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
+& (Join-Path $repo 'scripts/Test-AsyncVideo51Evidence.ps1') -RepositoryRoot $repo
+if ($LASTEXITCODE -ne 0) { throw 'Internal async file video evidence failed.' }
 & (Join-Path $repo 'scripts/Test-TiffIcc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current TIFF ICC admission evidence failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
@@ -3775,4 +3794,29 @@ Assert-FixtureRejected -Name 'complete173 promoted to release authorization' -Ex
 
 Write-Host "RELEASE_CANDIDATE_FINAL_CLOSEOUT_OK candidate=$($record.CandidateId) blockers=$(@($record.ExternalBlockers).Count) evidence=$(@($record.EvidenceReferences).Count) source_files=$($record.SourceSet.FileCount)"
 Write-Host "Final release closeout guard passed."
+Assert-FixtureRejected -Name 'missing async prototype measurement' -ExpectedIssue 'internal async file prototype' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncFile51InternalPrototypeValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'public async promotion' -ExpectedIssue 'internal async file prototype' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncFile51PublicApiPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'native read interruption promotion' -ExpectedIssue 'internal async file prototype' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncFile51NativeReadInterruptibilityProven = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'async evidence hash drift' -ExpectedIssue 'internal async file prototype' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncFile51Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
 Write-Host "Negative fixtures rejected: missing evidence, source hash drift, source identity drift, support-count drift, false hosted promotion, false signing readiness, premature approval/publication, mutable public reference, nondeterministic ordering."

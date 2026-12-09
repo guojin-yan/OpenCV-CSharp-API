@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as a 5.0.1 P1 design boundary. Existing synchronous `VideoCapture`, `TryRead`, `TryRetrieve`, `WaitAny`, and `VideoStreamReader` remain the stable surface. No public async frame API is promoted by this record.
+Accepted as a 5.1.0 P1 design boundary. Existing synchronous `VideoCapture`, `TryRead`, `TryRetrieve`, `WaitAny`, and `VideoStreamReader` remain the stable surface. The [internal file prototype](async-file-video-prototype.md) has measured bounded ownership and shutdown behavior. No public async frame API is promoted by this record.
 
 ## Proposed model
 
