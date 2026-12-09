@@ -15,6 +15,10 @@ $recordJson = Get-Content -LiteralPath $evidenceFullPath -Raw
 if (-not (Test-Json -Json $recordJson -SchemaFile $schemaPath -ErrorAction Stop)) { throw 'Modern API 5.1 evidence schema validation failed.' }
 $record = $recordJson | ConvertFrom-Json
 $expectedSource = Get-ModernApi51SourceSet -RepositoryRoot $repo
+if (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evolution.json')) {
+    . (Join-Path $repo 'scripts/ManagedPreflight51History.Common.ps1')
+    $expectedSource = Get-ManagedPreflight51HistoricalSourceSet -RepositoryRoot $repo -Scopes $expectedSource.paths
+}
 $expectedBindings = Get-ModernApi51PackageBindings -RepositoryRoot $repo -SourceCommit ([string]$record.sourceCommit)
 
 function Assert-ModernApi51Record {

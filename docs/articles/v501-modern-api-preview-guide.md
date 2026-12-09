@@ -54,6 +54,8 @@ The `platform-probe` command is the `PlatformProbe` sample boundary for 5.1.0 ce
 
 Use `ImageIdentifyResult` and `ImageDecodeOptions` before decoding untrusted bytes. Limits cover input bytes, dimensions, pixels, cumulative pixels, frames, metadata, ICC, encoded pixel storage, depth, and channels. Unknown facts remain unknown unless a strict option rejects them. Seekable stream positions are restored by preflight; non-seekable streams are consumed.
 
+JP2 now reports the sum of stored ICC payloads in direct `colr` boxes of its unique `jp2h` header, after the bounded container and image-header/codestream geometry agree. Method 2 counts every profile, including additional colour specifications a decoder may ignore. Complete enumerated colour envelopes or absence of a profile can prove zero bytes. Empty, malformed or unknown colour methods leave ICC size unknown. `MaxIccProfileBytes` rejects a known excess before native decoding; `RequireKnownIccProfileSize` rejects unknown sizes. Raw J2K, complete metadata size, ICC content validity, colour conversion, frame completion and native allocation remain separate facts.
+
 Complete GIF containers now expose stored extension and ICC payload lengths. Exact budgets can admit those inputs; truncated or trailing containers keep both facts unknown and are rejected when the corresponding strict-known options are enabled. Pixel facts require the exact GIF87a or GIF89a signature; an invalid version keeps depth and channels unknown and is rejected by `RejectUnknownPixelFormat` before native decoding. These facts do not validate LZW or ICC content, expanded allocation, or decoded color/precision.
 
 AVIF dimensions and encoded pixel facts require `pitm`/`ipma` associations to the primary item. Thumbnail and unassociated `ispe/pixi` properties cannot supply those facts. Missing or malformed associations remain unknown and fail the relevant strict-known options.
@@ -71,6 +73,8 @@ The existing `byte[]` APIs remain the compatibility baseline. On modern target f
 Untrusted decode policy is documented in [Codec Preflight And Limits](codec-preflight-and-limits.md). Buffer ownership and rollback are in [Codec Buffer And Owner ADR](codec-buffer-and-owner-adr.md) and [Codec Buffer Lease ADR](codec-buffer-lease-adr.md).
 
 对于不可信输入，先使用 `ImageIdentifyResult` 与 `ImageDecodeOptions` 做预检。限制覆盖输入字节、尺寸、像素、累计像素、帧数、metadata、ICC、编码像素存储、深度和通道。现有 `byte[]` API 仍是兼容基线；`IBufferWriter<byte>` 与 pinned lease 仍是 preview/internal，未进入稳定 ABI。
+
+JP2 在有界容器和图像头／码流尺寸一致后，累计唯一 `jp2h` 头中直接 `colr` 盒的 ICC 存储负载。method 2 的所有配置文件都计入预算，包括解码器可能忽略的后续颜色声明。完整枚举颜色声明或未存储配置文件可以证明零字节；空、不完整或未知颜色方法使 ICC 长度保持未知。`MaxIccProfileBytes` 在原生解码前拒绝已知超限，`RequireKnownIccProfileSize` 拒绝未知长度。裸 J2K、完整 metadata、ICC 内容有效性、颜色转换、帧完整性和原生分配仍独立判断。
 
 完整 GIF 容器现在提供扩展块及 ICC 的存储负载长度，可按精确预算准入；截断或尾部多余输入使两项事实保持未知，启用相应 strict-known 选项时会被拒绝。像素事实要求精确的 GIF87a 或 GIF89a 签名；非法版本的位深及通道数保持未知，`RejectUnknownPixelFormat` 会在 native 解码前拒绝。这些事实不验证 LZW 或 ICC 内容、展开后的分配量或解码后的颜色/精度。
 

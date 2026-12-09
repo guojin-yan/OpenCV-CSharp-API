@@ -7,6 +7,12 @@ function Assert-AvifIcc51HistoricalPackageScope([string]$RepositoryRoot, [string
     if ($Revision -cnotin $accepted) { throw 'Unreviewed historical package source identity.' }
     $scopes = @('src', 'Directory.Build.props', 'LICENSE', 'nuget', 'packaging/runtime/JYPPX.OpenCV.runtime', 'packaging/runtime/patches')
     $managed = @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Avif.cs', 'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs')
+    if (Test-Path -LiteralPath (Join-Path $RepositoryRoot 'packaging/codec/jp2-icc-5.1.0-evolution.json')) {
+        # The exact supplemental transition is verified by the AVIF verifier below.
+        # Original package/native bytes keep their original measurements.
+        $managed += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs',
+            'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jpeg2000.cs')
+    }
     & git -C $RepositoryRoot merge-base --is-ancestor $Revision HEAD 2>$null
     if ($LASTEXITCODE -ne 0) { throw 'Historical package source is not an ancestor of HEAD.' }
     & git -C $RepositoryRoot diff --quiet $Revision '446f711c3ba5f67a908a6a41083b16b4ab1bdfa9' -- src

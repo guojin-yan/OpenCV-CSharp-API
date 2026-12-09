@@ -1,0 +1,80 @@
+"""Project only the exact reviewed JP2 managed transition to immutable measurements."""
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import zipfile
+
+BASE = '8a0aafe2cd961858434addc64ed603f34ae1f59c'
+MANAGED = ['src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs',
+           'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jpeg2000.cs',
+           'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs',
+           'tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs']
+TOOLS = ['scripts/Test-AvifIcc51Evidence.py', 'scripts/TypedMatLifetime51Evidence.py']
+TABLE = 'packaging/codec/jp2-icc-5.1.0-evolution.json'
+
+
+def canonical(raw):return (raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n').rstrip()+'\n').encode()
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
+
+
+def transition(repo):
+    repo=Path(repo);table=json.loads((repo/TABLE).read_bytes())
+    if table['baselineCommit']!=BASE or table['historicalPackagesRebuilt'] or table['nativeSourceChanged']:
+        raise ValueError('Managed preflight transition identity or limits differ')
+    rows=table['managedInputs']+table['verifierInputs']
+    if [r['path'] for r in table['managedInputs']]!=MANAGED or [r['path'] for r in table['verifierInputs']]!=TOOLS:
+        raise ValueError('Exact reviewed managed/verifier scope required')
+    for row in rows:
+        current=canonical((repo/row['path']).read_bytes())
+        old=b'' if row['added'] else canonical(git(repo,'show',BASE+':'+row['path']))
+        if row['added']!=(row['path']==MANAGED[-1]) or sha(current)!=row['currentCanonicalSha256'] or sha(old)!=row['baselineCanonicalSha256']:
+            raise ValueError('Unreviewed preflight input: '+row['path'])
+    changed=git(repo,'diff','--name-only',BASE,'--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
+    added=git(repo,'ls-files','--others','--exclude-standard','--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
+    if sorted(set(changed+added))!=sorted(MANAGED):raise ValueError('Unreviewed managed/native/test transition')
+    return {r['path']:r for r in rows}
+
+
+def previous(repo,path,raw,rows=None):
+    rows=transition(repo) if rows is None else rows
+    if path not in rows:return raw
+    row=rows[path]
+    if sha(canonical(raw))!=row['currentCanonicalSha256']:raise ValueError('Current preflight input differs: '+path)
+    if row['added']:return None
+    return git(repo,'show',BASE+':'+path)
+
+
+def projected_sources(repo,scopes):
+    rows=transition(repo);paths=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*scopes).decode().splitlines()
+    result={}
+    for path in sorted(set(paths)):
+        raw=previous(repo,path,(Path(repo)/path).read_bytes(),rows)
+        if raw is not None:result[path]=raw
+    return result
+
+
+def assert_historical_managed(repo,commit):
+    scopes=['Directory.Build.props','src/OpenCvSharp','tests/OpenCvSharp.Tests']
+    current={n:canonical(b) for n,b in projected_sources(repo,scopes).items()}
+    raw=git(repo,'archive','--format=zip',commit,'--',*scopes)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:old={n:canonical(z.read(n)) for n in z.namelist() if not n.endswith('/')}
+    if current!=old:raise ValueError('Historical managed measurement differs from exact projected source')
+
+
+def snapshot(repo,scopes):
+    rows=[]
+    for path,raw in sorted(projected_sources(repo,scopes).items()):
+        data=raw if path.endswith('.jpg') else canonical(raw)
+        rows.append(path+'|'+str(len(data))+'|'+sha(data)+'\n')
+    return dict(paths=scopes,fileCount=len(rows),sha256=sha(''.join(rows).encode()))
+
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repository-root',type=Path,required=True)
+    p.add_argument('--snapshot-scopes-json');a=p.parse_args();repo=a.repository_root.resolve()
+    if a.snapshot_scopes_json:print(json.dumps(snapshot(repo,json.loads(a.snapshot_scopes_json))))
+    else:transition(repo);print('JP2_ICC_51_EXACT_HISTORY_OK managed_inputs=4 verifier_inputs=2 native_unchanged=true')

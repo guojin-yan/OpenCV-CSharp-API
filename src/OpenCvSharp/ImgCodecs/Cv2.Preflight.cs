@@ -269,9 +269,10 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                 int height;
                 PixelFacts pixelFacts;
                 bool isJp2 = IsJp2Container(data);
-                bool headerKnown = TryReadJpeg2000Facts(data, isJp2, out width, out height, out pixelFacts);
+                MetadataFacts metadataFacts;
+                bool headerKnown = TryReadJpeg2000Facts(data, isJp2, out width, out height, out pixelFacts, out metadataFacts);
                 return Result(isJp2 ? "jp2" : "j2k", width, height, headerKnown, 1, false, data.Length,
-                    default(MetadataFacts), pixelFacts);
+                    metadataFacts, pixelFacts);
             }
 
             if (data.Length >= 4 && ((data[0] == (byte)'I' && data[1] == (byte)'I' && data[2] == 42 && data[3] == 0) ||

@@ -1,6 +1,7 @@
 param(
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-    [int]$TimeoutSeconds = 120
+    [int]$TimeoutSeconds = 120,
+    [string]$BuildOutputRoot = ''
 )
 
 Set-StrictMode -Version Latest
@@ -37,6 +38,8 @@ $tiffTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/TiffDirectory
 if (-not (Test-Path -LiteralPath $tiffTestPath -PathType Leaf)) { throw 'TIFF directory admission tests are missing.' }
 $jpeg2000TestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/Jpeg2000HeaderPreflightTests.cs'
 if (-not (Test-Path -LiteralPath $jpeg2000TestPath -PathType Leaf)) { throw 'JPEG 2000 header admission tests are missing.' }
+$jp2IccTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs'
+if (-not (Test-Path -LiteralPath $jp2IccTestPath -PathType Leaf)) { throw 'JP2 ICC stored-byte admission tests are missing.' }
 $openExrTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/OpenExrHeaderPreflightTests.cs'
 if (-not (Test-Path -LiteralPath $openExrTestPath -PathType Leaf)) { throw 'OpenEXR first-header admission tests are missing.' }
 $bmpTestPath = Join-Path $repo 'tests/OpenCvSharp.Tests/ImgCodecs/BmpHeaderPreflightTests.cs'
@@ -58,7 +61,11 @@ if (@($manifest.frameworks).Count -ne 2 -or @($manifest.replacementBytes).Count 
 $frameworks = @('net8.0', 'net10.0')
 # A fresh checkout has no test SDK imports or assets file. Restore before the
 # timed executions so --no-restore cannot silently skip VSTest discovery.
-& $dotnetCommand.Source restore $project
+$buildArguments = @()
+if (-not [string]::IsNullOrWhiteSpace($BuildOutputRoot)) {
+    $buildArguments = @('--artifacts-path', [IO.Path]::GetFullPath($BuildOutputRoot))
+}
+& $dotnetCommand.Source restore $project @buildArguments
 if ($LASTEXITCODE -ne 0) { throw "Image preflight test restore failed with exit code $LASTEXITCODE." }
 foreach ($framework in $frameworks) {
     $resultsDirectory = Join-Path ([IO.Path]::GetTempPath()) ('opencv-preflight-tests-' + [Guid]::NewGuid().ToString('N'))
@@ -71,9 +78,9 @@ foreach ($framework in $frameworks) {
     $startInfo.RedirectStandardError = $true
     foreach ($argument in @(
             'test', $project, '-c', 'Release', '-f', $framework, '--no-restore',
-            '--filter', 'FullyQualifiedName~IdentifyDeterministicMutationCorpus|FullyQualifiedName~GifMetadataPreflightTests|FullyQualifiedName~AvifPrimaryItemPreflightTests|FullyQualifiedName~JpegMarkerPreflightTests|FullyQualifiedName~ApngFramePreflightTests|FullyQualifiedName~WebpContainerPreflightTests|FullyQualifiedName~TiffDirectoryPreflightTests|FullyQualifiedName~Jpeg2000HeaderPreflightTests|FullyQualifiedName~OpenExrHeaderPreflightTests|FullyQualifiedName~BmpHeaderPreflightTests|FullyQualifiedName~PngHeaderPreflightTests|FullyQualifiedName~PamHeaderPreflightTests|FullyQualifiedName~PnmHeaderPreflightTests|FullyQualifiedName~PfmHeaderPreflightTests|FullyQualifiedName~RadianceHdrPreflightTests|FullyQualifiedName~SunRasterPreflightTests',
+            '--filter', 'FullyQualifiedName~IdentifyDeterministicMutationCorpus|FullyQualifiedName~GifMetadataPreflightTests|FullyQualifiedName~AvifPrimaryItemPreflightTests|FullyQualifiedName~JpegMarkerPreflightTests|FullyQualifiedName~ApngFramePreflightTests|FullyQualifiedName~WebpContainerPreflightTests|FullyQualifiedName~TiffDirectoryPreflightTests|FullyQualifiedName~Jpeg2000HeaderPreflightTests|FullyQualifiedName~Jp2IccPreflightTests|FullyQualifiedName~OpenExrHeaderPreflightTests|FullyQualifiedName~BmpHeaderPreflightTests|FullyQualifiedName~PngHeaderPreflightTests|FullyQualifiedName~PamHeaderPreflightTests|FullyQualifiedName~PnmHeaderPreflightTests|FullyQualifiedName~PfmHeaderPreflightTests|FullyQualifiedName~RadianceHdrPreflightTests|FullyQualifiedName~SunRasterPreflightTests',
             '--results-directory', $resultsDirectory, '--logger', 'trx;LogFileName=preflight.trx',
-            '--logger', 'console;verbosity=minimal')) {
+            '--logger', 'console;verbosity=minimal') + $buildArguments) {
         [void]$startInfo.ArgumentList.Add($argument)
     }
 
@@ -301,6 +308,7 @@ foreach ($framework in $frameworks) {
             @{ Name = 'IdentifyDeterministicMutationCorpusAvifIccPreservesFactBoundaries'; Count = 1 })) {
         if (@($results | Where-Object { ([string]$_.testName).Contains($regression.Name) -and [string]$_.outcome -ceq 'Passed' }).Count -ne $regression.Count) { throw "AVIF ICC cases must actually pass on ${framework}: $($regression.Name)" }
     }
+    if (@($results | Where-Object { ([string]$_.testName).Contains('Jp2IccPreflightTests.') -and [string]$_.outcome -ceq 'Passed' }).Count -ne 37) { throw "All 37 JP2 ICC stored-byte cases must actually pass on $framework." }
     Write-Host "IMAGE_PREFLIGHT_MUTATION_FRAMEWORK_OK framework=$framework tests_passed=$($counters.passed) timeout_seconds=$TimeoutSeconds trx=$trxPath"
     $process.Dispose()
 }

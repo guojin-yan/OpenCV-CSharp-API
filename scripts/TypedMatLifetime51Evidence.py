@@ -105,13 +105,20 @@ def validate(record, files, repo):
     commit = record['managedSourceCommit']
     require(re.fullmatch('[0-9a-f]{40}', commit) and record['managedImplementationCommit'] == IMPLEMENTATION, 'Managed source identity required')
     subprocess.run(['git', '-C', str(repo), 'merge-base', '--is-ancestor', commit, 'HEAD'], check=True, capture_output=True)
-    for origin in [commit, IMPLEMENTATION]:
-        require(not git(repo, 'diff', '--name-only', origin, '--', 'Directory.Build.props', 'src/OpenCvSharp', 'tests/OpenCvSharp.Tests').strip(),
-                'Current managed source/tests differ from the measured package implementation')
-    require(record['generatorInputs'] == [row(n, canonical((repo/n).read_bytes())) for n in OWN], 'Executed measurement tooling differs')
+    if (repo/'packaging/codec/jp2-icc-5.1.0-evolution.json').is_file():
+        from ManagedPreflight51History import assert_historical_managed, previous, transition
+        history=transition(repo)
+        for origin in [commit, IMPLEMENTATION]:assert_historical_managed(repo,origin)
+        measured=lambda n:previous(repo,n,(repo/n).read_bytes(),history)
+    else:
+        for origin in [commit, IMPLEMENTATION]:
+            require(not git(repo, 'diff', '--name-only', origin, '--', 'Directory.Build.props', 'src/OpenCvSharp', 'tests/OpenCvSharp.Tests').strip(),
+                    'Current managed source/tests differ from the measured package implementation')
+        measured=lambda n:(repo/n).read_bytes()
+    require(record['generatorInputs'] == [row(n, canonical(measured(n))) for n in OWN], 'Executed measurement tooling differs')
     require(record['files'] == [row(n, raw) for n, raw in sorted(files.items())], 'Raw proof inventory differs')
     for name in OWN + TEST_INPUTS:
-        require(files['source/'+name] == canonical((repo/name).read_bytes()), 'Executed harness/test source differs: ' + name)
+        require(files['source/'+name] == canonical(measured(name)), 'Executed harness/test source differs: ' + name)
     require(record['testInputs'] == [row(n, files['source/'+n]) for n in TEST_INPUTS], 'Original test source binding differs')
     build = json.loads((repo/'packaging/runtime/opencv-5.1.0-source-build-evidence.json').read_bytes())
     native = [dict(name=x['name'], bytes=x['length'], sha256=x['sha256']) for x in next(p for p in build['wrapperProfiles'] if p['profile']=='full')['dlls']]

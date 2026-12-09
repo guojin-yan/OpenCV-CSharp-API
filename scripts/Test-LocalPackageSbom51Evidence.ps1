@@ -26,6 +26,9 @@ if ($record.sourceCommit -cne '39c73be01bb1a568d9db4051f75ca1516bdfae51') { thro
 # managed-only AVIF change requires its independent complete-source measurement.
 Assert-AvifIcc51HistoricalPackageScope $repo $record.sourceCommit
 $historicalInputs += $managedAvifInputs
+if (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evolution.json')) {
+    $historicalInputs += @('src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs', 'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jpeg2000.cs')
+}
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
 if (@($changedInputs | Where-Object { $_ -cnotin $historicalInputs }).Count -eq 0) {

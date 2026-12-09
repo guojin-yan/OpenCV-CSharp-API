@@ -39,6 +39,9 @@ def snapshot(files):
     return dict(paths=SCOPES,fileCount=len(rows),sha256=digest)
 @lru_cache(maxsize=2)
 def current(repo):
+    if (repo/'packaging/codec/jp2-icc-5.1.0-evolution.json').is_file():
+        from ManagedPreflight51History import projected_sources
+        return snapshot(projected_sources(repo,SCOPES))
     paths=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(paths)==len(set(paths)),'Duplicate source input')
     return snapshot({n:(repo/n).read_bytes() for n in paths})
@@ -56,13 +59,19 @@ def trx(raw):
 def validate(record,repo,files):
     require(record['status']=='verified-avif-primary-icc-managed-transition' and record['implementationCommit']==IMPLEMENTATION
             and record['beforeCommit']==BEFORE and record['limits']==LIMITS,'Exact AVIF transition scope required')
-    require(record['generatorInputs']==[row(canonical((repo/n).read_bytes()),n) for n in OWN],'Current evidence tooling differs')
+    evolved=(repo/'packaging/codec/jp2-icc-5.1.0-evolution.json').is_file()
+    if evolved:
+        from ManagedPreflight51History import previous,transition
+        history=transition(repo)
+        measured=lambda n:previous(repo,n,(repo/n).read_bytes(),history)
+    else:measured=lambda n:(repo/n).read_bytes()
+    require(record['generatorInputs']==[row(canonical(measured(n)),n) for n in OWN],'Current evidence tooling differs')
     require(record['managedSourceSet']==current(repo)==snapshot(archive(repo,IMPLEMENTATION,SCOPES)),'Current managed source differs from actual measured implementation')
     changed=git(repo,'diff','--name-only',ORIGINAL_BUILD,IMPLEMENTATION,'--','src/OpenCvSharp','tests/OpenCvSharp.Tests').decode().splitlines()
     require(sorted(changed)==CHANGED and record['changedManagedInputs']==CHANGED,'Unexpected managed transition input')
     require(record['files']==[row(b,n) for n,b in sorted(files.items())],'Actual AVIF proof file inventory differs')
     for path in CHANGED:
-        require(canonical(files['source/'+path])==canonical((repo/path).read_bytes()),'Measured managed/test source bytes differ')
+        require(canonical(files['source/'+path])==canonical(measured(path)),'Measured managed/test source bytes differ')
     for path in CHANGED[:2]:
         require(canonical(files['before/'+path])==canonical(git(repo,'show',BEFORE+':'+path)), 'Old parser source bytes differ')
     before_files=archive(repo,IMPLEMENTATION,['Directory.Build.props','global.json','src/OpenCvSharp','tests/OpenCvSharp.Tests'])

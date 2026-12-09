@@ -9,6 +9,8 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
             public int Components;
             public byte Descriptor;
             public int ComponentDescriptors;
+            public long IccBytes;
+            public bool IccKnown;
         }
 
         private static bool TryFindJp2Codestream(byte[] data, out int codestreamStart, out int codestreamEnd,
@@ -86,6 +88,7 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
         private static bool TryReadJp2Header(byte[] data, int offset, int end, out Jp2Header header)
         {
             header = default(Jp2Header);
+            header.IccKnown = true;
             bool sawImageHeader = false, sawComponentDepth = false;
             int descriptorCount = 0;
             while (offset < end)
@@ -113,6 +116,24 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
                     header.ComponentDescriptors = payload;
                     descriptorCount = next - payload;
                     sawComponentDepth = true;
+                }
+                else if (type == 0x636F6C72) // colr
+                {
+                    // Budget every stored profile, including additional colour specifications
+                    // that a decoder may ignore. Never parse or copy profile contents here.
+                    int size = next - payload;
+                    if (size < 3) header.IccKnown = false;
+                    else if (data[payload] == 2)
+                    {
+                        if (size == 3) header.IccKnown = false;
+                        else header.IccBytes += size - 3L;
+                    }
+                    else if (data[payload] == 1)
+                    {
+                        if (size != 7 && (size != 35 || ReadBe32(data, payload + 3) != 14))
+                            header.IccKnown = false;
+                    }
+                    else header.IccKnown = false;
                 }
                 offset = next;
             }

@@ -16,11 +16,12 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
         }
 
         private static bool TryReadJpeg2000Facts(byte[] data, bool isJp2, out int width, out int height,
-            out PixelFacts pixelFacts)
+            out PixelFacts pixelFacts, out MetadataFacts metadataFacts)
         {
             width = 0;
             height = 0;
             pixelFacts = new PixelFacts();
+            metadataFacts = default(MetadataFacts);
 
             int codestreamStart = 0;
             int codestreamEnd = data.Length;
@@ -35,6 +36,11 @@ namespace JYPPX.OpenCvSharp.ImgCodecs
             width = candidateWidth;
             height = candidateHeight;
             pixelFacts = candidatePixels;
+            if (isJp2 && header.IccKnown)
+            {
+                metadataFacts.IccProfileBytes = header.IccBytes;
+                metadataFacts.IccProfileSizeKnown = true;
+            }
             return true;
         }
 
