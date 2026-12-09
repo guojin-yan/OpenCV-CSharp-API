@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measured JP2 stored ICC preflight and package consumer evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "implementationCommit", "baselineCommit", "managedSourceSet", "managedPackage", "nativeReference", "historicalReferences", "generatorInputs", "files", "limits", "archive"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "status": {"const": "verified-jp2-stored-icc-managed-admission"},
+    "implementationCommit": {"const": "3e4538265372f0f5053e43e6d2c024bf49d32c89"},
+    "baselineCommit": {"const": "8a0aafe2cd961858434addc64ed603f34ae1f59c"},
+    "managedSourceSet": {"type": "object", "required": ["paths", "fileCount", "sha256"]},
+    "managedPackage": {"$ref": "#/$defs/file"},
+    "nativeReference": {"$ref": "#/$defs/file"},
+    "historicalReferences": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/file"}},
+    "generatorInputs": {"type": "array", "minItems": 14, "items": {"$ref": "#/$defs/file"}},
+    "files": {"type": "array", "minItems": 30, "items": {"$ref": "#/$defs/file"}},
+    "limits": {"type": "object", "minProperties": 10, "maxProperties": 10, "additionalProperties": {"const": false}},
+    "archive": {"$ref": "#/$defs/file"}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"], "properties": {
+    "path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }}}
+}

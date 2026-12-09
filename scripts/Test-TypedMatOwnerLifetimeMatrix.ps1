@@ -16,7 +16,15 @@ if ($LASTEXITCODE -ne 0 -or $commitType -cne 'commit') { throw 'Typed Mat owner/
 & git -C $repo merge-base --is-ancestor ([string]$evidence.sourceCommit) HEAD 2>$null
 if ($LASTEXITCODE -ne 0) { throw 'Typed Mat owner/lifetime source commit is not an ancestor of HEAD.' }
 & git -C $repo diff --quiet ([string]$evidence.sourceCommit) -- src/OpenCvSharp tests/OpenCvSharp.Tests
-if ($LASTEXITCODE -ne 0) { throw 'Typed Mat managed source or tests differ from the native lifetime evidence.' }
+if ($LASTEXITCODE -ne 0) {
+    if (-not(Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evolution.json'))) { throw 'Typed Mat managed source or tests differ from the native lifetime evidence.' }
+    . (Join-Path $repo 'scripts/ManagedPreflight51History.Common.ps1')
+    $null = Get-ManagedPreflight51HistoricalSourceSet -RepositoryRoot $repo -Scopes @('Directory.Build.props','src/OpenCvSharp','tests/OpenCvSharp.Tests')
+    $historicalPython = Get-Command python3,python -CommandType Application -ErrorAction SilentlyContinue | Where-Object {$_.Source -notmatch '[\\/]WindowsApps[\\/]'} | Select-Object -First 1
+    $historicalExe = if($null -ne $historicalPython){$historicalPython.Source}elseif($IsWindows){Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'}
+    & $historicalExe (Join-Path $repo 'scripts/ManagedPreflight51History.py') --repository-root $repo --historical-commit $evidence.sourceCommit
+    if($LASTEXITCODE -ne 0){throw 'Unreviewed source change after the historical Typed Mat measurement.'}
+}
 $frameworks = @('net46','net461','net462','net47','net471','net472','net48','net481','netcoreapp3.1','net5.0','net6.0','net7.0','net8.0','net9.0','net10.0')
 $rows = @($evidence.frameworks)
 if ($rows.Count -ne 15 -or (@($rows | ForEach-Object { [string]$_.framework }) -join '|') -cne ($frameworks -join '|')) { throw 'Typed Mat owner/lifetime matrix framework order drifted.' }

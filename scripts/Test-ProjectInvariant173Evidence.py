@@ -70,11 +70,23 @@ def validate(record, files, repo, inputs, fingerprint):
     require(len(declared)==len(set(declared))==173,'Executed guard declaration inventory differs')
     require(record['aggregateScript']==row('scripts/Test-ProjectInvariants.ps1',canonical(aggregate)), 'Aggregate binding differs')
     require(record['sourceSet']==fingerprint,'Whole executed source fingerprint differs')
+    evolved=(repo/'packaging/codec/jp2-icc-5.1.0-evolution.json').is_file()
+    if evolved:
+        from ManagedPreflight51History import transition,previous,assert_historical_managed
+        history=transition(repo)
     for name in EXECUTED:
-        require(matches_libpng_history(repo,'scripts/'+name,inputs['scripts/'+name]),
-                'Current executed validation tool changed after execution')
-    require(not git(repo,'diff','--name-only',COMMIT,'--','Directory.Build.props','src','tests','tools').strip(),
-            'Product source changed after the recorded complete suite')
+        path='scripts/'+name
+        if evolved and path in history:
+            require(canonical(previous(repo,path,(repo/path).read_bytes(),history))==canonical(inputs[path]),
+                    'Exact historical validation caller differs')
+        else:require(matches_libpng_history(repo,path,inputs[path]),'Current executed validation tool changed after execution')
+    if evolved:
+        assert_historical_managed(repo,COMMIT)
+        require(not git(repo,'diff','--name-only',COMMIT,'--','src/OpenCvSharp.Native','tools').strip(),
+                'Native/tool source changed after the recorded complete suite')
+    else:
+        require(not git(repo,'diff','--name-only',COMMIT,'--','Directory.Build.props','src','tests','tools').strip(),
+                'Product source changed after the recorded complete suite')
     receipt=json.loads(inputs['packaging/release/local-release-candidate-closeout.json'])
     require(receipt['SourceSet']['FileCount']==fingerprint['FileCount'] and receipt['SourceSet']['Sha256']==fingerprint['Sha256']
             and receipt['LocalValidation']['InvariantGuardCount']==173 and len(receipt['ExternalBlockers'])==9,

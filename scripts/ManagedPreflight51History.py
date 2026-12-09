@@ -11,8 +11,11 @@ MANAGED = ['src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs',
            'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jpeg2000.cs',
            'src/OpenCvSharp/ImgCodecs/Cv2.Preflight.cs',
            'tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs']
-TOOLS = ['scripts/Test-AvifIcc51Evidence.py', 'scripts/TypedMatLifetime51Evidence.py']
+TOOLS = ['scripts/Test-AvifIcc51Evidence.py', 'scripts/TypedMatLifetime51Evidence.py',
+         'scripts/AvifIcc51History.Common.ps1', 'scripts/Test-LocalPackageSbom51Evidence.ps1',
+         'scripts/Test-ProjectInvariant173Evidence.py']
 TABLE = 'packaging/codec/jp2-icc-5.1.0-evolution.json'
+TABLE_SHA256 = 'd0e47eeab62d5fe07571dcc616ae41ed1c3d6cc75f057bb658f3dac8fa33d22d'
 
 
 def canonical(raw):return (raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n').rstrip()+'\n').encode()
@@ -21,7 +24,9 @@ def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
 
 
 def transition(repo):
-    repo=Path(repo);table=json.loads((repo/TABLE).read_bytes())
+    repo=Path(repo);raw=(repo/TABLE).read_bytes()
+    if sha(canonical(raw))!=TABLE_SHA256:raise ValueError('Reviewed managed evolution table changed')
+    table=json.loads(raw)
     if table['baselineCommit']!=BASE or table['historicalPackagesRebuilt'] or table['nativeSourceChanged']:
         raise ValueError('Managed preflight transition identity or limits differ')
     rows=table['managedInputs']+table['verifierInputs']
@@ -75,6 +80,7 @@ def snapshot(repo,scopes):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repository-root',type=Path,required=True)
-    p.add_argument('--snapshot-scopes-json');a=p.parse_args();repo=a.repository_root.resolve()
+    p.add_argument('--snapshot-scopes-json');p.add_argument('--historical-commit');a=p.parse_args();repo=a.repository_root.resolve()
     if a.snapshot_scopes_json:print(json.dumps(snapshot(repo,json.loads(a.snapshot_scopes_json))))
-    else:transition(repo);print('JP2_ICC_51_EXACT_HISTORY_OK managed_inputs=4 verifier_inputs=2 native_unchanged=true')
+    elif a.historical_commit:assert_historical_managed(repo,a.historical_commit);print('JP2_ICC_51_HISTORICAL_SOURCE_OK')
+    else:transition(repo);print('JP2_ICC_51_EXACT_HISTORY_OK managed_inputs=4 verifier_inputs=5 native_unchanged=true')

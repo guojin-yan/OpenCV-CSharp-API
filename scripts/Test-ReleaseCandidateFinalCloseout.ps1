@@ -1057,6 +1057,17 @@ function Get-ExpectedEvidencePaths {
         "packaging/codec/avif-icc-5.1.0/evidence.zip",
         "scripts/Test-AvifIcc51Evidence.ps1",
         "scripts/Test-AvifIcc51Evidence.py",
+        "scripts/Jp2Icc51Evidence.py",
+        "scripts/Test-Jp2Icc51Evidence.ps1",
+        "scripts/ManagedPreflight51History.py",
+        "scripts/ManagedPreflight51History.Common.ps1",
+        "scripts/fixtures/jp2-icc51-consumer/Consumer.csproj",
+        "scripts/fixtures/jp2-icc51-consumer/Program.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs",
+        "packaging/codec/jp2-icc-5.1.0-evolution.json",
+        "packaging/codec/jp2-icc-5.1.0-evidence.json",
+        "packaging/codec/jp2-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/jp2-icc-5.1.0/evidence.zip",
         "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
         "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
@@ -2873,6 +2884,10 @@ function Test-Record {
     Assert-True -List $List -Condition ($revision.CurrentPerformance51Baseline.Path -ceq 'packaging/performance/perf-001-5.1.0-baseline.json' -and
         $revision.CurrentPerformance51Baseline.Sha256 -ceq $currentPerformanceHash -and $revision.HistoricalPerformanceRevision -ceq '5.0.0' -and
         -not $revision.CurrentPerformanceHistoricalComparisonClaimed) -Issue 'Final closeout 5.1 performance measurement boundary drifted'
+    Assert-True -List $List -Condition ($revision.CurrentJp2Icc51Evidence.Path -ceq 'packaging/codec/jp2-icc-5.1.0-evidence.json' -and
+        $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
+        -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentAvifIcc51Evidence.Path -ceq 'packaging/codec/avif-icc-5.1.0-evidence.json' -and
         $revision.CurrentAvifIcc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/avif-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAvifIcc51ManagedValidated -and -not $revision.CurrentAvifIcc51NativeValidated -and
@@ -3024,6 +3039,8 @@ if (-not $?) { throw 'Libpng default runtime evidence failed.' }
 if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 & (Join-Path $repo 'scripts/Test-HostedLibPng51X64Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
+& (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
 
@@ -3676,6 +3693,18 @@ Assert-FixtureRejected -Name 'missing AVIF ICC paired performance comparison' -E
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 
+Assert-FixtureRejected -Name 'JP2 managed admission removed' -ExpectedIssue 'JP2 ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentJp2Icc51ManagedValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'JP2 admission promoted to native rebuild' -ExpectedIssue 'JP2 ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentJp2Icc51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
 Assert-FixtureRejected -Name 'missing complete173 platform' -ExpectedIssue 'complete 173 source execution' -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json

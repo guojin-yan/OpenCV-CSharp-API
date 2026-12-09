@@ -1187,6 +1187,17 @@ function Get-Record {
         "packaging/codec/avif-icc-5.1.0/evidence.zip",
         "scripts/Test-AvifIcc51Evidence.ps1",
         "scripts/Test-AvifIcc51Evidence.py",
+        "scripts/Jp2Icc51Evidence.py",
+        "scripts/Test-Jp2Icc51Evidence.ps1",
+        "scripts/ManagedPreflight51History.py",
+        "scripts/ManagedPreflight51History.Common.ps1",
+        "scripts/fixtures/jp2-icc51-consumer/Consumer.csproj",
+        "scripts/fixtures/jp2-icc51-consumer/Program.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs",
+        "packaging/codec/jp2-icc-5.1.0-evolution.json",
+        "packaging/codec/jp2-icc-5.1.0-evidence.json",
+        "packaging/codec/jp2-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/jp2-icc-5.1.0/evidence.zip",
         "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
         "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
@@ -2757,6 +2768,10 @@ function Get-Record {
             CurrentPackagePeClosure51Validated = $true
             CurrentPerformance51Baseline = Get-FileEvidence -RelativePath "packaging/performance/perf-001-5.1.0-baseline.json"
             CurrentAvifIcc51Evidence = Get-FileEvidence -RelativePath "packaging/codec/avif-icc-5.1.0-evidence.json"
+            CurrentJp2Icc51Evidence = Get-FileEvidence -RelativePath "packaging/codec/jp2-icc-5.1.0-evidence.json"
+            CurrentJp2Icc51ManagedValidated = $true
+            CurrentJp2Icc51NativeRebuilt = $false
+            CurrentJp2Icc51CompleteMetadataValidated = $false
             CurrentAvifIcc51ManagedValidated = $true
             CurrentAvifIcc51NativeValidated = $false
             CurrentAvifIcc51OriginalNativeBuildPreserved = $true
