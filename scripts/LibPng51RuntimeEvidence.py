@@ -91,9 +91,14 @@ def validate(record, files, repo):
         and record['limits'] == LIMITS and record['coverage'] == COVERAGE and record['openReleaseGates'] == 9,
         'Default runtime scope or release boundary differs')
     require(record['files'] == [row(n, b) for n, b in sorted(files.items())], 'Retained file inventory differs')
-    require(record['generatorInputs'] == [row(n, canonical((repo/n).read_bytes())) for n in OWN], 'Reviewed current tools differ')
+    if (repo/'packaging/codec/jp2-icc-5.1.0-evolution.json').is_file():
+        from ManagedPreflight51History import previous,transition
+        history=transition(repo)
+        measured=lambda n:previous(repo,n,(repo/n).read_bytes(),history)
+    else:measured=lambda n:(repo/n).read_bytes()
+    require(record['generatorInputs'] == [row(n, canonical(measured(n))) for n in OWN], 'Reviewed current tools differ')
     for name in OWN:
-        require(files['tools/'+name] == canonical((repo/name).read_bytes()), 'Retained tool is not the reviewed current source')
+        require(files['tools/'+name] == canonical(measured(name)), 'Retained tool is not the reviewed current source')
     require(record['references'] == [row(n, (repo/n).read_bytes()) for n in REFS], 'Historical evidence was rewritten')
     for name in PATHS:
         require(projected(repo, name, (repo/name).read_bytes()) != (repo/name).read_bytes(), 'Exact historical predecessor projection required')

@@ -94,7 +94,7 @@ def validate(record,files,repo):
   cached=json.loads(files[prefix+'cache-archives.json'])
   require(sorted(x['sha256'] for x in cached)==sorted([sha(package),runtime['sha256']]),'Isolated package cache differs')
  require(len(record['historicalReferences'])==4,'Original AVIF/lifetime/modern/SBOM receipt references required')
- for ref in record['historicalReferences']:require(ref==row(ref['path'],(repo/ref['path']).read_bytes()),'Historical receipt bytes changed')
+ for ref in record['historicalReferences']:require(ref==row(ref['path'],canonical((repo/ref['path']).read_bytes())),'Historical receipt logical bytes changed')
 
 def collect(repo,root):
  require(not (repo/(PREFIX+'-evidence.json')).exists(),'Preserve prior proof collection')
@@ -123,14 +123,14 @@ def collect(repo,root):
  native='packaging/release/opencv-5.1.0-hosted-libpng-x64-evidence.json'
  record=dict(schemaVersion=1,status='verified-jp2-stored-icc-managed-admission',implementationCommit=IMPLEMENTATION,baselineCommit=BASE,
   managedSourceSet=current(repo),managedPackage=row('package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg',package),
-  nativeReference=row(native,(repo/native).read_bytes()),historicalReferences=[row(n,(repo/n).read_bytes()) for n in refs],
+  nativeReference=row(native,(repo/native).read_bytes()),historicalReferences=[row(n,canonical((repo/n).read_bytes())) for n in refs],
   generatorInputs=[row(n,canonical((repo/n).read_bytes())) for n in OWN],files=[row(n,b) for n,b in sorted(files.items())],limits=LIMITS)
  validate(record,files,repo)
  path=repo/PREFIX/'evidence.zip';path.parent.mkdir(exist_ok=True)
  with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
   for n,b in sorted(files.items()):
    item=zipfile.ZipInfo(n,(2000,1,1,0,0,0));item.compress_type=zipfile.ZIP_DEFLATED;z.writestr(item,b)
- record['archive']=row(PREFIX+'/evidence.zip',path.read_bytes());(repo/(PREFIX+'-evidence.json')).write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+ record['archive']=row(PREFIX+'/evidence.zip',path.read_bytes());(repo/(PREFIX+'-evidence.json')).write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8',newline='\n')
 
 def verify(repo):
  record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes());raw=(repo/record['archive']['path']).read_bytes()

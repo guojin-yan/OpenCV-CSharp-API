@@ -13,9 +13,9 @@ MANAGED = ['src/OpenCvSharp/ImgCodecs/Cv2.Preflight.Jp2.cs',
            'tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs']
 TOOLS = ['scripts/Test-AvifIcc51Evidence.py', 'scripts/TypedMatLifetime51Evidence.py',
          'scripts/AvifIcc51History.Common.ps1', 'scripts/Test-LocalPackageSbom51Evidence.ps1',
-         'scripts/Test-ProjectInvariant173Evidence.py']
+         'scripts/Test-ProjectInvariant173Evidence.py','scripts/LibPng51RuntimeEvidence.py']
 TABLE = 'packaging/codec/jp2-icc-5.1.0-evolution.json'
-TABLE_SHA256 = 'd0e47eeab62d5fe07571dcc616ae41ed1c3d6cc75f057bb658f3dac8fa33d22d'
+TABLE_SHA256 = '36ed9ad27a0c9632bc50a17704794d24eda748c07aee67f79b905d3a3ce332c1'
 
 
 def canonical(raw):return (raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n').rstrip()+'\n').encode()
@@ -83,4 +83,4 @@ if __name__=='__main__':
     p.add_argument('--snapshot-scopes-json');p.add_argument('--historical-commit');a=p.parse_args();repo=a.repository_root.resolve()
     if a.snapshot_scopes_json:print(json.dumps(snapshot(repo,json.loads(a.snapshot_scopes_json))))
     elif a.historical_commit:assert_historical_managed(repo,a.historical_commit);print('JP2_ICC_51_HISTORICAL_SOURCE_OK')
-    else:transition(repo);print('JP2_ICC_51_EXACT_HISTORY_OK managed_inputs=4 verifier_inputs=5 native_unchanged=true')
+    else:transition(repo);print('JP2_ICC_51_EXACT_HISTORY_OK managed_inputs=4 verifier_inputs=6 native_unchanged=true')
