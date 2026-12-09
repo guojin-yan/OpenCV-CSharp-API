@@ -62,8 +62,19 @@ function Assert-Performance51Record {
     $recordedSource = Get-Performance51RecordedSourceSet -Commit $Record.sourceCommit
     if (($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($recordedSource | ConvertTo-Json -Depth 5 -Compress)) { throw 'Recorded performance source manifest drifted.' }
     if ($RequireCurrentSource) {
-        & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($sourceSet.paths)
-        if ($LASTEXITCODE -ne 0 -or ($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($sourceSet | ConvertTo-Json -Depth 5 -Compress)) { throw 'Performance source inputs drifted.' }
+        if ($Record.sourceCommit -ceq '5b9b1e43ce7dfcea34f4d92dc5cd95f5950fd035' -and
+            (Test-Path -LiteralPath (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evolution.json'))) {
+            # Preserve the original AVIF before/after measurements. The supplemental
+            # JP2 receipt binds the exact managed change; it is not a new benchmark.
+            . (Join-Path $repo 'scripts/ManagedPreflight51History.Common.ps1')
+            $projected = Get-ManagedPreflight51HistoricalSourceSet -RepositoryRoot $repo -Scopes $sourceSet.paths
+            if (($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($projected | ConvertTo-Json -Depth 5 -Compress)) { throw 'Historical performance inputs differ from the exact reviewed JP2 projection.' }
+            $script:historicalJp2ProjectionUsed = $true
+        }
+        else {
+            & git -C $repo diff --quiet ([string]$Record.sourceCommit) -- @($sourceSet.paths)
+            if ($LASTEXITCODE -ne 0 -or ($Record.sourceInputSet | ConvertTo-Json -Depth 5 -Compress) -cne ($sourceSet | ConvertTo-Json -Depth 5 -Compress)) { throw 'Performance source inputs drifted.' }
+        }
     }
     $package = Get-Performance51Package -RepositoryRoot $repo -SourceCommit $Record.sourceCommit
     if (($Record.runtimePackage | ConvertTo-Json -Depth 8 -Compress) -cne ($package | ConvertTo-Json -Depth 8 -Compress)) { throw 'Performance package identity/payload drifted.' }
@@ -149,4 +160,7 @@ if (-not [string]::IsNullOrWhiteSpace($CandidatePath)) {
     Assert-Performance51Comparison -Baseline $baseline -Candidate $candidate -RepositoryRoot $repo
 }
 $comparisonComplete = -not [string]::IsNullOrWhiteSpace($CandidatePath)
+if (Get-Variable -Name historicalJp2ProjectionUsed -Scope Script -ErrorAction SilentlyContinue) {
+    Write-Host 'PERFORMANCE_51_JP2_SCOPE historical_measurement_preserved=true current_performance_measured=false'
+}
 Write-Host "PERFORMANCE_51_EVIDENCE_OK source=$($baseline.sourceCommit) runs=12 metrics=14 repetitions=3 iterations=100 dlls=43 negative_fixtures=$($negativeCases.Count + 3) same_version_comparison=$comparisonComplete historical_50_comparison=false"

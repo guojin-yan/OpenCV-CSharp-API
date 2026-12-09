@@ -11,7 +11,9 @@ OWN=['scripts/Jp2Icc51Evidence.py','scripts/Test-Jp2Icc51Evidence.ps1','scripts/
  'scripts/ManagedPreflight51History.Common.ps1','scripts/AvifIcc51History.Common.ps1',
  'scripts/Test-ModernApi51Evidence.ps1','scripts/Test-LocalPackageSbom51Evidence.ps1',
  'scripts/Test-ImagePreflightMutationCorpus.ps1','scripts/fixtures/jp2-icc51-consumer/Consumer.csproj',
- 'scripts/fixtures/jp2-icc51-consumer/Program.cs','scripts/Test-TypedMatOwnerLifetimeMatrix.ps1',PREFIX+'-evolution.json',PREFIX+'-evidence.schema.json']+TOOLS
+ 'scripts/fixtures/jp2-icc51-consumer/Program.cs','scripts/Test-TypedMatOwnerLifetimeMatrix.ps1',
+ 'scripts/Test-Performance51Evidence.ps1','packaging/performance/perf-001-avif-icc-5.1.0-before.json',
+ 'packaging/performance/perf-001-avif-icc-5.1.0-after.json',PREFIX+'-evolution.json',PREFIX+'-evidence.schema.json']+TOOLS
 OWN=list(dict.fromkeys(OWN))
 LIMITS=dict.fromkeys(['nativeRebuilt','historicalPackagesRebuilt','completeMetadataValidated','iccContentsValidated',
  'nativeAllocationBoundProven','allColourConversionValidated','rawJ2kIccValidated','completeCurrentInvariantSuiteClaimed',
