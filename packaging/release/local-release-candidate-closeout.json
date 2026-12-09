@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/a314c8ac2660e060",
-  "SourceIdentity": "sha256:a314c8ac2660e060905167e993ba9610714814b15e0ba4d4340dcbc8a7b9adef",
+  "CandidateId": "local-closeout/sha256/b167cd8bc00efbd0",
+  "SourceIdentity": "sha256:b167cd8bc00efbd0a512b7da6594ae8073b9c4558409b4cc6ba77954d5cd2627",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentLibPng51ReviewEvidence": {
@@ -101,6 +101,14 @@
     "CurrentJp2Icc51ManagedValidated": true,
     "CurrentJp2Icc51NativeRebuilt": false,
     "CurrentJp2Icc51CompleteMetadataValidated": false,
+    "CurrentTiffIcc51Evidence": {
+      "Path": "packaging/codec/tiff-icc-5.1.0-evidence.json",
+      "Sha256": "53d7b6f2b59a07c26ec0a78fc4f0ac7bbaadef0c08846727491de06afc558136",
+      "Length": 14214
+    },
+    "CurrentTiffIcc51ManagedValidated": true,
+    "CurrentTiffIcc51NativeRebuilt": false,
+    "CurrentTiffIcc51CompleteMetadataValidated": false,
     "CurrentAvifIcc51ManagedValidated": true,
     "CurrentAvifIcc51NativeValidated": false,
     "CurrentAvifIcc51OriginalNativeBuildPreserved": true,
@@ -440,8 +448,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4070,
-    "Sha256": "a314c8ac2660e060905167e993ba9610714814b15e0ba4d4340dcbc8a7b9adef",
+    "FileCount": 4080,
+    "Sha256": "b167cd8bc00efbd0a512b7da6594ae8073b9c4558409b4cc6ba77954d5cd2627",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5668,8 +5676,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "f314fc1252b69d5786b3fb99a124859fef4658f915ec7d6737e8eb34b72cc315",
-      "Length": 231942
+      "Sha256": "7325694e8946867d133107d261b2546c3ad3ceb0f548203f13241874e75dbae0",
+      "Length": 233093
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5988,8 +5996,8 @@
     },
     {
       "Path": "docs/articles/codec-preflight-and-limits.md",
-      "Sha256": "b9f47e6103d0c732b718ba4a06ebc8cb2ae795e53636d89d1d62a91718e73948",
-      "Length": 97329
+      "Sha256": "8f571e396a6525accd7624c821f2faea245c7b1e62a53e7a10f4307b7066ea82",
+      "Length": 99718
     },
     {
       "Path": "docs/articles/core-upstream-parity-guide.md",
@@ -6553,8 +6561,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "7ca15f3c4dc4d44bfc8cb449f7e51e11f32ba3f621a31bc1c256a1c539096286",
-      "Length": 48309
+      "Sha256": "be4bd26280b4cd1f54578b122bf524ecb25f911c09de3808a9e1083592176c1c",
+      "Length": 49072
     },
     {
       "Path": "docs/releases/README.md",
@@ -6598,8 +6606,8 @@
     },
     {
       "Path": "packaging/codec/image-format-policy.json",
-      "Sha256": "2bc52c7013c148d4d882a1975675c7fd79e71b4c95880b71d68349cb1a52fe10",
-      "Length": 7371
+      "Sha256": "30f9c807f0cc1dd178ca87877b3ed4350eab2f70c3b0c1d4e7a05596cf483603",
+      "Length": 7813
     },
     {
       "Path": "packaging/codec/image-format-policy.schema.json",
@@ -6645,6 +6653,26 @@
       "Path": "packaging/codec/jp2-icc-5.1.0/evidence.zip",
       "Sha256": "cdddcab505d62a6669314835ab3a6801537241e81a14292bc355c458fe09fccd",
       "Length": 12429466
+    },
+    {
+      "Path": "packaging/codec/tiff-icc-5.1.0-evidence.json",
+      "Sha256": "53d7b6f2b59a07c26ec0a78fc4f0ac7bbaadef0c08846727491de06afc558136",
+      "Length": 14214
+    },
+    {
+      "Path": "packaging/codec/tiff-icc-5.1.0-evidence.schema.json",
+      "Sha256": "41291aa9f44e80a35e57ed59de27256f9f3daf405cad54532371ca8623328716",
+      "Length": 1645
+    },
+    {
+      "Path": "packaging/codec/tiff-icc-5.1.0-evolution.json",
+      "Sha256": "47e1c82474d5849b52b5bcc54837a01f7bcdca59cc0f9b869c738ff1813d504a",
+      "Length": 2648
+    },
+    {
+      "Path": "packaging/codec/tiff-icc-5.1.0/evidence.zip",
+      "Sha256": "bdc0d2bea095adb0dacf760f7421c7fef8ba1cfa96ea80fee6901d0bb57fbc34",
+      "Length": 13134362
     },
     {
       "Path": "packaging/dnn/runtime-dnn-diagnostics-contract.json",
@@ -10153,8 +10181,8 @@
     },
     {
       "Path": "scripts/AvifIcc51History.Common.ps1",
-      "Sha256": "509b08b8eddf23911fc2ea978ac57a8d1228d3d8b697b9f6757ceee8d92669b9",
-      "Length": 2998
+      "Sha256": "ec0e6f830f238c241cc99ad4a2b52600ae4e19deec123b16baf896a56cf47677",
+      "Length": 3418
     },
     {
       "Path": "scripts/Build-AndroidRuntimeInput.ps1",
@@ -10858,8 +10886,8 @@
     },
     {
       "Path": "scripts/Jp2Icc51Evidence.py",
-      "Sha256": "a5f130f07cb904de81481715433ef0d9063d18ea159af6f1a4bd2a3461d609bd",
-      "Length": 13879
+      "Sha256": "ecd36f9a8580d5f930f08c44db013e092292eb75e0bfb5886054b70618fcf5bd",
+      "Length": 14211
     },
     {
       "Path": "scripts/LibPng51DefaultHistory.Common.ps1",
@@ -10933,8 +10961,8 @@
     },
     {
       "Path": "scripts/ManagedPreflight51History.py",
-      "Sha256": "3f82bd6656e808d7d72aebcbbc83c5c0ab252bb08bf007ea91ad091a3841e018",
-      "Length": 4740
+      "Sha256": "29f3c4fd9db1b204aba33e15dd272b5ab7de5f5f3a18ad10181d67c2d4d42256",
+      "Length": 5449
     },
     {
       "Path": "scripts/Measure-CapabilityProfileEvidence.ps1",
@@ -11178,8 +11206,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "a5f03776cca0da83317e673570cd274539d9ea0313fdec7567a4996278a94264",
-      "Length": 320856
+      "Sha256": "20fca474d88bbc05df949bd4333118a4804f48e9b8f8a725166708dbbe738ae9",
+      "Length": 321689
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -12003,8 +12031,8 @@
     },
     {
       "Path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
-      "Sha256": "df88d34dd12f830d16bba1c1f212f62d61c1eb6e52384f4675f4aa97fbd0b579",
-      "Length": 12468
+      "Sha256": "2123ed522cf812daeee5c81eeb575cadea99ec4f868daa80c22a9d3ade43fed7",
+      "Length": 12868
     },
     {
       "Path": "scripts/Test-ManagedPackageIsolatedArtifactSurface.ps1",
@@ -12208,8 +12236,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "5c2e6e8adf68271647a93725b17d7736c90a68123ae1f815549cbf3cd13ec78b",
-      "Length": 350790
+      "Sha256": "612fa647df29fdf50ade03f4c86a06eb09630ce9906436f79039525de1582883",
+      "Length": 353501
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12320,6 +12348,11 @@
       "Path": "scripts/Test-TextUpstreamMap.ps1",
       "Sha256": "6a3e2fff420c3d4e5fbe805c2072f31d8e8afbba0a72b8395977781701827322",
       "Length": 2890
+    },
+    {
+      "Path": "scripts/Test-TiffIcc51Evidence.ps1",
+      "Sha256": "b5d3b856333ed4a703aed05e02a7769cf21742f2342159fef30d3a3fe9419a0e",
+      "Length": 1031
     },
     {
       "Path": "scripts/Test-TrackingUpstreamMap.ps1",
@@ -12512,6 +12545,16 @@
       "Length": 2695
     },
     {
+      "Path": "scripts/TiffIcc51Evidence.py",
+      "Sha256": "5112d7fb7938e60f16c16d9a650bf4ab7b0202ba17969fe5d33abdcdf0351044",
+      "Length": 15490
+    },
+    {
+      "Path": "scripts/TiffIcc51History.py",
+      "Sha256": "8b29b2fa9a1c1d33521121576744a9346bf2273e820d846fb582c7f5011aea0e",
+      "Length": 5310
+    },
+    {
       "Path": "scripts/TypedMatLifetime51Evidence.py",
       "Sha256": "a312fde1af3654c4d0ea1306266343c4016ae858ab4f03c42657c3d5bc610dae",
       "Length": 27662
@@ -12550,6 +12593,16 @@
       "Path": "scripts/fixtures/libpng51-stream/stream_state.c",
       "Sha256": "8908a697e4b8e257ad71db98019c88e02797914f35cfbb4e6c18421a74267618",
       "Length": 2352
+    },
+    {
+      "Path": "scripts/fixtures/tiff-icc51-consumer/Consumer.csproj",
+      "Sha256": "d2a77aa47bc09f9b39477f22cdb6eb7192665f850a350dc125d1b08706e55a25",
+      "Length": 426
+    },
+    {
+      "Path": "scripts/fixtures/tiff-icc51-consumer/Program.cs",
+      "Sha256": "4dde0c6a46443e6b9ad0aec0cf5a35e2b5d0c6e8112a2e6693d902f99ad4fa64",
+      "Length": 4859
     },
     {
       "Path": "scripts/fixtures/typed-mat-lifetime51/Consumer.csproj",
@@ -13145,6 +13198,11 @@
       "Path": "tests/OpenCvSharp.Tests/ImgCodecs/Jp2IccPreflightTests.cs",
       "Sha256": "ec1a27088a08416f3681856affd355aa5b2a2eec1304e97b0562197ec9f5d2f5",
       "Length": 14806
+    },
+    {
+      "Path": "tests/OpenCvSharp.Tests/ImgCodecs/TiffIccPreflightTests.cs",
+      "Sha256": "79f90c6cfec095035579ec4690a0dead525b61e62e6b3620bf1920dda6c0cd20",
+      "Length": 13774
     },
     {
       "Path": "tests/OpenCvSharp.Tests/ImgProc/ImgProcRemainingParityTests.cs",

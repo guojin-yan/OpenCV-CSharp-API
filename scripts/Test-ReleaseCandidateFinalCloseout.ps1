@@ -1068,6 +1068,16 @@ function Get-ExpectedEvidencePaths {
         "packaging/codec/jp2-icc-5.1.0-evidence.json",
         "packaging/codec/jp2-icc-5.1.0-evidence.schema.json",
         "packaging/codec/jp2-icc-5.1.0/evidence.zip",
+        "scripts/TiffIcc51History.py",
+        "scripts/TiffIcc51Evidence.py",
+        "scripts/Test-TiffIcc51Evidence.ps1",
+        "scripts/fixtures/tiff-icc51-consumer/Consumer.csproj",
+        "scripts/fixtures/tiff-icc51-consumer/Program.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/TiffIccPreflightTests.cs",
+        "packaging/codec/tiff-icc-5.1.0-evolution.json",
+        "packaging/codec/tiff-icc-5.1.0-evidence.json",
+        "packaging/codec/tiff-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/tiff-icc-5.1.0/evidence.zip",
         "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
         "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
@@ -2888,6 +2898,10 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    Assert-True -List $List -Condition ($revision.CurrentTiffIcc51Evidence.Path -ceq 'packaging/codec/tiff-icc-5.1.0-evidence.json' -and
+        $revision.CurrentTiffIcc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/tiff-icc-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentTiffIcc51ManagedValidated -and -not $revision.CurrentTiffIcc51NativeRebuilt -and
+        -not $revision.CurrentTiffIcc51CompleteMetadataValidated) -Issue 'Final closeout TIFF ICC managed admission scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentAvifIcc51Evidence.Path -ceq 'packaging/codec/avif-icc-5.1.0-evidence.json' -and
         $revision.CurrentAvifIcc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/avif-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAvifIcc51ManagedValidated -and -not $revision.CurrentAvifIcc51NativeValidated -and
@@ -3041,6 +3055,8 @@ if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
+& (Join-Path $repo 'scripts/Test-TiffIcc51Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'Current TIFF ICC admission evidence failed.' }
 & (Join-Path $repo "scripts/New-ReleaseCandidateFinalCloseout.ps1") -RepositoryRoot $repo -Check
 if (-not $?) { throw "Final release closeout record freshness check failed." }
 
@@ -3703,6 +3719,30 @@ Assert-FixtureRejected -Name 'JP2 admission promoted to native rebuild' -Expecte
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentJp2Icc51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'TIFF managed admission removed' -ExpectedIssue 'TIFF ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTiffIcc51ManagedValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'TIFF admission promoted to native rebuild' -ExpectedIssue 'TIFF ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTiffIcc51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'TIFF admission promoted to complete metadata' -ExpectedIssue 'TIFF ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTiffIcc51CompleteMetadataValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'TIFF evidence hash drift' -ExpectedIssue 'TIFF ICC managed admission' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentTiffIcc51Evidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name 'missing complete173 platform' -ExpectedIssue 'complete 173 source execution' -Action {

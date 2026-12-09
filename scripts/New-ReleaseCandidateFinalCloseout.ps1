@@ -1198,6 +1198,16 @@ function Get-Record {
         "packaging/codec/jp2-icc-5.1.0-evidence.json",
         "packaging/codec/jp2-icc-5.1.0-evidence.schema.json",
         "packaging/codec/jp2-icc-5.1.0/evidence.zip",
+        "scripts/TiffIcc51History.py",
+        "scripts/TiffIcc51Evidence.py",
+        "scripts/Test-TiffIcc51Evidence.ps1",
+        "scripts/fixtures/tiff-icc51-consumer/Consumer.csproj",
+        "scripts/fixtures/tiff-icc51-consumer/Program.cs",
+        "tests/OpenCvSharp.Tests/ImgCodecs/TiffIccPreflightTests.cs",
+        "packaging/codec/tiff-icc-5.1.0-evolution.json",
+        "packaging/codec/tiff-icc-5.1.0-evidence.json",
+        "packaging/codec/tiff-icc-5.1.0-evidence.schema.json",
+        "packaging/codec/tiff-icc-5.1.0/evidence.zip",
         "packaging/performance/perf-001-avif-icc-5.1.0-before.json",
         "packaging/performance/perf-001-avif-icc-5.1.0-after.json",
         "packaging/performance/perf-001-5.1.0-baseline.json",
@@ -2772,6 +2782,10 @@ function Get-Record {
             CurrentJp2Icc51ManagedValidated = $true
             CurrentJp2Icc51NativeRebuilt = $false
             CurrentJp2Icc51CompleteMetadataValidated = $false
+            CurrentTiffIcc51Evidence = Get-FileEvidence -RelativePath "packaging/codec/tiff-icc-5.1.0-evidence.json"
+            CurrentTiffIcc51ManagedValidated = $true
+            CurrentTiffIcc51NativeRebuilt = $false
+            CurrentTiffIcc51CompleteMetadataValidated = $false
             CurrentAvifIcc51ManagedValidated = $true
             CurrentAvifIcc51NativeValidated = $false
             CurrentAvifIcc51OriginalNativeBuildPreserved = $true
