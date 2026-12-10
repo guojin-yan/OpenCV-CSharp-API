@@ -32,10 +32,12 @@ def git(repo,*args):return subprocess.check_output(['git','-C',str(repo),*args])
 def snapshot(files):
     rows=[row(n,canonical(b)) for n,b in sorted(files.items())]
     return dict(paths=SCOPES,fileCount=len(rows),sha256=sha(''.join(r['path']+'|'+str(r['bytes'])+'|'+r['sha256']+'\n' for r in rows).encode()))
-def current_sources(repo):
+def current_sources(repo,linux_rows=None):
+    if linux_rows is None:linux_rows=linux_transition(repo)
     names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(names)==len(set(names)),'Unique public-preview source inputs required')
-    return {n:(Path(repo)/n).read_bytes() for n in names}
+    values={n:prior_linux(repo,n,(Path(repo)/n).read_bytes(),linux_rows) for n in names}
+    return {n:b for n,b in values.items() if b is not None}
 class EvolutionRows(dict):
     linux_preview = None
 
@@ -65,21 +67,23 @@ def transition(repo,record=None):
         added=entry['path'] in MANAGED[1:]
         old=b'' if added else canonical(git(repo,'show',BASE+':'+entry['path']))
         require(entry['added'] is added and sha(old)==entry['baselineCanonicalSha256'] and
-          sha(canonical((repo/entry['path']).read_bytes()))==entry['currentCanonicalSha256'],'Unreviewed public preview input: '+entry['path'])
+          sha(canonical(prior_linux(repo,entry['path'],(repo/entry['path']).read_bytes(),linux_rows)))==entry['currentCanonicalSha256'],'Unreviewed public preview input: '+entry['path'])
     scopes=['Directory.Build.props','src','tests/OpenCvSharp.Tests']+BASELINES
     changed=git(repo,'diff','--name-only',BASE,'--',*scopes).decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--',*scopes).decode().splitlines()
-    require(sorted(set(changed+added))==sorted(MANAGED+BASELINES),'Unreviewed managed/native/API/test change after public preview baseline')
+    from DnnClassification51History import SOURCE as classification_source
+    require(sorted(set(changed+added))==sorted(set(MANAGED+BASELINES+classification_source)),'Unreviewed managed/native/API/test change after public preview baseline')
     if record is None:record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     require(record['status']=='verified-public-cv-mjpeg-file-preview' and record['baselineCommit']==BASE and
       record['implementationCommit']==IMPLEMENTATION and record['limits']==LIMITS,'Public file preview measurement or scope missing')
-    require(record['managedSourceSet']==snapshot(current_sources(repo))==archived_snapshot(str(repo),IMPLEMENTATION),
+    require(record['managedSourceSet']==snapshot(current_sources(repo,linux_rows))==archived_snapshot(str(repo),IMPLEMENTATION),
       'Current public-preview source differs from measured implementation')
     require(record['generatorInputs']==[row(n,canonical(prior_linux(repo,n,(repo/n).read_bytes(),linux_rows))) for n in OWN],'Current public-preview tools differ')
     result=EvolutionRows({e['path']:e for e in rows});result.linux_preview=linux_rows;return result
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
     raw=prior_linux(repo,path,raw,getattr(rows,'linux_preview',None))
+    if raw is None:return None
     if path not in rows:return raw
     entry=rows[path];require(sha(canonical(raw))==entry['currentCanonicalSha256'],'Public preview projection input changed: '+path)
     return None if entry['added'] else git(repo,'show',BASE+':'+path)

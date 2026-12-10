@@ -52,6 +52,8 @@ def transition(repo):
     changed=git(repo,'diff','--name-only',BASE,'--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--','Directory.Build.props','src','tests/OpenCvSharp.Tests').decode().splitlines()
     expected=set(MANAGED)
+    from DnnClassification51History import SOURCE as classification_source
+    expected.update(classification_source)
     if tiff is not None:
         from TiffIcc51History import MANAGED as tiff_managed
         expected.update(tiff_managed)

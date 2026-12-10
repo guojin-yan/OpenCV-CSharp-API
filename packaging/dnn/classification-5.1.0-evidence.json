@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-cpu-onnx-classification-preview",
+  "baselineCommit": "35757a031b37d350a03901b36e75a862c475549f",
+  "implementationCommit": "e72569cdb524f60f2ec4b82ae4ed3748803c118a",
+  "managedSourceSet": {
+    "paths": [
+      "Directory.Build.props",
+      "src/OpenCvSharp",
+      "tests/OpenCvSharp.Tests",
+      "compatibility/managed-public-api.txt",
+      "compatibility/managed-public-api-summary.json",
+      "compatibility/api-gap-inventory.json"
+    ],
+    "fileCount": 1066,
+    "sha256": "cc38999e7c6fb643aa3e9fe20366c347e890da85843e335285c99e7a2ca593d1"
+  },
+  "managedPackage": {
+    "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+    "bytes": 12100949,
+    "sha256": "ea7ca1308d2c027c59544a8231c9e9974a14a90fc393939fac64187d7adca4ac"
+  },
+  "candidateSpdx": {
+    "path": "spdx/managed.spdx.json",
+    "bytes": 29114,
+    "sha256": "7680ad7691070954187e4018d01e30a208d2b17250dafb55906be291968f6a1f"
+  },
+  "nativePackages": [
+    {
+      "path": "feed/JYPPX.OpenCV.runtime.win-x64.5.1.0.nupkg",
+      "bytes": 20425221,
+      "sha256": "c966ece8b9cf271ff1cdcba046df136ad80edd1e7fecb46c4f292ecac9fbaeb0",
+      "platform": "windows",
+      "profile": "full"
+    },
+    {
+      "path": "feed/JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.nupkg",
+      "bytes": 10524441,
+      "sha256": "490f77cccd0f3879b1d28a304aee82c19f098d9a0823cb7d581e08dcfae74be2",
+      "platform": "windows",
+      "profile": "mini"
+    },
+    {
+      "path": "feed/JYPPX.OpenCV.runtime.linux-x64.preview.5.1.0-libpng.8488544.nupkg",
+      "bytes": 59418925,
+      "sha256": "511aa65de006060a49d903031d048045652a03b4948c4947ee46bf42e7af11da",
+      "platform": "linux",
+      "profile": "full"
+    },
+    {
+      "path": "feed/JYPPX.OpenCV.runtime.linux-x64.preview.mini.5.1.0-libpng.8488544.nupkg",
+      "bytes": 34456317,
+      "sha256": "d97998e038ea449aa9e38e101ebe8cac581056947d92b06314cf174e68fda493",
+      "platform": "linux",
+      "profile": "mini"
+    }
+  ],
+  "nativeSource": {
+    "windows": {
+      "sourceCommit": "2b3942afbf7da13bb6526cd9146699acc734bf64",
+      "hostedRun": 48233730659
+    },
+    "linux": {
+      "baseCommit": "848854416a20954645a02cc3a51d0f3ac5ed04a4",
+      "worktreeInputsIncluded": true
+    }
+  },
+  "historicalReferences": [
+    {
+      "path": "packaging/video/async-public-5.1.0-evidence.json",
+      "bytes": 25865,
+      "sha256": "3664628b9130a75c840d78929ccb13e72a0c0fe1618d6db1df603dab112fecc2"
+    },
+    {
+      "path": "packaging/video/async-linux-5.1.0-evidence.json",
+      "bytes": 14310,
+      "sha256": "94a36f127199a58c5227d7446e7c7f20b191494fe659def09b12add27e0f3173"
+    }
+  ],
+  "generatorInputs": [
+    {
+      "path": "scripts/DnnClassification51History.py",
+      "bytes": 8074,
+      "sha256": "f67fd9e8dc445ba5f28fe677b0640ecd52c20cc31aa81f5d2bb9c338b5c954cb"
+    },
+    {
+      "path": "scripts/DnnClassification51Evidence.py",
+      "bytes": 21970,
+      "sha256": "9e32d52e85dd9bf0e4d554bf3f75e3169e37873edb80e6bd9addd9786f13c148"
+    },
+    {
+      "path": "scripts/Test-DnnClassification51Evidence.ps1",
+      "bytes": 1048,
+      "sha256": "5cbd1f0b29840d355a474cf987e47fdd3f0e18987828183bb66ab9b635d98173"
+    },
+    {
+      "path": "packaging/dnn/classification-5.1.0-evolution.json",
+      "bytes": 6139,
+      "sha256": "d28357703950e1e2bc5335da87524f4cc10d90b5f95beeda833c5cbd33578d52"
+    },
+    {
+      "path": "packaging/dnn/classification-5.1.0-evidence.schema.json",
+      "bytes": 8289,
+      "sha256": "567e5a9a64e52ed251d9e54647aba36c9eb00e77cc40be723b96d3c4717d1d34"
+    },
+    {
+      "path": "docs/articles/dnn-classification-preview.md",
+      "bytes": 4095,
+      "sha256": "4d8ac0ad542c7d1b6947108aead8ae73daf58a681b948fa9b3012a3bd96b7acd"
+    },
+    {
+      "path": "docs/articles/dnn-model-wrapper-adr.md",
+      "bytes": 3573,
+      "sha256": "95304108ad5fb84301e55ffd5965d962e8afc18abcd6a9a8a3bf30593ac9bdba"
+    },
+    {
+      "path": "compatibility/opencv-5.1.0/dnn-managed-classification-preview.json",
+      "bytes": 1139,
+      "sha256": "a0f6fc39b465a037f8f62e9484d03551a41992d5292e6c749b5bad598d28c21f"
+    },
+    {
+      "path": "scripts/fixtures/dnn-classification51-consumer/Consumer.csproj",
+      "bytes": 689,
+      "sha256": "5d24f35649931e4f8f57bbe877da312fc1946525ff741c6fa4d9cf9049eef600"
+    },
+    {
+      "path": "scripts/fixtures/dnn-classification51-consumer/Program.cs",
+      "bytes": 5338,
+      "sha256": "2fddb0428bc2cab4f72e0dfb56eed654bf0c3a99245dd10ba16cad4e30458b28"
+    },
+    {
+      "path": "scripts/Measure-DnnClassification51Consumers.py",
+      "bytes": 6037,
+      "sha256": "458418d73a6757faa4cb375d0aa3f43215ca185bb1e5b855f99b545560d4e75f"
+    },
+    {
+      "path": "scripts/AsyncLinux51History.py",
+      "bytes": 7098,
+      "sha256": "cc7073af0d9477df738d4076dc63b960ad1c610ef29dac4a6e221497bc88c453"
+    },
+    {
+      "path": "scripts/AsyncLinux51Evidence.py",
+      "bytes": 16641,
+      "sha256": "b0b3dd2e5b398329abd3fc31e0e914813871eb2ee051a8eda4c75cc729e032b7"
+    },
+    {
+      "path": "scripts/AsyncPublic51History.py",
+      "bytes": 6462,
+      "sha256": "771977297a7215bac429a52b6a5d303f8897e166ffdd8cd840fb673a909badc4"
+    },
+    {
+      "path": "scripts/AsyncPublic51Evidence.py",
+      "bytes": 19878,
+      "sha256": "30ac6197ba0dc156eab1c9173c246d4c17337d8da09ca65d1c3d510830ee816b"
+    },
+    {
+      "path": "scripts/AsyncQueue51History.py",
+      "bytes": 6005,
+      "sha256": "80e31cd92679550573ae54846320c2eadb10c825da8c805e813fc5a1824190a0"
+    },
+    {
+      "path": "scripts/AsyncVideo51History.py",
+      "bytes": 6310,
+      "sha256": "94e04edd949321bc6930f0248a04af11f370ac624790964c453e9ca8c21b2f35"
+    },
+    {
+      "path": "scripts/TiffIcc51History.py",
+      "bytes": 6668,
+      "sha256": "8333a7c0d0f33f60e6f8792ecc43e8ab2291a347296e4b6113917b751b5c208e"
+    },
+    {
+      "path": "scripts/ManagedPreflight51History.py",
+      "bytes": 5961,
+      "sha256": "afac7f5b4ad46e2dcd6204f1e30aed57c9dabbe04a1001bb6eb4202ea784affd"
+    },
+    {
+      "path": "scripts/AvifIcc51History.Common.ps1",
+      "bytes": 4497,
+      "sha256": "5928a53e2d1c2462b30b2d925a0b5366921e8eb286a0f9462a719d42c46749f5"
+    },
+    {
+      "path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
+      "bytes": 13932,
+      "sha256": "6d21e1b850783ad73719b557c147e72cdcc6f004becc72fa842de757e1a517b4"
+    }
+  ],
+  "files": [
+    {
+      "path": "api/additive-review.json",
+      "bytes": 4997,
+      "sha256": "fc1c69e517bbbec2997d500af3ee5215d48b89fb9d496ae762c6d336f8399133"
+    },
+    {
+      "path": "api/package-baseline-check.log",
+      "bytes": 178,
+      "sha256": "a05db759445c0256d767cd652d386dfb98c35f2293ae36e174067c9a1495cf39"
+    },
+    {
+      "path": "assemblies/net10.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2361344,
+      "sha256": "31ae29a12ef1f0b583853c9edf044215781e9e71b80b5712845425f175c66248"
+    },
+    {
+      "path": "assemblies/net10.0/OpenCvSharp.Tests.dll",
+      "bytes": 2136576,
+      "sha256": "f36a691d4606006f71e4f6714d2a22d8a1e494ed24cea345fcaf9d67ba710d06"
+    },
+    {
+      "path": "assemblies/net8.0/JYPPX.OpenCV.CSharp.API.dll",
+      "bytes": 2362880,
+      "sha256": "1d7085df15203f862b3312d815bcc57212a57b0ab718b5b15b16de0f681930a9"
+    },
+    {
+      "path": "assemblies/net8.0/OpenCvSharp.Tests.dll",
+      "bytes": 2136064,
+      "sha256": "115ae1bd616e88b0355ba93075ad93bafe2801e0bae74454405abc11f269da3b"
+    },
+    {
+      "path": "audit/live-inputs.json",
+      "bytes": 116022,
+      "sha256": "88b0f02db74e208ba599bee375c0ebceb3a8ed57980cf184d91e466778568979"
+    },
+    {
+      "path": "consumers/execution.json",
+      "bytes": 127793,
+      "sha256": "e2f0f53ff7d29bc2a0d96bba5eda680f7c994b04527548625d280a824efbe24e"
+    },
+    {
+      "path": "consumers/linux-full-net10.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "3dfdf56dcff7a49b452442920ab38037596ed13872ff02e2d3747b07668063cc"
+    },
+    {
+      "path": "consumers/linux-full-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/linux-full-net10.0/stderr.log",
+      "bytes": 126,
+      "sha256": "f6825ca9c5429bb0b02c6fd8549516641d0f80c8dc16c6a879552f1a24ee1e1d"
+    },
+    {
+      "path": "consumers/linux-full-net10.0/stdout.json",
+      "bytes": 4143,
+      "sha256": "931c4be8448074d1212d79468f56cdd2b0417cddada12bde426b252668b69fd4"
+    },
+    {
+      "path": "consumers/linux-full-net8.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "7ebae1a605caaf4d49143bbae355600bc8137d1ffe722a2bfcd1644b1c42cda9"
+    },
+    {
+      "path": "consumers/linux-full-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "b6c74050682dc3f9ecaa41f377050299e58866c66bb66d709d4836d3b57df6c7"
+    },
+    {
+      "path": "consumers/linux-full-net8.0/stderr.log",
+      "bytes": 126,
+      "sha256": "f6825ca9c5429bb0b02c6fd8549516641d0f80c8dc16c6a879552f1a24ee1e1d"
+    },
+    {
+      "path": "consumers/linux-full-net8.0/stdout.json",
+      "bytes": 4106,
+      "sha256": "615f507cdd80d352f03e2a06c2f779b32cd49b026ed44469a74f60a49a219642"
+    },
+    {
+      "path": "consumers/linux-mini-net10.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "dc3f26655c944b5705f9971d7e3b4471464bd6fe9ddb27d23a469d52606152d6"
+    },
+    {
+      "path": "consumers/linux-mini-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/linux-mini-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/linux-mini-net10.0/stdout.json",
+      "bytes": 2038,
+      "sha256": "2c852a2d14495f77e8cdbae743e623eeda997d19aaeb7e551c62de491bf874b8"
+    },
+    {
+      "path": "consumers/linux-mini-net8.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "5cc683eda94d5239fbc1299800f579ff68f6bfa615a4ccbe18aea0cd8f3ad895"
+    },
+    {
+      "path": "consumers/linux-mini-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "b6c74050682dc3f9ecaa41f377050299e58866c66bb66d709d4836d3b57df6c7"
+    },
+    {
+      "path": "consumers/linux-mini-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/linux-mini-net8.0/stdout.json",
+      "bytes": 2023,
+      "sha256": "1c10e99a4342f2406c0e0f29b121869f0846cc0cf124c6c60b26f8c11854f9e7"
+    },
+    {
+      "path": "consumers/windows-full-net10.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "f5a726e193510d1749254a9dd2aaae1832d369a75329836454d7e22aecd3e6fd"
+    },
+    {
+      "path": "consumers/windows-full-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/windows-full-net10.0/stderr.log",
+      "bytes": 127,
+      "sha256": "6dff2802cba14eaf27902468de04935b5275a1ee2f8a8a728b0af451488b6545"
+    },
+    {
+      "path": "consumers/windows-full-net10.0/stdout.json",
+      "bytes": 5811,
+      "sha256": "038e871e226ca32e34fc08ec862ee4cca0373156d115439b52e5bfd257859d72"
+    },
+    {
+      "path": "consumers/windows-full-net5.0/consumer.dll",
+      "bytes": 21504,
+      "sha256": "f6ea103cff7afdf70ad653e41bd153bcd1601f2627e7eefb53df302d76e78ef0"
+    },
+    {
+      "path": "consumers/windows-full-net5.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "b420182fd25ddd5601533af534786ce5ccc45189b25b7ab63e474601d2a5c583"
+    },
+    {
+      "path": "consumers/windows-full-net5.0/stderr.log",
+      "bytes": 127,
+      "sha256": "6dff2802cba14eaf27902468de04935b5275a1ee2f8a8a728b0af451488b6545"
+    },
+    {
+      "path": "consumers/windows-full-net5.0/stdout.json",
+      "bytes": 5774,
+      "sha256": "158c3c340775339cd9544b2bd9f8055a0668bfebcf94eeb0309ddb74405b4672"
+    },
+    {
+      "path": "consumers/windows-full-net6.0/consumer.dll",
+      "bytes": 21504,
+      "sha256": "3fc577524b9ac7f8a947eb698194dc61316e43a6cf46dcd66d724d61e550389c"
+    },
+    {
+      "path": "consumers/windows-full-net6.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "5267eb2c0b437b2cbe673786de56d35163ff014df581fa5d5d9f7d1bef2109d4"
+    },
+    {
+      "path": "consumers/windows-full-net6.0/stderr.log",
+      "bytes": 127,
+      "sha256": "76f51a88a9578144414c6201b7659122efd4f064230e90f0cb9cf6dae4f334c7"
+    },
+    {
+      "path": "consumers/windows-full-net6.0/stdout.json",
+      "bytes": 5774,
+      "sha256": "61724aa47fd4f8e4a3042abd414553a65a3391d540b6cd3e078cde134a59453b"
+    },
+    {
+      "path": "consumers/windows-full-net7.0/consumer.dll",
+      "bytes": 20992,
+      "sha256": "3c966ed2a8acf761d447530892ba9a42bc945a26f88bfa042c2e6a3c271a5acc"
+    },
+    {
+      "path": "consumers/windows-full-net7.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "e4c2174bfbefc278d855b917b7fd6f0590b24be193293584e5a6be93e24339c9"
+    },
+    {
+      "path": "consumers/windows-full-net7.0/stderr.log",
+      "bytes": 127,
+      "sha256": "6dff2802cba14eaf27902468de04935b5275a1ee2f8a8a728b0af451488b6545"
+    },
+    {
+      "path": "consumers/windows-full-net7.0/stdout.json",
+      "bytes": 5774,
+      "sha256": "3ee86e3891da54382a87e58cf2965f3f648ab7c62a01f41474d0ea605639d28b"
+    },
+    {
+      "path": "consumers/windows-full-net8.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "a0b8d21fea93912669085eb8398fe3a5d1fa3c815f1ce865a06782c11841d158"
+    },
+    {
+      "path": "consumers/windows-full-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "50981c8e514b788de11238d14d66a5e56db18e404f29576f91642cda3dba301e"
+    },
+    {
+      "path": "consumers/windows-full-net8.0/stderr.log",
+      "bytes": 127,
+      "sha256": "8d7b8f5276d30e60d69ec77e07906ab5302efb6d4dfd1a991387ec5745cb2c3d"
+    },
+    {
+      "path": "consumers/windows-full-net8.0/stdout.json",
+      "bytes": 5774,
+      "sha256": "f3edc05db15e1756245cfabfe94954ec9447c0753992d9ac55fab608c458e7d8"
+    },
+    {
+      "path": "consumers/windows-full-net9.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "eed8571da0e8bd1580bc51605d1ab6df02904f5fab211713bd99759a46a97f95"
+    },
+    {
+      "path": "consumers/windows-full-net9.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "980fee70e8dda9922a97b3aa8a7a49bff0923477722a8b98466c3873067101b5"
+    },
+    {
+      "path": "consumers/windows-full-net9.0/stderr.log",
+      "bytes": 127,
+      "sha256": "8d7b8f5276d30e60d69ec77e07906ab5302efb6d4dfd1a991387ec5745cb2c3d"
+    },
+    {
+      "path": "consumers/windows-full-net9.0/stdout.json",
+      "bytes": 5774,
+      "sha256": "93c52ec66f6494200cd09096f69ec9f80113aac3604586d0440fd29b9f31dd7d"
+    },
+    {
+      "path": "consumers/windows-full-netcoreapp3.1/consumer.dll",
+      "bytes": 21504,
+      "sha256": "320ee2032f915caa7f77b6cae673f79f73975ec107c275ae2724ae61ec2b5a44"
+    },
+    {
+      "path": "consumers/windows-full-netcoreapp3.1/runtimeconfig.json",
+      "bytes": 294,
+      "sha256": "aa82fe3e75e4590499d3997bbc4ba50986331e1bbc306b3ca69ee38d740b6833"
+    },
+    {
+      "path": "consumers/windows-full-netcoreapp3.1/stderr.log",
+      "bytes": 127,
+      "sha256": "a335723b3a6266a79086bcba015bfe86c4cc541d3fc9e596ecddae5687e9973a"
+    },
+    {
+      "path": "consumers/windows-full-netcoreapp3.1/stdout.json",
+      "bytes": 6026,
+      "sha256": "174966ae59fc8c0510dedda85a56c01054f44606aeec8c514dedb22c2f63c2dd"
+    },
+    {
+      "path": "consumers/windows-mini-net10.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "b66fd1e61ee7cc569c83ae4652f54789bad5a9cf8f9913e7ad74e62679e4570d"
+    },
+    {
+      "path": "consumers/windows-mini-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/windows-mini-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net10.0/stdout.json",
+      "bytes": 2694,
+      "sha256": "ef8e8b8d50d1dd07c769cb7eb3514e6864e8d988778e4a263ea7327b3274cec6"
+    },
+    {
+      "path": "consumers/windows-mini-net5.0/consumer.dll",
+      "bytes": 21504,
+      "sha256": "5a1b8a3b0e1f35066a24ffef7c53b58ece904758ef03b8f4b7cc3868696d2923"
+    },
+    {
+      "path": "consumers/windows-mini-net5.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "b420182fd25ddd5601533af534786ce5ccc45189b25b7ab63e474601d2a5c583"
+    },
+    {
+      "path": "consumers/windows-mini-net5.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net5.0/stdout.json",
+      "bytes": 2679,
+      "sha256": "50f5aea76bcd3b4bacc5a769cff270c627316152f21ed1514e70236254fa0899"
+    },
+    {
+      "path": "consumers/windows-mini-net6.0/consumer.dll",
+      "bytes": 21504,
+      "sha256": "76659769cc1d6f3a3f3ca8193880484c479242640adb00b1dbba05de581be66b"
+    },
+    {
+      "path": "consumers/windows-mini-net6.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "5267eb2c0b437b2cbe673786de56d35163ff014df581fa5d5d9f7d1bef2109d4"
+    },
+    {
+      "path": "consumers/windows-mini-net6.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net6.0/stdout.json",
+      "bytes": 2679,
+      "sha256": "ec3582f7e491402522f01b97b185de4a6ddfe9a0d072430d4660d4a7a57f5625"
+    },
+    {
+      "path": "consumers/windows-mini-net7.0/consumer.dll",
+      "bytes": 20992,
+      "sha256": "75c24a0b0de90209b353d08d384457eda4fc8a669fda2c36f58782d13cc53cf1"
+    },
+    {
+      "path": "consumers/windows-mini-net7.0/runtimeconfig.json",
+      "bytes": 287,
+      "sha256": "e4c2174bfbefc278d855b917b7fd6f0590b24be193293584e5a6be93e24339c9"
+    },
+    {
+      "path": "consumers/windows-mini-net7.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net7.0/stdout.json",
+      "bytes": 2679,
+      "sha256": "58bf5640676ca251ac7010684432129ca1e11c25ec8796184b1c54a61ed2fb6c"
+    },
+    {
+      "path": "consumers/windows-mini-net8.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "35fd5f9979106c52a9b41d0c459531fd90594836f520baf6bb8bfdff9f68bf90"
+    },
+    {
+      "path": "consumers/windows-mini-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "50981c8e514b788de11238d14d66a5e56db18e404f29576f91642cda3dba301e"
+    },
+    {
+      "path": "consumers/windows-mini-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net8.0/stdout.json",
+      "bytes": 2679,
+      "sha256": "53e1c308feaca01ea192a5641aa9d551a4e41a496893abb6822d4f256e3011c9"
+    },
+    {
+      "path": "consumers/windows-mini-net9.0/consumer.dll",
+      "bytes": 20480,
+      "sha256": "f8a3c96f090523370f2b72c3214dcbcd123bb377b45549dfca4450ceb5c973dc"
+    },
+    {
+      "path": "consumers/windows-mini-net9.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "980fee70e8dda9922a97b3aa8a7a49bff0923477722a8b98466c3873067101b5"
+    },
+    {
+      "path": "consumers/windows-mini-net9.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-net9.0/stdout.json",
+      "bytes": 2679,
+      "sha256": "28f3e3f070613d605a8ec8582edd38db0c5425afe96ba99ecd970b19a2addec5"
+    },
+    {
+      "path": "consumers/windows-mini-netcoreapp3.1/consumer.dll",
+      "bytes": 21504,
+      "sha256": "5112129e0996d555734920363ea14cb160479a968900557437b611496f9912dd"
+    },
+    {
+      "path": "consumers/windows-mini-netcoreapp3.1/runtimeconfig.json",
+      "bytes": 294,
+      "sha256": "aa82fe3e75e4590499d3997bbc4ba50986331e1bbc306b3ca69ee38d740b6833"
+    },
+    {
+      "path": "consumers/windows-mini-netcoreapp3.1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/windows-mini-netcoreapp3.1/stdout.json",
+      "bytes": 2777,
+      "sha256": "b30eec7d7953f957c7eb8058787e50bf5098e7f9362e8de53380740d275a59e6"
+    },
+    {
+      "path": "logs/api-generate.log",
+      "bytes": 178,
+      "sha256": "6190170b726d584491a8be24cb1447ba183e20b5ec4c51d507d7f025b6e0853e"
+    },
+    {
+      "path": "logs/consumer-build-initial-restore-error.log",
+      "bytes": 1533,
+      "sha256": "82713b97e3ea002b06328cce7f87210b112abec060138ea3159de9d83eabd47e"
+    },
+    {
+      "path": "logs/consumers-path-length-error.log",
+      "bytes": 1982,
+      "sha256": "1c68849a38fbd6f27389cb1f1600bbe2cd35b35efb063173d088d71b01cf1ce4"
+    },
+    {
+      "path": "logs/linux-container.json",
+      "bytes": 1903,
+      "sha256": "bf9e0f7477188ebe7ced97370c80cbf2d05e309120b131e324b76c958e997097"
+    },
+    {
+      "path": "logs/pack-initial-legacy-error.log",
+      "bytes": 5156,
+      "sha256": "997791758201203fdad92eac19575a345c79a39add92451502437d505d880c45"
+    },
+    {
+      "path": "logs/pack.log",
+      "bytes": 3419,
+      "sha256": "e275de01f08429e2f30b96dd900a927039c5a9c81cfc71a177344405f4a62f1e"
+    },
+    {
+      "path": "logs/test-build.log",
+      "bytes": 84,
+      "sha256": "25dbca2440e5580df37b2671281f3fc506bfeeef2c2b78265425225302121413"
+    },
+    {
+      "path": "measurement-tool.raw.py",
+      "bytes": 6037,
+      "sha256": "458418d73a6757faa4cb375d0aa3f43215ca185bb1e5b855f99b545560d4e75f"
+    },
+    {
+      "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+      "bytes": 12100949,
+      "sha256": "ea7ca1308d2c027c59544a8231c9e9974a14a90fc393939fac64187d7adca4ac"
+    },
+    {
+      "path": "review-tools/compatibility/opencv-5.1.0/dnn-managed-classification-preview.json",
+      "bytes": 1139,
+      "sha256": "a0f6fc39b465a037f8f62e9484d03551a41992d5292e6c749b5bad598d28c21f"
+    },
+    {
+      "path": "review-tools/docs/articles/dnn-classification-preview.md",
+      "bytes": 4095,
+      "sha256": "4d8ac0ad542c7d1b6947108aead8ae73daf58a681b948fa9b3012a3bd96b7acd"
+    },
+    {
+      "path": "review-tools/docs/articles/dnn-model-wrapper-adr.md",
+      "bytes": 3573,
+      "sha256": "95304108ad5fb84301e55ffd5965d962e8afc18abcd6a9a8a3bf30593ac9bdba"
+    },
+    {
+      "path": "review-tools/packaging/dnn/classification-5.1.0-evidence.schema.json",
+      "bytes": 8289,
+      "sha256": "567e5a9a64e52ed251d9e54647aba36c9eb00e77cc40be723b96d3c4717d1d34"
+    },
+    {
+      "path": "review-tools/packaging/dnn/classification-5.1.0-evolution.json",
+      "bytes": 6139,
+      "sha256": "d28357703950e1e2bc5335da87524f4cc10d90b5f95beeda833c5cbd33578d52"
+    },
+    {
+      "path": "review-tools/scripts/AsyncLinux51Evidence.py",
+      "bytes": 16641,
+      "sha256": "b0b3dd2e5b398329abd3fc31e0e914813871eb2ee051a8eda4c75cc729e032b7"
+    },
+    {
+      "path": "review-tools/scripts/AsyncLinux51History.py",
+      "bytes": 7098,
+      "sha256": "cc7073af0d9477df738d4076dc63b960ad1c610ef29dac4a6e221497bc88c453"
+    },
+    {
+      "path": "review-tools/scripts/AsyncPublic51Evidence.py",
+      "bytes": 19878,
+      "sha256": "30ac6197ba0dc156eab1c9173c246d4c17337d8da09ca65d1c3d510830ee816b"
+    },
+    {
+      "path": "review-tools/scripts/AsyncPublic51History.py",
+      "bytes": 6462,
+      "sha256": "771977297a7215bac429a52b6a5d303f8897e166ffdd8cd840fb673a909badc4"
+    },
+    {
+      "path": "review-tools/scripts/AsyncQueue51History.py",
+      "bytes": 6005,
+      "sha256": "80e31cd92679550573ae54846320c2eadb10c825da8c805e813fc5a1824190a0"
+    },
+    {
+      "path": "review-tools/scripts/AsyncVideo51History.py",
+      "bytes": 6310,
+      "sha256": "94e04edd949321bc6930f0248a04af11f370ac624790964c453e9ca8c21b2f35"
+    },
+    {
+      "path": "review-tools/scripts/AvifIcc51History.Common.ps1",
+      "bytes": 4497,
+      "sha256": "5928a53e2d1c2462b30b2d925a0b5366921e8eb286a0f9462a719d42c46749f5"
+    },
+    {
+      "path": "review-tools/scripts/DnnClassification51Evidence.py",
+      "bytes": 21970,
+      "sha256": "9e32d52e85dd9bf0e4d554bf3f75e3169e37873edb80e6bd9addd9786f13c148"
+    },
+    {
+      "path": "review-tools/scripts/DnnClassification51History.py",
+      "bytes": 8074,
+      "sha256": "f67fd9e8dc445ba5f28fe677b0640ecd52c20cc31aa81f5d2bb9c338b5c954cb"
+    },
+    {
+      "path": "review-tools/scripts/ManagedPreflight51History.py",
+      "bytes": 5961,
+      "sha256": "afac7f5b4ad46e2dcd6204f1e30aed57c9dabbe04a1001bb6eb4202ea784affd"
+    },
+    {
+      "path": "review-tools/scripts/Measure-DnnClassification51Consumers.py",
+      "bytes": 6037,
+      "sha256": "458418d73a6757faa4cb375d0aa3f43215ca185bb1e5b855f99b545560d4e75f"
+    },
+    {
+      "path": "review-tools/scripts/Test-DnnClassification51Evidence.ps1",
+      "bytes": 1048,
+      "sha256": "5cbd1f0b29840d355a474cf987e47fdd3f0e18987828183bb66ab9b635d98173"
+    },
+    {
+      "path": "review-tools/scripts/Test-LocalPackageSbom51Evidence.ps1",
+      "bytes": 13932,
+      "sha256": "6d21e1b850783ad73719b557c147e72cdcc6f004becc72fa842de757e1a517b4"
+    },
+    {
+      "path": "review-tools/scripts/TiffIcc51History.py",
+      "bytes": 6668,
+      "sha256": "8333a7c0d0f33f60e6f8792ecc43e8ab2291a347296e4b6113917b751b5c208e"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/dnn-classification51-consumer/Consumer.csproj",
+      "bytes": 689,
+      "sha256": "5d24f35649931e4f8f57bbe877da312fc1946525ff741c6fa4d9cf9049eef600"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/dnn-classification51-consumer/Program.cs",
+      "bytes": 5338,
+      "sha256": "2fddb0428bc2cab4f72e0dfb56eed654bf0c3a99245dd10ba16cad4e30458b28"
+    },
+    {
+      "path": "source/compatibility/api-gap-inventory.json",
+      "bytes": 22299,
+      "sha256": "6c63ca91a299f36a293e2f6ae30121b802bb6e3ce6cb5758067ce5b0610c7751"
+    },
+    {
+      "path": "source/compatibility/managed-public-api-summary.json",
+      "bytes": 4653,
+      "sha256": "1f41c930422d52696c661c1c13111ab86a719fe12318339e9dac7cdba3ce0b01"
+    },
+    {
+      "path": "source/compatibility/managed-public-api.txt",
+      "bytes": 1155358,
+      "sha256": "1f14788cca3f2f8f9f95a686809442edfe31477c44d22c9d9b1f5ff926b820af"
+    },
+    {
+      "path": "source/src/OpenCvSharp/Dnn/DnnClassificationModel.cs",
+      "bytes": 7801,
+      "sha256": "04ec201e29bf91bb7899911757fdf82afb46c1bef0a5af62e37a26de7876fd74"
+    },
+    {
+      "path": "source/src/OpenCvSharp/Dnn/DnnClassificationTypes.cs",
+      "bytes": 9770,
+      "sha256": "dafa900c410db2eba9bae7b31ba5a32bba444cfe52e6de55398f6132150e274b"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/Dnn/DnnClassificationModelTests.cs",
+      "bytes": 13618,
+      "sha256": "b646a2b7a9edaaf2de6c5680331b0aeadf0f5b13e274353913c4ec77a7eb599c"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.README.md",
+      "bytes": 923,
+      "sha256": "df9950dee5883c5e5186dbb230d451c006c32ade1b7bfcc0dae744c58721a192"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.onnx.base64",
+      "bytes": 253,
+      "sha256": "bd1ed8ac3854cfde715a514e069c9a541a22b6d29c462256860c1e54a3f8afb1"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-classification-flatten.py",
+      "bytes": 1618,
+      "sha256": "106e37a2ba1c989cdaed895d7990a97c21b09c991e66c2183116d169d5af1da1"
+    },
+    {
+      "path": "source/tests/OpenCvSharp.Tests/OpenCvSharp.Tests.csproj",
+      "bytes": 1361,
+      "sha256": "9d0078080c4d35e3e7f8d28fe5a3ccb2a0971e3fb2ce69f14fb8de163a966734"
+    },
+    {
+      "path": "spdx/managed.spdx.json",
+      "bytes": 29114,
+      "sha256": "7680ad7691070954187e4018d01e30a208d2b17250dafb55906be291968f6a1f"
+    },
+    {
+      "path": "tests/classification-linux-net10.0/stdout.log",
+      "bytes": 324,
+      "sha256": "83d3e4168f402212ed1bc6b5fc45fb9bb241e19ec61ea82e2bd828c17713257e"
+    },
+    {
+      "path": "tests/classification-linux-net10.0/tests.trx",
+      "bytes": 27812,
+      "sha256": "1dde0a7fd8851238c6905cba33941b1e8ce4e7b02db2f0d2e44154be4e6b07d9"
+    },
+    {
+      "path": "tests/classification-linux-net8.0/stdout.log",
+      "bytes": 322,
+      "sha256": "c8a15ef76baf96789314b520a16e227943db86e45150f2d99e102a18c59314ef"
+    },
+    {
+      "path": "tests/classification-linux-net8.0/tests.trx",
+      "bytes": 27775,
+      "sha256": "145a4b9c358149dc868cd938403e6ca67f617935cdeb51f150b8144a608e9ad0"
+    },
+    {
+      "path": "tests/classification-windows-net10.0/stdout.log",
+      "bytes": 426,
+      "sha256": "21a41bf9149772e1047c2bbab97041c3123ccc8bb2658766d1f41167d25e742a"
+    },
+    {
+      "path": "tests/classification-windows-net10.0/tests.trx",
+      "bytes": 30930,
+      "sha256": "5ab890a69c608c2c9e5a574adfb4995c4285a1d305bca7abfb46967ab47f8583"
+    },
+    {
+      "path": "tests/classification-windows-net8.0/stdout.log",
+      "bytes": 424,
+      "sha256": "cf16ea4c8c224967c8e85ae91ea4647c2324d26d6483bafd72ef744810de8e0c"
+    },
+    {
+      "path": "tests/classification-windows-net8.0/tests.trx",
+      "bytes": 30893,
+      "sha256": "a7096bca3fe77ab863ec25273119306ded719ec74259eb3535b68d83c8d687de"
+    },
+    {
+      "path": "tests/dnn-regression-linux-net10.0/stdout.log",
+      "bytes": 324,
+      "sha256": "8b183b89b40293a01e99def9ddb76e0469c331029534eaca746a0e8c528a9baf"
+    },
+    {
+      "path": "tests/dnn-regression-linux-net10.0/tests.trx",
+      "bytes": 59794,
+      "sha256": "168ed8ae63557bb058291e441944070cd868ed98c8b1d8b30decf55fa7e0d993"
+    },
+    {
+      "path": "tests/dnn-regression-linux-net8.0/stdout.log",
+      "bytes": 322,
+      "sha256": "3ab3113422b0f93b93756a4c740c0675a32b5a750a3f4c26838268ce6a2a0cf5"
+    },
+    {
+      "path": "tests/dnn-regression-linux-net8.0/tests.trx",
+      "bytes": 59711,
+      "sha256": "4bd20ca90fcdbd451eef2cceb396b8a598a79703456c694f88b2687d4aa78b2b"
+    },
+    {
+      "path": "tests/dnn-regression-windows-net10.0/stdout.log",
+      "bytes": 426,
+      "sha256": "a10998b619b219efe073ae5ba6addd9410faa00461b95526ff29fc81726cb9bc"
+    },
+    {
+      "path": "tests/dnn-regression-windows-net10.0/tests.trx",
+      "bytes": 66793,
+      "sha256": "4974b65696e495ebcd5651e9fc610de912b07e4608a6edb5107078a91ebc05a8"
+    },
+    {
+      "path": "tests/dnn-regression-windows-net8.0/stdout.log",
+      "bytes": 424,
+      "sha256": "691dacf5adccecb7b95098fca80d679b7479a94d43c319cfe33ecfe8e4b0560d"
+    },
+    {
+      "path": "tests/dnn-regression-windows-net8.0/tests.trx",
+      "bytes": 66710,
+      "sha256": "0fd47af81f9a4a384cd9cce627a2268c667f795d9f6b2963f917df617fa75b73"
+    },
+    {
+      "path": "tests/execution.json",
+      "bytes": 11809,
+      "sha256": "6abedcd285bc846802c0551f08704eb38ca8b875d4d98d2e13bdd1701df2c527"
+    }
+  ],
+  "coverage": {
+    "managedFrameworks": 15,
+    "modernFrameworks": 7,
+    "legacyFrameworks": 8,
+    "addedTypes": 6,
+    "addedMembers": 29,
+    "managedPublicTypes": 659,
+    "managedPublicMembers": 7073,
+    "namespaces": 41,
+    "nativeAbiVersion": 1,
+    "windowsConsumers": 14,
+    "linuxConsumers": 4,
+    "fullConsumers": 9,
+    "miniNegativeConsumers": 9,
+    "successfulInferences": 306,
+    "scoreComparisons": 1809,
+    "nonFiniteBatchesRejected": 27,
+    "loadedNativeFiles": 225,
+    "isolatedCacheArchives": 36,
+    "classificationTestsPerExecution": 18,
+    "dnnTestsPerExecution": 41,
+    "packageTestExecutions": 8,
+    "regressionIncludesClassification": true
+  },
+  "limits": {
+    "stableApiPromoted": false,
+    "nativeRebuilt": false,
+    "upstreamModelHandleBound": false,
+    "detectionImplemented": false,
+    "segmentationImplemented": false,
+    "gpuNpuValidated": false,
+    "quantizationValidated": false,
+    "arbitraryModelAccuracyProven": false,
+    "allRidsValidated": false,
+    "allTfmsNativeExecuted": false,
+    "producerIsolationClaimed": false,
+    "completeCurrentInvariantSuiteClaimed": false,
+    "finalSbomApproved": false,
+    "publicationAllowed": false
+  },
+  "archive": {
+    "path": "packaging/dnn/classification-5.1.0/evidence.zip",
+    "bytes": 15065277,
+    "sha256": "2c20a69df4be2de24f7a675d1e6a47727f4fb4d9ed1819ec5bcec4ba124b99f0"
+  }
+}

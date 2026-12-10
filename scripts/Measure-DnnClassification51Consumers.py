@@ -24,7 +24,7 @@ def measure(repo, work):
                     '<?xml version="1.0" encoding="utf-8"?>\n<configuration><packageSources><clear/>'
                     '<add key="candidate" value="' + str(feed) + '"/></packageSources>'
                     '<fallbackPackageFolders><clear/></fallbackPackageFolders></configuration>\n', encoding='utf-8')
-                output, cache = work / 'consumer-build' / label, work / 'consumer-nuget' / label
+                output, cache = work / 'consumer-build' / label, work / 'n' / str(len(rows))
                 package = 'JYPPX.OpenCV.runtime.' + ('win-x64' if platform == 'windows' else 'linux-x64.preview')
                 if profile == 'mini': package += '.mini'
                 version = '5.1.0' if platform == 'windows' else '5.1.0-libpng.8488544'
@@ -33,6 +33,7 @@ def measure(repo, work):
                 env.pop('RestoreFallbackFolders', None)
                 command = ['dotnet', 'build', str(source / 'Consumer.csproj'), '-c', 'Release', '-f', tfm,
                            '--artifacts-path', str(output), '-p:TargetFrameworks=' + tfm,
+                           '-p:SelfContained=false',
                            '-p:RuntimeIdentifier=' + ('win-x64' if platform == 'windows' else 'linux-x64'),
                            '-p:ClassificationRuntimePackageId=' + package, '-p:ClassificationRuntimePackageVersion=' + version,
                            '-p:RestorePackagesPath=' + str(cache), '-p:RestoreFallbackFolders=', '-p:NuGetAudit=false']
@@ -61,6 +62,7 @@ def measure(repo, work):
                 expected = sorted([digest(feed / 'JYPPX.OpenCV.CSharp.API.5.1.0.nupkg'), digest(feed / (package + '.' + version + '.nupkg'))])
                 assert len(archives) == 2 and sorted(a['sha256'] for a in archives) == expected
                 rows.append(dict(platform=platform, profile=profile, framework=tfm, sourceCommit=commit,
+                                 measurementToolSha256=digest(Path(__file__)),
                                  buildCommand=command, command=run, buildExitCode=build.returncode,
                                  consumerExitCode=result.returncode, outputs=stdout, cachedArchives=archives,
                                  consumerPath=assembly.relative_to(work).as_posix(),

@@ -69,6 +69,8 @@ def transition(repo,record=None):
     changed=git(repo,'diff','--name-only',BASE,'--',*scopes).decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--',*scopes).decode().splitlines()
     expected=set(MANAGED)
+    from DnnClassification51History import SOURCE as classification_source
+    expected.update(classification_source)
     if public_rows is not None:
         from AsyncPublic51History import MANAGED as public_managed
         expected.update(public_managed)

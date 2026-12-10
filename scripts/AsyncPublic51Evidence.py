@@ -41,7 +41,7 @@ def validate(record, files, repo):
     history=transition(repo, record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())], 'Public proof inventory differs')
     for n in MANAGED+BASELINES:
-        require(files['source/'+n]==canonical((repo/n).read_bytes())==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
+        require(files['source/'+n]==canonical(prior_linux(repo,n,(repo/n).read_bytes(),history.linux_preview))==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
                 'Measured public implementation/API source differs')
     for n in OWN:
         require(files['review-tools/'+n]==canonical(prior_linux(repo,n,(repo/n).read_bytes(),history.linux_preview)), 'Measured public review input differs: '+n)

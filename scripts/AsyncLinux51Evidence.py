@@ -26,11 +26,12 @@ def original(repo,path):
 
 def validate(record,files,repo):
     require(record['schemaVersion']==1 and record['coverage']==COVERAGE,'Linux native coverage differs')
-    transition(repo,record)
+    history=transition(repo,record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())],'Linux proof inventory differs')
     require(record['historicalReferences']==[row(n,canonical((repo/n).read_bytes())) for n in [PUBLIC_REFERENCE,NATIVE_REFERENCE]],
             'Both original public/native receipts are required')
-    for n in OWN:require(files['review-tools/'+n]==canonical((repo/n).read_bytes()),'Current Linux review tool differs: '+n)
+    from DnnClassification51History import previous as prior_classification
+    for n in OWN:require(files['review-tools/'+n]==canonical(prior_classification(repo,n,(repo/n).read_bytes(),history.classification)),'Current Linux review tool differs: '+n)
     for n in CONSUMER:require(files['source/'+n]==canonical((repo/n).read_bytes())==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
                              'Executed Linux consumer source differs')
     public,public_files=original(repo,PUBLIC_REFERENCE);native,native_files=original(repo,NATIVE_REFERENCE)

@@ -81,6 +81,8 @@ def transition(repo,record=None):
     changed=git(repo,'diff','--name-only',BASE,'--',*scopes).decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--',*scopes).decode().splitlines()
     expected=set(MANAGED)
+    from DnnClassification51History import SOURCE as classification_source
+    expected.update(classification_source)
     if async_rows is not None:
         from AsyncVideo51History import MANAGED as async_managed
         expected.update(async_managed)

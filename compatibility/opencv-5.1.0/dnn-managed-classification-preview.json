@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "openCvVersion": "5.1.0",
+  "status": "additive-managed-cpu-onnx-classification-preview",
+  "backlog": "V501-DNN-002",
+  "managedEntryPoint": "JYPPX.OpenCvSharp.Dnn.DnnClassificationModel.FromOnnx",
+  "composition": "An exclusively owned existing Net handle; no new native entry point or native Model handle",
+  "inputContract": "Explicit image batch, declared preprocessing, NCHW float32, 1/3/4 image channels",
+  "outputContract": "NC single-channel float32, exact batch/class dimensions, all scores finite, lowest-index argmax ties",
+  "upstreamClassificationModelBound": false,
+  "parserMapChanged": false,
+  "reason": "The managed API has explicit provenance and copied typed results with different signatures and preprocessing rules. Upstream Model/ClassificationModel constructors and classify overloads remain intentionally omitted; this preview does not satisfy those bindings or change parser coverage counts.",
+  "nativeAbiVersion": 1,
+  "detectionImplemented": false,
+  "segmentationImplemented": false,
+  "stableApiPromoted": false,
+  "evidence": "packaging/dnn/classification-5.1.0-evidence.json"
+}

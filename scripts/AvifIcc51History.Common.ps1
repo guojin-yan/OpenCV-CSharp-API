@@ -30,6 +30,9 @@ function Assert-AvifIcc51HistoricalPackageScope([string]$RepositoryRoot, [string
             'src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs','src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs')
     }
     & git -C $RepositoryRoot merge-base --is-ancestor $Revision HEAD 2>$null
+    # The mandatory transitive source verifier below proves the exact classifier
+    # measurement before these additive managed sources are projected out.
+    $managed += @('src/OpenCvSharp/Dnn/DnnClassificationModel.cs','src/OpenCvSharp/Dnn/DnnClassificationTypes.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Historical package source is not an ancestor of HEAD.' }
     & git -C $RepositoryRoot diff --quiet $Revision '446f711c3ba5f67a908a6a41083b16b4ab1bdfa9' -- src
     if ($LASTEXITCODE -ne 0) { throw 'Historical package product source differs from the measured AVIF predecessor.' }

@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measured CPU ONNX classification preview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "baselineCommit",
+    "implementationCommit",
+    "managedSourceSet",
+    "managedPackage",
+    "candidateSpdx",
+    "archive",
+    "nativePackages",
+    "nativeSource",
+    "historicalReferences",
+    "generatorInputs",
+    "files",
+    "coverage",
+    "limits"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-cpu-onnx-classification-preview"
+    },
+    "baselineCommit": {
+      "const": "35757a031b37d350a03901b36e75a862c475549f"
+    },
+    "implementationCommit": {
+      "const": "e72569cdb524f60f2ec4b82ae4ed3748803c118a"
+    },
+    "managedSourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "fileCount",
+        "sha256"
+      ],
+      "properties": {
+        "paths": {
+          "const": [
+            "Directory.Build.props",
+            "src/OpenCvSharp",
+            "tests/OpenCvSharp.Tests",
+            "compatibility/managed-public-api.txt",
+            "compatibility/managed-public-api-summary.json",
+            "compatibility/api-gap-inventory.json"
+          ]
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "managedPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "candidateSpdx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "nativePackages": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256",
+          "platform",
+          "profile"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "platform": {
+            "enum": [
+              "windows",
+              "linux"
+            ]
+          },
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          }
+        }
+      }
+    },
+    "nativeSource": {
+      "const": {
+        "windows": {
+          "sourceCommit": "2b3942afbf7da13bb6526cd9146699acc734bf64",
+          "hostedRun": 48233730659
+        },
+        "linux": {
+          "baseCommit": "848854416a20954645a02cc3a51d0f3ac5ed04a4",
+          "worktreeInputsIncluded": true
+        }
+      }
+    },
+    "historicalReferences": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "generatorInputs": {
+      "type": "array",
+      "minItems": 21,
+      "maxItems": 21,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "const": {
+        "managedFrameworks": 15,
+        "modernFrameworks": 7,
+        "legacyFrameworks": 8,
+        "addedTypes": 6,
+        "addedMembers": 29,
+        "managedPublicTypes": 659,
+        "managedPublicMembers": 7073,
+        "namespaces": 41,
+        "nativeAbiVersion": 1,
+        "windowsConsumers": 14,
+        "linuxConsumers": 4,
+        "fullConsumers": 9,
+        "miniNegativeConsumers": 9,
+        "successfulInferences": 306,
+        "scoreComparisons": 1809,
+        "nonFiniteBatchesRejected": 27,
+        "loadedNativeFiles": 225,
+        "isolatedCacheArchives": 36,
+        "classificationTestsPerExecution": 18,
+        "dnnTestsPerExecution": 41,
+        "packageTestExecutions": 8,
+        "regressionIncludesClassification": true
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stableApiPromoted",
+        "nativeRebuilt",
+        "upstreamModelHandleBound",
+        "detectionImplemented",
+        "segmentationImplemented",
+        "gpuNpuValidated",
+        "quantizationValidated",
+        "arbitraryModelAccuracyProven",
+        "allRidsValidated",
+        "allTfmsNativeExecuted",
+        "producerIsolationClaimed",
+        "completeCurrentInvariantSuiteClaimed",
+        "finalSbomApproved",
+        "publicationAllowed"
+      ],
+      "properties": {
+        "stableApiPromoted": {
+          "const": false
+        },
+        "nativeRebuilt": {
+          "const": false
+        },
+        "upstreamModelHandleBound": {
+          "const": false
+        },
+        "detectionImplemented": {
+          "const": false
+        },
+        "segmentationImplemented": {
+          "const": false
+        },
+        "gpuNpuValidated": {
+          "const": false
+        },
+        "quantizationValidated": {
+          "const": false
+        },
+        "arbitraryModelAccuracyProven": {
+          "const": false
+        },
+        "allRidsValidated": {
+          "const": false
+        },
+        "allTfmsNativeExecuted": {
+          "const": false
+        },
+        "producerIsolationClaimed": {
+          "const": false
+        },
+        "completeCurrentInvariantSuiteClaimed": {
+          "const": false
+        },
+        "finalSbomApproved": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        }
+      }
+    }
+  }
+}
