@@ -43,7 +43,9 @@ def originals(repo):
         result[platform] = (record,unpack(archive))
     return result
 
-def validate_measurement(record, files, repo):
+def validate_measurement(record, files, repo, detection=None):
+    from DnnDetection51History import transition as checked, previous as prior
+    if detection is None: detection = checked(repo)
     require(record['schemaVersion'] == 1 and record['status'] == 'verified-cpu-onnx-segmentation-preview' and
             record['baselineCommit'] == BASE and record['implementationCommit'] == IMPLEMENTATION and
             record['coverage'] == COVERAGE and record['limits'] == LIMITS and record['nativeSource'] == NATIVE_SOURCE,
@@ -51,10 +53,10 @@ def validate_measurement(record, files, repo):
     require(record['files'] == [row(n,b) for n,b in sorted(files.items())], 'Segmentation proof inventory differs')
     require(record['historicalReferences'] == [row(n,canonical((repo/n).read_bytes())) for n in REFERENCES], 'Original native reference identities differ')
     for name in PRODUCT:
-        require(files['source/'+name] == canonical((repo/name).read_bytes()) == historical(repo,IMPLEMENTATION,name),
+        require(files['source/'+name] == canonical(prior(repo, name, (repo/name).read_bytes(), detection)) == historical(repo,IMPLEMENTATION,name),
                 'Measured segmentation source differs: '+name)
     for name in OWN:
-        require(files['review-tools/'+name] == canonical((repo/name).read_bytes()), 'Measured segmentation review input differs: '+name)
+        require(files['review-tools/'+name] == canonical(prior(repo, name, (repo/name).read_bytes(), detection)), 'Measured segmentation review input differs: '+name)
     for name in CONSUMER[:2]:
         require(files['review-tools/'+name] == historical(repo,IMPLEMENTATION,name), 'Consumer program differs from implementation')
     package = files[PACKAGE]
@@ -219,7 +221,7 @@ def check(repo):
     record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     raw=(repo/record['archive']['path']).read_bytes()
     require(row(record['archive']['path'],raw)==record['archive'],'Segmentation proof archive digest differs')
-    files=unpack(raw);transition(repo,record,files)
+    files=unpack(raw);history=transition(repo,record,files)
     count=0
     def reject(change):
         nonlocal count
@@ -227,7 +229,7 @@ def check(repo):
         change(candidate,proof)
         # Refresh the outer inventory so semantic fixtures reach the inner checks.
         candidate['files']=[row(n,b) for n,b in sorted(proof.items())]
-        try:validate_measurement(candidate,proof,repo)
+        try:validate_measurement(candidate,proof,repo,history.detection)
         except (ValueError,KeyError,TypeError,ET.ParseError):count+=1;return
         raise ValueError('Segmentation semantic negative fixture accepted')
     for key in LIMITS:reject(lambda r,f,k=key:r['limits'].__setitem__(k,True))

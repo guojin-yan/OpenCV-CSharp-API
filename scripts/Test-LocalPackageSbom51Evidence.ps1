@@ -50,6 +50,8 @@ $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit
     $asyncAddedInputs += @('src/OpenCvSharp/Dnn/DnnClassificationModel.cs','src/OpenCvSharp/Dnn/DnnClassificationTypes.cs')
     # The exact segmentation bridge is checked transitively before projection.
     $asyncAddedInputs += @('src/OpenCvSharp/Dnn/DnnSegmentationModel.cs','src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs')
+    # The exact detection bridge is checked transitively before projection.
+    $asyncAddedInputs += @('src/OpenCvSharp/Dnn/DnnDetectionModel.cs','src/OpenCvSharp/Dnn/DnnDetectionTypes.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
 if (@($changedInputs | Where-Object { $_ -cnotin ($historicalInputs + $asyncAddedInputs) }).Count -eq 0) {
     $paths = [string[]]@(& git -C $repo ls-files --cached --others --exclude-standard -- @($expectedSource.paths))

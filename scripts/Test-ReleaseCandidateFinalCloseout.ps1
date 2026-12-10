@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 . (Join-Path $repo 'scripts/DnnClassification51Closeout.Common.ps1')
 . (Join-Path $repo 'scripts/DnnSegmentation51Closeout.Common.ps1')
+. (Join-Path $repo 'scripts/DnnDetection51Closeout.Common.ps1')
 $recordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 $recordPath = Join-Path $repo ($recordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
 $violations = [System.Collections.Generic.List[object]]::new()
@@ -1041,6 +1042,26 @@ function Get-ExpectedEvidencePaths {
         "packaging/dnn/segmentation-5.1.0/evidence.zip",
         "docs/articles/dnn-segmentation-preview.md",
         "compatibility/opencv-5.1.0/dnn-managed-segmentation-preview.json",
+        "src/OpenCvSharp/Dnn/DnnDetectionModel.cs",
+        "src/OpenCvSharp/Dnn/DnnDetectionTypes.cs",
+        "tests/OpenCvSharp.Tests/Dnn/DnnDetectionModelTests.cs",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/detection-identity.README.md",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/detection-identity.onnx.base64",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-detection-identity.py",
+        "scripts/DnnDetection51History.py",
+        "scripts/DnnDetection51Evidence.py",
+        "scripts/Test-DnnDetection51Evidence.ps1",
+        "packaging/dnn/detection-5.1.0-evolution.json",
+        "packaging/dnn/detection-5.1.0-evidence.schema.json",
+        "scripts/DnnDetection51Closeout.Common.ps1",
+        "scripts/Test-DnnDetection51ReleaseGate.ps1",
+        "scripts/fixtures/dnn-detection51-consumer/Consumer.csproj",
+        "scripts/fixtures/dnn-detection51-consumer/Program.cs",
+        "scripts/Measure-DnnDetection51Consumers.py",
+        "packaging/dnn/detection-5.1.0-evidence.json",
+        "packaging/dnn/detection-5.1.0/evidence.zip",
+        "docs/articles/dnn-detection-preview.md",
+        "compatibility/opencv-5.1.0/dnn-managed-detection-preview.json",
         "scripts/DnnClassification51History.py",
         "scripts/DnnClassification51Evidence.py",
         "scripts/Test-DnnClassification51Evidence.ps1",
@@ -2995,6 +3016,11 @@ function Test-Record {
     foreach ($issue in @(Get-DnnSegmentation51CloseoutIssues -Scope $segmentationScope -RepositoryRoot $repo)) {
         Add-Violation -List $List -Issue $issue
     }
+    $detectionScopeProperty = $revision.PSObject.Properties['CurrentDnnDetection51']
+    $detectionScope = if ($null -eq $detectionScopeProperty) { $null } else { $detectionScopeProperty.Value }
+    foreach ($issue in @(Get-DnnDetection51CloseoutIssues -Scope $detectionScope -RepositoryRoot $repo)) {
+        Add-Violation -List $List -Issue $issue
+    }
     $classificationScopeProperty = $revision.PSObject.Properties['CurrentDnnClassification51']
     $classificationScope = if ($null -eq $classificationScopeProperty) { $null } else { $classificationScopeProperty.Value }
     foreach ($issue in @(Get-DnnClassification51CloseoutIssues -Scope $classificationScope -RepositoryRoot $repo)) {
@@ -3170,6 +3196,10 @@ if (-not $?) { throw 'Final closeout libpng review proof failed.' }
 if (-not $?) { throw 'CPU ONNX segmentation preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-DnnSegmentation51ReleaseGate.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'CPU ONNX segmentation preview release scope failed.' }
+& (Join-Path $repo 'scripts/Test-DnnDetection51Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX detection preview evidence failed.' }
+& (Join-Path $repo 'scripts/Test-DnnDetection51ReleaseGate.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX detection preview release scope failed.' }
 & (Join-Path $repo 'scripts/Test-DnnClassification51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'CPU ONNX classification preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-DnnClassification51ReleaseGate.ps1') -RepositoryRoot $repo
@@ -3210,6 +3240,18 @@ Assert-FixtureRejected -Name 'segmentation automatic resize promotion' -Expected
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentDnnSegmentation51.Limits.automaticMaskResizeImplemented = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'missing detection release scope' -ExpectedIssue 'detection preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.PSObject.Properties.Remove('CurrentDnnDetection51')
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'detection crop/letterbox promotion' -ExpectedIssue 'detection preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentDnnDetection51.Limits.cropLetterboxSupported = $true
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 Assert-FixtureRejected -Name 'missing classifier release scope' -ExpectedIssue 'classification preview scope' -Action {

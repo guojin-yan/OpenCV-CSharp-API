@@ -35,6 +35,8 @@ function Assert-AvifIcc51HistoricalPackageScope([string]$RepositoryRoot, [string
     $managed += @('src/OpenCvSharp/Dnn/DnnClassificationModel.cs','src/OpenCvSharp/Dnn/DnnClassificationTypes.cs')
     # The exact segmentation bridge is checked transitively before projection.
     $managed += @('src/OpenCvSharp/Dnn/DnnSegmentationModel.cs','src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs')
+    # The exact detection bridge is checked transitively before projection.
+    $managed += @('src/OpenCvSharp/Dnn/DnnDetectionModel.cs','src/OpenCvSharp/Dnn/DnnDetectionTypes.cs')
     if ($LASTEXITCODE -ne 0) { throw 'Historical package source is not an ancestor of HEAD.' }
     & git -C $RepositoryRoot diff --quiet $Revision '446f711c3ba5f67a908a6a41083b16b4ab1bdfa9' -- src
     if ($LASTEXITCODE -ne 0) { throw 'Historical package product source differs from the measured AVIF predecessor.' }
