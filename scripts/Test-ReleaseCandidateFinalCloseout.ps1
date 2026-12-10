@@ -12,7 +12,7 @@ $recordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 $recordPath = Join-Path $repo ($recordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
 $violations = [System.Collections.Generic.List[object]]::new()
 $textExtensions = @(
-    ".c", ".cc", ".cpp", ".cs", ".cmake", ".csproj", ".h", ".hpp", ".json", ".md", ".props", ".ps1", ".py", ".slnx", ".targets", ".txt", ".yml", ".yaml", ".xml"
+    ".base64", ".c", ".cc", ".cpp", ".cs", ".cmake", ".csproj", ".h", ".hpp", ".json", ".md", ".props", ".ps1", ".py", ".slnx", ".targets", ".txt", ".yml", ".yaml", ".xml"
 )
 $textFileNames = @("CMakeLists.txt", ".gitignore", "global.json")
 

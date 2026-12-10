@@ -18,7 +18,7 @@ if ([string]::IsNullOrWhiteSpace($OutputPath)) {
 $OutputPath = [IO.Path]::GetFullPath($OutputPath)
 
 $textExtensions = @(
-    ".c", ".cc", ".cpp", ".cs", ".cmake", ".csproj", ".h", ".hpp", ".json", ".md", ".props", ".ps1", ".py", ".slnx", ".targets", ".txt", ".yml", ".yaml", ".xml"
+    ".base64", ".c", ".cc", ".cpp", ".cs", ".cmake", ".csproj", ".h", ".hpp", ".json", ".md", ".props", ".ps1", ".py", ".slnx", ".targets", ".txt", ".yml", ".yaml", ".xml"
 )
 $textFileNames = @("CMakeLists.txt", ".gitignore", "global.json")
 
