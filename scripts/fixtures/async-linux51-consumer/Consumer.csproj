@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <AssemblyName>AsyncLinuxFilePreviewConsumer</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <UseAppHost>false</UseAppHost>
+    <RollForward>Disable</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="JYPPX.OpenCV.CSharp.API" Version="5.1.0" />
+    <PackageReference Include="$(PreviewRuntimePackageId)" Version="5.1.0-libpng.8488544" />
+  </ItemGroup>
+</Project>
