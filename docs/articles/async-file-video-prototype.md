@@ -1,5 +1,7 @@
 # Internal Async File Video Prototype / 文件异步帧读取原型
 
+This page describes the retained original internal measurements. For the subsequent callable surface and current API baseline, use the [public CV_MJPEG file preview](async-file-video-preview.md). Original receipts below keep their historical source/package identities.
+
 The 5.1.0 internal prototype implements an owned file reader with a bounded queue. It is compiled for netcoreapp3.1 and .NET 5–10. The eight .NET Framework targets retain their existing surface. Applications use the synchronous `VideoCapture` API; the packaged prototype is exercised by the repository's test friend assembly.
 
 5.1.0 已实现 internal 文件读取原型。一个专用 producer 线程创建、读取并释放私有 capture；每次成功读取创建独立的 `Mat`，交给 consumer 后由 consumer 释放。后续读取和 capture 释放不会覆盖已交付图像。每个 reader 只有一次枚举，禁止并发 `MoveNextAsync`。

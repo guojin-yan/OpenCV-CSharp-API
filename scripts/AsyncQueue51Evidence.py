@@ -7,7 +7,7 @@ from pathlib import Path
 import zipfile
 from xml.etree import ElementTree as E
 from AsyncQueue51History import (BASE,IMPLEMENTATION,PREFIX,MANAGED,OWN,LIMITS,require,
- canonical,sha,row,git,snapshot,current_sources,transition)
+ canonical,sha,row,git,snapshot,current_sources,transition,prior_public)
 from AsyncVideo51Evidence import unpack,MODERN,LEGACY
 
 REFERENCE='packaging/video/async-file-5.1.0-evidence.json'
@@ -35,11 +35,11 @@ def trx(raw,failed=0):
     return names
 def validate(record,files,repo):
     require(record['schemaVersion']==1 and record['coverage']==COVERAGE,'Queue evidence coverage differs')
-    transition(repo,record)
+    history=transition(repo,record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())],'Queue proof inventory differs')
-    for n in MANAGED:require(files['source/'+n]==canonical((repo/n).read_bytes())==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
+    for n in MANAGED:require(files['source/'+n]==canonical(prior_public(repo,n,(repo/n).read_bytes(),history.public_preview))==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
                             'Measured queue source differs')
-    for n in OWN:require(files['review-tools/'+n]==canonical((repo/n).read_bytes()),'Measured queue tools differ')
+    for n in OWN:require(files['review-tools/'+n]==canonical(prior_public(repo,n,(repo/n).read_bytes(),history.public_preview)),'Measured queue tools differ')
     before=trx(files['tests/before-package.trx'],1)
     for platform in ['windows','linux']:
         for tfm in ['net8.0','net10.0']:require(trx(files['tests/'+platform+'-'+tfm+'.trx'])==before,'Identical package test names required')
@@ -55,7 +55,7 @@ def validate(record,files,repo):
     baseline=json.loads(files['logs/baseline-package.json'])
     require(baseline['assemblySha256']==sha(old_api) and baseline['packageSha256']==sha(old_package) and
       baseline['producerCommit']==prior['implementationCommit'] and baseline['testSourceSha256']==sha(files['baseline/test-source.cs']) and
-      canonical(files['baseline/test-source.cs'])==canonical((repo/MANAGED[1]).read_bytes()),
+      canonical(files['baseline/test-source.cs'])==canonical(prior_public(repo,MANAGED[1],(repo/MANAGED[1]).read_bytes(),history.public_preview)),
       'Actual baseline package/test identity differs')
     require(files['baseline/tests.dll']==files['assemblies/net8.0/OpenCvSharp.Tests.dll'],'Old/new comparison must use the same compiled test assembly')
     package=files['package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg'];contents=unpack(package)

@@ -84,6 +84,9 @@ def transition(repo,record=None):
     if async_rows is not None:
         from AsyncVideo51History import MANAGED as async_managed
         expected.update(async_managed)
+        if getattr(getattr(async_rows,'queue_fix',None),'public_preview',None) is not None:
+            from AsyncPublic51History import MANAGED as public_managed
+            expected.update(public_managed)
     require(sorted(set(changed+added))==sorted(expected),'Unreviewed managed/native/test addition after TIFF baseline')
     if record is None:record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     require(record['status']=='verified-tiff-stored-icc-managed-admission' and

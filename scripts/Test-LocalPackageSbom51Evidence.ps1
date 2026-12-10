@@ -41,6 +41,10 @@ if (Test-Path -LiteralPath (Join-Path $repo 'packaging/video/async-file-5.1.0-ev
     # They did not exist in this immutable package's source set.
     $asyncAddedInputs = @('src/OpenCvSharp/VideoIO/AsyncVideoPrototype.cs', 'src/OpenCvSharp/VideoIO/AsyncFileVideoPrototype.cs')
 }
+if (Test-Path -LiteralPath (Join-Path $repo 'packaging/video/async-public-5.1.0-evolution.json')) {
+    $asyncAddedInputs += @('src/OpenCvSharp/VideoIO/CountedVideoFileSource.cs',
+        'src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs','src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs')
+}
 $changedInputs = @(& git -C $repo diff --name-only ([string]$record.sourceCommit) -- @($expectedSource.paths))
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect measured SBOM source inputs.' }
 if (@($changedInputs | Where-Object { $_ -cnotin ($historicalInputs + $asyncAddedInputs) }).Count -eq 0) {

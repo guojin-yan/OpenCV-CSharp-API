@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted as a 5.1.0 P1 design boundary. Existing synchronous `VideoCapture`, `TryRead`, `TryRetrieve`, `WaitAny`, and `VideoStreamReader` remain the stable surface. The [internal file prototype](async-file-video-prototype.md) has measured bounded ownership and shutdown behavior. No public async frame API is promoted by this record.
+Accepted as a 5.1.0 P1 design boundary for broader backend and stable promotion. Existing synchronous `VideoCapture`, `TryRead`, `TryRetrieve`, `WaitAny`, and `VideoStreamReader` remain the stable surface. The [internal file prototype](async-file-video-prototype.md) has measured bounded ownership and shutdown behavior. The subsequent [public CV_MJPEG file preview](async-file-video-preview.md) is governed by its separate file contract and receipt; the original design-only JSON remains a historical record of the broader proposal.
 
 ## Proposed model
 
@@ -29,6 +29,6 @@ The contract distinguishes successful frame, ordinary EOF, timeout, cancellation
 
 ## Promotion gate
 
-Before public preview, the implementation needs a deterministic file fixture, a cancellable fake/test backend, queue cleanup tests, producer/consumer disposal stress, EOF/error separation, and one real backend evidence record. Camera/network backends remain separate because their cancellation and threading behavior is backend-specific. Until those gates pass, consumers use synchronous `Read`/`TryRead` and `WaitAny`.
+Before public preview, the implementation needs a deterministic file fixture, a cancellable fake/test backend, queue cleanup tests, producer/consumer disposal stress, EOF/error separation, and one real backend evidence record. Camera/network backends remain separate because their cancellation and threading behavior is backend-specific. The separate file preview satisfies those gates for its measured fixed-backend scope. Other input/backend combinations continue to use synchronous `Read`/`TryRead` and `WaitAny` pending their own evidence.
 
-在 deterministic 文件 fixture、可取消 fake/test backend、queue cleanup、producer/consumer dispose stress、EOF/error 分离和至少一个真实 backend 证据完成前，不公开 async API。摄像头/网络 backend 单独评估；当前消费者继续使用同步 `Read`/`TryRead` 和 `WaitAny`。
+固定 CV_MJPEG 文件范围的上述门槛已由独立公开预览记录验收。摄像头/网络及其他 backend 单独评估，继续使用同步 `Read`/`TryRead` 和 `WaitAny`；这不代表通用异步或稳定 API 晋升。

@@ -1137,6 +1137,22 @@ function Get-Record {
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
         "docs/articles/async-file-video-prototype.md",
+        "docs/articles/async-file-video-preview.md",
+        "src/OpenCvSharp/VideoIO/CountedVideoFileSource.cs",
+        "src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs",
+        "src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs",
+        "tests/OpenCvSharp.Tests/VideoIO/VideoFileFrameReaderTests.cs",
+        "scripts/AsyncPublic51History.py",
+        "scripts/AsyncPublic51Evidence.py",
+        "scripts/Test-AsyncPublic51Evidence.ps1",
+        "scripts/fixtures/async-public51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-public51-consumer/Program.cs",
+        "packaging/video/async-public-5.1.0-evolution.json",
+        "packaging/video/async-public-5.1.0-evidence.json",
+        "packaging/video/async-public-5.1.0-evidence.schema.json",
+        "packaging/video/async-public-5.1.0/evidence.zip",
+        "packaging/video/async-public-5.1.0-contract.json",
+        "packaging/video/async-public-5.1.0-contract.schema.json",
         "scripts/AsyncQueue51History.py",
         "scripts/AsyncQueue51Evidence.py",
         "scripts/Test-AsyncQueue51Evidence.ps1",
@@ -2810,6 +2826,11 @@ function Get-Record {
             CurrentAsyncFile51InternalPrototypeValidated = $true
             CurrentAsyncFile51PublicApiPromoted = $false
             CurrentAsyncFile51NativeReadInterruptibilityProven = $false
+            CurrentAsyncPublic51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-public-5.1.0-evidence.json"
+            CurrentAsyncPublic51PreviewValidated = $true
+            CurrentAsyncPublic51StableApiPromoted = $false
+            CurrentAsyncPublic51NativeRebuilt = $false
+            CurrentAsyncPublic51NativeReadInterruptibilityProven = $false
             CurrentAsyncQueue51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-queue-5.1.0-evidence.json"
             CurrentAsyncQueue51InternalSerializationValidated = $true
             CurrentAsyncQueue51PublicApiPromoted = $false

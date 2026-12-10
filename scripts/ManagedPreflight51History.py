@@ -58,6 +58,9 @@ def transition(repo):
         if getattr(tiff,'async_video',None) is not None:
             from AsyncVideo51History import MANAGED as async_managed
             expected.update(async_managed)
+            if getattr(getattr(tiff.async_video,'queue_fix',None),'public_preview',None) is not None:
+                from AsyncPublic51History import MANAGED as public_managed
+                expected.update(public_managed)
     if sorted(set(changed+added))!=sorted(expected):raise ValueError('Unreviewed managed/native/test transition')
     result=EvolutionRows({r['path']:r for r in rows});result.tiff=tiff
     return result

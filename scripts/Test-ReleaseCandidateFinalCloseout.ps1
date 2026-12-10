@@ -1008,6 +1008,22 @@ function Get-ExpectedEvidencePaths {
         "docs/articles/videoio-upstream-parity-guide.md",
         "docs/articles/async-video-owner-adr.md",
         "docs/articles/async-file-video-prototype.md",
+        "docs/articles/async-file-video-preview.md",
+        "src/OpenCvSharp/VideoIO/CountedVideoFileSource.cs",
+        "src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs",
+        "src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs",
+        "tests/OpenCvSharp.Tests/VideoIO/VideoFileFrameReaderTests.cs",
+        "scripts/AsyncPublic51History.py",
+        "scripts/AsyncPublic51Evidence.py",
+        "scripts/Test-AsyncPublic51Evidence.ps1",
+        "scripts/fixtures/async-public51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-public51-consumer/Program.cs",
+        "packaging/video/async-public-5.1.0-evolution.json",
+        "packaging/video/async-public-5.1.0-evidence.json",
+        "packaging/video/async-public-5.1.0-evidence.schema.json",
+        "packaging/video/async-public-5.1.0/evidence.zip",
+        "packaging/video/async-public-5.1.0-contract.json",
+        "packaging/video/async-public-5.1.0-contract.schema.json",
         "scripts/AsyncQueue51History.py",
         "scripts/AsyncQueue51Evidence.py",
         "scripts/Test-AsyncQueue51Evidence.ps1",
@@ -2656,7 +2672,7 @@ function Test-Record {
     Assert-True -List $List -Condition ($null -ne $hostedEvidence -and $hostedEvidence.target -eq 'win-x86/full' -and $hostedEvidence.status -eq 'verified-hosted-evidence' -and $hostedEvidence.sourceCommit -eq '7f53e03e7d6ad5839711ba5ea32a0fcc02d8d5b8' -and [long]$hostedEvidence.runtimeInputRunId -eq 31162854992 -and [long]$hostedEvidence.packRunId -eq 31171822232 -and [long]$hostedEvidence.consumerRunId -eq 31171822232) -Issue 'Final closeout Windows x86 hosted promotion evidence drifted'
     Assert-True -List $List -Condition ($hostedEvidence.hostedCloseoutSha256 -eq '61f3ce0263fa41126c7ac857cde56ce6096147f0a1f9a3f3fa499fab1478bd81' -and $hostedEvidence.artifactDigestAuditSha256 -eq 'c0bf6886787fbbc105390ec8861acd6d608b60e9b86c63aef2c7456d436d9ded' -and $hostedEvidence.hostedPackageManifestSha256 -eq 'eedb212724a7f176bc913cc92b09ca086a4d7129f069a964c3195a3b8557c353' -and $hostedEvidence.hostedChangeControlSha256 -eq '69b1444692d389bb3452575a494035faddf5eb4c2f111bf3b60a686986841332') -Issue 'Final closeout Windows x86 hosted audit hashes drifted'
 
-    Assert-True -List $List -Condition ($Record.ApiAbiBaseline.Managed.Sha256 -eq "80635f6646045b27f868736dc7200270bdbba10426204bf5d0336b71f2777a6c" -and $Record.ApiAbiBaseline.Managed.TypeCount -eq 647 -and $Record.ApiAbiBaseline.Managed.MemberCount -eq 7010 -and $Record.ApiAbiBaseline.Managed.NamespaceCount -eq 41 -and $Record.ApiAbiBaseline.Managed.TargetFramework -eq "net8.0") -Issue "Final closeout managed API baseline evidence drifted"
+    Assert-True -List $List -Condition ($Record.ApiAbiBaseline.Managed.Sha256 -eq "c205d57a7168c2ed8c20d9461e5bbb6ee2daf6360793aa458e69104bff384210" -and $Record.ApiAbiBaseline.Managed.TypeCount -eq 653 -and $Record.ApiAbiBaseline.Managed.MemberCount -eq 7044 -and $Record.ApiAbiBaseline.Managed.NamespaceCount -eq 41 -and $Record.ApiAbiBaseline.Managed.TargetFramework -eq "net8.0") -Issue "Final closeout managed API baseline evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.NativeFull.Sha256 -eq "991e8b88349bc012805a2506c89681a572cc650f0ea90fb9d3f0d37de7e5ccb9" -and $Record.ApiAbiBaseline.NativeFull.FunctionCount -eq 2669 -and $Record.ApiAbiBaseline.NativeMini.Sha256 -eq "aac22280e4b88aa45bbc3710ecf0633ba0658e0ba40a0c80a031bb1cf287a9ec" -and $Record.ApiAbiBaseline.NativeMini.FunctionCount -eq 527) -Issue "Final closeout native ABI baseline evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.NativeManagedBindingMap.Sha256 -eq "18f1b48a44860e06a1179db7020bd3dc93dd4b60c18cc3f1415b05a824d22733" -and $Record.ApiAbiBaseline.NativeManagedBindingMap.NativeFunctionCount -eq 2669 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.ManagedBoundCount -eq 2669 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.UnboundCount -eq 0 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.ManagedOnlyCount -eq 0) -Issue "Final closeout native-to-managed binding evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.ImgProcUpstreamMap.Sha256 -eq "5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a" -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.DeclarationCount -eq 203 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.CallableCount -eq 167 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.ImplementedCount -eq 161 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.MissingCount -eq 0 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.IntentionallyOmittedCount -eq 6 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.SelectedFamilyCount -eq 8 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.SelectedDeclarationCount -eq 90 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.ManagedPublicMemberAdditionCount -eq 174 -and -not [bool]$Record.ApiAbiBaseline.ImgProcUpstreamMap.RepositoryWideParityClaimed) -Issue "Final closeout ImgProc upstream-map evidence drifted"
@@ -2918,6 +2934,10 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAsyncPublic51Evidence.Path -ceq 'packaging/video/async-public-5.1.0-evidence.json' -and
+        $revision.CurrentAsyncPublic51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-public-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentAsyncPublic51PreviewValidated -and -not $revision.CurrentAsyncPublic51StableApiPromoted -and
+        -not $revision.CurrentAsyncPublic51NativeRebuilt -and -not $revision.CurrentAsyncPublic51NativeReadInterruptibilityProven) -Issue 'Final closeout public async file preview scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentAsyncQueue51Evidence.Path -ceq 'packaging/video/async-queue-5.1.0-evidence.json' -and
         $revision.CurrentAsyncQueue51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-queue-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAsyncQueue51InternalSerializationValidated -and -not $revision.CurrentAsyncQueue51PublicApiPromoted -and
@@ -3083,6 +3103,8 @@ if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
+& (Join-Path $repo 'scripts/Test-AsyncPublic51Evidence.ps1') -RepositoryRoot $repo
+if ($LASTEXITCODE -ne 0) { throw 'Public async file preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-AsyncQueue51Evidence.ps1') -RepositoryRoot $repo
 if ($LASTEXITCODE -ne 0) { throw 'Async queue serialization evidence failed.' }
 & (Join-Path $repo 'scripts/Test-AsyncVideo51Evidence.ps1') -RepositoryRoot $repo
@@ -3854,6 +3876,37 @@ Assert-FixtureRejected -Name 'queue receipt hash drift' -ExpectedIssue 'internal
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentAsyncQueue51Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'public async file PreviewValidated' -ExpectedIssue 'public async file preview' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncPublic51PreviewValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'public async file StableApiPromoted' -ExpectedIssue 'public async file preview' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncPublic51StableApiPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'public async file NativeRebuilt' -ExpectedIssue 'public async file preview' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncPublic51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'public async file NativeReadInterruptibilityProven' -ExpectedIssue 'public async file preview' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncPublic51NativeReadInterruptibilityProven = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'public async file Evidence.Sha256' -ExpectedIssue 'public async file preview' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncPublic51Evidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

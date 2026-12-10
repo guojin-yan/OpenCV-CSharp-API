@@ -49,7 +49,8 @@ def current_sources(repo,queue_rows=None):
     if queue_rows is None:queue_rows=queue_transition(repo)
     names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(names)==len(set(names)),'Unique async managed inputs required')
-    return {n:prior_queue(repo,n,(Path(repo)/n).read_bytes(),queue_rows) for n in names}
+    values={n:prior_queue(repo,n,(Path(repo)/n).read_bytes(),queue_rows) for n in names}
+    return {n:b for n,b in values.items() if b is not None}
 @lru_cache(maxsize=4)
 def archived_snapshot(repo,commit):
     with zipfile.ZipFile(io.BytesIO(git(repo,'archive','--format=zip',commit,'--',*SCOPES))) as z:
@@ -73,7 +74,11 @@ def transition(repo,record=None):
     scopes=['Directory.Build.props','src','tests/OpenCvSharp.Tests']
     changed=git(repo,'diff','--name-only',BASE,'--',*scopes).decode().splitlines()
     added=git(repo,'ls-files','--others','--exclude-standard','--',*scopes).decode().splitlines()
-    require(sorted(set(changed+added))==sorted(MANAGED),'Unreviewed managed/native/test addition after async baseline')
+    expected=set(MANAGED)
+    if getattr(queue_rows,'public_preview',None) is not None:
+        from AsyncPublic51History import MANAGED as public_managed
+        expected.update(public_managed)
+    require(sorted(set(changed+added))==sorted(expected),'Unreviewed managed/native/test addition after async baseline')
     if record is None:record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     require(record['status']=='verified-internal-async-file-ownership-prototype' and
       record['baselineCommit']==BASE and record['implementationCommit']==IMPLEMENTATION and
@@ -87,6 +92,7 @@ def transition(repo,record=None):
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
     raw=prior_queue(repo,path,raw,getattr(rows,'queue_fix',None))
+    if raw is None:return None
     if path not in rows:return raw
     entry=rows[path]
     require(sha(canonical(raw))==entry['currentCanonicalSha256'],'Current async projection input changed: '+path)
