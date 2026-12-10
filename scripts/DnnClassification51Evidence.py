@@ -43,7 +43,9 @@ def originals(repo):
         result[platform] = (record,unpack(archive))
     return result
 
-def validate_measurement(record, files, repo):
+def validate_measurement(record, files, repo, segmentation=None):
+    from DnnSegmentation51History import transition as checked, previous as prior
+    if segmentation is None: segmentation = checked(repo)
     require(record['schemaVersion'] == 1 and record['status'] == 'verified-cpu-onnx-classification-preview' and
             record['baselineCommit'] == BASE and record['implementationCommit'] == IMPLEMENTATION and
             record['coverage'] == COVERAGE and record['limits'] == LIMITS and record['nativeSource'] == NATIVE_SOURCE,
@@ -51,10 +53,10 @@ def validate_measurement(record, files, repo):
     require(record['files'] == [row(n,b) for n,b in sorted(files.items())], 'Classification proof inventory differs')
     require(record['historicalReferences'] == [row(n,canonical((repo/n).read_bytes())) for n in REFERENCES], 'Original native reference identities differ')
     for name in PRODUCT:
-        require(files['source/'+name] == canonical((repo/name).read_bytes()) == historical(repo,IMPLEMENTATION,name),
+        require(files['source/'+name] == canonical(prior(repo, name, (repo/name).read_bytes(), segmentation)) == historical(repo,IMPLEMENTATION,name),
                 'Measured classifier source differs: '+name)
     for name in OWN:
-        require(files['review-tools/'+name] == canonical((repo/name).read_bytes()), 'Measured classifier review input differs: '+name)
+        require(files['review-tools/'+name] == canonical(prior(repo, name, (repo/name).read_bytes(), segmentation)), 'Measured classifier review input differs: '+name)
     for name in CONSUMER[:2]:
         require(files['review-tools/'+name] == historical(repo,IMPLEMENTATION,name), 'Consumer program differs from implementation')
     package = files[PACKAGE]
@@ -220,7 +222,7 @@ def check(repo):
     record=json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     raw=(repo/record['archive']['path']).read_bytes()
     require(row(record['archive']['path'],raw)==record['archive'],'Classifier proof archive digest differs')
-    files=unpack(raw);transition(repo,record,files)
+    files=unpack(raw);history=transition(repo,record,files)
     count=0
     def reject(change):
         nonlocal count
@@ -228,7 +230,7 @@ def check(repo):
         change(candidate,proof)
         # Refresh the outer inventory so semantic fixtures reach the inner checks.
         candidate['files']=[row(n,b) for n,b in sorted(proof.items())]
-        try:validate_measurement(candidate,proof,repo)
+        try:validate_measurement(candidate,proof,repo,history.segmentation)
         except (ValueError,KeyError,TypeError,ET.ParseError):count+=1;return
         raise ValueError('Classification semantic negative fixture accepted')
     for key in LIMITS:reject(lambda r,f,k=key:r['limits'].__setitem__(k,True))

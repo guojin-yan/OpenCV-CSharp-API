@@ -10,6 +10,7 @@ $ErrorActionPreference = "Stop"
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 . (Join-Path $repo 'scripts/DnnClassification51Closeout.Common.ps1')
+. (Join-Path $repo 'scripts/DnnSegmentation51Closeout.Common.ps1')
 $canonicalRecordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     $OutputPath = Join-Path $repo ($canonicalRecordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
@@ -1149,6 +1150,26 @@ function Get-Record {
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.README.md",
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.onnx.base64",
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-classification-flatten.py",
+        "src/OpenCvSharp/Dnn/DnnSegmentationModel.cs",
+        "src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs",
+        "tests/OpenCvSharp.Tests/Dnn/DnnSegmentationModelTests.cs",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.README.md",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.onnx.base64",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-segmentation-identity.py",
+        "scripts/DnnSegmentation51History.py",
+        "scripts/DnnSegmentation51Evidence.py",
+        "scripts/Test-DnnSegmentation51Evidence.ps1",
+        "packaging/dnn/segmentation-5.1.0-evolution.json",
+        "packaging/dnn/segmentation-5.1.0-evidence.schema.json",
+        "scripts/DnnSegmentation51Closeout.Common.ps1",
+        "scripts/Test-DnnSegmentation51ReleaseGate.ps1",
+        "scripts/fixtures/dnn-segmentation51-consumer/Consumer.csproj",
+        "scripts/fixtures/dnn-segmentation51-consumer/Program.cs",
+        "scripts/Measure-DnnSegmentation51Consumers.py",
+        "packaging/dnn/segmentation-5.1.0-evidence.json",
+        "packaging/dnn/segmentation-5.1.0/evidence.zip",
+        "docs/articles/dnn-segmentation-preview.md",
+        "compatibility/opencv-5.1.0/dnn-managed-segmentation-preview.json",
         "scripts/DnnClassification51History.py",
         "scripts/DnnClassification51Evidence.py",
         "scripts/Test-DnnClassification51Evidence.ps1",
@@ -2812,6 +2833,7 @@ function Get-Record {
         SourceIdentity = "sha256:$($sourceSet.Sha256)"
         OpenCvRevision = "5.1.0"
         RevisionValidation = [ordered]@{
+            CurrentDnnSegmentation51 = New-DnnSegmentation51CloseoutScope -RepositoryRoot $repo
             CurrentDnnClassification51 = New-DnnClassification51CloseoutScope -RepositoryRoot $repo
             CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
             CurrentLibPng51IsolatedLibraryControlsValidated = $true

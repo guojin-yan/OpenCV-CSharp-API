@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "fbb7d79735de821209f5a066ef376945eb0805e4",
+  "implementationCommit": "3a91dafd75fb5a924cccc7205af0e278670717ec",
+  "nativeRebuilt": false,
+  "productInputs": [
+    {
+      "path": "src/OpenCvSharp/Dnn/DnnSegmentationModel.cs",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "2e9cd314f1a508fd1f4d7567bf81ee60490aa2cdd34c4205ad0855b26481c39b"
+    },
+    {
+      "path": "src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "2af9cf0e94d943cb49bf67d006086153837e22d51941e1fc104ce6b950095951"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/Dnn/DnnSegmentationModelTests.cs",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "c0a8b37a8aba5a379d9ac7298f43045279e4876054a579060908f0cbee9d829a"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/OpenCvSharp.Tests.csproj",
+      "added": false,
+      "baselineCanonicalSha256": "9d0078080c4d35e3e7f8d28fe5a3ccb2a0971e3fb2ce69f14fb8de163a966734",
+      "currentCanonicalSha256": "eae6225d71da9da5cbf5e8773cb6b7c9c9fce64eec44053d03beed92940f5c10"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.README.md",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "71a46f9d90d41ebf109ef88944b4cbb0f00fdd0f66a57a8e3f2d6fbf4e2d1a5a"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.onnx.base64",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "423c5aaed5cb2b008c190b3684e85ac79af3e1134beeabcb65da658ea1a49810"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-segmentation-identity.py",
+      "added": true,
+      "baselineCanonicalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentCanonicalSha256": "d918d70d7c0a5fc49997f04477c804564c15c5b1551cee831ae65a178aba07f8"
+    },
+    {
+      "path": "compatibility/managed-public-api.txt",
+      "added": false,
+      "baselineCanonicalSha256": "1f14788cca3f2f8f9f95a686809442edfe31477c44d22c9d9b1f5ff926b820af",
+      "currentCanonicalSha256": "53ec5b58db4b87ffa009a2622a2743dcf0bde6cf87690e76b486c3b5e371ac99"
+    },
+    {
+      "path": "compatibility/managed-public-api-summary.json",
+      "added": false,
+      "baselineCanonicalSha256": "1f41c930422d52696c661c1c13111ab86a719fe12318339e9dac7cdba3ce0b01",
+      "currentCanonicalSha256": "486866da289fd205b7f80a9462b39fe05882839510bb189b666c14b28374b6a2"
+    },
+    {
+      "path": "compatibility/api-gap-inventory.json",
+      "added": false,
+      "baselineCanonicalSha256": "6c63ca91a299f36a293e2f6ae30121b802bb6e3ce6cb5758067ce5b0610c7751",
+      "currentCanonicalSha256": "56a6d983539db44825b3d1e21a4aa125da64a90551e2bff80b391706521abfb4"
+    }
+  ],
+  "verifierInputs": [
+    {
+      "path": "scripts/DnnClassification51History.py",
+      "added": false,
+      "baselineCanonicalSha256": "f67fd9e8dc445ba5f28fe677b0640ecd52c20cc31aa81f5d2bb9c338b5c954cb",
+      "currentCanonicalSha256": "5ab040d5736e67c1742a31fc28af6391473ae0c6eb3692745249494fd9aa129c"
+    },
+    {
+      "path": "scripts/DnnClassification51Evidence.py",
+      "added": false,
+      "baselineCanonicalSha256": "9e32d52e85dd9bf0e4d554bf3f75e3169e37873edb80e6bd9addd9786f13c148",
+      "currentCanonicalSha256": "f8c7d637597a3759bac601b384d17d8dd5e8d9dbab42d0acd0f6b46963db72d4"
+    },
+    {
+      "path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
+      "added": false,
+      "baselineCanonicalSha256": "6d21e1b850783ad73719b557c147e72cdcc6f004becc72fa842de757e1a517b4",
+      "currentCanonicalSha256": "1681c27f1c50875eba3535dba061bcffaa571e543ea1ca8b6b5ebabb6c65494e"
+    },
+    {
+      "path": "scripts/AvifIcc51History.Common.ps1",
+      "added": false,
+      "baselineCanonicalSha256": "5928a53e2d1c2462b30b2d925a0b5366921e8eb286a0f9462a719d42c46749f5",
+      "currentCanonicalSha256": "4b90922b9e0029f1c4ff0a9950045e8d4bdcd2fe9fecefaba5f3aa6c751ed737"
+    },
+    {
+      "path": "docs/articles/dnn-model-wrapper-adr.md",
+      "added": false,
+      "baselineCanonicalSha256": "95304108ad5fb84301e55ffd5965d962e8afc18abcd6a9a8a3bf30593ac9bdba",
+      "currentCanonicalSha256": "75e3500443e91effad89526d7396d52ae445f8ee084976dae3ce4f81788bbe9b"
+    }
+  ]
+}

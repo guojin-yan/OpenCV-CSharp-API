@@ -7,6 +7,7 @@ $ErrorActionPreference = "Stop"
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 . (Join-Path $repo 'scripts/DnnClassification51Closeout.Common.ps1')
+. (Join-Path $repo 'scripts/DnnSegmentation51Closeout.Common.ps1')
 $recordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 $recordPath = Join-Path $repo ($recordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
 $violations = [System.Collections.Generic.List[object]]::new()
@@ -1020,6 +1021,26 @@ function Get-ExpectedEvidencePaths {
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.README.md",
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/classification-flatten.onnx.base64",
         "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-classification-flatten.py",
+        "src/OpenCvSharp/Dnn/DnnSegmentationModel.cs",
+        "src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs",
+        "tests/OpenCvSharp.Tests/Dnn/DnnSegmentationModelTests.cs",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.README.md",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.onnx.base64",
+        "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-segmentation-identity.py",
+        "scripts/DnnSegmentation51History.py",
+        "scripts/DnnSegmentation51Evidence.py",
+        "scripts/Test-DnnSegmentation51Evidence.ps1",
+        "packaging/dnn/segmentation-5.1.0-evolution.json",
+        "packaging/dnn/segmentation-5.1.0-evidence.schema.json",
+        "scripts/DnnSegmentation51Closeout.Common.ps1",
+        "scripts/Test-DnnSegmentation51ReleaseGate.ps1",
+        "scripts/fixtures/dnn-segmentation51-consumer/Consumer.csproj",
+        "scripts/fixtures/dnn-segmentation51-consumer/Program.cs",
+        "scripts/Measure-DnnSegmentation51Consumers.py",
+        "packaging/dnn/segmentation-5.1.0-evidence.json",
+        "packaging/dnn/segmentation-5.1.0/evidence.zip",
+        "docs/articles/dnn-segmentation-preview.md",
+        "compatibility/opencv-5.1.0/dnn-managed-segmentation-preview.json",
         "scripts/DnnClassification51History.py",
         "scripts/DnnClassification51Evidence.py",
         "scripts/Test-DnnClassification51Evidence.ps1",
@@ -2707,7 +2728,7 @@ function Test-Record {
     Assert-True -List $List -Condition ($null -ne $hostedEvidence -and $hostedEvidence.target -eq 'win-x86/full' -and $hostedEvidence.status -eq 'verified-hosted-evidence' -and $hostedEvidence.sourceCommit -eq '7f53e03e7d6ad5839711ba5ea32a0fcc02d8d5b8' -and [long]$hostedEvidence.runtimeInputRunId -eq 31162854992 -and [long]$hostedEvidence.packRunId -eq 31171822232 -and [long]$hostedEvidence.consumerRunId -eq 31171822232) -Issue 'Final closeout Windows x86 hosted promotion evidence drifted'
     Assert-True -List $List -Condition ($hostedEvidence.hostedCloseoutSha256 -eq '61f3ce0263fa41126c7ac857cde56ce6096147f0a1f9a3f3fa499fab1478bd81' -and $hostedEvidence.artifactDigestAuditSha256 -eq 'c0bf6886787fbbc105390ec8861acd6d608b60e9b86c63aef2c7456d436d9ded' -and $hostedEvidence.hostedPackageManifestSha256 -eq 'eedb212724a7f176bc913cc92b09ca086a4d7129f069a964c3195a3b8557c353' -and $hostedEvidence.hostedChangeControlSha256 -eq '69b1444692d389bb3452575a494035faddf5eb4c2f111bf3b60a686986841332') -Issue 'Final closeout Windows x86 hosted audit hashes drifted'
 
-    Assert-True -List $List -Condition ($Record.ApiAbiBaseline.Managed.Sha256 -eq "1f14788cca3f2f8f9f95a686809442edfe31477c44d22c9d9b1f5ff926b820af" -and $Record.ApiAbiBaseline.Managed.TypeCount -eq 659 -and $Record.ApiAbiBaseline.Managed.MemberCount -eq 7073 -and $Record.ApiAbiBaseline.Managed.NamespaceCount -eq 41 -and $Record.ApiAbiBaseline.Managed.TargetFramework -eq "net8.0") -Issue "Final closeout managed API baseline evidence drifted"
+    Assert-True -List $List -Condition ($Record.ApiAbiBaseline.Managed.Sha256 -eq "53ec5b58db4b87ffa009a2622a2743dcf0bde6cf87690e76b486c3b5e371ac99" -and $Record.ApiAbiBaseline.Managed.TypeCount -eq 664 -and $Record.ApiAbiBaseline.Managed.MemberCount -eq 7098 -and $Record.ApiAbiBaseline.Managed.NamespaceCount -eq 41 -and $Record.ApiAbiBaseline.Managed.TargetFramework -eq "net8.0") -Issue "Final closeout managed API baseline evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.NativeFull.Sha256 -eq "991e8b88349bc012805a2506c89681a572cc650f0ea90fb9d3f0d37de7e5ccb9" -and $Record.ApiAbiBaseline.NativeFull.FunctionCount -eq 2669 -and $Record.ApiAbiBaseline.NativeMini.Sha256 -eq "aac22280e4b88aa45bbc3710ecf0633ba0658e0ba40a0c80a031bb1cf287a9ec" -and $Record.ApiAbiBaseline.NativeMini.FunctionCount -eq 527) -Issue "Final closeout native ABI baseline evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.NativeManagedBindingMap.Sha256 -eq "18f1b48a44860e06a1179db7020bd3dc93dd4b60c18cc3f1415b05a824d22733" -and $Record.ApiAbiBaseline.NativeManagedBindingMap.NativeFunctionCount -eq 2669 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.ManagedBoundCount -eq 2669 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.UnboundCount -eq 0 -and $Record.ApiAbiBaseline.NativeManagedBindingMap.ManagedOnlyCount -eq 0) -Issue "Final closeout native-to-managed binding evidence drifted"
     Assert-True -List $List -Condition ($Record.ApiAbiBaseline.ImgProcUpstreamMap.Sha256 -eq "5b4bf38bfb2dd40868d8631b8d527bed1290c51f6a9f94bebc316f2526868b6a" -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.DeclarationCount -eq 203 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.CallableCount -eq 167 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.ImplementedCount -eq 161 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.MissingCount -eq 0 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.IntentionallyOmittedCount -eq 6 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.SelectedFamilyCount -eq 8 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.SelectedDeclarationCount -eq 90 -and $Record.ApiAbiBaseline.ImgProcUpstreamMap.ManagedPublicMemberAdditionCount -eq 174 -and -not [bool]$Record.ApiAbiBaseline.ImgProcUpstreamMap.RepositoryWideParityClaimed) -Issue "Final closeout ImgProc upstream-map evidence drifted"
@@ -2969,6 +2990,11 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    $segmentationScopeProperty = $revision.PSObject.Properties['CurrentDnnSegmentation51']
+    $segmentationScope = if ($null -eq $segmentationScopeProperty) { $null } else { $segmentationScopeProperty.Value }
+    foreach ($issue in @(Get-DnnSegmentation51CloseoutIssues -Scope $segmentationScope -RepositoryRoot $repo)) {
+        Add-Violation -List $List -Issue $issue
+    }
     $classificationScopeProperty = $revision.PSObject.Properties['CurrentDnnClassification51']
     $classificationScope = if ($null -eq $classificationScopeProperty) { $null } else { $classificationScopeProperty.Value }
     foreach ($issue in @(Get-DnnClassification51CloseoutIssues -Scope $classificationScope -RepositoryRoot $repo)) {
@@ -3140,6 +3166,10 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
 }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Final closeout libpng review proof failed.' }
+& (Join-Path $repo 'scripts/Test-DnnSegmentation51Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX segmentation preview evidence failed.' }
+& (Join-Path $repo 'scripts/Test-DnnSegmentation51ReleaseGate.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX segmentation preview release scope failed.' }
 & (Join-Path $repo 'scripts/Test-DnnClassification51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'CPU ONNX classification preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-DnnClassification51ReleaseGate.ps1') -RepositoryRoot $repo
@@ -3170,6 +3200,18 @@ $record = $recordText | ConvertFrom-Json
 $expectedSourceHash = [string]$record.SourceSet.Sha256
 Test-Record -Record $record -List $violations -ExpectedSourceHash $expectedSourceHash
 
+Assert-FixtureRejected -Name 'missing segmentation release scope' -ExpectedIssue 'segmentation preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.PSObject.Properties.Remove('CurrentDnnSegmentation51')
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'segmentation automatic resize promotion' -ExpectedIssue 'segmentation preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentDnnSegmentation51.Limits.automaticMaskResizeImplemented = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
 Assert-FixtureRejected -Name 'missing classifier release scope' -ExpectedIssue 'classification preview scope' -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json

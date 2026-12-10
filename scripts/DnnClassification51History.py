@@ -31,6 +31,11 @@ LIMITS = dict.fromkeys(['stableApiPromoted', 'nativeRebuilt', 'upstreamModelHand
  'allRidsValidated', 'allTfmsNativeExecuted', 'producerIsolationClaimed', 'completeCurrentInvariantSuiteClaimed',
  'finalSbomApproved', 'publicationAllowed'], False)
 
+# Earlier bridges compare their cumulative exact changed-source paths. PRODUCT
+# and the original receipt continue to describe only the measured classifier.
+from DnnSegmentation51History import FRESH as segmentation_source
+SOURCE = SOURCE + segmentation_source
+
 def require(ok, message):
     if not ok: raise ValueError(message)
 def canonical(raw): return (raw.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n').rstrip() + '\n').encode()
@@ -40,10 +45,13 @@ def git(repo, *args): return subprocess.check_output(['git', '-C', str(repo), *a
 def snapshot(files):
     rows = [row(n, canonical(b)) for n, b in sorted(files.items())]
     return dict(paths=SCOPES, fileCount=len(rows), sha256=sha(''.join(r['path']+'|'+str(r['bytes'])+'|'+r['sha256']+'\n' for r in rows).encode()))
-def current_sources(repo):
+def current_sources(repo, segmentation=None):
+    from DnnSegmentation51History import transition as checked, previous as prior_segmentation
+    if segmentation is None: segmentation = checked(repo)
     names = git(repo, 'ls-files', '--cached', '--others', '--exclude-standard', '--', *SCOPES).decode().splitlines()
     require(len(names) == len(set(names)), 'Unique classifier source paths required')
-    return {n: (Path(repo)/n).read_bytes() for n in names}
+    values = {n: prior_segmentation(repo, n, (Path(repo)/n).read_bytes(), segmentation) for n in names}
+    return {n: b for n, b in values.items() if b is not None}
 @lru_cache(maxsize=8)
 def archived_sources(repo, revision):
     with zipfile.ZipFile(io.BytesIO(git(repo, 'archive', '--format=zip', revision, '--', *SCOPES))) as z:
@@ -55,7 +63,12 @@ def archived_inputs(repo, revision):
     with zipfile.ZipFile(io.BytesIO(git(repo, 'archive', '--format=zip', revision, '--', *names))) as z:
         return {n: z.read(n) for n in z.namelist() if not n.endswith('/')}
 
+class EvolutionRows(dict):
+    segmentation = None
+
 def transition(repo, record=None, files=None):
+    from DnnSegmentation51History import transition as checked, previous as prior_segmentation
+    segmentation = checked(repo)
     repo = Path(repo)
     raw = (repo/TABLE).read_bytes()
     require(sha(canonical(raw)) == TABLE_SHA256, 'Reviewed classifier evolution table changed')
@@ -72,33 +85,38 @@ def transition(repo, record=None, files=None):
         old = b'' if entry['added'] else canonical(old_inputs[name])
         require((name not in prior if name in PRODUCT else False) == entry['added'] and
                 sha(old) == entry['baselineCanonicalSha256'] and
-                sha(canonical((repo/name).read_bytes())) == entry['currentCanonicalSha256'], 'Unreviewed classifier input: '+name)
+                sha(canonical(prior_segmentation(repo, name, (repo/name).read_bytes(), segmentation))) == entry['currentCanonicalSha256'], 'Unreviewed classifier input: '+name)
         if name in PRODUCT:
-            require(canonical((repo/name).read_bytes()) == canonical(implementation_inputs[name]),
+            require(canonical(prior_segmentation(repo, name, (repo/name).read_bytes(), segmentation)) == canonical(implementation_inputs[name]),
                     'Classifier product source differs from measured implementation: '+name)
     scopes = ['Directory.Build.props', 'src', 'tests/OpenCvSharp.Tests', *BASELINES, 'compatibility/api-gap-inventory.json']
     changes = git(repo, 'diff', '--name-only', BASE, '--', *scopes).decode().splitlines()
     additions = git(repo, 'ls-files', '--others', '--exclude-standard', '--', *scopes).decode().splitlines()
-    require(sorted(set(changes+additions)) == sorted(PRODUCT), 'Unreviewed managed/native/API/test change after classifier baseline')
+    require(sorted(set(changes+additions)) == sorted(set(PRODUCT + segmentation_source)), 'Unreviewed managed/native/API/test change after classifier baseline')
     for name in REFERENCES:
         require(canonical((repo/name).read_bytes()) == canonical(old_inputs[name]), 'Original async receipt changed')
     if record is None: record = json.loads((repo/(PREFIX+'-evidence.json')).read_bytes())
     require(record['baselineCommit'] == BASE and record['implementationCommit'] == IMPLEMENTATION and record['limits'] == LIMITS,
             'Classifier measured source or scope missing')
-    require(record['managedSourceSet'] == snapshot(current_sources(repo)) == snapshot(archived_sources(repo, IMPLEMENTATION)),
+    require(record['managedSourceSet'] == snapshot(current_sources(repo, segmentation)) == snapshot(archived_sources(repo, IMPLEMENTATION)),
             'Current complete classifier source differs from measured implementation')
-    require(record['generatorInputs'] == [row(n, canonical((repo/n).read_bytes())) for n in OWN], 'Classifier review inputs changed')
+    require(record['generatorInputs'] == [row(n, canonical(prior_segmentation(repo, n, (repo/n).read_bytes(), segmentation))) for n in OWN], 'Classifier review inputs changed')
     if files is None:
         archive = (repo/record['archive']['path']).read_bytes()
         require(row(record['archive']['path'], archive) == record['archive'], 'Classifier proof archive changed')
         from DnnClassification51Evidence import unpack
         files = unpack(archive)
     from DnnClassification51Evidence import validate_measurement
-    validate_measurement(record, files, repo)
-    return {e['path']: e for e in table['productInputs'] + table['verifierInputs']}
+    validate_measurement(record, files, repo, segmentation)
+    result = EvolutionRows({e['path']: e for e in table['productInputs'] + table['verifierInputs']})
+    result.segmentation = segmentation
+    return result
 
 def previous(repo, path, raw, rows=None):
     rows = transition(repo) if rows is None else rows
+    from DnnSegmentation51History import previous as prior_segmentation
+    raw = prior_segmentation(repo, path, raw, rows.segmentation)
+    if raw is None: return None
     if path not in rows: return raw
     entry = rows[path]
     require(sha(canonical(raw)) == entry['currentCanonicalSha256'], 'Classifier projection input differs: '+path)

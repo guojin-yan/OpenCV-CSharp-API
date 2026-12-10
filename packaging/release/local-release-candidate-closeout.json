@@ -1,10 +1,37 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/7d83b3358e91fdf5",
-  "SourceIdentity": "sha256:7d83b3358e91fdf5be7a21cd302120cb1945630a4a051154c0b1bc6a54d56b64",
+  "CandidateId": "local-closeout/sha256/2c5046c8e66295fd",
+  "SourceIdentity": "sha256:2c5046c8e66295fd1d71b58885d933fc1dbb5cfbddcdf3b4f8626fb8ebe420a8",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
+    "CurrentDnnSegmentation51": {
+      "Evidence": {
+        "Path": "packaging/dnn/segmentation-5.1.0-evidence.json",
+        "Length": 30934,
+        "Sha256": "ac588e9119acf79951a5848b41902e2df57e07d50c5c2efca3e029f12f957064"
+      },
+      "ImplementationCommit": "3a91dafd75fb5a924cccc7205af0e278670717ec",
+      "ManagedPackageSha256": "7cb631b3ffed61d483cf67b838844f9400e6ce86753cce0ce6b276093424c97c",
+      "PreviewValidated": true,
+      "Limits": {
+        "stableApiPromoted": false,
+        "nativeRebuilt": false,
+        "upstreamModelHandleBound": false,
+        "detectionImplemented": false,
+        "cropLetterboxInversionImplemented": false,
+        "automaticMaskResizeImplemented": false,
+        "gpuNpuValidated": false,
+        "quantizationValidated": false,
+        "arbitraryModelAccuracyProven": false,
+        "allRidsValidated": false,
+        "allTfmsNativeExecuted": false,
+        "producerIsolationClaimed": false,
+        "completeCurrentInvariantSuiteClaimed": false,
+        "finalSbomApproved": false,
+        "publicationAllowed": false
+      }
+    },
     "CurrentDnnClassification51": {
       "Evidence": {
         "Path": "packaging/dnn/classification-5.1.0-evidence.json",
@@ -509,8 +536,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4150,
-    "Sha256": "7d83b3358e91fdf5be7a21cd302120cb1945630a4a051154c0b1bc6a54d56b64",
+    "FileCount": 4170,
+    "Sha256": "2c5046c8e66295fd1d71b58885d933fc1dbb5cfbddcdf3b4f8626fb8ebe420a8",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -608,9 +635,9 @@
     "Managed": {
       "Path": "compatibility/managed-public-api.txt",
       "SummaryPath": "compatibility/managed-public-api-summary.json",
-      "Sha256": "1f14788cca3f2f8f9f95a686809442edfe31477c44d22c9d9b1f5ff926b820af",
-      "TypeCount": 659,
-      "MemberCount": 7073,
+      "Sha256": "53ec5b58db4b87ffa009a2622a2743dcf0bde6cf87690e76b486c3b5e371ac99",
+      "TypeCount": 664,
+      "MemberCount": 7098,
       "NamespaceCount": 41,
       "TargetFramework": "net8.0"
     },
@@ -2042,7 +2069,7 @@
     },
     {
       "Path": "compatibility/api-gap-inventory.json",
-      "Sha256": "6c63ca91a299f36a293e2f6ae30121b802bb6e3ce6cb5758067ce5b0610c7751",
+      "Sha256": "56a6d983539db44825b3d1e21a4aa125da64a90551e2bff80b391706521abfb4",
       "Length": 22299
     },
     {
@@ -2897,13 +2924,13 @@
     },
     {
       "Path": "compatibility/managed-public-api-summary.json",
-      "Sha256": "1f41c930422d52696c661c1c13111ab86a719fe12318339e9dac7cdba3ce0b01",
+      "Sha256": "486866da289fd205b7f80a9462b39fe05882839510bb189b666c14b28374b6a2",
       "Length": 4653
     },
     {
       "Path": "compatibility/managed-public-api.txt",
-      "Sha256": "1f14788cca3f2f8f9f95a686809442edfe31477c44d22c9d9b1f5ff926b820af",
-      "Length": 1155358
+      "Sha256": "53ec5b58db4b87ffa009a2622a2743dcf0bde6cf87690e76b486c3b5e371ac99",
+      "Length": 1159409
     },
     {
       "Path": "compatibility/matlab-implemented-families.json",
@@ -3684,6 +3711,11 @@
       "Path": "compatibility/opencv-5.1.0/dnn-managed-classification-preview.json",
       "Sha256": "a0f6fc39b465a037f8f62e9484d03551a41992d5292e6c749b5bad598d28c21f",
       "Length": 1139
+    },
+    {
+      "Path": "compatibility/opencv-5.1.0/dnn-managed-segmentation-preview.json",
+      "Sha256": "c1ca1bec06efc1d8e93aee8224996c1eab8489d913b0107c3b29aaa7443996d1",
+      "Length": 1254
     },
     {
       "Path": "compatibility/opencv-5.1.0/dnn-upstream-classifications.json",
@@ -5742,8 +5774,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "8abcb3d9bc9afeebd9669697ff1ab01f6bdaf806b4b366bbf32d09b9f4a75aa2",
-      "Length": 239968
+      "Sha256": "988b2c8147da620ec1f490e0695ff01bd51c0db3495e49518ad1d5c20caf6987",
+      "Length": 241727
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6142,8 +6174,8 @@
     },
     {
       "Path": "docs/articles/dnn-model-wrapper-adr.md",
-      "Sha256": "95304108ad5fb84301e55ffd5965d962e8afc18abcd6a9a8a3bf30593ac9bdba",
-      "Length": 3573
+      "Sha256": "75e3500443e91effad89526d7396d52ae445f8ee084976dae3ce4f81788bbe9b",
+      "Length": 3799
     },
     {
       "Path": "docs/articles/dnn-named-io-dynamic-shape-adr.md",
@@ -6159,6 +6191,11 @@
       "Path": "docs/articles/dnn-quantization-backend-diagnostics-adr.md",
       "Sha256": "2116f07c2416dd4defaaa7de16a08cb3df19fbac8ca11dcd3cb2c0360ddd0cd6",
       "Length": 3644
+    },
+    {
+      "Path": "docs/articles/dnn-segmentation-preview.md",
+      "Sha256": "65bc9d441ae7c3c677cd46087a3c6207a4392a03835f363ebc7ea87223e8522b",
+      "Length": 3897
     },
     {
       "Path": "docs/articles/dnn-structured-parity-guide.md",
@@ -6652,8 +6689,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "3c0d75331290210bd4856b305de5dbbe25f1c3f7b1d11aae16de18c9b7259737",
-      "Length": 53369
+      "Sha256": "f318fb1afb4ce33b6da8a4b70b35886d8bf788b90d96db768410e06863b58dca",
+      "Length": 54182
     },
     {
       "Path": "docs/releases/README.md",
@@ -6662,8 +6699,8 @@
     },
     {
       "Path": "docs/toc.yml",
-      "Sha256": "f09ea880daa5de4a5fb45c5fe515dc7130f658cdea18cd43efe35c528a236fe0",
-      "Length": 21401
+      "Sha256": "91890e3d2c096483c1e7442d8c0f5c2f25aefc847e5dfe4d816b749c4cee63fe",
+      "Length": 21501
     },
     {
       "Path": "nuget/logo.jpg",
@@ -6794,6 +6831,26 @@
       "Path": "packaging/dnn/runtime-dnn-diagnostics-contract.schema.json",
       "Sha256": "ae847be2c0fc45ad6244320eb68796bb806c264ff2b4149dd536de27988e505f",
       "Length": 2991
+    },
+    {
+      "Path": "packaging/dnn/segmentation-5.1.0-evidence.json",
+      "Sha256": "ac588e9119acf79951a5848b41902e2df57e07d50c5c2efca3e029f12f957064",
+      "Length": 30934
+    },
+    {
+      "Path": "packaging/dnn/segmentation-5.1.0-evidence.schema.json",
+      "Sha256": "c09a6b5f8eec61fa67f8f04d257c6253d1cfae8ffd1da09f9a7c1ee167d2481f",
+      "Length": 8469
+    },
+    {
+      "Path": "packaging/dnn/segmentation-5.1.0-evolution.json",
+      "Sha256": "68ac43a75d7d2b55a8a9ddf72124a00a9efb42b748cf3774fca03d311268a87e",
+      "Length": 4731
+    },
+    {
+      "Path": "packaging/dnn/segmentation-5.1.0/evidence.zip",
+      "Sha256": "73458dcc031a49faa23be2ed4c1324c9330a35b1d576dfb9a041f5f44106a537",
+      "Length": 15156060
     },
     {
       "Path": "packaging/performance/codec-typed-mat-benchmark-evidence.json",
@@ -10432,8 +10489,8 @@
     },
     {
       "Path": "scripts/AvifIcc51History.Common.ps1",
-      "Sha256": "5928a53e2d1c2462b30b2d925a0b5366921e8eb286a0f9462a719d42c46749f5",
-      "Length": 4497
+      "Sha256": "4b90922b9e0029f1c4ff0a9950045e8d4bdcd2fe9fecefaba5f3aa6c751ed737",
+      "Length": 4687
     },
     {
       "Path": "scripts/Build-AndroidRuntimeInput.ps1",
@@ -10522,13 +10579,28 @@
     },
     {
       "Path": "scripts/DnnClassification51Evidence.py",
-      "Sha256": "9e32d52e85dd9bf0e4d554bf3f75e3169e37873edb80e6bd9addd9786f13c148",
-      "Length": 21970
+      "Sha256": "f8c7d637597a3759bac601b384d17d8dd5e8d9dbab42d0acd0f6b46963db72d4",
+      "Length": 22224
     },
     {
       "Path": "scripts/DnnClassification51History.py",
-      "Sha256": "f67fd9e8dc445ba5f28fe677b0640ecd52c20cc31aa81f5d2bb9c338b5c954cb",
-      "Length": 8074
+      "Sha256": "5ab040d5736e67c1742a31fc28af6391473ae0c6eb3692745249494fd9aa129c",
+      "Length": 9228
+    },
+    {
+      "Path": "scripts/DnnSegmentation51Closeout.Common.ps1",
+      "Sha256": "9dc639b0c29c99fc3a50d652e580454a99bb53450736b7bbd91b62390a070884",
+      "Length": 4563
+    },
+    {
+      "Path": "scripts/DnnSegmentation51Evidence.py",
+      "Sha256": "e2134d8bbe52ccaa643f9fd9fca12baab5063492d67845f2646c67c4a140a03e",
+      "Length": 22114
+    },
+    {
+      "Path": "scripts/DnnSegmentation51History.py",
+      "Sha256": "44717fc03438b05ef80f27c2393beeb18e17c001ee886bb1808e8fb588190350",
+      "Length": 8397
     },
     {
       "Path": "scripts/Generate-AlphaMatUpstreamMap.ps1",
@@ -11261,6 +11333,11 @@
       "Length": 6037
     },
     {
+      "Path": "scripts/Measure-DnnSegmentation51Consumers.py",
+      "Sha256": "1cf98c570ed1e8785d2bbfe16044bf04059f3fcefd4924b4927360e533c25fb0",
+      "Length": 6022
+    },
+    {
       "Path": "scripts/Measure-GenericLinuxArm64Hosted51Evidence.ps1",
       "Sha256": "7bbd75aca6dfc94504bdd06151a9d95efa093380f26dca62aac0fc35c9eab1c2",
       "Length": 10639
@@ -11482,8 +11559,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "dcca48067b5f424afc222b92327571cbb2098ad5f2f3c3b44c6ed5a65389003b",
-      "Length": 327434
+      "Sha256": "d3822178f0e89ae1ef6552640e55bde22d9f046c395067c2290f9131d7189e0b",
+      "Length": 328845
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11839,6 +11916,16 @@
       "Path": "scripts/Test-DnnObjDetectUpstreamMap.ps1",
       "Sha256": "51a911d6ab29ea6f6b16c5b2b9eac591703f639a0291fed593b507adc733d850",
       "Length": 3516
+    },
+    {
+      "Path": "scripts/Test-DnnSegmentation51Evidence.ps1",
+      "Sha256": "91be18334124aff69e800fc9f4ce803b58bfd70bb53354305a29c4bc5e7c0ac0",
+      "Length": 1040
+    },
+    {
+      "Path": "scripts/Test-DnnSegmentation51ReleaseGate.ps1",
+      "Sha256": "e782f668aa9f601ba7d4d46b4c5841147fb9a8b205758762e053d7550d970e7d",
+      "Length": 4709
     },
     {
       "Path": "scripts/Test-DnnSuperresUpstreamMap.ps1",
@@ -12337,8 +12424,8 @@
     },
     {
       "Path": "scripts/Test-LocalPackageSbom51Evidence.ps1",
-      "Sha256": "6d21e1b850783ad73719b557c147e72cdcc6f004becc72fa842de757e1a517b4",
-      "Length": 13932
+      "Sha256": "1681c27f1c50875eba3535dba061bcffaa571e543ea1ca8b6b5ebabb6c65494e",
+      "Length": 14131
     },
     {
       "Path": "scripts/Test-ManagedPackageIsolatedArtifactSurface.ps1",
@@ -12542,8 +12629,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "004079ff380e0b436ed4b1a00c2e09c921a534fd727f9755df778ea3b528d49d",
-      "Length": 369500
+      "Sha256": "d289a9e6b843a38be00aaf1b7d37c7f4ef5c02c8fa2eaaa58d1976267e82a857",
+      "Length": 372299
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12916,6 +13003,16 @@
       "Length": 5338
     },
     {
+      "Path": "scripts/fixtures/dnn-segmentation51-consumer/Consumer.csproj",
+      "Sha256": "252d240ce7a118965c775dcb03b046ebb5f4d2a9e311d185706bb9e1f7736eef",
+      "Length": 683
+    },
+    {
+      "Path": "scripts/fixtures/dnn-segmentation51-consumer/Program.cs",
+      "Sha256": "005edab25809e808642816b98a26678ec4064d78f58bcdfc61d6a0e8d1e3392d",
+      "Length": 6696
+    },
+    {
       "Path": "scripts/fixtures/jp2-icc51-consumer/Consumer.csproj",
       "Sha256": "cefa47b4fbfe4abc23c8785eee3ff2a391b517c6f08d883c66224c2904afc34c",
       "Length": 425
@@ -13149,6 +13246,16 @@
       "Path": "src/OpenCvSharp/Dnn/DnnClassificationTypes.cs",
       "Sha256": "dafa900c410db2eba9bae7b31ba5a32bba444cfe52e6de55398f6132150e274b",
       "Length": 9770
+    },
+    {
+      "Path": "src/OpenCvSharp/Dnn/DnnSegmentationModel.cs",
+      "Sha256": "2e9cd314f1a508fd1f4d7567bf81ee60490aa2cdd34c4205ad0855b26481c39b",
+      "Length": 9321
+    },
+    {
+      "Path": "src/OpenCvSharp/Dnn/DnnSegmentationTypes.cs",
+      "Sha256": "2af9cf0e94d943cb49bf67d006086153837e22d51941e1fc104ce6b950095951",
+      "Length": 8794
     },
     {
       "Path": "src/OpenCvSharp/Features2D/BFMatcher.cs",
@@ -13526,6 +13633,11 @@
       "Length": 13618
     },
     {
+      "Path": "tests/OpenCvSharp.Tests/Dnn/DnnSegmentationModelTests.cs",
+      "Sha256": "c0a8b37a8aba5a379d9ac7298f43045279e4876054a579060908f0cbee9d829a",
+      "Length": 16915
+    },
+    {
       "Path": "tests/OpenCvSharp.Tests/Dnn/DnnUpstream51CompatibilityTests.cs",
       "Sha256": "b1e1aecfb7970f94e0e526053eed6f6f6a06e6404fbc37414d3315d0301a1817",
       "Length": 4916
@@ -13559,6 +13671,21 @@
       "Path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-classification-flatten.py",
       "Sha256": "106e37a2ba1c989cdaed895d7990a97c21b09c991e66c2183116d169d5af1da1",
       "Length": 1618
+    },
+    {
+      "Path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/generate-segmentation-identity.py",
+      "Sha256": "d918d70d7c0a5fc49997f04477c804564c15c5b1551cee831ae65a178aba07f8",
+      "Length": 1474
+    },
+    {
+      "Path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.README.md",
+      "Sha256": "71a46f9d90d41ebf109ef88944b4cbb0f00fdd0f66a57a8e3f2d6fbf4e2d1a5a",
+      "Length": 708
+    },
+    {
+      "Path": "tests/OpenCvSharp.Tests/Dnn/Fixtures/segmentation-identity.onnx.base64",
+      "Sha256": "fce413d23b6f9b5e4de5516865057c7a35191084549d8c05c0782fac0ad18e68",
+      "Length": 250
     },
     {
       "Path": "tests/OpenCvSharp.Tests/Features2D/BFMatcherTests.cs",
