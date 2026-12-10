@@ -1013,6 +1013,19 @@ function Get-ExpectedEvidencePaths {
         "src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs",
         "src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs",
         "tests/OpenCvSharp.Tests/VideoIO/VideoFileFrameReaderTests.cs",
+        "scripts/AsyncLinux51History.py",
+        "scripts/AsyncLinux51Evidence.py",
+        "scripts/Test-AsyncLinux51Evidence.ps1",
+        "scripts/Measure-AsyncLinux51Consumers.py",
+        "scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-linux51-consumer/Program.cs",
+        "packaging/video/async-linux-5.1.0-evolution.json",
+        "packaging/video/async-linux-5.1.0-evidence.json",
+        "packaging/video/async-linux-5.1.0-evidence.schema.json",
+        "packaging/video/async-linux-5.1.0/evidence.zip",
+        "packaging/video/async-linux-5.1.0-contract.json",
+        "packaging/video/async-linux-5.1.0-contract.schema.json",
+        "docs/articles/async-file-linux-preview.md",
         "scripts/AsyncPublic51History.py",
         "scripts/AsyncPublic51Evidence.py",
         "scripts/Test-AsyncPublic51Evidence.ps1",
@@ -2934,6 +2947,11 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    Assert-True -List $List -Condition ($revision.CurrentAsyncLinux51Evidence.Path -ceq 'packaging/video/async-linux-5.1.0-evidence.json' -and
+        $revision.CurrentAsyncLinux51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-linux-5.1.0-evidence.json')).Sha256 -and
+        $revision.CurrentAsyncLinux51NativeExecutionValidated -and -not $revision.CurrentAsyncLinux51ManagedPackageRebuilt -and
+        -not $revision.CurrentAsyncLinux51NativeRebuilt -and -not $revision.CurrentAsyncLinux51StableApiPromoted -and
+        -not $revision.CurrentAsyncLinux51ProducerIsolationClaimed) -Issue 'Final closeout Linux async native execution scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentAsyncPublic51Evidence.Path -ceq 'packaging/video/async-public-5.1.0-evidence.json' -and
         $revision.CurrentAsyncPublic51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-public-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAsyncPublic51PreviewValidated -and -not $revision.CurrentAsyncPublic51StableApiPromoted -and
@@ -3103,6 +3121,8 @@ if (-not $?) { throw 'Libpng hosted historical input scope failed.' }
 if (-not $?) { throw 'Current hosted libpng x64 build and consumer evidence failed.' }
 & (Join-Path $repo 'scripts/Test-Jp2Icc51Evidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Current JP2 ICC admission evidence failed.' }
+& (Join-Path $repo 'scripts/Test-AsyncLinux51Evidence.ps1') -RepositoryRoot $repo
+if ($LASTEXITCODE -ne 0) { throw 'Linux native async file preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-AsyncPublic51Evidence.ps1') -RepositoryRoot $repo
 if ($LASTEXITCODE -ne 0) { throw 'Public async file preview evidence failed.' }
 & (Join-Path $repo 'scripts/Test-AsyncQueue51Evidence.ps1') -RepositoryRoot $repo
@@ -3907,6 +3927,43 @@ Assert-FixtureRejected -Name 'public async file Evidence.Sha256' -ExpectedIssue 
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentAsyncPublic51Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name 'Linux async native NativeExecutionValidated' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51NativeExecutionValidated = $false
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'Linux async native ManagedPackageRebuilt' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51ManagedPackageRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'Linux async native NativeRebuilt' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51NativeRebuilt = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'Linux async native StableApiPromoted' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51StableApiPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'Linux async native ProducerIsolationClaimed' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51ProducerIsolationClaimed = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'Linux async native Evidence.Sha256' -ExpectedIssue 'Linux async native execution' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentAsyncLinux51Evidence.Sha256 = '0' * 64
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

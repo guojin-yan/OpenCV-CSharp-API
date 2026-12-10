@@ -7,7 +7,7 @@ from pathlib import Path
 import zipfile
 from xml.etree import ElementTree as E
 from AsyncPublic51History import (BASE, IMPLEMENTATION, PREFIX, MANAGED, BASELINES, OWN, LIMITS,
-    require, canonical, sha, row, git, snapshot, current_sources, transition)
+    require, canonical, sha, row, git, snapshot, current_sources, transition, prior_linux)
 from AsyncVideo51Evidence import unpack, MODERN, LEGACY
 
 REFERENCE = 'packaging/video/async-queue-5.1.0-evidence.json'
@@ -38,13 +38,13 @@ def trx(raw):
 
 def validate(record, files, repo):
     require(record['schemaVersion']==1 and record['coverage']==COVERAGE, 'Public preview coverage differs')
-    transition(repo, record)
+    history=transition(repo, record)
     require(record['files']==[row(n,b) for n,b in sorted(files.items())], 'Public proof inventory differs')
     for n in MANAGED+BASELINES:
         require(files['source/'+n]==canonical((repo/n).read_bytes())==canonical(git(repo,'show',IMPLEMENTATION+':'+n)),
                 'Measured public implementation/API source differs')
     for n in OWN:
-        require(files['review-tools/'+n]==canonical((repo/n).read_bytes()), 'Measured public review input differs: '+n)
+        require(files['review-tools/'+n]==canonical(prior_linux(repo,n,(repo/n).read_bytes(),history.linux_preview)), 'Measured public review input differs: '+n)
     prior_raw=(repo/REFERENCE).read_bytes(); prior=json.loads(prior_raw)
     require(record['historicalReferences']==[row(REFERENCE,canonical(prior_raw))] and
             canonical(prior_raw)==canonical(git(repo,'show',BASE+':'+REFERENCE)), 'Original queue receipt changed')

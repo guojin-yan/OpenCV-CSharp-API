@@ -1142,6 +1142,19 @@ function Get-Record {
         "src/OpenCvSharp/VideoIO/VideoFileFrameReader.cs",
         "src/OpenCvSharp/VideoIO/VideoFrameReaderTypes.cs",
         "tests/OpenCvSharp.Tests/VideoIO/VideoFileFrameReaderTests.cs",
+        "scripts/AsyncLinux51History.py",
+        "scripts/AsyncLinux51Evidence.py",
+        "scripts/Test-AsyncLinux51Evidence.ps1",
+        "scripts/Measure-AsyncLinux51Consumers.py",
+        "scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+        "scripts/fixtures/async-linux51-consumer/Program.cs",
+        "packaging/video/async-linux-5.1.0-evolution.json",
+        "packaging/video/async-linux-5.1.0-evidence.json",
+        "packaging/video/async-linux-5.1.0-evidence.schema.json",
+        "packaging/video/async-linux-5.1.0/evidence.zip",
+        "packaging/video/async-linux-5.1.0-contract.json",
+        "packaging/video/async-linux-5.1.0-contract.schema.json",
+        "docs/articles/async-file-linux-preview.md",
         "scripts/AsyncPublic51History.py",
         "scripts/AsyncPublic51Evidence.py",
         "scripts/Test-AsyncPublic51Evidence.ps1",
@@ -2826,6 +2839,12 @@ function Get-Record {
             CurrentAsyncFile51InternalPrototypeValidated = $true
             CurrentAsyncFile51PublicApiPromoted = $false
             CurrentAsyncFile51NativeReadInterruptibilityProven = $false
+            CurrentAsyncLinux51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-linux-5.1.0-evidence.json"
+            CurrentAsyncLinux51NativeExecutionValidated = $true
+            CurrentAsyncLinux51ManagedPackageRebuilt = $false
+            CurrentAsyncLinux51NativeRebuilt = $false
+            CurrentAsyncLinux51StableApiPromoted = $false
+            CurrentAsyncLinux51ProducerIsolationClaimed = $false
             CurrentAsyncPublic51Evidence = Get-FileEvidence -RelativePath "packaging/video/async-public-5.1.0-evidence.json"
             CurrentAsyncPublic51PreviewValidated = $true
             CurrentAsyncPublic51StableApiPromoted = $false

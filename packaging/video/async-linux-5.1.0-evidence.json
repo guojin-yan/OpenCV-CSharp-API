@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "status": "verified-linux-x64-public-cv-mjpeg-preview",
+  "baselineCommit": "cb2f5f762834a23aadde692f955c67ca00e36965",
+  "implementationCommit": "f8712d1ea6fd595f6717746e2380c02ebdeef2cc",
+  "managedImplementationCommit": "ac50599e324219c81c37ba55c036ed93369eb74d",
+  "managedSourceSet": {
+    "paths": [
+      "Directory.Build.props",
+      "src/OpenCvSharp",
+      "tests/OpenCvSharp.Tests",
+      "compatibility/managed-public-api.txt",
+      "compatibility/managed-public-api-summary.json"
+    ],
+    "fileCount": 1059,
+    "sha256": "506ecaf190c7a74a3efa2c5c00a5123421582f736d7a968eb2a29775551f82b3"
+  },
+  "managedPackage": {
+    "path": "package/JYPPX.OpenCV.CSharp.API.5.1.0.nupkg",
+    "bytes": 12027981,
+    "sha256": "d2c92ca3a32c1a92cad4b74a39ab3dad620ffa6f9cd96fa47b9257285889b4f8"
+  },
+  "nativePackages": [
+    {
+      "packageId": "JYPPX.OpenCV.runtime.linux-x64.preview",
+      "packageVersion": "5.1.0-libpng.8488544",
+      "profile": "full",
+      "bytes": 59418925,
+      "sha256": "511aa65de006060a49d903031d048045652a03b4948c4947ee46bf42e7af11da"
+    },
+    {
+      "packageId": "JYPPX.OpenCV.runtime.linux-x64.preview.mini",
+      "packageVersion": "5.1.0-libpng.8488544",
+      "profile": "mini",
+      "bytes": 34456317,
+      "sha256": "d97998e038ea449aa9e38e101ebe8cac581056947d92b06314cf174e68fda493"
+    }
+  ],
+  "historicalReferences": [
+    {
+      "path": "packaging/video/async-public-5.1.0-evidence.json",
+      "bytes": 25865,
+      "sha256": "3664628b9130a75c840d78929ccb13e72a0c0fe1618d6db1df603dab112fecc2"
+    },
+    {
+      "path": "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json",
+      "bytes": 283241,
+      "sha256": "52d10f9d3452a24edfe05778ab1daf6259580d68c55d6dbffeff0589ead1fdbf"
+    }
+  ],
+  "generatorInputs": [
+    {
+      "path": "scripts/AsyncLinux51History.py",
+      "bytes": 6191,
+      "sha256": "a010c11bc89c1a7abddf6c5680ddcc1c7f3deb76d4a9335f39bd3de4947249d6"
+    },
+    {
+      "path": "scripts/AsyncLinux51Evidence.py",
+      "bytes": 16505,
+      "sha256": "bb84667b1c3b949847e8a9e2b14856f5ff3fecc594e7d448d5bb49caa991a1c2"
+    },
+    {
+      "path": "scripts/Test-AsyncLinux51Evidence.ps1",
+      "bytes": 1088,
+      "sha256": "7c4f11346ebfb21f89e17818d6b8b4c6c6dee1773905bd8502b905089fb764f8"
+    },
+    {
+      "path": "scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+      "bytes": 672,
+      "sha256": "f5a5236cdde957dc280a374ff3d2372e2d0de92854e6cb2018d3b7ebea8e56fa"
+    },
+    {
+      "path": "scripts/fixtures/async-linux51-consumer/Program.cs",
+      "bytes": 8757,
+      "sha256": "4f83e2770a0d7611a3d68591a8e4877149d98790600ecfa2036ad9261646da4d"
+    },
+    {
+      "path": "scripts/Measure-AsyncLinux51Consumers.py",
+      "bytes": 5320,
+      "sha256": "d45b200347c310fd761169019c7a904d2946de879dcc7e2f6b94e2cceb4419d4"
+    },
+    {
+      "path": "packaging/video/async-linux-5.1.0-evolution.json",
+      "bytes": 2144,
+      "sha256": "0e57e449d149ac47c8a2da9537a634e84adf447a47552c860515164a6864ce34"
+    },
+    {
+      "path": "packaging/video/async-linux-5.1.0-evidence.schema.json",
+      "bytes": 4826,
+      "sha256": "8b11a82fb7fbda8532f751b032c3936b78d3c4810479ca011d785fd6e02f18b6"
+    },
+    {
+      "path": "packaging/video/async-linux-5.1.0-contract.json",
+      "bytes": 1821,
+      "sha256": "38ce906db23c1272b8c9fcb1729981e96fc87f8d2e9d15be96baa01f5770d34f"
+    },
+    {
+      "path": "packaging/video/async-linux-5.1.0-contract.schema.json",
+      "bytes": 2060,
+      "sha256": "2a8fc20876fcc448aa9c73ff88a6458bcc87bd35709a816a50cbfbb8c1f8b636"
+    },
+    {
+      "path": "docs/articles/async-file-linux-preview.md",
+      "bytes": 4865,
+      "sha256": "e1699838bb533cddd0d693f3cbb6344a8ed906f26396ac877c3aa5875ee891c3"
+    },
+    {
+      "path": "scripts/AsyncPublic51History.py",
+      "bytes": 6108,
+      "sha256": "3e2421e86865b69565b5f9d5d9fb825fbb062fd89a86d4dd76e649072503c2e2"
+    },
+    {
+      "path": "scripts/AsyncPublic51Evidence.py",
+      "bytes": 19836,
+      "sha256": "8ef54b0b62a351776a7b2e92abe33215d7077e30c6383a5aa06a3c6ea14b4227"
+    },
+    {
+      "path": "docs/articles/async-file-video-preview.md",
+      "bytes": 6637,
+      "sha256": "56604733fc19948c48811956a1311efd2d61438ab255f98a3e7212ae9acd7925"
+    }
+  ],
+  "files": [
+    {
+      "path": "consumers/execution.json",
+      "bytes": 41363,
+      "sha256": "b327582407838f314722991bd5bd2f2f2c3d9c935d2025e6926011a39dcb0519"
+    },
+    {
+      "path": "consumers/full-net10.0/build.log",
+      "bytes": 373,
+      "sha256": "6efa1ff9e0608a77816b75188601be43ab4088039f54e5fd71bcc28db34c7d7e"
+    },
+    {
+      "path": "consumers/full-net10.0/consumer.dll",
+      "bytes": 35328,
+      "sha256": "935643c8d0fd9e6031e074411fb87258c5ccc22dfe3d2ac119323d56bdcd2269"
+    },
+    {
+      "path": "consumers/full-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/full-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net10.0/stdout.json",
+      "bytes": 6727,
+      "sha256": "b654ea15fefefabba56c5032063467573c7766bb0cc19aa4a5a5fff6985192e7"
+    },
+    {
+      "path": "consumers/full-net8.0/build.log",
+      "bytes": 371,
+      "sha256": "3b7380fae4052ae770928f3eb00ff9e8e82cf3c0aaf90737774576cf5172e3ec"
+    },
+    {
+      "path": "consumers/full-net8.0/consumer.dll",
+      "bytes": 35328,
+      "sha256": "ff24cfa84bf815c97800b0246a474b2dc7a6fa2d2889d60b1e6724a08b129470"
+    },
+    {
+      "path": "consumers/full-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "b6c74050682dc3f9ecaa41f377050299e58866c66bb66d709d4836d3b57df6c7"
+    },
+    {
+      "path": "consumers/full-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/full-net8.0/stdout.json",
+      "bytes": 6689,
+      "sha256": "6b2343687e62f914043f7bd79e070a2deb7493a71be049c843f5154fda0dc148"
+    },
+    {
+      "path": "consumers/mini-net10.0/build.log",
+      "bytes": 373,
+      "sha256": "9b075e8f50e6549cc6cc8e6ee0c65d283eb8a74dd7714d1acad611d7df7f6ede"
+    },
+    {
+      "path": "consumers/mini-net10.0/consumer.dll",
+      "bytes": 35328,
+      "sha256": "0f9deec518cb0af9c553609d2ea35e92efaee14c79e10ea2efa48af432b2b504"
+    },
+    {
+      "path": "consumers/mini-net10.0/runtimeconfig.json",
+      "bytes": 376,
+      "sha256": "f61ca8e9a18a5211b96e4a2ecd217f5f05c2e9f65459a15364ba812d0f3d86fc"
+    },
+    {
+      "path": "consumers/mini-net10.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net10.0/stdout.json",
+      "bytes": 4659,
+      "sha256": "f594043a4bf61993933e84f790b0ff774a62f2baa6e420b51cf3f481687b3a7b"
+    },
+    {
+      "path": "consumers/mini-net8.0/build.log",
+      "bytes": 371,
+      "sha256": "b4ad507a2d94da9badf43ffcfb6417bc1568a6057823523aff591a9dc8b78abc"
+    },
+    {
+      "path": "consumers/mini-net8.0/consumer.dll",
+      "bytes": 35328,
+      "sha256": "4554a4a74e52fe246ba7d5dad547dd39b747506216263424306417f10f144f63"
+    },
+    {
+      "path": "consumers/mini-net8.0/runtimeconfig.json",
+      "bytes": 374,
+      "sha256": "b6c74050682dc3f9ecaa41f377050299e58866c66bb66d709d4836d3b57df6c7"
+    },
+    {
+      "path": "consumers/mini-net8.0/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "consumers/mini-net8.0/stdout.json",
+      "bytes": 4643,
+      "sha256": "398e30e366b49d4d72abfa0a1e95a74c64e20fad6245e52693a6f4a3a9eb2d10"
+    },
+    {
+      "path": "environment/container.json",
+      "bytes": 1958,
+      "sha256": "84856ebb6abc70def05350ab26122218cb67732f0c3e88a0414bdb5f10966f9f"
+    },
+    {
+      "path": "environment/os-release.log",
+      "bytes": 386,
+      "sha256": "594d5ddd35aedb47f00d9c34d140017907a5b9f93c975aba125fc924daac5c07"
+    },
+    {
+      "path": "environment/runtimes.log",
+      "bytes": 224,
+      "sha256": "0fe7ec1429e950fb267e3365548b0b7899842ac51d2adc12cd392a021a048e41"
+    },
+    {
+      "path": "fixtures/bad-second-frame.avi",
+      "bytes": 9832,
+      "sha256": "25dc6b538aa7bcfb42fbb28064dee8db763e2582c11d787ab54a6150995c80f5"
+    },
+    {
+      "path": "fixtures/eight-frames.avi",
+      "bytes": 9832,
+      "sha256": "ca85f1bde06a882ce34d21ff3d7bc294fc33961f5a512d6b6f563c5d79234157"
+    },
+    {
+      "path": "fixtures/independent-corruption.json",
+      "bytes": 362,
+      "sha256": "8772bfbc2e632439adf1915115b8aaeb800276a03905a828d9cd57f5d474ccaa"
+    },
+    {
+      "path": "fixtures/mutation.json",
+      "bytes": 321,
+      "sha256": "72a2f23dcae32f59b83c6d23c8fef2271047daa5d2ca49d373be1c3cdb365998"
+    },
+    {
+      "path": "logs/consumers.log",
+      "bytes": 154,
+      "sha256": "b87a1cad72fb5c80d2682ad61d316b4e94c0b03c3e0d7d5eaa05bfe3361f8bf0"
+    },
+    {
+      "path": "review-tools/docs/articles/async-file-linux-preview.md",
+      "bytes": 4865,
+      "sha256": "e1699838bb533cddd0d693f3cbb6344a8ed906f26396ac877c3aa5875ee891c3"
+    },
+    {
+      "path": "review-tools/docs/articles/async-file-video-preview.md",
+      "bytes": 6637,
+      "sha256": "56604733fc19948c48811956a1311efd2d61438ab255f98a3e7212ae9acd7925"
+    },
+    {
+      "path": "review-tools/packaging/video/async-linux-5.1.0-contract.json",
+      "bytes": 1821,
+      "sha256": "38ce906db23c1272b8c9fcb1729981e96fc87f8d2e9d15be96baa01f5770d34f"
+    },
+    {
+      "path": "review-tools/packaging/video/async-linux-5.1.0-contract.schema.json",
+      "bytes": 2060,
+      "sha256": "2a8fc20876fcc448aa9c73ff88a6458bcc87bd35709a816a50cbfbb8c1f8b636"
+    },
+    {
+      "path": "review-tools/packaging/video/async-linux-5.1.0-evidence.schema.json",
+      "bytes": 4826,
+      "sha256": "8b11a82fb7fbda8532f751b032c3936b78d3c4810479ca011d785fd6e02f18b6"
+    },
+    {
+      "path": "review-tools/packaging/video/async-linux-5.1.0-evolution.json",
+      "bytes": 2144,
+      "sha256": "0e57e449d149ac47c8a2da9537a634e84adf447a47552c860515164a6864ce34"
+    },
+    {
+      "path": "review-tools/scripts/AsyncLinux51Evidence.py",
+      "bytes": 16505,
+      "sha256": "bb84667b1c3b949847e8a9e2b14856f5ff3fecc594e7d448d5bb49caa991a1c2"
+    },
+    {
+      "path": "review-tools/scripts/AsyncLinux51History.py",
+      "bytes": 6191,
+      "sha256": "a010c11bc89c1a7abddf6c5680ddcc1c7f3deb76d4a9335f39bd3de4947249d6"
+    },
+    {
+      "path": "review-tools/scripts/AsyncPublic51Evidence.py",
+      "bytes": 19836,
+      "sha256": "8ef54b0b62a351776a7b2e92abe33215d7077e30c6383a5aa06a3c6ea14b4227"
+    },
+    {
+      "path": "review-tools/scripts/AsyncPublic51History.py",
+      "bytes": 6108,
+      "sha256": "3e2421e86865b69565b5f9d5d9fb825fbb062fd89a86d4dd76e649072503c2e2"
+    },
+    {
+      "path": "review-tools/scripts/Measure-AsyncLinux51Consumers.py",
+      "bytes": 5320,
+      "sha256": "d45b200347c310fd761169019c7a904d2946de879dcc7e2f6b94e2cceb4419d4"
+    },
+    {
+      "path": "review-tools/scripts/Test-AsyncLinux51Evidence.ps1",
+      "bytes": 1088,
+      "sha256": "7c4f11346ebfb21f89e17818d6b8b4c6c6dee1773905bd8502b905089fb764f8"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+      "bytes": 672,
+      "sha256": "f5a5236cdde957dc280a374ff3d2372e2d0de92854e6cb2018d3b7ebea8e56fa"
+    },
+    {
+      "path": "review-tools/scripts/fixtures/async-linux51-consumer/Program.cs",
+      "bytes": 8757,
+      "sha256": "4f83e2770a0d7611a3d68591a8e4877149d98790600ecfa2036ad9261646da4d"
+    },
+    {
+      "path": "source/scripts/Measure-AsyncLinux51Consumers.py",
+      "bytes": 5320,
+      "sha256": "d45b200347c310fd761169019c7a904d2946de879dcc7e2f6b94e2cceb4419d4"
+    },
+    {
+      "path": "source/scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+      "bytes": 672,
+      "sha256": "f5a5236cdde957dc280a374ff3d2372e2d0de92854e6cb2018d3b7ebea8e56fa"
+    },
+    {
+      "path": "source/scripts/fixtures/async-linux51-consumer/Program.cs",
+      "bytes": 8757,
+      "sha256": "4f83e2770a0d7611a3d68591a8e4877149d98790600ecfa2036ad9261646da4d"
+    },
+    {
+      "path": "spdx/full.spdx.json",
+      "bytes": 304065,
+      "sha256": "fbf8d63053130cf04669fad0059da8c7c96ec8502012ac39b57e4d79ef5387cf"
+    },
+    {
+      "path": "spdx/managed.spdx.json",
+      "bytes": 29114,
+      "sha256": "09ab4215fbd19ad940d0e7438d34a2d45e85dca8ca2ea8e9be53f2987aae770f"
+    },
+    {
+      "path": "spdx/mini.spdx.json",
+      "bytes": 276166,
+      "sha256": "9083913d9f01f1ce62dcd4dcedc1f2366216422e8c3aa3b5f54d2affb3ab80e0"
+    }
+  ],
+  "coverage": {
+    "nativePlatforms": [
+      "linux-x64"
+    ],
+    "operatingSystems": [
+      "Ubuntu 22.04.5 LTS"
+    ],
+    "nativeFrameworks": [
+      "net8.0",
+      "net10.0"
+    ],
+    "nativeProfiles": [
+      "full",
+      "mini"
+    ],
+    "nativeBackend": "CV_MJPEG",
+    "consumers": 4,
+    "nativeFrameValidations": 624,
+    "nativeStressSessions": 128,
+    "corruptDecodeChecks": 4,
+    "preCancelledChecks": 4,
+    "loadedNativeFiles": 50,
+    "isolatedCacheArchives": 8,
+    "managedFrameworksRetained": 15,
+    "modernFrameworksRetained": 7,
+    "legacyFrameworksExcluded": 8,
+    "managedPublicTypes": 653,
+    "managedPublicMembers": 7044,
+    "nativeAbiVersion": 1
+  },
+  "limits": {
+    "stableApiPromoted": false,
+    "managedPackageRebuilt": false,
+    "nativeRebuilt": false,
+    "nativeReadInterruptibilityProven": false,
+    "cameraNetworkValidated": false,
+    "generalFalseReadMeansEof": false,
+    "allModernLinuxFrameworksNativeValidated": false,
+    "headlessNativeValidated": false,
+    "distributionMatrixValidated": false,
+    "allRidsValidated": false,
+    "producerIsolationClaimed": false,
+    "nativeAllocationBoundProven": false,
+    "completeCurrentInvariantSuiteClaimed": false,
+    "finalSbomApproved": false,
+    "publicationAllowed": false
+  },
+  "archive": {
+    "path": "packaging/video/async-linux-5.1.0/evidence.zip",
+    "bytes": 194774,
+    "sha256": "eb1cae47c5319dc7c856961165d5d6f570df19f62c81aec007c5e1b8e47e7f35"
+  }
+}

@@ -36,12 +36,25 @@ def current_sources(repo):
     names=git(repo,'ls-files','--cached','--others','--exclude-standard','--',*SCOPES).decode().splitlines()
     require(len(names)==len(set(names)),'Unique public-preview source inputs required')
     return {n:(Path(repo)/n).read_bytes() for n in names}
+class EvolutionRows(dict):
+    linux_preview = None
+
+def linux_transition(repo):
+    if not (Path(repo)/'packaging/video/async-linux-5.1.0-evolution.json').is_file():return None
+    from AsyncLinux51History import transition as checked
+    return checked(repo)
+
+def prior_linux(repo,path,raw,rows):
+    if rows is None:return raw
+    from AsyncLinux51History import previous
+    return previous(repo,path,raw,rows)
 @lru_cache(maxsize=4)
 def archived_snapshot(repo,commit):
     with zipfile.ZipFile(io.BytesIO(git(repo,'archive','--format=zip',commit,'--',*SCOPES))) as z:
         return snapshot({n:z.read(n) for n in z.namelist() if not n.endswith('/')})
 def transition(repo,record=None):
-    repo=Path(repo);raw=(repo/TABLE).read_bytes();require(sha(canonical(raw))==TABLE_SHA256,'Reviewed public preview table changed')
+    repo=Path(repo);linux_rows=linux_transition(repo)
+    raw=(repo/TABLE).read_bytes();require(sha(canonical(raw))==TABLE_SHA256,'Reviewed public preview table changed')
     table=json.loads(raw)
     require(table['baselineCommit']==BASE and table['implementationCommit']==IMPLEMENTATION and
       table['nativeSourceChanged'] is False and table['historicalPackagesRebuilt'] is False,'Public preview source/native boundary differs')
@@ -62,10 +75,11 @@ def transition(repo,record=None):
       record['implementationCommit']==IMPLEMENTATION and record['limits']==LIMITS,'Public file preview measurement or scope missing')
     require(record['managedSourceSet']==snapshot(current_sources(repo))==archived_snapshot(str(repo),IMPLEMENTATION),
       'Current public-preview source differs from measured implementation')
-    require(record['generatorInputs']==[row(n,canonical((repo/n).read_bytes())) for n in OWN],'Current public-preview tools differ')
-    return {e['path']:e for e in rows}
+    require(record['generatorInputs']==[row(n,canonical(prior_linux(repo,n,(repo/n).read_bytes(),linux_rows))) for n in OWN],'Current public-preview tools differ')
+    result=EvolutionRows({e['path']:e for e in rows});result.linux_preview=linux_rows;return result
 def previous(repo,path,raw,rows=None):
     rows=transition(repo) if rows is None else rows
+    raw=prior_linux(repo,path,raw,getattr(rows,'linux_preview',None))
     if path not in rows:return raw
     entry=rows[path];require(sha(canonical(raw))==entry['currentCanonicalSha256'],'Public preview projection input changed: '+path)
     return None if entry['added'] else git(repo,'show',BASE+':'+path)

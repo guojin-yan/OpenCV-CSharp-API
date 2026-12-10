@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native Linux public file preview execution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "baselineCommit",
+    "implementationCommit",
+    "managedImplementationCommit",
+    "managedSourceSet",
+    "coverage",
+    "limits",
+    "managedPackage",
+    "archive",
+    "historicalReferences",
+    "generatorInputs",
+    "files",
+    "nativePackages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-linux-x64-public-cv-mjpeg-preview"
+    },
+    "baselineCommit": {
+      "const": "cb2f5f762834a23aadde692f955c67ca00e36965"
+    },
+    "implementationCommit": {
+      "const": "f8712d1ea6fd595f6717746e2380c02ebdeef2cc"
+    },
+    "managedImplementationCommit": {
+      "const": "ac50599e324219c81c37ba55c036ed93369eb74d"
+    },
+    "managedSourceSet": {
+      "const": {
+        "paths": [
+          "Directory.Build.props",
+          "src/OpenCvSharp",
+          "tests/OpenCvSharp.Tests",
+          "compatibility/managed-public-api.txt",
+          "compatibility/managed-public-api-summary.json"
+        ],
+        "fileCount": 1059,
+        "sha256": "506ecaf190c7a74a3efa2c5c00a5123421582f736d7a968eb2a29775551f82b3"
+      }
+    },
+    "coverage": {
+      "const": {
+        "nativePlatforms": [
+          "linux-x64"
+        ],
+        "operatingSystems": [
+          "Ubuntu 22.04.5 LTS"
+        ],
+        "nativeFrameworks": [
+          "net8.0",
+          "net10.0"
+        ],
+        "nativeProfiles": [
+          "full",
+          "mini"
+        ],
+        "nativeBackend": "CV_MJPEG",
+        "consumers": 4,
+        "nativeFrameValidations": 624,
+        "nativeStressSessions": 128,
+        "corruptDecodeChecks": 4,
+        "preCancelledChecks": 4,
+        "loadedNativeFiles": 50,
+        "isolatedCacheArchives": 8,
+        "managedFrameworksRetained": 15,
+        "modernFrameworksRetained": 7,
+        "legacyFrameworksExcluded": 8,
+        "managedPublicTypes": 653,
+        "managedPublicMembers": 7044,
+        "nativeAbiVersion": 1
+      }
+    },
+    "limits": {
+      "const": {
+        "stableApiPromoted": false,
+        "managedPackageRebuilt": false,
+        "nativeRebuilt": false,
+        "nativeReadInterruptibilityProven": false,
+        "cameraNetworkValidated": false,
+        "generalFalseReadMeansEof": false,
+        "allModernLinuxFrameworksNativeValidated": false,
+        "headlessNativeValidated": false,
+        "distributionMatrixValidated": false,
+        "allRidsValidated": false,
+        "producerIsolationClaimed": false,
+        "nativeAllocationBoundProven": false,
+        "completeCurrentInvariantSuiteClaimed": false,
+        "finalSbomApproved": false,
+        "publicationAllowed": false
+      }
+    },
+    "managedPackage": {
+      "$ref": "#/$defs/file"
+    },
+    "archive": {
+      "$ref": "#/$defs/file"
+    },
+    "historicalReferences": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "generatorInputs": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "nativePackages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "packageId",
+          "packageVersion",
+          "profile",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "packageId": {
+            "enum": [
+              "JYPPX.OpenCV.runtime.linux-x64.preview",
+              "JYPPX.OpenCV.runtime.linux-x64.preview.mini"
+            ]
+          },
+          "packageVersion": {
+            "const": "5.1.0-libpng.8488544"
+          },
+          "profile": {
+            "enum": [
+              "full",
+              "mini"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

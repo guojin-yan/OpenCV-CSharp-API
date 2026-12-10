@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/f17e34cd397a2adb",
-  "SourceIdentity": "sha256:f17e34cd397a2adb1b5647717c84e1215cfad9a8370168c992f1be04807797e8",
+  "CandidateId": "local-closeout/sha256/7502f95a9517b527",
+  "SourceIdentity": "sha256:7502f95a9517b5275c5be44575084dfb5e0e0b059893b56482d2298efd85d39a",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentLibPng51ReviewEvidence": {
@@ -117,6 +117,16 @@
     "CurrentAsyncFile51InternalPrototypeValidated": true,
     "CurrentAsyncFile51PublicApiPromoted": false,
     "CurrentAsyncFile51NativeReadInterruptibilityProven": false,
+    "CurrentAsyncLinux51Evidence": {
+      "Path": "packaging/video/async-linux-5.1.0-evidence.json",
+      "Sha256": "94a36f127199a58c5227d7446e7c7f20b191494fe659def09b12add27e0f3173",
+      "Length": 14310
+    },
+    "CurrentAsyncLinux51NativeExecutionValidated": true,
+    "CurrentAsyncLinux51ManagedPackageRebuilt": false,
+    "CurrentAsyncLinux51NativeRebuilt": false,
+    "CurrentAsyncLinux51StableApiPromoted": false,
+    "CurrentAsyncLinux51ProducerIsolationClaimed": false,
     "CurrentAsyncPublic51Evidence": {
       "Path": "packaging/video/async-public-5.1.0-evidence.json",
       "Sha256": "3664628b9130a75c840d78929ccb13e72a0c0fe1618d6db1df603dab112fecc2",
@@ -473,8 +483,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4116,
-    "Sha256": "f17e34cd397a2adb1b5647717c84e1215cfad9a8370168c992f1be04807797e8",
+    "FileCount": 4129,
+    "Sha256": "7502f95a9517b5275c5be44575084dfb5e0e0b059893b56482d2298efd85d39a",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5701,8 +5711,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "855da932dd56c61393599265e0d7e003f9c6a9adb9e32211a86c10da09a43501",
-      "Length": 236920
+      "Sha256": "d7dc5f5b7a8f83589f570a960946809a4632722cca957fdff0ffa3d0e48a988d",
+      "Length": 238273
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -5970,9 +5980,14 @@
       "Length": 18812
     },
     {
+      "Path": "docs/articles/async-file-linux-preview.md",
+      "Sha256": "e1699838bb533cddd0d693f3cbb6344a8ed906f26396ac877c3aa5875ee891c3",
+      "Length": 4865
+    },
+    {
       "Path": "docs/articles/async-file-video-preview.md",
-      "Sha256": "cf9afe03c0f126e4ee50e1166dcc70f2e2231d73dd58b3aba00e371f65e9fb98",
-      "Length": 6342
+      "Sha256": "56604733fc19948c48811956a1311efd2d61438ab255f98a3e7212ae9acd7925",
+      "Length": 6637
     },
     {
       "Path": "docs/articles/async-file-video-prototype.md",
@@ -6596,8 +6611,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "a7ba7ff0baa413f28a3808df0ea619a4ad483c32d5b67d5d76251d27b8108e56",
-      "Length": 51006
+      "Sha256": "9b9b27d84b5334f0c95c71fbe92d287a4ec234147cc79049e67e1d7cde32fa03",
+      "Length": 51639
     },
     {
       "Path": "docs/releases/README.md",
@@ -6606,8 +6621,8 @@
     },
     {
       "Path": "docs/toc.yml",
-      "Sha256": "28653567eb36751eb95ac6c8b6dfec85efedb0123c631fe807d94ca8e1bce3c2",
-      "Length": 21108
+      "Sha256": "85d6b0a3c805d4a1f5ec2d0b6d81c3dd55174792232472942af1b0cc8781fb39",
+      "Length": 21200
     },
     {
       "Path": "nuget/logo.jpg",
@@ -10140,6 +10155,36 @@
       "Length": 14540195
     },
     {
+      "Path": "packaging/video/async-linux-5.1.0-contract.json",
+      "Sha256": "38ce906db23c1272b8c9fcb1729981e96fc87f8d2e9d15be96baa01f5770d34f",
+      "Length": 1821
+    },
+    {
+      "Path": "packaging/video/async-linux-5.1.0-contract.schema.json",
+      "Sha256": "2a8fc20876fcc448aa9c73ff88a6458bcc87bd35709a816a50cbfbb8c1f8b636",
+      "Length": 2060
+    },
+    {
+      "Path": "packaging/video/async-linux-5.1.0-evidence.json",
+      "Sha256": "94a36f127199a58c5227d7446e7c7f20b191494fe659def09b12add27e0f3173",
+      "Length": 14310
+    },
+    {
+      "Path": "packaging/video/async-linux-5.1.0-evidence.schema.json",
+      "Sha256": "8b11a82fb7fbda8532f751b032c3936b78d3c4810479ca011d785fd6e02f18b6",
+      "Length": 4826
+    },
+    {
+      "Path": "packaging/video/async-linux-5.1.0-evolution.json",
+      "Sha256": "0e57e449d149ac47c8a2da9537a634e84adf447a47552c860515164a6864ce34",
+      "Length": 2144
+    },
+    {
+      "Path": "packaging/video/async-linux-5.1.0/evidence.zip",
+      "Sha256": "eb1cae47c5319dc7c856961165d5d6f570df19f62c81aec007c5e1b8e47e7f35",
+      "Length": 194774
+    },
+    {
       "Path": "packaging/video/async-public-5.1.0-contract.json",
       "Sha256": "7ed1b05cc7f6b17fa624e10325a58bce419f18ba29ecf40c61a44d9a7d176c5c",
       "Length": 1812
@@ -10270,14 +10315,24 @@
       "Length": 5403
     },
     {
+      "Path": "scripts/AsyncLinux51Evidence.py",
+      "Sha256": "bb84667b1c3b949847e8a9e2b14856f5ff3fecc594e7d448d5bb49caa991a1c2",
+      "Length": 16505
+    },
+    {
+      "Path": "scripts/AsyncLinux51History.py",
+      "Sha256": "a010c11bc89c1a7abddf6c5680ddcc1c7f3deb76d4a9335f39bd3de4947249d6",
+      "Length": 6191
+    },
+    {
       "Path": "scripts/AsyncPublic51Evidence.py",
-      "Sha256": "78b8110f772f4cec8813e131a1cbeeab43899f54755c5c405c0464794c5d9331",
-      "Length": 19773
+      "Sha256": "8ef54b0b62a351776a7b2e92abe33215d7077e30c6383a5aa06a3c6ea14b4227",
+      "Length": 19836
     },
     {
       "Path": "scripts/AsyncPublic51History.py",
-      "Sha256": "684639b0efe0d81ee486c11d751afa6458089836d2f35656b60fbef9b5171a6e",
-      "Length": 5493
+      "Sha256": "3e2421e86865b69565b5f9d5d9fb825fbb062fd89a86d4dd76e649072503c2e2",
+      "Length": 6108
     },
     {
       "Path": "scripts/AsyncQueue51Evidence.py",
@@ -11100,6 +11155,11 @@
       "Length": 5843
     },
     {
+      "Path": "scripts/Measure-AsyncLinux51Consumers.py",
+      "Sha256": "d45b200347c310fd761169019c7a904d2946de879dcc7e2f6b94e2cceb4419d4",
+      "Length": 5320
+    },
+    {
       "Path": "scripts/Measure-CapabilityProfileEvidence.ps1",
       "Sha256": "042bb7d459dd3ab763451c59096539b5fe45e78be85c72332fbc5de2bf834cc8",
       "Length": 11584
@@ -11341,8 +11401,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "c62160bd8e0061fc30f4831cd2bfece2654ec32a3cc30a961a3da86dbd933ef7",
-      "Length": 324751
+      "Sha256": "210d1955d342483c751d167559fab6d92998926b9c80538bb883a9e76bc38022",
+      "Length": 325913
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11508,6 +11568,11 @@
       "Path": "scripts/Test-ApiAbiBaselineContract.ps1",
       "Sha256": "db26cc30b7c2984bd2d7fc31a7c9ec2bdd5a7312ccb40286f022ae79914ea0ba",
       "Length": 104037
+    },
+    {
+      "Path": "scripts/Test-AsyncLinux51Evidence.ps1",
+      "Sha256": "7c4f11346ebfb21f89e17818d6b8b4c6c6dee1773905bd8502b905089fb764f8",
+      "Length": 1088
     },
     {
       "Path": "scripts/Test-AsyncPublic51Evidence.ps1",
@@ -12386,8 +12451,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "386832309c47a67797d1a84db6c247251a6f9b2c3437912d723a53637c26a6f8",
-      "Length": 362721
+      "Sha256": "319b265094453d84c58d0e5f2747c5f4e967fc64c4d64b75386fc004c924f197",
+      "Length": 366592
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -12718,6 +12783,16 @@
       "Path": "scripts/WindowsBuildInputRetention.Common.ps1",
       "Sha256": "cab1e95eb0ae60c479000e725ec1a2f51e8567875cd8a1d02a6acf64ba6ce278",
       "Length": 16072
+    },
+    {
+      "Path": "scripts/fixtures/async-linux51-consumer/Consumer.csproj",
+      "Sha256": "f5a5236cdde957dc280a374ff3d2372e2d0de92854e6cb2018d3b7ebea8e56fa",
+      "Length": 672
+    },
+    {
+      "Path": "scripts/fixtures/async-linux51-consumer/Program.cs",
+      "Sha256": "4f83e2770a0d7611a3d68591a8e4877149d98790600ecfa2036ad9261646da4d",
+      "Length": 8757
     },
     {
       "Path": "scripts/fixtures/async-public51-consumer/Consumer.csproj",

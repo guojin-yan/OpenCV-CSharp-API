@@ -2,7 +2,7 @@
 
 `VideoFileFrameReader` is a public **preview** for an existing local Motion JPEG AVI file, using the fixed OpenCV 5.1.0 CV_MJPEG backend. It is available on netcoreapp3.1 and .NET 5–10 with the Full and Mini packages. The eight .NET Framework targets exclude these six new types. This preview adds 6 public types and 34 members without removing existing APIs; native ABI remains 1.
 
-这是可供普通应用调用的公开预览。当前原生实测范围为 Windows x64；Linux 测量覆盖纯托管队列、所有权与关闭逻辑。摄像头、网络流、任意后端、通用 EOF 判定、原生读取可中断性及稳定 API 晋升仍需单独验收。
+这是可供普通应用调用的公开预览。Windows x64 已实测七个现代 TFM；[Linux 补充测量](async-file-linux-preview.md)在 Ubuntu 22.04.5 x64 上实测 Full/Mini 的 .NET 8/10 原生消费。原 Linux 纯托管队列、所有权与关闭测试保留。其他 Linux TFM/发行版、摄像头、网络流、任意后端、通用 EOF 判定、原生读取可中断性及稳定 API 晋升仍需单独验收。
 
 ## Read a file
 
@@ -58,4 +58,4 @@ The [public preview receipt](https://github.com/guojin-yan/OpenCV-CSharp-API/blo
 pwsh -NoProfile -File scripts/Test-AsyncPublic51Evidence.ps1
 ```
 
-The native runtime archives retain source `2b3942a` / hosted run 48233730659 and their original bytes. No native rebuild or NuGet/tag/Release publication is implied. Historical internal/queue receipts and existing product deliveries retain their own identities. The [original owner ADR](async-video-owner-adr.md) continues to define the broader backend/stable promotion work; this preview is its bounded file supplement.
+The original Windows native runtime archives retain source `2b3942a` / hosted run 48233730659 and their original bytes. The Linux supplement uses the original `5.1.0-libpng.8488544` local candidate archives with their separately recorded build inputs. No native rebuild or NuGet/tag/Release publication is implied. Historical internal/queue receipts and existing product deliveries retain their own identities. The [original owner ADR](async-video-owner-adr.md) continues to define the broader backend/stable promotion work; this preview is its bounded file supplement.
