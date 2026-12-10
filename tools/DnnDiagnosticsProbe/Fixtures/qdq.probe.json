@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "modelSha256": "3ca66a2c8cdab4bb45e306537c9ac01f7dbc498f2de5b47c9faafc7406442c46",
+  "source": "repository synthetic diagnostic fixture qdq",
+  "license": "Apache-2.0",
+  "preprocessingRevision": "explicit-2d-float32-v1",
+  "inputName": "input",
+  "shape": [
+    1,
+    8
+  ],
+  "values": [
+    -100,
+    -1.5,
+    -0.5,
+    0,
+    0.5,
+    1.5,
+    10,
+    100
+  ],
+  "expectedOutputs": [
+    {
+      "name": "quantized",
+      "dtype": "uint8",
+      "shape": [
+        1,
+        8
+      ],
+      "sha256": "ce61a802c933f8281c760351e8e6aac7565efe9c362e0c17813cd477252a7b32"
+    },
+    {
+      "name": "output",
+      "dtype": "float32",
+      "shape": [
+        1,
+        8
+      ],
+      "sha256": "9a6b6bf4860eec1ac2baac3d64d7519a7800fdada1457b49992ffa80e2d9eb20"
+    }
+  ]
+}

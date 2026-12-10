@@ -2,7 +2,9 @@
 
 ## Status
 
-Research and preview design for 5.0.1. `OpenCvCapabilities.DnnBackends` remains the current backend/target enumeration surface. It does not claim model execution, layer compatibility, or quantized arithmetic support.
+OpenCV 5.1.0 has an internal, non-packable [diagnostic tool](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/tools/DnnDiagnosticsProbe/README.md) using the existing candidate packages. It reads bounded ONNX Q/DQ facts and reports model admission, backend availability, fixed output verification and native model failures separately. The core public surface remains `OpenCvCapabilities.DnnBackends` and `Net`; no diagnostic API has been promoted.
+
+The first implementation targets .NET 8/10 and top-level scalar/per-channel float32 Q/DQ parameters in ONNX opsets 13–18. Effective backend/target remains unknown: the current ABI has no query, and the 5.1 graph engine warns that target selection is unsupported. Even a successful requested OpenCV/CPU fixture verifies model outputs only. Missing scale/zero-point facts, other schemas, unavailable layer identities and acceleration evidence retain their explicit unknown/pending boundaries.
 
 ## Diagnostic layers
 
