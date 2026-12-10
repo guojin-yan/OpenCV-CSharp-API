@@ -29,7 +29,8 @@ Candidates with `score > ScoreThreshold` are ordered by score descending, then
 source row index ascending. Explicit NMS choices are `None`, `ClassAware`, and
 `ClassAgnostic`. Hard NMS suppresses a lower-ranked candidate when its IoU with
 an already kept applicable candidate is **strictly greater** than `NmsThreshold`.
-The implementation uses double-precision boxes and IoU, without adaptive decay,
+IoU is bounded by 1 even when reconstructing large image coordinates introduces
+rounding. The implementation uses double-precision boxes and IoU, without adaptive decay,
 top-K truncation, or score calibration. NMS has quadratic worst-case cost in K.
 
 Normalized x coordinates multiply the original image width; y coordinates

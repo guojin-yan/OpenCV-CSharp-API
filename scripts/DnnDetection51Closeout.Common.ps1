@@ -42,8 +42,8 @@ function Get-DnnDetection51CloseoutIssues {
         return 'Final closeout detection preview scope must contain exactly the required fields'
     }
     $expected = New-DnnDetection51CloseoutScope -RepositoryRoot $RepositoryRoot
-    $implementation = 'be37009190c020ed2505bdc74920a88d90fc6d9e'
-    $package = 'd48a7165dcf3198b965d7ec3e96aa47a92a3130b5c9e52f2f744e3814c07ac91'
+    $implementation = 'd8eaddddd72915ebedc36feb7df22993070c3e12'
+    $package = '1fa78844a9b16c4288f18c912af68436a9e0524da628bcb38a940988472b4432'
     if ($Scope.ImplementationCommit -isnot [string] -or $Scope.ImplementationCommit -cne $implementation -or
         $expected.ImplementationCommit -cne $implementation) {
         'Final closeout detection preview scope must retain the measured implementation commit'

@@ -17,7 +17,7 @@ COVERAGE = dict(managedFrameworks=15, modernFrameworks=7, legacyFrameworks=8, ad
  managedPublicTypes=671, managedPublicMembers=7136, namespaces=41, nativeAbiVersion=1,
  windowsConsumers=14, linuxConsumers=4, fullConsumers=9, miniNegativeConsumers=9, successfulInferences=342,
  detectionComparisons=792, malformedBatchesRejected=108, equalElementShapeRejections=9, nmsPolicyChecks=27, loadedNativeFiles=225, isolatedCacheArchives=36,
- detectionTestsPerExecution=26, dnnTestsPerExecution=89, packageTestExecutions=8,
+ detectionTestsPerExecution=27, dnnTestsPerExecution=90, iouUpperBoundRegressionTestsPerExecution=1, packageTestExecutions=8,
  regressionIncludesDetection=True)
 NATIVE_SOURCE = dict(windows=dict(sourceCommit='2b3942afbf7da13bb6526cd9146699acc734bf64', hostedRun=48233730659),
  linux=dict(baseCommit='848854416a20954645a02cc3a51d0f3ac5ed04a4', worktreeInputsIncluded=True))
@@ -100,7 +100,7 @@ def validate_measurement(record, files, repo):
             {(s,p,t) for s in ['detection','dnn-regression'] for p in ['windows','linux'] for t in LINUX}, 'Eight package test executions required')
     for unit in units:
         label = unit['suite']+'-'+unit['platform']+'-'+unit['framework']
-        tfm = unit['framework']; expected = 26 if unit['suite'] == 'detection' else 89
+        tfm = unit['framework']; expected = 27 if unit['suite'] == 'detection' else 90
         trx = ET.fromstring(files['tests/'+label+'/tests.trx'])
         counters = next(trx.iter('{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}Counters')).attrib
         results = list(trx.iter('{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}UnitTestResult'))
@@ -108,6 +108,8 @@ def validate_measurement(record, files, repo):
                 int(counters['total']) == int(counters['executed']) == int(counters['passed']) == expected and
                 int(counters['failed']) == int(counters['notExecuted']) == 0 and len(results) == expected and
                 all(r.attrib['outcome'] == 'Passed' for r in results), 'Actual package test outcome differs: '+label)
+        require(sum(r.attrib.get('testName','').endswith('IouThresholdOneKeepsIdenticalFractionalBoxesAtLargeOriginalDimensions') for r in results)==1,
+                'The IoU upper-bound regression must execute in every native package test suite')
         require(unit['packageSha256'] == sha(package) and unit['apiAssemblySha256'] == sha(libraries[tfm]) == sha(files['assemblies/'+tfm+'/JYPPX.OpenCV.CSharp.API.dll']) and
                 unit['testAssemblySha256'] == sha(files['assemblies/'+tfm+'/OpenCvSharp.Tests.dll']), 'Test host must load exact candidate DLL')
         command = unit['command']
@@ -260,7 +262,7 @@ def check(repo):
         values=json.loads(f['tests/execution.json']);values[0]['nativeSmokeEnabled']=False
         f['tests/execution.json']=json.dumps(values).encode()
     reject(unit)
-    print('DETECTION_51_EVIDENCE_OK consumers=18 package_tests=8 detection_tests=26 dnn_tests=89 native_files=225 negative_fixtures='+str(count)+' native_rebuilt=false stable_promoted=false')
+    print('DETECTION_51_EVIDENCE_OK consumers=18 package_tests=8 detection_tests=27 dnn_tests=90 native_files=225 negative_fixtures='+str(count)+' native_rebuilt=false stable_promoted=false')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)

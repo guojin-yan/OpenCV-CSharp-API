@@ -4,10 +4,10 @@ from functools import lru_cache
 from pathlib import Path
 
 BASE = 'c7a982a0d73546db794354618ac7d0f2de862df6'
-IMPLEMENTATION = 'be37009190c020ed2505bdc74920a88d90fc6d9e'
+IMPLEMENTATION = 'd8eaddddd72915ebedc36feb7df22993070c3e12'
 PREFIX = 'packaging/dnn/detection-5.1.0'
 TABLE = PREFIX + '-evolution.json'
-TABLE_SHA256 = 'bd13fea8c74b6160eebce37f55125c6353166f6ef55217f9fb953f0574e34613'
+TABLE_SHA256 = 'f7bf96bde38b8467c9885efa52496ce99085b3ffd4b92e0c68d3740ceeed2483'
 SOURCE = ['src/OpenCvSharp/Dnn/DnnDetectionModel.cs', 'src/OpenCvSharp/Dnn/DnnDetectionTypes.cs',
  'tests/OpenCvSharp.Tests/Dnn/DnnDetectionModelTests.cs', 'tests/OpenCvSharp.Tests/OpenCvSharp.Tests.csproj',
  'tests/OpenCvSharp.Tests/Dnn/Fixtures/detection-identity.README.md',
