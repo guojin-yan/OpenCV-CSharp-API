@@ -2,8 +2,8 @@
 schema-version=1
 assembly=JYPPX.OpenCV.CSharp.API
 target-framework=net8.0
-type-count=647
-member-count=7010
+type-count=653
+member-count=7044
 namespace-count=41
 nullable-shape=included
 
@@ -254,6 +254,10 @@ TYPE|class|public;sealed|JYPPX.OpenCvSharp.Video.SparsePyrLkOpticalFlow|base=JYP
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Video.TrackerMIL|base=JYPPX.OpenCvSharp.Video.Tracker|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Video.VariationalRefinement|base=JYPPX.OpenCvSharp.Video.DenseOpticalFlow|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoCapture|base=|interfaces=System.IDisposable
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|base=|interfaces=System.Collections.Generic.IAsyncEnumerable<JYPPX.OpenCvSharp.VideoIO.VideoFrame>,System.IAsyncDisposable
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoFrameReadException|base=System.IO.IOException|interfaces=System.Runtime.Serialization.ISerializable
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions|base=|interfaces=
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoFrame|base=|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoStreamReader|base=|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.VideoIO.VideoWriter|base=|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.XImgProc.ContourFitting|base=|interfaces=System.IDisposable
@@ -519,6 +523,8 @@ TYPE|enum|public|JYPPX.OpenCvSharp.Video.OpticalFlowFlags|base=|interfaces=Syste
 TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoAccelerationType|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoCaptureAPIs|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoCaptureProperties|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
+TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
+TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.VideoIO.VideoWriterProperties|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.XImgProc.AngleRangeOption|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.XImgProc.DomainTransformFilterMode|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
@@ -6978,6 +6984,40 @@ MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoCapture|property|instance;get:public|Syste
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoCapture|property|instance;get:public|System.Boolean IsOpened
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoCapture|property|instance;get:public|System.Double Backend
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoCapture|property|instance;get:public|System.Double FrameCount
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|method|public;instance;sealed-override|System.Collections.Generic.IAsyncEnumerator<JYPPX.OpenCvSharp.VideoIO.VideoFrame> GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken=null)
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|method|public;instance;sealed-override|System.Threading.Tasks.ValueTask DisposeAsync()
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|method|public;instance|System.Threading.Tasks.Task WaitForShutdownAsync(System.Threading.CancellationToken cancellationToken=null)
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|method|public;static|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader Open(System.String path,JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions? options=null)
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason EndReason
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Boolean IsShutdownPending
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Exception? Error
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Int64 DiscardedFrames
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Int64 DroppedFrames
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Int64 ProducedFrames
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFileFrameReader|property|instance;get:public|System.Int64 YieldedFrames
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason BackendDisconnected=5
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason BackendError=7
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason Cancelled=3
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason DecodeError=6
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason Eof=1
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason NoFrame=2
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason None=0
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason Timeout=4
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason|field|public;instance|System.Int32 value__
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy Block=0
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy DropNewest=2
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy|field|public;const|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy DropOldest=1
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy|field|public;instance|System.Int32 value__
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameReadException|property|instance;get:public|JYPPX.OpenCvSharp.VideoIO.VideoFrameEndReason EndReason
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions|constructor|public;instance|.ctor(System.Int32 capacity=4,JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy queuePolicy=Block,System.TimeSpan? shutdownTimeout=null)
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions|property|instance;get:public|JYPPX.OpenCvSharp.VideoIO.VideoFrameQueuePolicy QueuePolicy
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions|property|instance;get:public|System.Int32 Capacity
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrameReaderOptions|property|instance;get:public|System.TimeSpan ShutdownTimeout
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrame|method|public;instance;sealed-override|System.Void Dispose()
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrame|property|instance;get:public|JYPPX.OpenCvSharp.Core.Mat Image
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrame|property|instance;get:public|System.Double? PositionMilliseconds
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrame|property|instance;get:public|System.Int64 DecodedTimestamp
+MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoFrame|property|instance;get:public|System.Int64 Index
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoIOPluginVersion|constructor|public;instance|.ctor(System.Int32 abi,System.Int32 api,System.String version)
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoIOPluginVersion|method|public;instance;override|System.String ToString()
 MEMBER|JYPPX.OpenCvSharp.VideoIO.VideoIOPluginVersion|property|instance;get:public|System.Int32 Abi

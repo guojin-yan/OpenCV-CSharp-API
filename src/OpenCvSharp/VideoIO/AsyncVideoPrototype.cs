@@ -98,6 +98,7 @@ namespace JYPPX.OpenCvSharp.VideoIO
         private ExceptionDispatchInfo? observedFailure;
         private Task? disposal;
         private Task? shutdown;
+        private readonly TaskCompletionSource<Task> shutdownStarted = new TaskCompletionSource<Task>(TaskCreationOptions.RunContinuationsAsynchronously);
         private T? current;
         private int moving;
         private int disposed;
@@ -125,6 +126,8 @@ namespace JYPPX.OpenCvSharp.VideoIO
 
         public T Current => current ?? throw new InvalidOperationException("No current frame.");
         internal Task ProducerCompletion => producer;
+        internal Task PendingShutdown => shutdownStarted.Task.Unwrap();
+        internal Exception? RecordedError { get { lock (gate) return (failure ?? cleanupFailure)?.SourceException; } }
         internal AsyncVideoEndReason EndReason => (AsyncVideoEndReason)Volatile.Read(ref endReason);
         internal long Produced => Interlocked.Read(ref produced);
         internal long Yielded => Interlocked.Read(ref yielded);
@@ -197,7 +200,8 @@ namespace JYPPX.OpenCvSharp.VideoIO
                 if (failure == null)
                 {
                     failure = ExceptionDispatchInfo.Capture(error);
-                    Volatile.Write(ref endReason, (int)(error is AsyncVideoSourceException source ? source.Reason :
+                    Volatile.Write(ref endReason, (int)(error is VideoFrameReadException file ? (AsyncVideoEndReason)file.EndReason :
+                        error is AsyncVideoSourceException source ? source.Reason :
                         error is TimeoutException ? AsyncVideoEndReason.Timeout : AsyncVideoEndReason.BackendError));
                 }
             }
@@ -352,6 +356,7 @@ namespace JYPPX.OpenCvSharp.VideoIO
             if (EndReason == AsyncVideoEndReason.None) Volatile.Write(ref endReason, (int)AsyncVideoEndReason.Cancelled);
             Task pending = Task.WhenAll(producer, stopActions.Task.Unwrap());
             Volatile.Write(ref shutdown, pending);
+            shutdownStarted.TrySetResult(pending);
             using var deadline = new CancellationTokenSource();
             if (!pending.IsCompleted && await Task.WhenAny(pending, Task.Delay(options.ShutdownTimeout, deadline.Token)).ConfigureAwait(false) != pending)
             {
