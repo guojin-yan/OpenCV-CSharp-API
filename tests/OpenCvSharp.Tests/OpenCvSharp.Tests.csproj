@@ -24,6 +24,7 @@
     <None Update="Dnn\Fixtures\add-zero.tflite.base64" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Dnn\Fixtures\classification-flatten.onnx.base64" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Dnn\Fixtures\segmentation-identity.onnx.base64" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Dnn\Fixtures\detection-identity.onnx.base64" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="CopyOpenCvNativeRuntime" AfterTargets="Build" Condition="'$(OpenCvNativeRuntimeDir)' != '' and '$(TargetDir)' != ''">

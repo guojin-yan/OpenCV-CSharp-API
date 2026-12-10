@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "openCvVersion": "5.1.0",
+  "status": "additive-managed-cpu-onnx-detection-preview",
+  "backlog": "V501-DNN-002",
+  "managedEntryPoint": "JYPPX.OpenCvSharp.Dnn.DnnDetectionModel.FromOnnx",
+  "composition": "Private owned Net; actual dimensions unpacked with ImagesFromBlob",
+  "inputContract": "Explicit ordered batch; direct-resize float32 NCHW; 1/3/4 channels",
+  "outputContract": "Actual [N,1,K,6] float32; normalized xyxy, score in [0,1], integer zero-based class id; all rows validated",
+  "coordinateContract": "Rect2d in original-image pixels; no clipping or rounding",
+  "nmsContract": "Explicit None/ClassAware/ClassAgnostic; descending score then source index; exclusive score and IoU thresholds",
+  "upstreamDetectionModelBound": false,
+  "parserMapChanged": false,
+  "nativeAbiVersion": 1,
+  "nativeRebuilt": false,
+  "stableApiPromoted": false,
+  "cropLetterboxSupported": false,
+  "arbitraryModelAccuracyProven": false,
+  "evidence": "packaging/dnn/detection-5.1.0-evidence.json"
+}
