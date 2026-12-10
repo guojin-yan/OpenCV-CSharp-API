@@ -2,8 +2,8 @@
 schema-version=1
 assembly=JYPPX.OpenCV.CSharp.API
 target-framework=net8.0
-type-count=659
-member-count=7073
+type-count=664
+member-count=7098
 namespace-count=41
 nullable-shape=included
 
@@ -63,6 +63,10 @@ TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnClassificationResult|base=|int
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnDetailedPerfProfile|base=|interfaces=
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnLayerShapes|base=|interfaces=
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnModelProvenance|base=|interfaces=
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|base=|interfaces=
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|base=|interfaces=System.IDisposable
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputException|base=System.InvalidOperationException|interfaces=System.Runtime.Serialization.ISerializable
+TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult|base=|interfaces=
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.Image2BlobParams|base=|interfaces=
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.Layer|base=|interfaces=System.IDisposable
 TYPE|class|public;sealed|JYPPX.OpenCvSharp.Dnn.Net|base=|interfaces=System.IDisposable
@@ -400,6 +404,7 @@ TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnEngine|base=|interfaces=System.ICompar
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnImagePaddingMode|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnModelFormat|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
+TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnTarget|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.DnnTracingMode|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
 TYPE|enum|public|JYPPX.OpenCvSharp.Dnn.SoftNMSMethod|base=|interfaces=System.IComparable,System.IConvertible,System.IFormattable,System.ISpanFormattable
@@ -2643,6 +2648,31 @@ MEMBER|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode|field|public;const|JYPPX.OpenCvSha
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode None=0
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode Summary=1
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnProfilingMode|field|public;instance|System.Int32 value__
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|constructor|public;instance|.ctor(JYPPX.OpenCvSharp.Dnn.DnnModelProvenance provenance,System.String inputName,System.String outputName,JYPPX.OpenCvSharp.Dnn.Image2BlobParams preprocessing,System.Int32 inputChannels,JYPPX.OpenCvSharp.Core.Size outputSize,System.String[] labels,System.Int32 maximumBatchSize=1)
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|JYPPX.OpenCvSharp.Core.Size OutputSize
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|JYPPX.OpenCvSharp.Dnn.DnnModelProvenance Provenance
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|JYPPX.OpenCvSharp.Dnn.Image2BlobParams Preprocessing
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|System.Int32 InputChannels
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|System.Int32 MaximumBatchSize
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|System.String InputName
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|System.String OutputName
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions|property|instance;get:public|System.String[] Labels
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|method|public;instance;sealed-override|System.Void Dispose()
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|method|public;instance|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult Segment(JYPPX.OpenCvSharp.Core.Mat image)
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|method|public;instance|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult[] SegmentBatch(JYPPX.OpenCvSharp.Core.Mat[] images)
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|method|public;static|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel FromOnnx(System.Byte[] modelBytes,JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions options)
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|property|instance;get:public|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModelOptions Options
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel|property|instance;get:public|System.Boolean IsDisposed
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError NonFiniteScore=2
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError NumericType=1
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError Shape=0
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError|field|public;instance|System.Int32 value__
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputException|property|instance;get:public|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputError Error
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationOutputException|property|instance;get:public|System.String OutputName
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult|method|public;instance|JYPPX.OpenCvSharp.Core.Mat CreateClassMask()
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult|property|instance;get:public|JYPPX.OpenCvSharp.Core.Size MaskSize
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult|property|instance;get:public|System.Int32[] ClassIndices
+MEMBER|JYPPX.OpenCvSharp.Dnn.DnnSegmentationResult|property|instance;get:public|System.String[] Labels
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnTarget|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnTarget Cpu=0
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnTarget|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnTarget CpuFp16=10
 MEMBER|JYPPX.OpenCvSharp.Dnn.DnnTarget|field|public;const|JYPPX.OpenCvSharp.Dnn.DnnTarget Cuda=6

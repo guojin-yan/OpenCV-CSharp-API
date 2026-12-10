@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "openCvVersion": "5.1.0",
+  "status": "additive-managed-cpu-onnx-segmentation-preview",
+  "backlog": "V501-DNN-002",
+  "managedEntryPoint": "JYPPX.OpenCvSharp.Dnn.DnnSegmentationModel.FromOnnx",
+  "composition": "An exclusively owned existing Net; actual output is unpacked with existing ImagesFromBlob",
+  "inputContract": "Explicit ordered image batch, declared direct-resize preprocessing, NCHW float32, 1/3/4 image channels",
+  "outputContract": "NCHW float32, exact batch/class/spatial dimensions, all scores finite, lowest-index per-pixel argmax",
+  "maskContract": "Independent managed row-major indices in model-output coordinates; CreateClassMask returns a separate caller-owned CV_32SC1 Mat",
+  "upstreamSegmentationModelBound": false,
+  "parserMapChanged": false,
+  "reason": "Managed composition has distinct signatures, provenance, output schema and ownership. Upstream Model/SegmentationModel handles remain intentionally omitted; no direct-binding coverage is claimed.",
+  "nativeAbiVersion": 1,
+  "detectionImplemented": false,
+  "cropLetterboxInversionImplemented": false,
+  "automaticMaskResizeImplemented": false,
+  "stableApiPromoted": false,
+  "evidence": "packaging/dnn/segmentation-5.1.0-evidence.json"
+}

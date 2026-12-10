@@ -2,7 +2,7 @@
 
 ## Status
 
-OpenCV 5.1.0: the additive [CPU ONNX classification preview](dnn-classification-preview.md) now composes an exclusively owned `Net` with explicit preprocessing, provenance, batching and copied typed results. It does not bind the upstream Model handle family. Detection and segmentation remain design-only. The stable surface remains `Net`, `Mat`, named I/O, shape helpers, and independently owned forward outputs; the new classifier remains preview.
+OpenCV 5.1.0: the additive [CPU ONNX classification preview](dnn-classification-preview.md) and [semantic segmentation preview](dnn-segmentation-preview.md) compose exclusively owned `Net` instances with explicit preprocessing, provenance, batching and copied typed results. Segmentation validates actual NCHW dimensions and returns independent class-index masks in the model-output grid, with direct resizing and no automatic inverse transform. These wrappers do not bind the upstream Model handle family. Detection remains design-only. The stable surface remains `Net`, `Mat`, named I/O, shape helpers, and independently owned forward outputs; both wrappers remain preview.
 
 ## Model provenance
 
