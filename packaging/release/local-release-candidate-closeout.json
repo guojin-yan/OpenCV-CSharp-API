@@ -1,10 +1,36 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/ac18b0eeb9dd2f02",
-  "SourceIdentity": "sha256:ac18b0eeb9dd2f0279e738f2e40df57c1a219530dae0c8b2eab2369d273af92e",
+  "CandidateId": "local-closeout/sha256/7d83b3358e91fdf5",
+  "SourceIdentity": "sha256:7d83b3358e91fdf5be7a21cd302120cb1945630a4a051154c0b1bc6a54d56b64",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
+    "CurrentDnnClassification51": {
+      "Evidence": {
+        "Path": "packaging/dnn/classification-5.1.0-evidence.json",
+        "Length": 32553,
+        "Sha256": "83b418135c1eda5bcc66184a8a9cbb2aaeedfe8b64802cb4f489b58e71488595"
+      },
+      "ImplementationCommit": "e72569cdb524f60f2ec4b82ae4ed3748803c118a",
+      "ManagedPackageSha256": "ea7ca1308d2c027c59544a8231c9e9974a14a90fc393939fac64187d7adca4ac",
+      "PreviewValidated": true,
+      "Limits": {
+        "stableApiPromoted": false,
+        "nativeRebuilt": false,
+        "upstreamModelHandleBound": false,
+        "detectionImplemented": false,
+        "segmentationImplemented": false,
+        "gpuNpuValidated": false,
+        "quantizationValidated": false,
+        "arbitraryModelAccuracyProven": false,
+        "allRidsValidated": false,
+        "allTfmsNativeExecuted": false,
+        "producerIsolationClaimed": false,
+        "completeCurrentInvariantSuiteClaimed": false,
+        "finalSbomApproved": false,
+        "publicationAllowed": false
+      }
+    },
     "CurrentLibPng51ReviewEvidence": {
       "Path": "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
       "Sha256": "ad4e7098ab0c57aec0051b66a1d2c6d2b3f7e1ffa870409d74e4037fa4c7a54b",
@@ -483,8 +509,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4147,
-    "Sha256": "ac18b0eeb9dd2f0279e738f2e40df57c1a219530dae0c8b2eab2369d273af92e",
+    "FileCount": 4150,
+    "Sha256": "7d83b3358e91fdf5be7a21cd302120cb1945630a4a051154c0b1bc6a54d56b64",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -6110,6 +6136,11 @@
       "Length": 4095
     },
     {
+      "Path": "docs/articles/dnn-classification-release-gate.md",
+      "Sha256": "5cc59f10395a91e73efe9c9103a0e3c4cf55ff8051c793144bfe5b6e7b572b72",
+      "Length": 1790
+    },
+    {
       "Path": "docs/articles/dnn-model-wrapper-adr.md",
       "Sha256": "95304108ad5fb84301e55ffd5965d962e8afc18abcd6a9a8a3bf30593ac9bdba",
       "Length": 3573
@@ -6621,8 +6652,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "3b45b303e1e8cbe274b41ff55f4f56d8de150cc548073447d0896bcfe6a74968",
-      "Length": 52903
+      "Sha256": "3c0d75331290210bd4856b305de5dbbe25f1c3f7b1d11aae16de18c9b7259737",
+      "Length": 53369
     },
     {
       "Path": "docs/releases/README.md",
@@ -6631,8 +6662,8 @@
     },
     {
       "Path": "docs/toc.yml",
-      "Sha256": "b27fde4abcc9f8632804349424a620824c757c4519a46c7503aa874cea8714b0",
-      "Length": 21295
+      "Sha256": "f09ea880daa5de4a5fb45c5fe515dc7130f658cdea18cd43efe35c528a236fe0",
+      "Length": 21401
     },
     {
       "Path": "nuget/logo.jpg",
@@ -10485,6 +10516,11 @@
       "Length": 10504
     },
     {
+      "Path": "scripts/DnnClassification51Closeout.Common.ps1",
+      "Sha256": "f40df0eeabbc6a6e97b5b72e3fe671b96168aed963fcc436ca14cd630410ee4f",
+      "Length": 4561
+    },
+    {
       "Path": "scripts/DnnClassification51Evidence.py",
       "Sha256": "9e32d52e85dd9bf0e4d554bf3f75e3169e37873edb80e6bd9addd9786f13c148",
       "Length": 21970
@@ -11446,8 +11482,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "2bb0b5454d6a4f743a37d6899ab8a4003855dcf7eef6828bb1655579b643bcca",
-      "Length": 327088
+      "Sha256": "dcca48067b5f424afc222b92327571cbb2098ad5f2f3c3b44c6ed5a65389003b",
+      "Length": 327434
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11788,6 +11824,11 @@
       "Path": "scripts/Test-DnnClassification51Evidence.ps1",
       "Sha256": "5cbd1f0b29840d355a474cf987e47fdd3f0e18987828183bb66ab9b635d98173",
       "Length": 1048
+    },
+    {
+      "Path": "scripts/Test-DnnClassification51ReleaseGate.ps1",
+      "Sha256": "b84ccd3c60cdfcb57c75a1534eb1e1af6d37ea66f98d51edcd8de9e5a0a233c3",
+      "Length": 4819
     },
     {
       "Path": "scripts/Test-DnnDiagnosticsContract.ps1",
@@ -12501,8 +12542,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "981bb80b346382fbd92ebc515fdfa37aac22959a9152ebdfe61aba631216e8a7",
-      "Length": 367767
+      "Sha256": "004079ff380e0b436ed4b1a00c2e09c921a534fd727f9755df778ea3b528d49d",
+      "Length": 369500
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",

@@ -9,6 +9,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+. (Join-Path $repo 'scripts/DnnClassification51Closeout.Common.ps1')
 $canonicalRecordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     $OutputPath = Join-Path $repo ($canonicalRecordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
@@ -1151,6 +1152,9 @@ function Get-Record {
         "scripts/DnnClassification51History.py",
         "scripts/DnnClassification51Evidence.py",
         "scripts/Test-DnnClassification51Evidence.ps1",
+        "scripts/DnnClassification51Closeout.Common.ps1",
+        "scripts/Test-DnnClassification51ReleaseGate.ps1",
+        "docs/articles/dnn-classification-release-gate.md",
         "scripts/fixtures/dnn-classification51-consumer/Consumer.csproj",
         "scripts/fixtures/dnn-classification51-consumer/Program.cs",
         "scripts/Measure-DnnClassification51Consumers.py",
@@ -2808,6 +2812,7 @@ function Get-Record {
         SourceIdentity = "sha256:$($sourceSet.Sha256)"
         OpenCvRevision = "5.1.0"
         RevisionValidation = [ordered]@{
+            CurrentDnnClassification51 = New-DnnClassification51CloseoutScope -RepositoryRoot $repo
             CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
             CurrentLibPng51IsolatedLibraryControlsValidated = $true
             CurrentLibPng51DefaultRuntimeEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json"

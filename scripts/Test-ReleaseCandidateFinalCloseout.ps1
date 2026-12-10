@@ -6,6 +6,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+. (Join-Path $repo 'scripts/DnnClassification51Closeout.Common.ps1')
 $recordRelativePath = "packaging/release/local-release-candidate-closeout.json"
 $recordPath = Join-Path $repo ($recordRelativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
 $violations = [System.Collections.Generic.List[object]]::new()
@@ -1022,6 +1023,9 @@ function Get-ExpectedEvidencePaths {
         "scripts/DnnClassification51History.py",
         "scripts/DnnClassification51Evidence.py",
         "scripts/Test-DnnClassification51Evidence.ps1",
+        "scripts/DnnClassification51Closeout.Common.ps1",
+        "scripts/Test-DnnClassification51ReleaseGate.ps1",
+        "docs/articles/dnn-classification-release-gate.md",
         "scripts/fixtures/dnn-classification51-consumer/Consumer.csproj",
         "scripts/fixtures/dnn-classification51-consumer/Program.cs",
         "scripts/Measure-DnnClassification51Consumers.py",
@@ -2965,6 +2969,11 @@ function Test-Record {
         $revision.CurrentJp2Icc51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/jp2-icc-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentJp2Icc51ManagedValidated -and -not $revision.CurrentJp2Icc51NativeRebuilt -and
         -not $revision.CurrentJp2Icc51CompleteMetadataValidated) -Issue 'Final closeout JP2 ICC managed admission scope drifted'
+    $classificationScopeProperty = $revision.PSObject.Properties['CurrentDnnClassification51']
+    $classificationScope = if ($null -eq $classificationScopeProperty) { $null } else { $classificationScopeProperty.Value }
+    foreach ($issue in @(Get-DnnClassification51CloseoutIssues -Scope $classificationScope -RepositoryRoot $repo)) {
+        Add-Violation -List $List -Issue $issue
+    }
     Assert-True -List $List -Condition ($revision.CurrentAsyncLinux51Evidence.Path -ceq 'packaging/video/async-linux-5.1.0-evidence.json' -and
         $revision.CurrentAsyncLinux51Evidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/video/async-linux-5.1.0-evidence.json')).Sha256 -and
         $revision.CurrentAsyncLinux51NativeExecutionValidated -and -not $revision.CurrentAsyncLinux51ManagedPackageRebuilt -and
@@ -3131,6 +3140,10 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
 }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Final closeout libpng review proof failed.' }
+& (Join-Path $repo 'scripts/Test-DnnClassification51Evidence.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX classification preview evidence failed.' }
+& (Join-Path $repo 'scripts/Test-DnnClassification51ReleaseGate.ps1') -RepositoryRoot $repo
+if (-not $?) { throw 'CPU ONNX classification preview release scope failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51RuntimeEvidence.ps1') -RepositoryRoot $repo
 if (-not $?) { throw 'Libpng default runtime evidence failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51HostedHistory.ps1') -RepositoryRoot $repo
@@ -3157,6 +3170,18 @@ $record = $recordText | ConvertFrom-Json
 $expectedSourceHash = [string]$record.SourceSet.Sha256
 Test-Record -Record $record -List $violations -ExpectedSourceHash $expectedSourceHash
 
+Assert-FixtureRejected -Name 'missing classifier release scope' -ExpectedIssue 'classification preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.PSObject.Properties.Remove('CurrentDnnClassification51')
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name 'classifier stable promotion' -ExpectedIssue 'classification preview scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentDnnClassification51.Limits.stableApiPromoted = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
 Assert-FixtureRejected -Name "missing evidence" -ExpectedIssue "evidence references" -Action {
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
