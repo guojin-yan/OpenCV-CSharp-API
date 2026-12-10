@@ -103,7 +103,10 @@ namespace JYPPX.OpenCvSharp.Dnn
                 throw new DnnClassificationOutputException(options.OutputName, DnnClassificationOutputError.Shape);
             if (output.Type != MatType.CV_32FC1)
                 throw new DnnClassificationOutputException(options.OutputName, DnnClassificationOutputError.NumericType);
-            float[] values = output.ToArray<float>();
+            // The byte-copy API also supports .NET Framework and honors row stride.
+            byte[] bytes = output.ToBytes();
+            var values = new float[checked(batchSize * options.ClassCount)];
+            Buffer.BlockCopy(bytes, 0, values, 0, bytes.Length);
             foreach (float value in values)
                 if (float.IsNaN(value) || float.IsInfinity(value))
                     throw new DnnClassificationOutputException(options.OutputName, DnnClassificationOutputError.NonFiniteScore);
