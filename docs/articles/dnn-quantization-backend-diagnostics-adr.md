@@ -12,7 +12,7 @@ Diagnostics are separated into four layers:
 
 1. **Declared**: backend/target names, model metadata, or quantization fields present in the model graph.
 2. **Available**: the linked runtime reports a backend/target or accepts a metadata query.
-3. **Verified**: a fixed model fixture executes a deterministic probe on that backend/target and returns validated outputs.
+3. **Verified**: a fixed model fixture executes a deterministic probe and returns validated outputs. This verifies only fixed-model outputs; backend verification requires independent evidence of the effective backend/target. The internal prototype keeps backend state `Available` and `backendVerified=false`.
 4. **Model failure**: a layer, tensor, shape, dtype, scale, zero-point, or target rejected during load/finalization/execution, with a structured reason and layer identity when OpenCV exposes one.
 
 `DnnTarget.Cuda`, `OpenCL`, `Cann`, `TimVx`, and similar names remain target requests. They are not evidence of quantized or accelerated execution.
@@ -36,6 +36,8 @@ For integer input, the report must state whether scale and zero-point were suppl
 Reports own copied strings and numeric arrays. They never retain a `Net`, `Mat`, native pointer, or model buffer. Deterministic fixtures must pin model bytes, license/source, preprocessing parameters, expected output shape, and output hash. A successful identity model only proves the wrapper path; it does not prove arbitrary quantized operator coverage.
 
 ## Promotion gate
+
+The [5.1.0 prototype evidence](https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/dnn/diagnostics-5.1.0-evidence.json) binds eight Windows/Linux Full/Mini package consumers on .NET 8/10, 23 regenerated synthetic fixtures, 119 managed checks and 300 truncated-prefix rejections per consumer, 76 successful fixed probes and 20 Core recoveries. Mini reports DNN unavailable. The mandatory contract guard validates the proof and rejects invented device, accuracy, output and package claims. No new managed/runtime package is produced.
 
 A stable quantization/backend diagnostic API requires one CPU fixture, one backend failure fixture, one known quantized fixture with scale/zero-point facts, malformed metadata rejection, output ownership tests, and evidence on every supported modern TFM. Until then, keep this surface as report design and internal/preview helpers; direct `Net` and `OpenCvCapabilities` remain the supported APIs.
 

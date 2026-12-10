@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/67334e21c70347b1",
-  "SourceIdentity": "sha256:67334e21c70347b14c126261988425819bf46a9410a2423a587d21294781a660",
+  "CandidateId": "local-closeout/sha256/34db6ef5c2d72982",
+  "SourceIdentity": "sha256:34db6ef5c2d729820e47bc1f7727bf5505dbc5fc89161799280ac9233bf25b54",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentDnnSegmentation51": {
@@ -562,8 +562,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4190,
-    "Sha256": "67334e21c70347b14c126261988425819bf46a9410a2423a587d21294781a660",
+    "FileCount": 4252,
+    "Sha256": "34db6ef5c2d729820e47bc1f7727bf5505dbc5fc89161799280ac9233bf25b54",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -2057,6 +2057,11 @@
       "Path": "CONTRIBUTING.md",
       "Sha256": "39767b85b46a165a3d4689cc98df53b55fb94aed3816ade7a4049d1274901d4a",
       "Length": 9081
+    },
+    {
+      "Path": "Directory.Build.props",
+      "Sha256": "3b553c0cc47ccd1d439e56bee88874c92db1d93646933bd0b13d3f60271e0de2",
+      "Length": 1663
     },
     {
       "Path": "README.md",
@@ -3727,6 +3732,11 @@
       "Path": "compatibility/opencv-5.1.0/datasets-upstream-summary.json",
       "Sha256": "a6870f9675102b47fd33de6017442ae065abf7e14f35d3bf632bce0c7c240e6e",
       "Length": 2530
+    },
+    {
+      "Path": "compatibility/opencv-5.1.0/dnn-diagnostics-internal.json",
+      "Sha256": "d396c5e0984f47bcbea65614cf66dad874bf1ce95834b1fea607f79d0d7cd404",
+      "Length": 704
     },
     {
       "Path": "compatibility/opencv-5.1.0/dnn-implemented-families.json",
@@ -5805,8 +5815,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "ff48ba0a383fa64c3880810e3823ae2539b8466268038b5fa0b2b93b74d91d79",
-      "Length": 243411
+      "Sha256": "ce3bd69f39b43ea75ad1e8235bc50b9d6fec45853d96873f10d79ffb771c4223",
+      "Length": 244835
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6225,8 +6235,8 @@
     },
     {
       "Path": "docs/articles/dnn-quantization-backend-diagnostics-adr.md",
-      "Sha256": "2116f07c2416dd4defaaa7de16a08cb3df19fbac8ca11dcd3cb2c0360ddd0cd6",
-      "Length": 3644
+      "Sha256": "2af6644c470d8640e5d87fb83e9ea64f5f22e67ad21a8254d23d1a45ac5ec706",
+      "Length": 5121
     },
     {
       "Path": "docs/articles/dnn-segmentation-preview.md",
@@ -6739,6 +6749,11 @@
       "Length": 21586
     },
     {
+      "Path": "global.json",
+      "Sha256": "b48d6da8fa62c0da7cc8a2da4ea036ac55836660a448ba533135abb5b8451b73",
+      "Length": 81
+    },
+    {
       "Path": "nuget/logo.jpg",
       "Sha256": "f85de97828d9f152903c8b90e8ee89aa1575ff8d0ef1c3704526e27dfe0d54d0",
       "Length": 77499
@@ -6879,14 +6894,29 @@
       "Length": 15319933
     },
     {
+      "Path": "packaging/dnn/diagnostics-5.1.0-evidence.json",
+      "Sha256": "cb82e1cdeeb1250e725b62af0a1e4cb31c14bbc9208f4b19c881bc9513576ba4",
+      "Length": 25511
+    },
+    {
+      "Path": "packaging/dnn/diagnostics-5.1.0-evidence.schema.json",
+      "Sha256": "0bc3bb6fa597ac6fcc7c743fee6fe2378a6f7014582cca98f6ba466e64426cb7",
+      "Length": 7209
+    },
+    {
+      "Path": "packaging/dnn/diagnostics-5.1.0/evidence.zip",
+      "Sha256": "4d601858950980c6fd146e3434c10314e2c02d27ffc642f8445c457f96050dad",
+      "Length": 293026
+    },
+    {
       "Path": "packaging/dnn/runtime-dnn-diagnostics-contract.json",
-      "Sha256": "bad88006507b1017ce1519fa6c34c0550222952d55a036f5939d3ed5b6b1b8a1",
-      "Length": 1663
+      "Sha256": "fbcd405cd58f14d095c5a89ba16251ff0d0c3a2e950f7ce37219eb4319707872",
+      "Length": 1705
     },
     {
       "Path": "packaging/dnn/runtime-dnn-diagnostics-contract.schema.json",
-      "Sha256": "ae847be2c0fc45ad6244320eb68796bb806c264ff2b4149dd536de27988e505f",
-      "Length": 2991
+      "Sha256": "635bf98eb6a2abcf2a0106ac226ded73e30faf9467133f11d151b4245d338da3",
+      "Length": 2998
     },
     {
       "Path": "packaging/dnn/segmentation-5.1.0-evidence.json",
@@ -10659,6 +10689,11 @@
       "Length": 8407
     },
     {
+      "Path": "scripts/DnnDiagnostics51Evidence.py",
+      "Sha256": "f412110a7129affd807f5523f15d914773f23dad5b5c6e5ee89e4c5552baa24d",
+      "Length": 18080
+    },
+    {
       "Path": "scripts/DnnSegmentation51Closeout.Common.ps1",
       "Sha256": "9dc639b0c29c99fc3a50d652e580454a99bb53450736b7bbd91b62390a070884",
       "Length": 4563
@@ -11409,6 +11444,11 @@
       "Length": 5998
     },
     {
+      "Path": "scripts/Measure-DnnDiagnostics51Consumers.py",
+      "Sha256": "36bee37fcd951fd9dc7eaedd618c130efab56bcfb863c7b059e11a4ab450bfbe",
+      "Length": 6163
+    },
+    {
       "Path": "scripts/Measure-DnnSegmentation51Consumers.py",
       "Sha256": "1cf98c570ed1e8785d2bbfe16044bf04059f3fcefd4924b4927360e533c25fb0",
       "Length": 6022
@@ -11635,8 +11675,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "62f929859907cc7f72a2170bfadf9de3b4f0e3e21d24d97c469d635577de00ce",
-      "Length": 330198
+      "Sha256": "8ab61db05f0a43fbd660cce9aec07b6d2d118c8b05f0153e0fad4adfc010b63a",
+      "Length": 334396
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11994,9 +12034,14 @@
       "Length": 4544
     },
     {
+      "Path": "scripts/Test-DnnDiagnostics51Evidence.ps1",
+      "Sha256": "60a1160b9f9e37a1e5ba0db106eddda125b9589f9a8222ee2dca458036425b5b",
+      "Length": 889
+    },
+    {
       "Path": "scripts/Test-DnnDiagnosticsContract.ps1",
-      "Sha256": "787321642c1cc284ae3475f8c9fe3cfe08b1ab7aedf3fc0d16da2163e47e26ce",
-      "Length": 2316
+      "Sha256": "233d28d1e8bc7a7e88267e78dd369d1434d33cdac5e58b23aefc5dea89334ca6",
+      "Length": 2781
     },
     {
       "Path": "scripts/Test-DnnObjDetectUpstreamMap.ps1",
@@ -12715,8 +12760,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "a6dc36ae0be0dbd3b30873d2c719d2c8cd2829e1601440896fe8428689b06499",
-      "Length": 374985
+      "Sha256": "b9fc533433d95f273ee2de7d0b1bb740d4d25fa15492dad6e76c830a37bcbec3",
+      "Length": 379345
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -14182,6 +14227,281 @@
       "Path": "tools/DatasetsUpstreamMap/extract_datasets.py",
       "Sha256": "3fd3356d52070a3181f6e1d050149febc33693379bf6dad82910f665daa003e5",
       "Length": 5659
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/DnnDiagnosticsProbe.csproj",
+      "Sha256": "7e3ea337ea58164dd208d670ab187a361597842a33b2e8ad29a192f340e9b3cf",
+      "Length": 857
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/README.md",
+      "Sha256": "c7c35e47ef16129ff927f95bfd6fbdae49f200c2bccb3c69d903ab7a5341d02c",
+      "Length": 1196
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/absent-zero.onnx.base64",
+      "Sha256": "19348f919736625ecf13afc97f936496a9184e14bb61a055a1261887f65e4153",
+      "Length": 385
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/absent-zero.probe.json",
+      "Sha256": "4a78f9b9c4711a248b9f062eeda28a6f488d23212e30bac9583eb105d1dd9527",
+      "Length": 411
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-ambiguous-scale.onnx.base64",
+      "Sha256": "dfa6d2741f15cfd0e385f9ddd556ca4bcb1180883c5cd537c7bb271c1ac78643",
+      "Length": 409
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-ambiguous-scale.probe.json",
+      "Sha256": "322d06fb0b84c27d55833fb408cb8145ee9edab811ff93b5b5eced8ee1d51983",
+      "Length": 419
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-axis-length.onnx.base64",
+      "Sha256": "13611b4f6798066a1ed1a2df7290119c268bab79cf554c2a9be2559ff53f5848",
+      "Length": 461
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-axis-length.probe.json",
+      "Sha256": "3271d5e5e30ff31bad3f88f0b547d3ca0dfb6541ccf4e62feff701981526a064",
+      "Length": 415
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-axis.onnx.base64",
+      "Sha256": "562589431a8ef2b04e3cb0dccea43e01f9cf8a6225245d64d51ce0279ec56a77",
+      "Length": 461
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-axis.probe.json",
+      "Sha256": "daad892b30958dbd40dea8e9c368212c34b5daec69ea6bbd64601762c15bd1a4",
+      "Length": 408
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-duplicate-input.onnx.base64",
+      "Sha256": "c6ba6b2e87b6970b35f1018e00ae11a7e1368839bfb293404f2b6d3075f7cc77",
+      "Length": 249
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-duplicate-input.probe.json",
+      "Sha256": "daf22d16795c5af4c6d90e455c2027cb0325f2e6148b4b068244dfd9775316d7",
+      "Length": 419
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-length.onnx.base64",
+      "Sha256": "1a8f35a4ca7a20a5454e395fa4c437f459c00bff08d857ce9f5bec689b7ca0a4",
+      "Length": 457
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-length.probe.json",
+      "Sha256": "d5a037aeb0169c46d7c96c5b6f5464f341631a0a9c288fd77ea9aa7fa93e1533",
+      "Length": 410
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-inf.onnx.base64",
+      "Sha256": "0eeaa6889f72b8a154ccd237c732d7cb1bbccdd9fa90c4e5f9df4c9aaef34402",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-inf.probe.json",
+      "Sha256": "d54cfe4b74ca13dc405496e1ec58ab54d371c8556568b9fa133e52815d5a4643",
+      "Length": 413
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-nan.onnx.base64",
+      "Sha256": "74c13c655c5e0dde1bef29e04a742f4f24de8cad99ba60bb6b3f0f7426afe277",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-nan.probe.json",
+      "Sha256": "d3a02c26895d4f04f9e4da9073999ff217fb12ed8ab14ec981562c7b7baafe42",
+      "Length": 413
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-rank.onnx.base64",
+      "Sha256": "39cc386d3f217aec5ea91186c11b1c410fba4fc3bed7b33eff7a611cd108148e",
+      "Length": 409
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-rank.probe.json",
+      "Sha256": "85b7093b38f40cde84d020839fa7a22f752d04da423079ac137f68f32a5c818d",
+      "Length": 414
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-zero.onnx.base64",
+      "Sha256": "52116423d2ab94bcab258cf8024068cd2047563ff8533088710cb72e5cd15ffd",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale-zero.probe.json",
+      "Sha256": "a6c7dec314d91f5f4f82ab92dc61e7d76d5206835533017a891ad3a468016383",
+      "Length": 414
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale.onnx.base64",
+      "Sha256": "5d30ece7ee31909732c9f48799c19396b8a2a6867a8e52f5e5dbd98342b3806b",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-scale.probe.json",
+      "Sha256": "079269b91902c31b4ba75bf5cd1ee54698b667e61dc261c43a9450664179f136",
+      "Length": 409
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-zero-dtype.onnx.base64",
+      "Sha256": "d6f8c7ebd5d7f60f9b6eeecf7fad4471a97675d4825a42429ba66dc626646dae",
+      "Length": 405
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/bad-zero-dtype.probe.json",
+      "Sha256": "74073e53d201cbe04c215242962f03b0c96b8ad379ac6f9bad58a7717bd20b16",
+      "Length": 414
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/external-scale.onnx.base64",
+      "Sha256": "f5bb6322dc16117eb5e0e7f54f8052d43898826d4908a7378baba34b452b6243",
+      "Length": 437
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/external-scale.probe.json",
+      "Sha256": "2b6c33ebb3437f16651448cb4a50cdfbd05c8d61dc42fbeb9877e9b1f006c937",
+      "Length": 414
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/future-opset.onnx.base64",
+      "Sha256": "eb5796bea5b822bf19e1ad2f5603d85f28a83e23cce88d967bbea60ff11f8622",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/future-opset.probe.json",
+      "Sha256": "0cdd663ab352954bca21558c834a556fb08637e9af0e6dcfa0f9a17af4ba46ff",
+      "Length": 412
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/generate.py",
+      "Sha256": "217be520522b0ccd7bef1c921e2f19d12e31412dc43e1e285ae592b4b363291a",
+      "Length": 6324
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/identity.onnx.base64",
+      "Sha256": "40fff6e70dde3068c629c0f43e936ee8d19e84d7b9448c9e2699f5d5f05f9e13",
+      "Length": 213
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/identity.probe.json",
+      "Sha256": "34587b91c35a361a0c9c1152bde2a040e6dce045dd3b9841803fdfdcf5e9dd64",
+      "Length": 619
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/implicit-axis.onnx.base64",
+      "Sha256": "67456a662c2ecbdc855dbe91abab70ae1d7f9f6e4d812dd219793437bcad9b8f",
+      "Length": 437
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/implicit-axis.probe.json",
+      "Sha256": "7e9354dc99de0e9500eb31733f62d0fd4cdd86f5abe975b5235cb1ef820d2b14",
+      "Length": 413
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/manifest.json",
+      "Sha256": "c243f8d7a386163db546c29496ec860acc915cebaca404c23e5d4ac2f8ed0d47",
+      "Length": 5691
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/negative-axis.onnx.base64",
+      "Sha256": "710ae4bb2a1881e9a92e121fc1969d150e1cc431804f7ff8c65352416a7214ee",
+      "Length": 497
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/negative-axis.probe.json",
+      "Sha256": "f61ab4d1b97a61898a65d456939c3ecb8c1696d767626a70ffbeef90090d2e86",
+      "Length": 413
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/per-channel.onnx.base64",
+      "Sha256": "69326a7e5019ca8c7003397b3d1768c2ee82c295fdbf5581a5ef10f1905e19aa",
+      "Length": 461
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/per-channel.probe.json",
+      "Sha256": "5d6df49834d47e662d99c860e9b45bdc2c0b9b9c539c2923754bd2cf426eefe0",
+      "Length": 810
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/qdq.onnx.base64",
+      "Sha256": "98221243994496775fab1fc46a2ff6e7eda097a99d13f54b4033c6ad194cb205",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/qdq.probe.json",
+      "Sha256": "3f87f5feb5d45106ef385771359fa375cc8cf6775918ab27a7289ae54be04e51",
+      "Length": 808
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/signed-zero.onnx.base64",
+      "Sha256": "3dcc056d36bd0ec0dbbbf233ee84b2b095df46fbf5ea43f9c8532640e582e134",
+      "Length": 401
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/signed-zero.probe.json",
+      "Sha256": "fe0ca567d77396e50431f993ad26dc2cd2faa241baae5155eb147e7d56481c3c",
+      "Length": 411
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/tensor-attribute.onnx.base64",
+      "Sha256": "298b7c80903d9ffc574db30c004b50b314211b5df7f7360a80f4bcc9718f31c5",
+      "Length": 261
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/tensor-attribute.probe.json",
+      "Sha256": "ea2f4940269965d8c741571a745bd5bcb4bc7eca874c54c6200deda8c78e4f64",
+      "Length": 416
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/unknown-rank.onnx.base64",
+      "Sha256": "d334ea03d0a7fe0f77949d93467616b4904259d752f5d339713f5ac648976e0b",
+      "Length": 201
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/unknown-rank.probe.json",
+      "Sha256": "172868d448ad8ea5ca56eca777dd430a208b8603ffff86f16ef1eb29760639df",
+      "Length": 412
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/unsupported.onnx.base64",
+      "Sha256": "43d50c0ba13a37866b690e088dd5b87f1e0aa8d3e67b461591b78fa9f113688d",
+      "Length": 345
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Fixtures/unsupported.probe.json",
+      "Sha256": "01d00d76be6b1a1a67146e9a51fa77f2f0b911defd526978c9bbcb29898a1b32",
+      "Length": 411
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/OnnxMetadata.cs",
+      "Sha256": "c03c2b51f0339e6aebc88dc1242ac78915413bb0019c206635359f9fd6034085",
+      "Length": 17062
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Probe.cs",
+      "Sha256": "308da7c3a80058e8c471f4e720d29f5f6aec801c19cadf9d3d156a705d24e509",
+      "Length": 12783
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/ProbeChecks.cs",
+      "Sha256": "dcbf49e352b75860b41e6bd4e2e888bbe078165b40419248a62aeaa16a7df9eb",
+      "Length": 12777
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/Program.cs",
+      "Sha256": "b535c83986d14c9259e029051169494da336d329980f14396db1bf1ee0b2e4c1",
+      "Length": 2051
+    },
+    {
+      "Path": "tools/DnnDiagnosticsProbe/README.md",
+      "Sha256": "eb1d28214becf2858217cc373fed807efd018a99b012b1f7fa281dca24e153cb",
+      "Length": 3844
     },
     {
       "Path": "tools/DnnObjDetectUpstreamMap/DnnObjDetectUpstreamMap.csproj",

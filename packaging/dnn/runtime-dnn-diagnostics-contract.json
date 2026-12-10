@@ -1,7 +1,7 @@
 {
   "$schema": "runtime-dnn-diagnostics-contract.schema.json",
   "schemaVersion": 1,
-  "status": "design-only",
+  "status": "internal-prototype",
   "packageIdentityAllowed": false,
   "publicApiPromoted": false,
   "currentSurface": "OpenCvCapabilities.DnnBackends and Net",
@@ -9,7 +9,7 @@
   "executionClaims": {
     "targetEnum": "request-only",
     "backendTargetList": "Available-only",
-    "modelExecution": "Verified-only-with-fixed-fixture",
+    "modelExecution": "Verified-only-fixed-model-outputs; effective-backend-target-unknown",
     "cpuFallback": "separate-outcome",
     "silentFallback": "forbidden"
   },

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Internal ONNX diagnostics measured package consumers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "baselineCommit",
+    "implementationCommit",
+    "measurementSourceCommit",
+    "toolSourceSet",
+    "generatorInputs",
+    "historicalReferences",
+    "packages",
+    "nativeSourceIdentities",
+    "limits",
+    "coverage",
+    "files",
+    "archive"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "const": "verified-internal-dnn-diagnostics-prototype"
+    },
+    "baselineCommit": {
+      "const": "0d5186409162ec0c126f474a98024dbe150a3348"
+    },
+    "implementationCommit": {
+      "const": "5bad78a1b6e8cbe678ca14e1f9004d79a0d8c8b0"
+    },
+    "measurementSourceCommit": {
+      "const": "e49db55adfba0e380181dfa447e6c510719b089b"
+    },
+    "toolSourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileCount",
+        "sha256",
+        "inputs"
+      ],
+      "properties": {
+        "fileCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "generatorInputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "historicalReferences": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object"
+      }
+    },
+    "nativeSourceIdentities": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "corePublicApiChanged",
+        "nativeRebuilt",
+        "newPackageIdentity",
+        "stableApiPromoted",
+        "effectiveBackendTargetVerified",
+        "allModernFrameworksValidated",
+        "allOnnxSchemasInspected",
+        "nativeAllocationBoundProven",
+        "arbitraryModelAccuracyProven",
+        "producerIsolationClaimed",
+        "completeCurrentInvariantSuiteClaimed",
+        "publicationAllowed"
+      ],
+      "properties": {
+        "corePublicApiChanged": {
+          "const": false
+        },
+        "nativeRebuilt": {
+          "const": false
+        },
+        "newPackageIdentity": {
+          "const": false
+        },
+        "stableApiPromoted": {
+          "const": false
+        },
+        "effectiveBackendTargetVerified": {
+          "const": false
+        },
+        "allModernFrameworksValidated": {
+          "const": false
+        },
+        "allOnnxSchemasInspected": {
+          "const": false
+        },
+        "nativeAllocationBoundProven": {
+          "const": false
+        },
+        "arbitraryModelAccuracyProven": {
+          "const": false
+        },
+        "producerIsolationClaimed": {
+          "const": false
+        },
+        "completeCurrentInvariantSuiteClaimed": {
+          "const": false
+        },
+        "publicationAllowed": {
+          "const": false
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consumers",
+        "fixtures",
+        "managedChecksPerConsumer",
+        "truncatedPrefixRejectionsPerConsumer",
+        "admissionRejectionsPerConsumer",
+        "verifiedProbeExecutions",
+        "coreRecoveries",
+        "loadedNativeFiles",
+        "cachedArchives"
+      ],
+      "properties": {
+        "consumers": {
+          "type": "integer",
+          "const": 8
+        },
+        "fixtures": {
+          "type": "integer",
+          "const": 23
+        },
+        "managedChecksPerConsumer": {
+          "type": "integer",
+          "const": 119
+        },
+        "truncatedPrefixRejectionsPerConsumer": {
+          "type": "integer",
+          "const": 300
+        },
+        "admissionRejectionsPerConsumer": {
+          "type": "integer",
+          "const": 20
+        },
+        "verifiedProbeExecutions": {
+          "type": "integer",
+          "const": 76
+        },
+        "coreRecoveries": {
+          "type": "integer",
+          "const": 20
+        },
+        "loadedNativeFiles": {
+          "type": "integer",
+          "const": 100
+        },
+        "cachedArchives": {
+          "type": "integer",
+          "const": 16
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
