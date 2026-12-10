@@ -153,7 +153,9 @@ namespace JYPPX.OpenCvSharp.Dnn
             double width = Math.Max(0, Math.Min(a.X + a.Width, b.X + b.Width) - Math.Max(a.X, b.X));
             double height = Math.Max(0, Math.Min(a.Y + a.Height, b.Y + b.Height) - Math.Max(a.Y, b.Y));
             double intersection = width * height;
-            return intersection / (a.Width * a.Height + b.Width * b.Height - intersection);
+            // Reconstructing far image edges can round an identical box's
+            // intersection slightly above its area. IoU is always in [0,1].
+            return Math.Min(1.0, intersection / (a.Width * a.Height + b.Width * b.Height - intersection));
         }
 
         /// <summary>Disposes the private network once, after any active inference completes.</summary>

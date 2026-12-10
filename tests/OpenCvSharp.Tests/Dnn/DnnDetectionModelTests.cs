@@ -121,6 +121,20 @@ namespace JYPPX.OpenCvSharp.Tests.Dnn
         }
 
         [Fact]
+        public void IouThresholdOneKeepsIdenticalFractionalBoxesAtLargeOriginalDimensions()
+        {
+            if (!TestEnvironment.IsNativeSmokeEnabled()) return;
+            float[] row = { 0.6845783591270447F, 0.7637092471122742F, 0.8585213422775269F, 0.8599662780761719F, 0.9F, 0 };
+            using (Mat image = Image(Enumerable.Range(0, 4).SelectMany(_ => row).ToArray()))
+            using (Mat output = DnnCv2.BlobFromImage(image))
+            {
+                // Exercise coordinate arithmetic without allocating an enormous input image.
+                var result = DnnDetectionModel.ConvertOutput(output, new[] { new Size(1679737578, 161510526) }, Options(nms: 1))[0];
+                Assert.Equal(new[] { 0, 1, 2, 3 }, result.Detections.Select(d => d.SourceIndex));
+            }
+        }
+
+        [Fact]
         public void BatchOrderCopiedArraysAndResultsSurviveOwners()
         {
             if (!TestEnvironment.IsNativeSmokeEnabled()) return;
