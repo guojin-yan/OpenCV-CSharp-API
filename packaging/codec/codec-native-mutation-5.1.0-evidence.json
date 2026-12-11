@@ -1,0 +1,396 @@
+{
+  "$schema": "codec-native-mutation-5.1.0-evidence.schema.json",
+  "schemaVersion": 1,
+  "status": "verified",
+  "openCvVersion": "5.1.0",
+  "packageVersion": "5.1.0",
+  "sourceCommit": "e23bb28b966200b6fb0bb75335a387a1dafa53f0",
+  "corpusManifestSha256": "eb3037e4bcb665a0ca08e79688affa3ed273b4200a20f0ed522b552903c4eb9f",
+  "testFilter": "FullyQualifiedName~ImDecodeDeterministicMutationCorpusStaysWithinNativeBoundary",
+  "timeoutSeconds": 120,
+  "maxWorkingSetGrowthBytes": 268435456,
+  "restoreSource": "https://api.nuget.org/v3/index.json",
+  "nativeRuntimeRequired": true,
+  "runner": {
+    "os": "Microsoft Windows 10.0.26300",
+    "architecture": "x64",
+    "dotnet": "10.0.401",
+    "configuration": "Release"
+  },
+  "sourceInputs": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "3b553c0cc47ccd1d439e56bee88874c92db1d93646933bd0b13d3f60271e0de2"
+    },
+    {
+      "path": "global.json",
+      "sha256": "b48d6da8fa62c0da7cc8a2da4ea036ac55836660a448ba533135abb5b8451b73"
+    },
+    {
+      "path": "src/OpenCvSharp/OpenCvSharp.csproj",
+      "sha256": "2bd00abb653648a42edf21b450ff556cec3bf0c9667ca1cc128f4cca7db2afeb"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/OpenCvSharp.Tests.csproj",
+      "sha256": "b47cbbc5b87fbacda9fa20f6b6a840cb75b7054914d6980850638ea0ac5ae7ae"
+    },
+    {
+      "path": "tests/OpenCvSharp.Tests/ImgCodecs/ImagePreflightTests.cs",
+      "sha256": "c594d32f340242801f2593a6ad53a4c0e59fd8dc750c5d1f21f46f3e9fbede33"
+    },
+    {
+      "path": "packaging/codec/image-preflight-mutation-corpus.json",
+      "sha256": "eb3037e4bcb665a0ca08e79688affa3ed273b4200a20f0ed522b552903c4eb9f"
+    }
+  ],
+  "tooling": {
+    "measureScriptSha256": "8eefb509173be111d362d7d5a4170757235a13f7f6fb2a5360e04d89ea544a14",
+    "verifierScriptSha256": "0bd07b90987bd41fca6deb41655639b3eb0e5ee62d8f184f5ceb80456bef4038"
+  },
+  "runtimePackages": [
+    {
+      "profile": "full",
+      "packageFileName": "JYPPX.OpenCV.runtime.win-x64.5.1.0.nupkg",
+      "packageSha256": "c966ece8b9cf271ff1cdcba046df136ad80edd1e7fecb46c4f292ecac9fbaeb0",
+      "nativeDllCount": 18,
+      "payload": [
+        {
+          "name": "JYPPX.OpenCV.Native.dll",
+          "bytes": 1487872,
+          "sha256": "6895f3db6d5cbb3533d4d0dcf124a92fdb4cd82c6df823dfb317f50f4c2f04f4"
+        },
+        {
+          "name": "opencv_calib510.dll",
+          "bytes": 1158144,
+          "sha256": "8c59d0eaeb94ce8a14a01e37987bf6fafa950ac7eeb50f67e86b61cc50d45cc9"
+        },
+        {
+          "name": "opencv_core510.dll",
+          "bytes": 9966592,
+          "sha256": "0a1cf3714bfc554fd8351352a3d0e18c292ebf9d8d6a034ede9ed3ffcd52c038"
+        },
+        {
+          "name": "opencv_dnn510.dll",
+          "bytes": 15352320,
+          "sha256": "d4e301fb76ba30f0cf7eae4b5d1e71a06e3bdd1c0779c82dfa34cc5819ce7339"
+        },
+        {
+          "name": "opencv_features510.dll",
+          "bytes": 1472000,
+          "sha256": "1f0290a67880420b93e50ac8fbcc402c6878c943cb66451c2743e7ed4aa7eaf2"
+        },
+        {
+          "name": "opencv_flann510.dll",
+          "bytes": 712704,
+          "sha256": "7f9a8e3120a712771e3705c880944832ecc53fcdca6e2b8d5bd7fe8c2ec51d50"
+        },
+        {
+          "name": "opencv_geometry510.dll",
+          "bytes": 3107328,
+          "sha256": "ebf56b40f560cf952e0f9c58f2f75a5e6385dd45072628ed2dade1bb1a78bf83"
+        },
+        {
+          "name": "opencv_highgui510.dll",
+          "bytes": 723456,
+          "sha256": "b4598f6252c939419536e287ec118346ffcc21c63f3c0444c95f13e9690a8abf"
+        },
+        {
+          "name": "opencv_imgcodecs510.dll",
+          "bytes": 3727360,
+          "sha256": "8416a9a7531478a057fad0b981fb79c40276c54a354607ad32dd6f5d133046a2"
+        },
+        {
+          "name": "opencv_imgproc510.dll",
+          "bytes": 11023360,
+          "sha256": "3c01a8fbbe8a3d9e37a08eac9e35d1a38d707ff7e9128e4daff3947d82e855fb"
+        },
+        {
+          "name": "opencv_ml510.dll",
+          "bytes": 1075200,
+          "sha256": "88962d0bc48a3a871de713616173cb3238b9b1338c7c137531c873ce651823f5"
+        },
+        {
+          "name": "opencv_objdetect510.dll",
+          "bytes": 2658816,
+          "sha256": "99046f3105ad663a40e402165de4e6b5471c853d98aca74f6e53d78b9c5cb392"
+        },
+        {
+          "name": "opencv_photo510.dll",
+          "bytes": 1430528,
+          "sha256": "2c78dec586b422065d7944f1c14f19784fbf83a0854efb7d6003f5947c280869"
+        },
+        {
+          "name": "opencv_ptcloud510.dll",
+          "bytes": 1986560,
+          "sha256": "6b5f93c1080a656dbaf86df2d8329d82a68c7fa25613ab2829ce359ecb8d0e0e"
+        },
+        {
+          "name": "opencv_stereo510.dll",
+          "bytes": 333824,
+          "sha256": "894b72eaf32984e19d83ec50e7bfc68530beff888b557bc8d568ca7c7fb7a23c"
+        },
+        {
+          "name": "opencv_stitching510.dll",
+          "bytes": 1586688,
+          "sha256": "4eebd4fbf1305d8267bad240227d17f1f015124b867b0414ea20a74f922565fc"
+        },
+        {
+          "name": "opencv_video510.dll",
+          "bytes": 1286144,
+          "sha256": "464c69ca4e472f4ba89be642273694eb1708dc17414aa1e5aaa7f0ae7f356082"
+        },
+        {
+          "name": "opencv_videoio510.dll",
+          "bytes": 1038336,
+          "sha256": "9a0b7ea7d8009364a95362b87d3b17652e3238133a1ce562c061cb86cb7edbda"
+        }
+      ]
+    },
+    {
+      "profile": "mini",
+      "packageFileName": "JYPPX.OpenCV.runtime.win-x64.mini.5.1.0.nupkg",
+      "packageSha256": "490f77cccd0f3879b1d28a304aee82c19f098d9a0823cb7d581e08dcfae74be2",
+      "nativeDllCount": 7,
+      "payload": [
+        {
+          "name": "JYPPX.OpenCV.Native.dll",
+          "bytes": 404992,
+          "sha256": "5b5a6fc8b96d25398116b886bb6922ea7c39d777bc1cea6e6dd0d63ff8acd7c2"
+        },
+        {
+          "name": "opencv_core510.dll",
+          "bytes": 9965568,
+          "sha256": "fe9fff9934b477f314a7fe4c8332b22aa4ec2bff9c87fec874762f0a10703521"
+        },
+        {
+          "name": "opencv_flann510.dll",
+          "bytes": 712704,
+          "sha256": "2c7779356fde7323773c3e974708649a58239fdfb8f2800bb2909b15ade8b48e"
+        },
+        {
+          "name": "opencv_geometry510.dll",
+          "bytes": 3107328,
+          "sha256": "63e6f18efcf412bdcf832676e1b5f23165eba45734714eff15b923bd68fe3639"
+        },
+        {
+          "name": "opencv_imgcodecs510.dll",
+          "bytes": 3727360,
+          "sha256": "cead5e220ca9f95b841740b539a7756ac43bf94c0a5716b0bd7bbbe21e91880e"
+        },
+        {
+          "name": "opencv_imgproc510.dll",
+          "bytes": 11023360,
+          "sha256": "57b664db5bd04cbf642a1e9b9aa6d77f95c89d71f703d59bed56b4b96b0e8afe"
+        },
+        {
+          "name": "opencv_videoio510.dll",
+          "bytes": 1038336,
+          "sha256": "0926719600071388a28e736f3fea18ccc91de6e91e417cd76b5d6a0ccf1ace1f"
+        }
+      ]
+    }
+  ],
+  "frameworks": [
+    {
+      "profile": "full",
+      "targetFramework": "net8.0",
+      "status": "clean",
+      "failureClass": "clean",
+      "exitCode": 0,
+      "passed": true,
+      "testCount": 1,
+      "nativeSmokeEnabled": true,
+      "durationMilliseconds": 2743,
+      "fixtureCount": 14,
+      "baselineProcessTreeWorkingSetBytes": 33685504,
+      "peakProcessTreeWorkingSetBytes": 258514944,
+      "processTreeWorkingSetGrowthBytes": 224829440,
+      "maxProcessTreeWorkingSetGrowthBytes": 268435456,
+      "resourceLeakObserved": false,
+      "oomCount": 0,
+      "crashCount": 0,
+      "hangCount": 0,
+      "failureSummary": "",
+      "buildLog": "full-net8.0-build.log",
+      "restoreLog": "full-net8.0-restore.log",
+      "testLog": "full-net8.0-test.log",
+      "trxFile": "full-net8.0.trx"
+    },
+    {
+      "profile": "full",
+      "targetFramework": "net10.0",
+      "status": "clean",
+      "failureClass": "clean",
+      "exitCode": 0,
+      "passed": true,
+      "testCount": 1,
+      "nativeSmokeEnabled": true,
+      "durationMilliseconds": 2577,
+      "fixtureCount": 14,
+      "baselineProcessTreeWorkingSetBytes": 24059904,
+      "peakProcessTreeWorkingSetBytes": 246005760,
+      "processTreeWorkingSetGrowthBytes": 221945856,
+      "maxProcessTreeWorkingSetGrowthBytes": 268435456,
+      "resourceLeakObserved": false,
+      "oomCount": 0,
+      "crashCount": 0,
+      "hangCount": 0,
+      "failureSummary": "",
+      "buildLog": "full-net10.0-build.log",
+      "restoreLog": "full-net10.0-restore.log",
+      "testLog": "full-net10.0-test.log",
+      "trxFile": "full-net10.0.trx"
+    },
+    {
+      "profile": "mini",
+      "targetFramework": "net8.0",
+      "status": "clean",
+      "failureClass": "clean",
+      "exitCode": 0,
+      "passed": true,
+      "testCount": 1,
+      "nativeSmokeEnabled": true,
+      "durationMilliseconds": 2480,
+      "fixtureCount": 14,
+      "baselineProcessTreeWorkingSetBytes": 24027136,
+      "peakProcessTreeWorkingSetBytes": 253341696,
+      "processTreeWorkingSetGrowthBytes": 229314560,
+      "maxProcessTreeWorkingSetGrowthBytes": 268435456,
+      "resourceLeakObserved": false,
+      "oomCount": 0,
+      "crashCount": 0,
+      "hangCount": 0,
+      "failureSummary": "",
+      "buildLog": "mini-net8.0-build.log",
+      "restoreLog": "mini-net8.0-restore.log",
+      "testLog": "mini-net8.0-test.log",
+      "trxFile": "mini-net8.0.trx"
+    },
+    {
+      "profile": "mini",
+      "targetFramework": "net10.0",
+      "status": "clean",
+      "failureClass": "clean",
+      "exitCode": 0,
+      "passed": true,
+      "testCount": 1,
+      "nativeSmokeEnabled": true,
+      "durationMilliseconds": 2532,
+      "fixtureCount": 14,
+      "baselineProcessTreeWorkingSetBytes": 24174592,
+      "peakProcessTreeWorkingSetBytes": 252801024,
+      "processTreeWorkingSetGrowthBytes": 228626432,
+      "maxProcessTreeWorkingSetGrowthBytes": 268435456,
+      "resourceLeakObserved": false,
+      "oomCount": 0,
+      "crashCount": 0,
+      "hangCount": 0,
+      "failureSummary": "",
+      "buildLog": "mini-net10.0-build.log",
+      "restoreLog": "mini-net10.0-restore.log",
+      "testLog": "mini-net10.0-test.log",
+      "trxFile": "mini-net10.0.trx"
+    }
+  ],
+  "executionArchive": {
+    "path": "packaging/codec/codec-native-mutation-5.1.0/evidence.zip",
+    "bytes": 13354,
+    "sha256": "d782a8e8df01aaf05b7e2b810171de536e2c991cc7af4cd72e5d8bc7cde544aa",
+    "entries": [
+      {
+        "name": "full-net10.0-build.log",
+        "bytes": 520,
+        "sha256": "e4732dadf93e86b725780ea8833285559b2bac1ce607711f8b72d34a7ca56799"
+      },
+      {
+        "name": "full-net10.0-restore.log",
+        "bytes": 86,
+        "sha256": "0a5293e62d3bb4d8819d8d749f51206d3aa424744e622337bee96070823f245b"
+      },
+      {
+        "name": "full-net10.0-test.log",
+        "bytes": 784,
+        "sha256": "6fd1bd2fc3360132760b0d4618e655e4aef3c9c2227e9944a5af1a87ee9b557a"
+      },
+      {
+        "name": "full-net10.0.trx",
+        "bytes": 8448,
+        "sha256": "7c85990da8e920eee02a2133a039994f9ee996d49fbebe7ff0ef0a5b60f74aa2"
+      },
+      {
+        "name": "full-net8.0-build.log",
+        "bytes": 516,
+        "sha256": "9847c8f1ed3cd974596f0a2532c26a6f911dc420f216ca3c55120da913034573"
+      },
+      {
+        "name": "full-net8.0-restore.log",
+        "bytes": 86,
+        "sha256": "0a5293e62d3bb4d8819d8d749f51206d3aa424744e622337bee96070823f245b"
+      },
+      {
+        "name": "full-net8.0-test.log",
+        "bytes": 776,
+        "sha256": "1748268a6e59700c4cb79c753e003fe46eb320b98c016b53e81689fdff9a23e5"
+      },
+      {
+        "name": "full-net8.0.trx",
+        "bytes": 8443,
+        "sha256": "03aba38701ad83e3bc2207530d2ac5a8a46e322ddbf8d15bf60080221ee2c539"
+      },
+      {
+        "name": "mini-net10.0-build.log",
+        "bytes": 520,
+        "sha256": "a99f5e65dfe2599957ee01667bb53fc9f5a12a992b8674a94c26fe0af90bb643"
+      },
+      {
+        "name": "mini-net10.0-restore.log",
+        "bytes": 86,
+        "sha256": "0a5293e62d3bb4d8819d8d749f51206d3aa424744e622337bee96070823f245b"
+      },
+      {
+        "name": "mini-net10.0-test.log",
+        "bytes": 783,
+        "sha256": "49e36f6c0d9e0c0eff54bc748c9e104b561aed17249c5d3cebf877c9f20691be"
+      },
+      {
+        "name": "mini-net10.0.trx",
+        "bytes": 8448,
+        "sha256": "13350c1bb3422ed577d51ecccaf21ae1ffea5f36fa392f4f8bfeba5ffe807d2d"
+      },
+      {
+        "name": "mini-net8.0-build.log",
+        "bytes": 516,
+        "sha256": "44a8137d5cb9b967d9c936c907e083ae51a14103f8cbd5ee03038947a8bdf233"
+      },
+      {
+        "name": "mini-net8.0-restore.log",
+        "bytes": 86,
+        "sha256": "0a5293e62d3bb4d8819d8d749f51206d3aa424744e622337bee96070823f245b"
+      },
+      {
+        "name": "mini-net8.0-test.log",
+        "bytes": 775,
+        "sha256": "4b990e942e37d0c1f56d4ffe776c14a69722c723bce6794f7d2da1aebb9cf1f3"
+      },
+      {
+        "name": "mini-net8.0.trx",
+        "bytes": 8443,
+        "sha256": "c3f38bdec00134e4ca45dedc482ce6a883689bc8222478f3e6f46a224f47e8b4"
+      }
+    ]
+  },
+  "classifications": {
+    "clean": 4,
+    "oom": 0,
+    "crash": 0,
+    "hang": 0,
+    "managedTestFailure": 0,
+    "resourceLeak": 0
+  },
+  "limitations": [
+    "This is deterministic mutation testing over a fixed 14-format corpus, not coverage-guided native fuzzing.",
+    "The native test applies at least 64 bounded decode mutations and restricts successful decoded dimensions to 64 by 64.",
+    "The matrix covers only Windows x64 OpenCV 5.1.0 Full and Mini packages on net8.0 and net10.0.",
+    "Sampled process-tree working-set growth and clean process exit do not prove absence of a long-lived native leak."
+  ]
+}

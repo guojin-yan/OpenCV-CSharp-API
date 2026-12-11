@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/codec/codec-native-mutation-5.1.0-evidence.schema.json",
+  "title": "OpenCV 5.1.0 native codec deterministic mutation evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "openCvVersion", "packageVersion", "sourceCommit", "corpusManifestSha256", "testFilter", "timeoutSeconds", "maxWorkingSetGrowthBytes", "restoreSource", "nativeRuntimeRequired", "runner", "sourceInputs", "tooling", "runtimePackages", "frameworks", "executionArchive", "classifications", "limitations"],
+  "properties": {
+    "$schema": { "const": "codec-native-mutation-5.1.0-evidence.schema.json" },
+    "schemaVersion": { "const": 1 },
+    "status": { "const": "verified" },
+    "openCvVersion": { "const": "5.1.0" },
+    "packageVersion": { "const": "5.1.0" },
+    "sourceCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "corpusManifestSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "testFilter": { "const": "FullyQualifiedName~ImDecodeDeterministicMutationCorpusStaysWithinNativeBoundary" },
+    "timeoutSeconds": { "type": "integer", "minimum": 10, "maximum": 600 },
+    "maxWorkingSetGrowthBytes": { "type": "integer", "minimum": 1 },
+    "restoreSource": { "const": "https://api.nuget.org/v3/index.json" },
+    "nativeRuntimeRequired": { "const": true },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os", "architecture", "dotnet", "configuration"],
+      "properties": {
+        "os": { "type": "string", "minLength": 1 },
+        "architecture": { "const": "x64" },
+        "dotnet": { "type": "string", "pattern": "^10\\.0\\.\\d+$" },
+        "configuration": { "const": "Release" }
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "tooling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measureScriptSha256", "verifierScriptSha256"],
+      "properties": {
+        "measureScriptSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "verifierScriptSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "runtimePackages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "packageFileName", "packageSha256", "nativeDllCount", "payload"],
+        "properties": {
+          "profile": { "enum": ["full", "mini"] },
+          "packageFileName": { "type": "string", "minLength": 1 },
+          "packageSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "nativeDllCount": { "type": "integer", "enum": [7, 18] },
+          "payload": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 18,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "bytes", "sha256"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "frameworks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "targetFramework", "status", "failureClass", "exitCode", "passed", "testCount", "nativeSmokeEnabled", "durationMilliseconds", "fixtureCount", "baselineProcessTreeWorkingSetBytes", "peakProcessTreeWorkingSetBytes", "processTreeWorkingSetGrowthBytes", "maxProcessTreeWorkingSetGrowthBytes", "resourceLeakObserved", "oomCount", "crashCount", "hangCount", "failureSummary", "restoreLog", "buildLog", "testLog", "trxFile"],
+        "properties": {
+          "profile": { "enum": ["full", "mini"] },
+          "targetFramework": { "enum": ["net8.0", "net10.0"] },
+          "status": { "const": "clean" },
+          "failureClass": { "const": "clean" },
+          "exitCode": { "const": 0 },
+          "passed": { "const": true },
+          "testCount": { "const": 1 },
+          "nativeSmokeEnabled": { "const": true },
+          "durationMilliseconds": { "type": "integer", "minimum": 0 },
+          "fixtureCount": { "const": 14 },
+          "baselineProcessTreeWorkingSetBytes": { "type": "integer", "minimum": 0 },
+          "peakProcessTreeWorkingSetBytes": { "type": "integer", "minimum": 0 },
+          "processTreeWorkingSetGrowthBytes": { "type": "integer", "minimum": 0 },
+          "maxProcessTreeWorkingSetGrowthBytes": { "type": "integer", "minimum": 1 },
+          "resourceLeakObserved": { "const": false },
+          "oomCount": { "const": 0 },
+          "crashCount": { "const": 0 },
+          "hangCount": { "const": 0 },
+          "failureSummary": { "const": "" },
+          "restoreLog": { "type": "string", "minLength": 1 },
+          "buildLog": { "type": "string", "minLength": 1 },
+          "testLog": { "type": "string", "minLength": 1 },
+          "trxFile": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "executionArchive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "entries"],
+      "properties": {
+        "path": { "const": "packaging/codec/codec-native-mutation-5.1.0/evidence.zip" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entries": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "bytes", "sha256"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "bytes": { "type": "integer", "minimum": 0 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "classifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clean", "oom", "crash", "hang", "managedTestFailure", "resourceLeak"],
+      "properties": {
+        "clean": { "const": 4 },
+        "oom": { "const": 0 },
+        "crash": { "const": 0 },
+        "hang": { "const": 0 },
+        "managedTestFailure": { "const": 0 },
+        "resourceLeak": { "const": 0 }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 1 } }
+  }
+}

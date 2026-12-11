@@ -367,7 +367,7 @@ $guards = @(
     },
     [pscustomobject]@{
         Name = "Native codec mutation evidence"
-        Script = Join-Path $repo "scripts/Test-CodecNativeMutationEvidence.ps1"
+        Script = Join-Path $repo "scripts/Test-CodecNativeMutationAllEvidence.ps1"
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{

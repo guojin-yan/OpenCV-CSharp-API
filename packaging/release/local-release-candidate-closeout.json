@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/34db6ef5c2d72982",
-  "SourceIdentity": "sha256:34db6ef5c2d729820e47bc1f7727bf5505dbc5fc89161799280ac9233bf25b54",
+  "CandidateId": "local-closeout/sha256/70ce83edbd9db573",
+  "SourceIdentity": "sha256:70ce83edbd9db573d40a464584c1f0cb4c57c5c0554991e1faa1a3db6d169a9f",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentDnnSegmentation51": {
@@ -84,6 +84,20 @@
         "publicationAllowed": false
       }
     },
+    "CurrentCodecNativeMutation51Evidence": {
+      "Path": "packaging/codec/codec-native-mutation-5.1.0-evidence.json",
+      "Sha256": "2e1075ec0406b20d8b2b15a9f5e9191ec8a8bc451c0d12610076e8c4f0ce77d9",
+      "Length": 13576
+    },
+    "CurrentCodecNativeMutation51Matrix": [
+      "full/net8.0",
+      "full/net10.0",
+      "mini/net8.0",
+      "mini/net10.0"
+    ],
+    "CurrentCodecNativeMutation51Validated": true,
+    "CurrentCodecNativeMutation51CoverageGuided": false,
+    "CurrentCodecNativeMutation51NightlyRunnerValidated": false,
     "CurrentLibPng51ReviewEvidence": {
       "Path": "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
       "Sha256": "ad4e7098ab0c57aec0051b66a1d2c6d2b3f7e1ffa870409d74e4037fa4c7a54b",
@@ -562,8 +576,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4252,
-    "Sha256": "34db6ef5c2d729820e47bc1f7727bf5505dbc5fc89161799280ac9233bf25b54",
+    "FileCount": 4259,
+    "Sha256": "70ce83edbd9db573d40a464584c1f0cb4c57c5c0554991e1faa1a3db6d169a9f",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -5815,8 +5829,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "ce3bd69f39b43ea75ad1e8235bc50b9d6fec45853d96873f10d79ffb771c4223",
-      "Length": 244835
+      "Sha256": "6e15d671797d602a89c79108bea7b8fa461d694dabc0de16c5d5336c160113d3",
+      "Length": 245869
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6147,6 +6161,11 @@
       "Path": "docs/articles/codec-buffer-lease-adr.md",
       "Sha256": "fb2b407e90b4336fc1418d41465882c6a37e283eaf18fbe09011160457448b20",
       "Length": 5044
+    },
+    {
+      "Path": "docs/articles/codec-native-mutation-5.1.md",
+      "Sha256": "ad2463d973733e8da7a4aa45681e16d95542fa858113fb39cd2476e8161650eb",
+      "Length": 2604
     },
     {
       "Path": "docs/articles/codec-preflight-and-limits.md",
@@ -6735,8 +6754,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "a5f668845b448b15ba13b78f984ba1ed06b5b0bfd009cd8da3712842bf29a85d",
-      "Length": 54890
+      "Sha256": "4959a28b9e84785eb37ccd40a339f31cd89d390a278e88535e80d5c6d1fd03ff",
+      "Length": 55608
     },
     {
       "Path": "docs/releases/README.md",
@@ -6772,6 +6791,21 @@
       "Path": "packaging/codec/avif-icc-5.1.0/evidence.zip",
       "Sha256": "ca3e3bf2f0950443294e43b99763ed0a0e3758a0cecf30ccedfe127ef6da3188",
       "Length": 2375908
+    },
+    {
+      "Path": "packaging/codec/codec-native-mutation-5.1.0-evidence.json",
+      "Sha256": "2e1075ec0406b20d8b2b15a9f5e9191ec8a8bc451c0d12610076e8c4f0ce77d9",
+      "Length": 13576
+    },
+    {
+      "Path": "packaging/codec/codec-native-mutation-5.1.0-evidence.schema.json",
+      "Sha256": "42f82cac01b74d4e318679a3199bcbff5d4564c377a9c911bd7756ba07bc13de",
+      "Length": 7095
+    },
+    {
+      "Path": "packaging/codec/codec-native-mutation-5.1.0/evidence.zip",
+      "Sha256": "d782a8e8df01aaf05b7e2b810171de536e2c991cc7af4cd72e5d8bc7cde544aa",
+      "Length": 13354
     },
     {
       "Path": "packaging/codec/codec-native-mutation-evidence.json",
@@ -11419,6 +11453,11 @@
       "Length": 11584
     },
     {
+      "Path": "scripts/Measure-CodecNativeMutation51Evidence.ps1",
+      "Sha256": "8eefb509173be111d362d7d5a4170757235a13f7f6fb2a5360e04d89ea544a14",
+      "Length": 24079
+    },
+    {
       "Path": "scripts/Measure-CodecNativeMutationEvidence.ps1",
       "Sha256": "3889831007ef04693d4ea37cb440c367863e6270019992ef8cb5d125fcc04f46",
       "Length": 15666
@@ -11675,8 +11714,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "8ab61db05f0a43fbd660cce9aec07b6d2d118c8b05f0153e0fad4adfc010b63a",
-      "Length": 334396
+      "Sha256": "2160b01905e8fc1e51f17cb78f8c5b4618723ccf769bda1d85a3fa76c7fd4b89",
+      "Length": 335290
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11932,6 +11971,16 @@
       "Path": "scripts/Test-CodecBufferLeasePrototype.ps1",
       "Sha256": "b435ec04cc6958bb832b85a8acd11aaa02394e9e372aff7b53dd82c59e9d9d39",
       "Length": 3360
+    },
+    {
+      "Path": "scripts/Test-CodecNativeMutation51Evidence.ps1",
+      "Sha256": "0bd07b90987bd41fca6deb41655639b3eb0e5ee62d8f184f5ceb80456bef4038",
+      "Length": 13012
+    },
+    {
+      "Path": "scripts/Test-CodecNativeMutationAllEvidence.ps1",
+      "Sha256": "0d50842a70372b96cb522b0aa1d67079b0c85793eea9155f1ffb6fe4905fc7a4",
+      "Length": 433
     },
     {
       "Path": "scripts/Test-CodecNativeMutationEvidence.ps1",
@@ -12760,8 +12809,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "b9fc533433d95f273ee2de7d0b1bb740d4d25fa15492dad6e76c830a37bcbec3",
-      "Length": 379345
+      "Sha256": "5f6358344d58f5e8fb778e86c0448418e251f0fe19c4145ff6a28f5bc1e6817f",
+      "Length": 382980
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",

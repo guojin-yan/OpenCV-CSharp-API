@@ -1155,6 +1155,13 @@ function Get-ExpectedEvidencePaths {
         "packaging/codec/image-preflight-fuzz-evidence.schema.json",
         "packaging/codec/codec-native-mutation-evidence.json",
         "packaging/codec/codec-native-mutation-evidence.schema.json",
+        "packaging/codec/codec-native-mutation-5.1.0-evidence.json",
+        "packaging/codec/codec-native-mutation-5.1.0-evidence.schema.json",
+        "packaging/codec/codec-native-mutation-5.1.0/evidence.zip",
+        "scripts/Measure-CodecNativeMutation51Evidence.ps1",
+        "scripts/Test-CodecNativeMutation51Evidence.ps1",
+        "scripts/Test-CodecNativeMutationAllEvidence.ps1",
+        "docs/articles/codec-native-mutation-5.1.md",
         "packaging/performance/codec-typed-mat-benchmark-evidence.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.schema.json",
         "packaging/performance/codec-writer-native-evidence.json",
@@ -2956,6 +2963,14 @@ function Test-Record {
     Assert-True -List $List -Condition (-not [bool]$Record.PrivateKeyMaterialPresent -and -not [bool]$Record.SecretMaterialPresent -and [bool]$Record.Deterministic) -Issue "Final closeout must exclude secrets and remain deterministic"
 
     $revision = $Record.RevisionValidation
+    $mutationReceipt = Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/codec/codec-native-mutation-5.1.0-evidence.json')
+    Assert-True -List $List -Condition ($revision.CurrentCodecNativeMutation51Evidence.Path -ceq 'packaging/codec/codec-native-mutation-5.1.0-evidence.json' -and
+        $revision.CurrentCodecNativeMutation51Evidence.Sha256 -ceq $mutationReceipt.Sha256 -and
+        $revision.CurrentCodecNativeMutation51Evidence.Length -eq $mutationReceipt.Length -and
+        ($revision.CurrentCodecNativeMutation51Matrix -join '|') -ceq 'full/net8.0|full/net10.0|mini/net8.0|mini/net10.0' -and
+        $revision.CurrentCodecNativeMutation51Validated -is [bool] -and $revision.CurrentCodecNativeMutation51Validated -and
+        $revision.CurrentCodecNativeMutation51CoverageGuided -is [bool] -and -not $revision.CurrentCodecNativeMutation51CoverageGuided -and
+        $revision.CurrentCodecNativeMutation51NightlyRunnerValidated -is [bool] -and -not $revision.CurrentCodecNativeMutation51NightlyRunnerValidated) -Issue 'Final closeout OpenCV 5.1 native mutation evidence scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentLibPng51ReviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-review-evidence.json' -and
         $revision.CurrentLibPng51ReviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-review-evidence.json')).Sha256 -and
         $revision.CurrentLibPng51DefaultRuntimeEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json' -and
@@ -3254,6 +3269,7 @@ function Assert-FixtureRejected {
 if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     throw "Final release closeout record was not found: $recordPath"
 }
+& (Join-Path $repo 'scripts/Test-CodecNativeMutation51Evidence.ps1') -RepositoryRoot $repo
 & (Join-Path $repo 'scripts/Test-DnnDiagnosticsContract.ps1') -RepositoryRoot $repo
 if ($LASTEXITCODE -ne 0) { throw 'Internal DNN diagnostic evidence failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
@@ -3938,6 +3954,37 @@ Assert-FixtureRejected -Name 'Android x86 5.1 receipt hash drift' -ExpectedIssue
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentHostedAndroid51X86PreviewEvidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+
+Assert-FixtureRejected -Name '5.1 native mutation receipt hash drift' -ExpectedIssue '5.1 native mutation evidence scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeMutation51Evidence.Sha256 = '0' * 64
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 native mutation Mini matrix removed' -ExpectedIssue '5.1 native mutation evidence scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeMutation51Matrix = @('full/net8.0','full/net10.0')
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 native mutation promoted to coverage-guided fuzz' -ExpectedIssue '5.1 native mutation evidence scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeMutation51CoverageGuided = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 native mutation promoted to nightly runner' -ExpectedIssue '5.1 native mutation evidence scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeMutation51NightlyRunnerValidated = $true
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 native mutation string validation boolean' -ExpectedIssue '5.1 native mutation evidence scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeMutation51Validated = 'true'
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

@@ -1285,6 +1285,13 @@ function Get-Record {
         "packaging/codec/image-preflight-fuzz-evidence.schema.json",
         "packaging/codec/codec-native-mutation-evidence.json",
         "packaging/codec/codec-native-mutation-evidence.schema.json",
+        "packaging/codec/codec-native-mutation-5.1.0-evidence.json",
+        "packaging/codec/codec-native-mutation-5.1.0-evidence.schema.json",
+        "packaging/codec/codec-native-mutation-5.1.0/evidence.zip",
+        "scripts/Measure-CodecNativeMutation51Evidence.ps1",
+        "scripts/Test-CodecNativeMutation51Evidence.ps1",
+        "scripts/Test-CodecNativeMutationAllEvidence.ps1",
+        "docs/articles/codec-native-mutation-5.1.md",
         "packaging/performance/codec-typed-mat-benchmark-evidence.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.schema.json",
         "packaging/performance/codec-writer-native-evidence.json",
@@ -2921,6 +2928,11 @@ function Get-Record {
             CurrentDnnSegmentation51 = New-DnnSegmentation51CloseoutScope -RepositoryRoot $repo
             CurrentDnnDetection51 = New-DnnDetection51CloseoutScope -RepositoryRoot $repo
             CurrentDnnClassification51 = New-DnnClassification51CloseoutScope -RepositoryRoot $repo
+            CurrentCodecNativeMutation51Evidence = Get-FileEvidence -RelativePath 'packaging/codec/codec-native-mutation-5.1.0-evidence.json'
+            CurrentCodecNativeMutation51Matrix = @('full/net8.0', 'full/net10.0', 'mini/net8.0', 'mini/net10.0')
+            CurrentCodecNativeMutation51Validated = $true
+            CurrentCodecNativeMutation51CoverageGuided = $false
+            CurrentCodecNativeMutation51NightlyRunnerValidated = $false
             CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
             CurrentLibPng51IsolatedLibraryControlsValidated = $true
             CurrentLibPng51DefaultRuntimeEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json"
