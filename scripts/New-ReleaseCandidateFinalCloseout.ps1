@@ -112,6 +112,18 @@ function Get-FileEvidence {
 
 function Get-Record {
     $sourceSet = Get-SourceSet
+    $nativeLibFuzzerEvidencePath = Join-Path $repo 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json'
+    $nativeLibFuzzerArchivePath = Join-Path $repo 'packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip'
+    $nativeLibFuzzerEvidenceExists = Test-Path -LiteralPath $nativeLibFuzzerEvidencePath -PathType Leaf
+    $nativeLibFuzzerArchiveExists = Test-Path -LiteralPath $nativeLibFuzzerArchivePath -PathType Leaf
+    if ($nativeLibFuzzerEvidenceExists -ne $nativeLibFuzzerArchiveExists) {
+        throw 'OpenCV 5.1 native libFuzzer receipt and raw evidence archive must be present together.'
+    }
+    $nativeLibFuzzerEvidenceValid = $false
+    if ($nativeLibFuzzerEvidenceExists) {
+        & (Join-Path $repo 'scripts/Test-CodecNativeLibfuzzerEvidence.ps1') -RepositoryRoot $repo
+        $nativeLibFuzzerEvidenceValid = $true
+    }
     $support = Get-Content -LiteralPath (Join-Path $repo "packaging/runtime/runtime-support-contract.json") -Raw | ConvertFrom-Json
     $matrixPath = Join-Path $repo "packaging/runtime/runtime-package-matrix.json"
     $matrix = Get-Content -LiteralPath $matrixPath -Raw | ConvertFrom-Json
@@ -1292,6 +1304,17 @@ function Get-Record {
         "scripts/Test-CodecNativeMutation51Evidence.ps1",
         "scripts/Test-CodecNativeMutationAllEvidence.ps1",
         "docs/articles/codec-native-mutation-5.1.md",
+        "docs/articles/codec-native-libfuzzer-5.1.md",
+        ".github/workflows/codec-native-libfuzzer.yml",
+        "native/fuzz/CMakeLists.txt",
+        "native/fuzz/ImDecodeFuzzer.cpp",
+        "native/fuzz/SeedGenerator.cpp",
+        "scripts/Measure-CodecNativeLibfuzzer.py",
+        "scripts/Test-CodecNativeLibfuzzerEvidence.ps1",
+        "scripts/Test-CodecNativeLibfuzzerEvidence.py",
+        "scripts/Test-CodecNativeLibfuzzerWorkflow.ps1",
+        "scripts/test_codec_native_libfuzzer.py",
+        "packaging/codec/codec-native-libfuzzer-5.1.0-evidence.schema.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.schema.json",
         "packaging/performance/codec-writer-native-evidence.json",
@@ -2903,6 +2926,12 @@ function Get-Record {
         "tools/AotSmoke/AotSmoke.csproj",
         "tools/AotSmoke/Program.cs"
     )
+    if ($nativeLibFuzzerEvidenceValid) {
+        $evidencePaths += @(
+            'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json',
+            'packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip'
+        )
+    }
     $evidence = @(Get-OrdinalSortedObjects -Values @($evidencePaths | ForEach-Object { Get-FileEvidence -RelativePath $_ }) -Property "Path")
     $winX86FullStatus = if (@($support.realSupport) -contains 'win-x86/full') { 'real-supported' } else { [string](@($support.pending | Where-Object target -eq 'win-x86/full')[0].status) }
 
@@ -2933,6 +2962,10 @@ function Get-Record {
             CurrentCodecNativeMutation51Validated = $true
             CurrentCodecNativeMutation51CoverageGuided = $false
             CurrentCodecNativeMutation51NightlyRunnerValidated = $false
+            CurrentCodecNativeLibFuzzerEvidence = if ($nativeLibFuzzerEvidenceExists) { Get-FileEvidence -RelativePath 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json' } else { $null }
+            CurrentCodecNativeLibFuzzerCoverageGuidedImplemented = $true
+            CurrentCodecNativeLibFuzzerNightlyWorkflowImplemented = $true
+            CurrentCodecNativeLibFuzzerNightlyValidated = $nativeLibFuzzerEvidenceValid
             CurrentLibPng51ReviewEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-review-evidence.json"
             CurrentLibPng51IsolatedLibraryControlsValidated = $true
             CurrentLibPng51DefaultRuntimeEvidence = Get-FileEvidence -RelativePath "packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json"

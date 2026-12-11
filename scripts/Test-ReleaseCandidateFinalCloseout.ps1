@@ -1162,6 +1162,17 @@ function Get-ExpectedEvidencePaths {
         "scripts/Test-CodecNativeMutation51Evidence.ps1",
         "scripts/Test-CodecNativeMutationAllEvidence.ps1",
         "docs/articles/codec-native-mutation-5.1.md",
+        "docs/articles/codec-native-libfuzzer-5.1.md",
+        ".github/workflows/codec-native-libfuzzer.yml",
+        "native/fuzz/CMakeLists.txt",
+        "native/fuzz/ImDecodeFuzzer.cpp",
+        "native/fuzz/SeedGenerator.cpp",
+        "scripts/Measure-CodecNativeLibfuzzer.py",
+        "scripts/Test-CodecNativeLibfuzzerEvidence.ps1",
+        "scripts/Test-CodecNativeLibfuzzerEvidence.py",
+        "scripts/Test-CodecNativeLibfuzzerWorkflow.ps1",
+        "scripts/test_codec_native_libfuzzer.py",
+        "packaging/codec/codec-native-libfuzzer-5.1.0-evidence.schema.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.json",
         "packaging/performance/codec-typed-mat-benchmark-evidence.schema.json",
         "packaging/performance/codec-writer-native-evidence.json",
@@ -2770,6 +2781,15 @@ function Get-ExpectedEvidencePaths {
         "tools/AotSmoke/AotSmoke.csproj",
         "tools/AotSmoke/Program.cs"
     )
+    $nativeLibFuzzerEvidencePath = Join-Path $repo 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json'
+    $nativeLibFuzzerArchivePath = Join-Path $repo 'packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip'
+    if ((Test-Path -LiteralPath $nativeLibFuzzerEvidencePath -PathType Leaf) -or
+        (Test-Path -LiteralPath $nativeLibFuzzerArchivePath -PathType Leaf)) {
+        $paths += @(
+            'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json',
+            'packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip'
+        )
+    }
     return @(Get-OrdinalSorted -Values $paths)
 }
 
@@ -2971,6 +2991,21 @@ function Test-Record {
         $revision.CurrentCodecNativeMutation51Validated -is [bool] -and $revision.CurrentCodecNativeMutation51Validated -and
         $revision.CurrentCodecNativeMutation51CoverageGuided -is [bool] -and -not $revision.CurrentCodecNativeMutation51CoverageGuided -and
         $revision.CurrentCodecNativeMutation51NightlyRunnerValidated -is [bool] -and -not $revision.CurrentCodecNativeMutation51NightlyRunnerValidated) -Issue 'Final closeout OpenCV 5.1 native mutation evidence scope drifted'
+    $fuzzerEvidencePath = Join-Path $repo 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json'
+    $fuzzerEvidenceExists = Test-Path -LiteralPath $fuzzerEvidencePath -PathType Leaf
+    $fuzzerEvidenceValid = $false
+    if ($fuzzerEvidenceExists) {
+        & (Join-Path $repo 'scripts/Test-CodecNativeLibfuzzerEvidence.ps1') -RepositoryRoot $repo
+        $fuzzerEvidenceValid = $LASTEXITCODE -eq 0
+        $fuzzerFileEvidence = Get-LogicalFileEvidence -Path $fuzzerEvidencePath
+    }
+    Assert-True -List $List -Condition ($revision.CurrentCodecNativeLibFuzzerCoverageGuidedImplemented -is [bool] -and $revision.CurrentCodecNativeLibFuzzerCoverageGuidedImplemented -and
+        $revision.CurrentCodecNativeLibFuzzerNightlyWorkflowImplemented -is [bool] -and $revision.CurrentCodecNativeLibFuzzerNightlyWorkflowImplemented -and
+        $revision.CurrentCodecNativeLibFuzzerNightlyValidated -is [bool] -and [bool]$revision.CurrentCodecNativeLibFuzzerNightlyValidated -eq $fuzzerEvidenceValid -and
+        (($fuzzerEvidenceExists -and $revision.CurrentCodecNativeLibFuzzerEvidence.Path -ceq 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json' -and
+          $revision.CurrentCodecNativeLibFuzzerEvidence.Sha256 -ceq $fuzzerFileEvidence.Sha256 -and
+          $revision.CurrentCodecNativeLibFuzzerEvidence.Length -eq $fuzzerFileEvidence.Length) -or
+         (-not $fuzzerEvidenceExists -and $null -eq $revision.CurrentCodecNativeLibFuzzerEvidence))) -Issue 'Final closeout OpenCV 5.1 native libFuzzer workflow/receipt scope drifted'
     Assert-True -List $List -Condition ($revision.CurrentLibPng51ReviewEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-review-evidence.json' -and
         $revision.CurrentLibPng51ReviewEvidence.Sha256 -ceq (Get-LogicalFileEvidence -Path (Join-Path $repo 'packaging/release/opencv-5.1.0-libpng-review-evidence.json')).Sha256 -and
         $revision.CurrentLibPng51DefaultRuntimeEvidence.Path -ceq 'packaging/release/opencv-5.1.0-libpng-default-runtime-evidence.json' -and
@@ -3270,6 +3305,7 @@ if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     throw "Final release closeout record was not found: $recordPath"
 }
 & (Join-Path $repo 'scripts/Test-CodecNativeMutation51Evidence.ps1') -RepositoryRoot $repo
+& (Join-Path $repo 'scripts/Test-CodecNativeLibfuzzerWorkflow.ps1') -RepositoryRoot $repo
 & (Join-Path $repo 'scripts/Test-DnnDiagnosticsContract.ps1') -RepositoryRoot $repo
 if ($LASTEXITCODE -ne 0) { throw 'Internal DNN diagnostic evidence failed.' }
 & (Join-Path $repo 'scripts/Test-LibPng51ReviewEvidence.ps1') -RepositoryRoot $repo
@@ -3985,6 +4021,18 @@ Assert-FixtureRejected -Name '5.1 native mutation string validation boolean' -Ex
     param($list)
     $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
     $fixture.RevisionValidation.CurrentCodecNativeMutation51Validated = 'true'
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 libFuzzer nightly validation differs from receipt' -ExpectedIssue '5.1 native libFuzzer workflow/receipt scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeLibFuzzerNightlyValidated = -not [bool]$record.RevisionValidation.CurrentCodecNativeLibFuzzerNightlyValidated
+    Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
+}
+Assert-FixtureRejected -Name '5.1 coverage-guided harness scope removed' -ExpectedIssue '5.1 native libFuzzer workflow/receipt scope' -Action {
+    param($list)
+    $fixture = $record | ConvertTo-Json -Depth 30 | ConvertFrom-Json
+    $fixture.RevisionValidation.CurrentCodecNativeLibFuzzerCoverageGuidedImplemented = $false
     Test-Record -Record $fixture -List $list -ExpectedSourceHash $expectedSourceHash
 }
 

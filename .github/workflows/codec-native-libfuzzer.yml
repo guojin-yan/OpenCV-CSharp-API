@@ -1,0 +1,147 @@
+name: codec-native-libfuzzer
+
+on:
+  push:
+    branches: [opencv5.x]
+    paths:
+      - '.github/workflows/codec-native-libfuzzer.yml'
+      - 'native/fuzz/**'
+      - 'scripts/Measure-CodecNativeLibfuzzer.py'
+      - 'scripts/Test-CodecNativeLibfuzzerEvidence.py'
+      - 'scripts/Test-CodecNativeLibfuzzerWorkflow.ps1'
+      - 'scripts/test_codec_native_libfuzzer.py'
+      - 'scripts/Test-CodecNativeMutationAllEvidence.ps1'
+      - 'packaging/codec/codec-native-libfuzzer-5.1.0-evidence.schema.json'
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      fuzz_seconds:
+        description: Bounded libFuzzer execution duration
+        required: false
+        type: number
+        default: 900
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codec-native-libfuzzer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coverage-guided-native-fuzz:
+    if: github.repository == 'guojin-yan/OpenCV-CSharp-API'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OPENCV_SOURCE_REVISION: e4f78fbcf1a773fbed69e14500e8b734963eb585
+      OPENCV_CSHARP_NATIVE_FUZZ_DIR: ${{ github.workspace }}/artifacts/codec-native-libfuzzer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Prepare isolated coverage toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "OPENCV_CSHARP_NATIVE_FUZZ_BUILD=$RUNNER_TEMP/opencv-5.1.0-coverage-build" >> "$GITHUB_ENV"
+          echo "OPENCV_CSHARP_NATIVE_FUZZ_INSTALL=$RUNNER_TEMP/opencv-5.1.0-coverage-install" >> "$GITHUB_ENV"
+          echo "OPENCV_CSHARP_NATIVE_FUZZ_SOURCE=$RUNNER_TEMP/opencv-5.1.0-source" >> "$GITHUB_ENV"
+          echo "OPENCV_CSHARP_NATIVE_FUZZ_TARGET_BUILD=$RUNNER_TEMP/opencv-5.1.0-fuzz-target" >> "$GITHUB_ENV"
+          mkdir -p "$OPENCV_CSHARP_NATIVE_FUZZ_DIR"
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang-18 libclang-rt-18-dev libfuzzer-18-dev \
+            cmake ninja-build pkg-config \
+            libjpeg-dev libpng-dev libtiff-dev libwebp-dev libopenjp2-7-dev \
+            libopenexr-dev libavif-dev zlib1g-dev
+          clang++-18 --version | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/clang-version.txt"
+          cmake --version | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/cmake-version.txt"
+          ninja --version | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/ninja-version.txt"
+          dpkg-query -W -f='${Package}=${Version}\n' \
+            clang-18 libclang-rt-18-dev libfuzzer-18-dev cmake ninja-build \
+            libjpeg-dev libpng-dev libtiff-dev libwebp-dev libopenjp2-7-dev \
+            libopenexr-dev libavif-dev zlib1g-dev \
+            > "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/apt-packages.txt"
+      - name: Fetch exact OpenCV 5.1.0 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE"
+          git -C "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" remote add origin https://github.com/opencv/opencv.git
+          git -C "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" fetch --depth=1 origin "$OPENCV_SOURCE_REVISION"
+          git -C "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" checkout --detach FETCH_HEAD
+          actual="$(git -C "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" rev-parse HEAD)"
+          test "$actual" = "$OPENCV_SOURCE_REVISION"
+          printf 'opencv_source_commit=%s\n' "$actual" | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/opencv-source.txt"
+      - name: Configure coverage-instrumented OpenCV
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CC=clang-18
+          export CXX=clang++-18
+          export CFLAGS='-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer -g'
+          export CXXFLAGS="$CFLAGS"
+          export LDFLAGS='-fsanitize=address,undefined'
+          cmake -S "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" \
+            -B "$OPENCV_CSHARP_NATIVE_FUZZ_BUILD" -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_INSTALL_PREFIX="$OPENCV_CSHARP_NATIVE_FUZZ_INSTALL" \
+            -DBUILD_LIST=core,imgproc,imgcodecs \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF \
+            -DBUILD_opencv_python3=OFF -DBUILD_opencv_java=OFF \
+            -DWITH_OPENCL=OFF -DWITH_IPP=OFF -DWITH_TBB=OFF \
+            -DWITH_JPEG=ON -DWITH_PNG=ON -DWITH_TIFF=ON -DWITH_WEBP=ON \
+            -DWITH_OPENJPEG=ON -DWITH_OPENEXR=ON -DWITH_AVIF=ON \
+            2>&1 | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/cmake-configure.log"
+      - name: Build and install instrumented OpenCV
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --build "$OPENCV_CSHARP_NATIVE_FUZZ_BUILD" --parallel 2 \
+            2>&1 | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/cmake-build.log"
+          cmake --install "$OPENCV_CSHARP_NATIVE_FUZZ_BUILD" \
+            2>&1 | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/cmake-install.log"
+      - name: Build libFuzzer decode target
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S native/fuzz -B "$OPENCV_CSHARP_NATIVE_FUZZ_TARGET_BUILD" -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_CXX_FLAGS='-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer -g' \
+            -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined' \
+            -DOpenCV_DIR="$OPENCV_CSHARP_NATIVE_FUZZ_INSTALL/lib/cmake/opencv5" \
+            2>&1 | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/fuzzer-configure.log"
+          cmake --build "$OPENCV_CSHARP_NATIVE_FUZZ_TARGET_BUILD" --parallel 2 \
+            2>&1 | tee "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/fuzzer-build.log"
+      - name: Run bounded coverage-guided decode fuzzing
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ASAN_OPTIONS='abort_on_error=1:detect_leaks=1'
+          export UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1'
+          python3 scripts/Measure-CodecNativeLibfuzzer.py \
+            --repository-root "$GITHUB_WORKSPACE" \
+            --opencv-source "$OPENCV_CSHARP_NATIVE_FUZZ_SOURCE" \
+            --opencv-build "$OPENCV_CSHARP_NATIVE_FUZZ_BUILD" \
+            --fuzzer "$OPENCV_CSHARP_NATIVE_FUZZ_TARGET_BUILD/opencv_imdecode_fuzzer" \
+            --seed-generator "$OPENCV_CSHARP_NATIVE_FUZZ_TARGET_BUILD/codec_fuzz_seed_generator" \
+            --output-directory "$OPENCV_CSHARP_NATIVE_FUZZ_DIR" \
+            --duration-seconds "${{ inputs.fuzz_seconds || 900 }}"
+      - name: Verify raw native fuzz receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p packaging/codec/codec-native-libfuzzer-5.1.0
+          cp "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/evidence.json" packaging/codec/codec-native-libfuzzer-5.1.0-evidence.json
+          cp "$OPENCV_CSHARP_NATIVE_FUZZ_DIR/evidence.zip" packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip
+          python3 scripts/Test-CodecNativeLibfuzzerEvidence.py --repository-root "$GITHUB_WORKSPACE"
+      - name: Upload raw fuzz evidence and reproducers
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: codec-native-libfuzzer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/codec-native-libfuzzer/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guojin-yan/OpenCV-CSharp-API/blob/opencv5.x/packaging/codec/codec-native-libfuzzer-5.1.0-evidence.schema.json",
+  "title": "OpenCV 5.1.0 native codec libFuzzer run evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "status", "sourceCommit", "opencvSourceCommit", "runner", "build", "fuzz", "seeds", "sourceInputs", "archive"],
+  "properties": {
+    "$schema": { "const": "codec-native-libfuzzer-5.1.0-evidence.schema.json" },
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["verified", "failed"] },
+    "sourceCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "opencvSourceCommit": { "const": "e4f78fbcf1a773fbed69e14500e8b734963eb585" },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "architecture", "distribution", "python", "clang", "cmake", "ninja", "aptPackageManifestSha256"],
+      "properties": {
+        "platform": { "type": "string", "minLength": 1 },
+        "architecture": { "const": "x86_64" },
+        "distribution": { "type": "string", "pattern": "^Ubuntu 24\\.04" },
+        "python": { "type": "string", "pattern": "^3\\.\\d+\\.\\d+$" },
+        "clang": { "type": "string", "pattern": "^(Debian|Ubuntu) clang version 18\\." },
+        "cmake": { "type": "string", "pattern": "^cmake version 3\\." },
+        "ninja": { "type": "string", "pattern": "^\\d+\\.\\d+" },
+        "aptPackageManifestSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["buildList", "sharedLibraries", "compilerCoverageInstrumentation", "linkInstrumentation", "cmakeCacheSha256", "fuzzerBinarySha256"],
+      "properties": {
+        "buildList": { "const": ["core", "imgproc", "imgcodecs"] },
+        "sharedLibraries": { "const": false },
+        "compilerCoverageInstrumentation": { "const": ["-fsanitize=fuzzer-no-link", "-fsanitize=address", "-fsanitize=undefined"] },
+        "linkInstrumentation": { "const": ["-fsanitize=fuzzer", "-fsanitize=address", "-fsanitize=undefined"] },
+        "cmakeCacheSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "fuzzerBinarySha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "fuzz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "exitCode", "timedOut", "requestedSeconds", "fuzzerSeed", "durationMilliseconds", "maxInputBytes", "perInputTimeoutSeconds", "rssLimitMegabytes", "maximumDimension", "maximumPixels", "maximumPages", "initialCoverageCounters", "finalCoverageCounters", "finalFeatureCount", "executedUnits", "newUnitsAdded", "crashArtifactCount", "initialCorpusEntryCount", "finalCorpusEntryCount", "newCorpusEntryCount", "corpusManifestSha256"],
+      "properties": {
+        "classification": { "enum": ["clean", "hang", "oom", "resource-leak", "sanitizer-failure", "crash", "coverage-missing", "no-executions", "incomplete-run"] },
+        "exitCode": { "type": "integer" },
+        "timedOut": { "type": "boolean" },
+        "requestedSeconds": { "type": "integer", "minimum": 60, "maximum": 3600 },
+        "fuzzerSeed": { "const": 510001 },
+        "durationMilliseconds": { "type": "integer", "minimum": 0 },
+        "maxInputBytes": { "const": 1048576 },
+        "perInputTimeoutSeconds": { "const": 5 },
+        "rssLimitMegabytes": { "const": 2048 },
+        "maximumDimension": { "const": 64 },
+        "maximumPixels": { "const": 4096 },
+        "maximumPages": { "const": 4 },
+        "initialCoverageCounters": { "type": "integer", "minimum": 0 },
+        "finalCoverageCounters": { "type": "integer", "minimum": 0 },
+        "finalFeatureCount": { "type": "integer", "minimum": 0 },
+        "executedUnits": { "type": "integer", "minimum": 0 },
+        "newUnitsAdded": { "type": "integer", "minimum": 0 },
+        "crashArtifactCount": { "type": "integer", "minimum": 0 },
+        "initialCorpusEntryCount": { "type": "integer", "minimum": 5 },
+        "finalCorpusEntryCount": { "type": "integer", "minimum": 1 },
+        "newCorpusEntryCount": { "type": "integer", "minimum": 0 },
+        "corpusManifestSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "seeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "manifestSha256", "entries"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 5 },
+        "manifestSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entries": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "bytes", "sha256"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "sourceInputs": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "entries"],
+      "properties": {
+        "path": { "const": "packaging/codec/codec-native-libfuzzer-5.1.0/evidence.zip" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entries": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "bytes", "sha256"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "bytes": { "type": "integer", "minimum": 0 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

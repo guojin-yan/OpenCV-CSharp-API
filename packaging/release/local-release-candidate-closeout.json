@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 2,
   "RecordKind": "local-release-candidate-closeout",
-  "CandidateId": "local-closeout/sha256/70ce83edbd9db573",
-  "SourceIdentity": "sha256:70ce83edbd9db573d40a464584c1f0cb4c57c5c0554991e1faa1a3db6d169a9f",
+  "CandidateId": "local-closeout/sha256/3611436546948184",
+  "SourceIdentity": "sha256:361143654694818434355d56e82b42324a63887fe8b2db8ac5d1f6929e817ed8",
   "OpenCvRevision": "5.1.0",
   "RevisionValidation": {
     "CurrentDnnSegmentation51": {
@@ -98,6 +98,10 @@
     "CurrentCodecNativeMutation51Validated": true,
     "CurrentCodecNativeMutation51CoverageGuided": false,
     "CurrentCodecNativeMutation51NightlyRunnerValidated": false,
+    "CurrentCodecNativeLibFuzzerEvidence": null,
+    "CurrentCodecNativeLibFuzzerCoverageGuidedImplemented": true,
+    "CurrentCodecNativeLibFuzzerNightlyWorkflowImplemented": true,
+    "CurrentCodecNativeLibFuzzerNightlyValidated": false,
     "CurrentLibPng51ReviewEvidence": {
       "Path": "packaging/release/opencv-5.1.0-libpng-review-evidence.json",
       "Sha256": "ad4e7098ab0c57aec0051b66a1d2c6d2b3f7e1ffa870409d74e4037fa4c7a54b",
@@ -576,8 +580,8 @@
     "CurrentRevisionUpstreamParityClaimed": false
   },
   "SourceSet": {
-    "FileCount": 4259,
-    "Sha256": "70ce83edbd9db573d40a464584c1f0cb4c57c5c0554991e1faa1a3db6d169a9f",
+    "FileCount": 4270,
+    "Sha256": "361143654694818434355d56e82b42324a63887fe8b2db8ac5d1f6929e817ed8",
     "HashPolicy": "UTF-8 text normalized to LF; non-text bytes hashed raw; closeout record excluded"
   },
   "PackageMatrix": {
@@ -1981,6 +1985,11 @@
       "Path": ".github/workflows/alpine-51-security-rebuild.yml",
       "Sha256": "50a20275d6ce55adac5e4cc839bf7fc4ef2eda358d282dde882787e42e6469b6",
       "Length": 3112
+    },
+    {
+      "Path": ".github/workflows/codec-native-libfuzzer.yml",
+      "Sha256": "5e67952f4963bfaf12a8a89d77edb2416bc3babca5d6b45e80dd0d9cf1b34019",
+      "Length": 7405
     },
     {
       "Path": ".github/workflows/fedora-51-security-rebuild.yml",
@@ -5829,8 +5838,8 @@
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.json",
-      "Sha256": "6e15d671797d602a89c79108bea7b8fa461d694dabc0de16c5d5336c160113d3",
-      "Length": 245869
+      "Sha256": "5bf7d7b7fa9a6dd113ca7ef6c8554bb43659691c96ad6b623d3c52f7b3600ff5",
+      "Length": 247064
     },
     {
       "Path": "compatibility/v5.1.0-change-ledger.schema.json",
@@ -6161,6 +6170,11 @@
       "Path": "docs/articles/codec-buffer-lease-adr.md",
       "Sha256": "fb2b407e90b4336fc1418d41465882c6a37e283eaf18fbe09011160457448b20",
       "Length": 5044
+    },
+    {
+      "Path": "docs/articles/codec-native-libfuzzer-5.1.md",
+      "Sha256": "121a91b70b65c0ef728694ae17f70db75d6a56419b8ad1221476c69c96969794",
+      "Length": 1711
     },
     {
       "Path": "docs/articles/codec-native-mutation-5.1.md",
@@ -6754,8 +6768,8 @@
     },
     {
       "Path": "docs/releases/5.1.0.md",
-      "Sha256": "4959a28b9e84785eb37ccd40a339f31cd89d390a278e88535e80d5c6d1fd03ff",
-      "Length": 55608
+      "Sha256": "7064367c671f78336227003a33b5bbaf00c9769ad3023f4657c815e741cff61d",
+      "Length": 55996
     },
     {
       "Path": "docs/releases/README.md",
@@ -6771,6 +6785,21 @@
       "Path": "global.json",
       "Sha256": "b48d6da8fa62c0da7cc8a2da4ea036ac55836660a448ba533135abb5b8451b73",
       "Length": 81
+    },
+    {
+      "Path": "native/fuzz/CMakeLists.txt",
+      "Sha256": "ff579f8e0f4a5469a7796524ffb6de9515fa93e7016d88295f0e1873b49abac1",
+      "Length": 999
+    },
+    {
+      "Path": "native/fuzz/ImDecodeFuzzer.cpp",
+      "Sha256": "b1df72d55e58797837059bd4a154a8d33172d4e661eb17a144a8f57b58c2184c",
+      "Length": 1622
+    },
+    {
+      "Path": "native/fuzz/SeedGenerator.cpp",
+      "Sha256": "3e1e94b89b21f7c0c9306797b05e3497cd4f9b0a7840f54acd463ed3b5d05537",
+      "Length": 3850
     },
     {
       "Path": "nuget/logo.jpg",
@@ -6791,6 +6820,11 @@
       "Path": "packaging/codec/avif-icc-5.1.0/evidence.zip",
       "Sha256": "ca3e3bf2f0950443294e43b99763ed0a0e3758a0cecf30ccedfe127ef6da3188",
       "Length": 2375908
+    },
+    {
+      "Path": "packaging/codec/codec-native-libfuzzer-5.1.0-evidence.schema.json",
+      "Sha256": "95039b3d9bb0c216d9a8aab20d6d7bd5e96fe559e70fac43163107e8dd2c27bb",
+      "Length": 6435
     },
     {
       "Path": "packaging/codec/codec-native-mutation-5.1.0-evidence.json",
@@ -11453,6 +11487,11 @@
       "Length": 11584
     },
     {
+      "Path": "scripts/Measure-CodecNativeLibfuzzer.py",
+      "Sha256": "e801b21721a1bcca19e62fdaa5ed5648f4da094afaed0e0307ccb6acfca4659f",
+      "Length": 16817
+    },
+    {
       "Path": "scripts/Measure-CodecNativeMutation51Evidence.ps1",
       "Sha256": "8eefb509173be111d362d7d5a4170757235a13f7f6fb2a5360e04d89ea544a14",
       "Length": 24079
@@ -11714,8 +11753,8 @@
     },
     {
       "Path": "scripts/New-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "2160b01905e8fc1e51f17cb78f8c5b4618723ccf769bda1d85a3fa76c7fd4b89",
-      "Length": 335290
+      "Sha256": "18c50f6eac1bcb94c1fd7b5c9bca92df5f68995395d8c75d55ace679948e6a31",
+      "Length": 337382
     },
     {
       "Path": "scripts/New-ReleasePackageSbom.ps1",
@@ -11973,14 +12012,29 @@
       "Length": 3360
     },
     {
+      "Path": "scripts/Test-CodecNativeLibfuzzerEvidence.ps1",
+      "Sha256": "f552b9aff21b0dc330669c11739ee2d933eec81ea41388d53bb0a5bafe4c17d8",
+      "Length": 884
+    },
+    {
+      "Path": "scripts/Test-CodecNativeLibfuzzerEvidence.py",
+      "Sha256": "0e2313c51385f017e76a5fd7480a809882f265acdd917e3ee0b348d2b1369e4d",
+      "Length": 11170
+    },
+    {
+      "Path": "scripts/Test-CodecNativeLibfuzzerWorkflow.ps1",
+      "Sha256": "2b63a1e26cb5afcdad181dca781d23f95e15122d645cb82413efc23126571e3f",
+      "Length": 3292
+    },
+    {
       "Path": "scripts/Test-CodecNativeMutation51Evidence.ps1",
       "Sha256": "0bd07b90987bd41fca6deb41655639b3eb0e5ee62d8f184f5ceb80456bef4038",
       "Length": 13012
     },
     {
       "Path": "scripts/Test-CodecNativeMutationAllEvidence.ps1",
-      "Sha256": "0d50842a70372b96cb522b0aa1d67079b0c85793eea9155f1ffb6fe4905fc7a4",
-      "Length": 433
+      "Sha256": "8c189857358f04d7d675254e6ff3e6bc1852303347dc750ca9334a460c35fe76",
+      "Length": 839
     },
     {
       "Path": "scripts/Test-CodecNativeMutationEvidence.ps1",
@@ -12809,8 +12863,8 @@
     },
     {
       "Path": "scripts/Test-ReleaseCandidateFinalCloseout.ps1",
-      "Sha256": "5f6358344d58f5e8fb778e86c0448418e251f0fe19c4145ff6a28f5bc1e6817f",
-      "Length": 382980
+      "Sha256": "66412c344ed09563afba13ff43accc137674702881b4fa8558b69df9d3ce9164",
+      "Length": 386660
     },
     {
       "Path": "scripts/Test-ReleaseCandidateProvenance.ps1",
@@ -13246,6 +13300,11 @@
       "Path": "scripts/fixtures/typed-mat-lifetime51/Program.cs",
       "Sha256": "c96346ec63e6b12db082b200c3812e733cdf5ecbcf3538a8d6273753aa8f3f9b",
       "Length": 7297
+    },
+    {
+      "Path": "scripts/test_codec_native_libfuzzer.py",
+      "Sha256": "9732a78f8887cb3cbe797dd02e1b395f94a0e671b791f7cfeb742f4773041c9f",
+      "Length": 2952
     },
     {
       "Path": "src/OpenCvSharp.Native/generated/native_abi_manifest.txt",
@@ -15475,7 +15534,7 @@
   ],
   "LocalValidation": {
     "Status": "locally-validated",
-    "InvariantGuardCount": 173,
+    "InvariantGuardCount": 174,
     "RequiredChecks": [
       "actionlint-1.7.12",
       "api-abi-baseline",

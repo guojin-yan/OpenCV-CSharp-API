@@ -371,6 +371,11 @@ $guards = @(
         Arguments = @("-RepositoryRoot", $repo)
     },
     [pscustomobject]@{
+        Name = "Native codec coverage-guided fuzz contract"
+        Script = Join-Path $repo "scripts/Test-CodecNativeLibfuzzerWorkflow.ps1"
+        Arguments = @("-RepositoryRoot", $repo)
+    },
+    [pscustomobject]@{
         Name = "Typed Mat benchmark harness"
         Script = Join-Path $repo "scripts/Test-TypedMatBenchmarkHarness.ps1"
         Arguments = @("-RepositoryRoot", $repo)
