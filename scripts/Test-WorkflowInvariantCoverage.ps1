@@ -97,7 +97,47 @@ function Assert-ContainsAggregateGate {
     return $gateIndex
 }
 
+function Test-FullHistoryCheckout {
+    param([Parameter(Mandatory)][string]$Text, [Parameter(Mandatory)][int]$GateIndex)
+
+    $prefix = $Text.Substring(0, $GateIndex)
+    $checkouts = [regex]::Matches($prefix, '(?m)^      - uses: actions/checkout@[^\r\n]+')
+    $jobs = [regex]::Matches($prefix, '(?m)^  [A-Za-z0-9_-]+:[ \t]*(?:#[^\r\n]*)?\r?$')
+    if ($checkouts.Count -eq 0 -or $jobs.Count -eq 0) { return $false }
+    $checkout = $checkouts[$checkouts.Count - 1]
+    if ($checkout.Index -lt $jobs[$jobs.Count - 1].Index) { return $false }
+    $nextStep = [regex]::Match($Text.Substring($checkout.Index + $checkout.Length), '(?m)^      - \S')
+    $length = if ($nextStep.Success) { $checkout.Length + $nextStep.Index } else { $GateIndex - $checkout.Index }
+    $block = $Text.Substring($checkout.Index, $length)
+    return [regex]::IsMatch($block, '(?m)^          fetch-depth:[ \t]*0[ \t]*(?:#[^\r\n]*)?\r?$')
+}
+
+$historyFixture = @"
+jobs:
+  validation:
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - run: pwsh $aggregateScriptToken
+"@
+if (-not (Test-FullHistoryCheckout -Text $historyFixture -GateIndex (Get-TokenIndex -Text $historyFixture -Token $aggregateScriptToken))) {
+    throw 'A full-history checkout was rejected by its regression fixture.'
+}
+$historyFixtures = [ordered]@{
+    'shallow checkout' = $historyFixture.Replace('fetch-depth: 0', 'fetch-depth: 1')
+    'missing depth' = [regex]::Replace($historyFixture, '(?m)^[ \t]*fetch-depth: 0\r?\n', '')
+    'checkout in another job' = $historyFixture.Replace('      - run:', "  other:`n    steps:`n      - run:")
+    'depth in another step' = $historyFixture.Replace('fetch-depth: 0', 'fetch-depth: 1').Replace('      - run:', "      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68`n        with:`n          fetch-depth: 0`n      - run:")
+}
+foreach ($fixture in $historyFixtures.GetEnumerator()) {
+    if (Test-FullHistoryCheckout -Text $fixture.Value -GateIndex (Get-TokenIndex -Text $fixture.Value -Token $aggregateScriptToken)) {
+        throw "Invalid source-history checkout accepted: $($fixture.Key)"
+    }
+}
+
 $violations = [System.Collections.Generic.List[object]]::new()
+$historyCheckoutCount = 0
 
 $workflowRequirements = @(
     [pscustomobject]@{
@@ -165,6 +205,10 @@ foreach ($entry in $sourceEvidenceCounts.GetEnumerator()) {
         continue
     }
     for ($index = 0; $index -lt $entry.Value; $index++) {
+        if (-not (Test-FullHistoryCheckout -Text $text -GateIndex $aggregateMatches[$index].Index)) {
+            Add-Violation -Violations $violations -Path $entry.Key -Issue "Aggregate invariants require an explicit full-history checkout in the same job" -Text "invocation=$($index + 1) fetch-depth=0 required"
+        }
+        else { $historyCheckoutCount++ }
         if ($sourceMatches[$index].Index -gt $aggregateMatches[$index].Index) {
             Add-Violation -Violations $violations -Path $entry.Key -Issue "Upstream source evidence must be initialized before aggregate invariants" -Text "invocation=$($index + 1)"
         }
@@ -331,4 +375,5 @@ if ($violations.Count -gt 0) {
 
 Write-Host "Workflow invariant coverage guard passed."
 Write-Host "Workflow gates checked: $($workflowRequirements.Count)."
+Write-Host "Full-history invariant invocations: $historyCheckoutCount; rejected checkout fixtures: $($historyFixtures.Count)."
 Write-Host "GitHub surface files scanned: $($githubFiles.Count)."
