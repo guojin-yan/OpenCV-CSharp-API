@@ -5,6 +5,8 @@ if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     message(FATAL_ERROR "OpenCV codec fuzz targets require Clang libFuzzer.")
 endif()
 
+# OpenCV's static export names this system codec target without importing it.
+find_package(OpenEXR 3 CONFIG REQUIRED)
 find_package(OpenCV 5.1.0 EXACT REQUIRED COMPONENTS core imgproc imgcodecs)
 
 add_executable(codec_fuzz_seed_generator SeedGenerator.cpp)

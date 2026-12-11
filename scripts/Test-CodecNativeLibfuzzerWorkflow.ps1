@@ -41,6 +41,7 @@ foreach ($token in $requiredWorkflow) {
     if (-not $workflow.Contains($token)) { throw "Codec native libFuzzer workflow is missing required token: $token" }
 }
 foreach ($token in @(
+    'find_package(OpenEXR 3 CONFIG REQUIRED)',
     'find_package(OpenCV 5.1.0 EXACT REQUIRED COMPONENTS core imgproc imgcodecs)',
     '-fsanitize=fuzzer-no-link,address,undefined',
     '-fsanitize=fuzzer,address,undefined'

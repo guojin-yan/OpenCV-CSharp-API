@@ -8,4 +8,6 @@ The receipt records the exact source commit, instrumented OpenCV CMake cache, co
 
 The first [hosted run](https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/48735933613) compiled and installed the instrumented OpenCV libraries, then failed while configuring the fuzz executable: OpenCV's static export referenced an unused, unbuilt protobuf archive. The codec-only configuration now disables `WITH_PROTOBUF`; protobuf is outside the three requested decoder modules. The workflow is also registered in the five existing toolchain and supply-chain inventories, with zero .NET SDK setup blocks.
 
+The [second run](https://github.com/guojin-yan/OpenCV-CSharp-API/actions/runs/48750743113) resolves that export and locates OpenCV 5.1.0 successfully, then exposes an undefined `OpenEXR::OpenEXR` target in the static link interface. The fuzz CMake project now imports the required system OpenEXR 3 configuration before loading OpenCV. The two failed configure logs and artifact metadata are retained locally; neither run executed the decoder fuzzer.
+
 The runner source, workflow structure and failure classifier passed local static/unit checks. A successful fuzz execution and independently verified receipt remain pending; this does not claim 5.1 native fuzz acceptance or close `V501-FUZZ-001`.
