@@ -8,6 +8,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $violations = [System.Collections.Generic.List[object]]::new()
+. (Join-Path $PSScriptRoot 'RepositorySourceInventory.ps1')
 
 function Add-Violation {
     param(
@@ -271,11 +272,26 @@ try {
         Assert-True -List $violations -Condition ($caseViolations.Count -gt 0) -Path $case -Issue 'Readiness negative fixture was accepted'
     }
 
-    $sourceFiles = Get-ChildItem -LiteralPath $repo -Recurse -File -Include *.ps1,*.json,*.yml,*.yaml,*.props,*.targets -Force
+    $scanFixtureRoot = Join-Path $temporaryRoot 'source-scan'
+    New-Item -ItemType Directory -Force -Path (Join-Path $scanFixtureRoot 'artifacts'), (Join-Path $scanFixtureRoot 'src') | Out-Null
+    Write-Utf8NoBom -Path (Join-Path $scanFixtureRoot '.gitignore') -Text "artifacts/`n"
+    foreach ($relativePath in @('artifacts/tracked.ps1', 'artifacts/ignored.ps1', 'src/source.ps1', 'src/upper.PS1')) {
+        Write-Utf8NoBom -Path (Join-Path $scanFixtureRoot $relativePath) -Text '# source scan fixture'
+    }
+    & git -C $scanFixtureRoot init --quiet
+    if ($LASTEXITCODE -ne 0) { throw 'Source scan fixture Git initialization failed.' }
+    & git -C $scanFixtureRoot add --force -- artifacts/tracked.ps1
+    if ($LASTEXITCODE -ne 0) { throw 'Source scan fixture staging failed.' }
+    $fixtureSources = @(Get-RepositorySourcePaths -RepositoryRoot $scanFixtureRoot | ForEach-Object {
+        [IO.Path]::GetRelativePath($scanFixtureRoot, $_).Replace('\', '/')
+    })
+    Assert-True -List $violations -Condition (($fixtureSources -join "`n") -ceq "artifacts/tracked.ps1`nsrc/source.ps1`nsrc/upper.PS1") -Path $scanFixtureRoot -Issue 'Source scan must include tracked ignored paths, untracked source and uppercase extensions, while excluding ignored build output'
+
+    $sourceFiles = @(Get-RepositorySourcePaths -RepositoryRoot $repo)
     foreach ($sourceFile in $sourceFiles) {
-        $text = [System.IO.File]::ReadAllText($sourceFile.FullName)
+        $text = [System.IO.File]::ReadAllText($sourceFile)
         if ($text -match '-----BEGIN [A-Z ]*PRIVATE KEY-----') {
-            Add-Violation -List $violations -Path $sourceFile.FullName -Issue 'Private key material must not exist in repository source files'
+            Add-Violation -List $violations -Path $sourceFile -Issue 'Private key material must not exist in repository source files'
         }
     }
 }
@@ -284,7 +300,12 @@ catch {
 }
 finally {
     if (Test-Path -LiteralPath $temporaryRoot -PathType Container) {
-        [System.IO.Directory]::Delete((Resolve-Path -LiteralPath $temporaryRoot).Path, $true)
+        $resolvedTemporaryRoot = (Resolve-Path -LiteralPath $temporaryRoot).Path
+        $allowedTemporaryRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+        if (-not $resolvedTemporaryRoot.StartsWith($allowedTemporaryRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Release-readiness fixture cleanup escaped its temporary directory.'
+        }
+        Remove-Item -LiteralPath $resolvedTemporaryRoot -Recurse -Force
     }
 }
 
@@ -295,5 +316,6 @@ if ($violations.Count -gt 0) {
 }
 
 Write-Host 'Release readiness contract passed.'
+Write-Host "Source private-key scan: $($sourceFiles.Count) tracked/non-ignored inputs; source-selection regression passed."
 Write-Host 'NuGet.org repository-signature/SBOM state machine, package hash binding, private-key exclusion, read-only feed policy, and hosted win-x86 promotion checklist validated.'
 Write-Host 'Negative fixtures rejected: missing repository policy, package hash drift, unsigned marked signed, SBOM drift, nondeterminism, mutable feed, publication, private key.'

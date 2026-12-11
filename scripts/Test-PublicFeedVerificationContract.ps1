@@ -7,6 +7,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+. (Join-Path $PSScriptRoot 'RepositorySourceInventory.ps1')
 $violations = [System.Collections.Generic.List[object]]::new()
 $feedIndex = 'https://api.nuget.org/v3/index.json'
 $githubPackagesIndex = 'https://nuget.pkg.github.com/guojin-yan/index.json'
@@ -94,14 +95,14 @@ try {
         Assert-True -List $violations -Condition (-not $publishText.Contains('dotnet nuget sign', [StringComparison]::OrdinalIgnoreCase)) -Path '.github/workflows/publish-nuget.yml' -Issue 'Confirmed strategy requires NuGet.org repository signing, not local author signing'
     }
 
-    $sourceFiles = Get-ChildItem -LiteralPath $repo -Recurse -File -Include *.ps1,*.json,*.yml,*.yaml,*.props,*.targets,*.md -Force
+    $sourceFiles = @(Get-RepositorySourcePaths -RepositoryRoot $repo -Patterns @('*.ps1', '*.json', '*.yml', '*.yaml', '*.props', '*.targets', '*.md'))
     foreach ($sourceFile in $sourceFiles) {
-        $sourceText = [IO.File]::ReadAllText($sourceFile.FullName)
+        $sourceText = [IO.File]::ReadAllText($sourceFile)
         if ($sourceText -match '(?i)https://[^/\s:@]+:[^@\s]+@') {
-            Add-Violation -List $violations -Path $sourceFile.FullName -Issue 'Credential-bearing URL residue must not exist in source files'
+            Add-Violation -List $violations -Path $sourceFile -Issue 'Credential-bearing URL residue must not exist in source files'
         }
         if ($sourceText -match '(?i)(?:NUGET_AUTH_TOKEN|NUGET_API_KEY|Authorization:\s*Bearer)\s*[=:]\s*(?!\$\{\{|\$env:|\$ENV:|\$\()([A-Za-z0-9_\-]{12,})') {
-            Add-Violation -List $violations -Path $sourceFile.FullName -Issue 'Literal NuGet credential/token residue must not exist in source files'
+            Add-Violation -List $violations -Path $sourceFile -Issue 'Literal NuGet credential/token residue must not exist in source files'
         }
     }
 
