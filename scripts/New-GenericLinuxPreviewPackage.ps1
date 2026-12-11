@@ -22,6 +22,18 @@ $ErrorActionPreference = 'Stop'
 
 function Get-GenericLinuxPreviewSourceCommit {
     param([Parameter(Mandatory)][string]$RepositoryRoot)
+    # Git walks parent directories. Require the requested checkout itself so a
+    # nested non-repository cannot silently inherit another checkout's commit.
+    $requestedRoot = (Resolve-Path -LiteralPath $RepositoryRoot).Path
+    $gitRoot = @(& git -C $requestedRoot rev-parse --show-toplevel 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $gitRoot.Count -ne 1) {
+        throw 'Generic Linux preview packaging requires a Git repository root.'
+    }
+    $resolvedGitRoot = (Resolve-Path -LiteralPath $gitRoot[0]).Path
+    $pathComparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+    if (-not [string]::Equals($requestedRoot, $resolvedGitRoot, $pathComparison)) {
+        throw 'Generic Linux preview source must be the requested Git repository root.'
+    }
     $commit = @(& git -C $RepositoryRoot rev-parse --verify 'HEAD^{commit}' 2>$null)
     if ($LASTEXITCODE -ne 0 -or $commit.Count -ne 1 -or $commit[0] -cnotmatch '^[0-9a-f]{40}$') {
         throw 'Generic Linux preview packaging requires a resolved Git source commit.'

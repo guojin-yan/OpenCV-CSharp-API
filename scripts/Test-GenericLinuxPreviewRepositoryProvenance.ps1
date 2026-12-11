@@ -44,6 +44,9 @@ try {
     & git -C $gitRoot -c user.name=ProvenanceFixture -c user.email=fixture@example.invalid commit --quiet -m 'Create local provenance fixture'
     if ($LASTEXITCODE -ne 0) { throw 'Provenance fixture commit failed.' }
     $commit = Get-GenericLinuxPreviewSourceCommit -RepositoryRoot $gitRoot
+    $nestedRoot = Join-Path $gitRoot 'nested'
+    New-Item -ItemType Directory -Path $nestedRoot | Out-Null
+    Assert-Rejected 'nested directory inheriting parent HEAD' { Get-GenericLinuxPreviewSourceCommit -RepositoryRoot $nestedRoot }
     if ($commit -cnotmatch '^[0-9a-f]{40}$' -or $commit -ceq (Get-GenericLinuxPreviewSourceCommit -RepositoryRoot $repo)) { throw 'Source commit must come from the requested repository, independently of the current working directory.' }
     $xml = "<package xmlns='http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd'><metadata><repository type='git' url='https://github.com/guojin-yan/OpenCV-CSharp-API' commit='$commit'/></metadata></package>"
     $positive = Write-TestPackage 'positive' $xml

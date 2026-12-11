@@ -15,6 +15,7 @@ $bashInstallerUrl = "https://raw.githubusercontent.com/dotnet/install-scripts/$i
 $powerShellInstallerSha256 = "BB1CE92F4397E24D4736A4658B9728FB8F9DB64A0D3F8E636BA408A866A6661D"
 $bashInstallerSha256 = "082F7685E156738A1B2E2ED8381A621870D4CE8E8C59278034556F05C186EB2E"
 $expectedWorkflowPaths = @(
+    ".github/workflows/codec-native-libfuzzer.yml",
     ".github/workflows/build-managed.yml",
     ".github/workflows/build-native.yml",
     ".github/workflows/docs.yml",

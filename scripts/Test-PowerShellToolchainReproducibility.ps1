@@ -211,6 +211,7 @@ function Assert-GlobalCount {
 
 $script:violations = [System.Collections.Generic.List[object]]::new()
 $expectedWorkflowNames = @(
+    "codec-native-libfuzzer.yml",
     "build-managed.yml",
     "build-native.yml",
     "docs.yml",

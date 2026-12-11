@@ -14,6 +14,7 @@ $expectedSdkVersions = @("10.0.x", "9.0.316", "8.0.423")
 $setupDotNetSha = "a98b56852c35b8e3190ac28c8c2271da59106c68"
 $setupDotNetMajor = "v6"
 $expectedWorkflowSetupCounts = [ordered]@{
+    ".github/workflows/codec-native-libfuzzer.yml" = 0
     ".github/workflows/build-managed.yml" = 1
     ".github/workflows/build-native.yml" = 1
     ".github/workflows/docs.yml" = 1
