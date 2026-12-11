@@ -22,6 +22,11 @@ function New-PermissionMap {
 }
 
 $expectations = [ordered]@{
+    ".github/workflows/codec-native-libfuzzer.yml" = [pscustomobject]@{
+        WorkflowPermissions = New-PermissionMap @{ contents = "read" }
+        JobPermissions = [ordered]@{}
+        RequiredJobMarkers = [ordered]@{}
+    }
     ".github/workflows/build-managed.yml" = [pscustomobject]@{
         WorkflowPermissions = New-PermissionMap @{ contents = "read" }
         JobPermissions = [ordered]@{}

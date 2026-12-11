@@ -22,6 +22,30 @@ internal static partial class Program
 
     private static readonly HashSet<int> ConditionalCallables = new(Enumerable.Range(176, 6));
 
+    // This family inventory describes the original parser-backed DNN slice.
+    // Later model composition APIs have their own additive API/evidence records.
+    private static readonly HashSet<string> FamilyManagedTypes = new(new[]
+    {
+        "JYPPX.OpenCvSharp.Dnn.Cv2",
+        "JYPPX.OpenCvSharp.Dnn.DnnBackend",
+        "JYPPX.OpenCvSharp.Dnn.DnnDataLayout",
+        "JYPPX.OpenCvSharp.Dnn.DnnDetailedPerfProfile",
+        "JYPPX.OpenCvSharp.Dnn.DnnEngine",
+        "JYPPX.OpenCvSharp.Dnn.DnnImagePaddingMode",
+        "JYPPX.OpenCvSharp.Dnn.DnnLayerShapes",
+        "JYPPX.OpenCvSharp.Dnn.DnnMemoryConsumption",
+        "JYPPX.OpenCvSharp.Dnn.DnnModelFormat",
+        "JYPPX.OpenCvSharp.Dnn.DnnPerfProfile",
+        "JYPPX.OpenCvSharp.Dnn.DnnProfilingMode",
+        "JYPPX.OpenCvSharp.Dnn.DnnTarget",
+        "JYPPX.OpenCvSharp.Dnn.DnnTracingMode",
+        "JYPPX.OpenCvSharp.Dnn.Image2BlobParams",
+        "JYPPX.OpenCvSharp.Dnn.Layer",
+        "JYPPX.OpenCvSharp.Dnn.Net",
+        "JYPPX.OpenCvSharp.Dnn.SoftNMSMethod",
+        "JYPPX.OpenCvSharp.Dnn.SoftNmsResult"
+    }, Ordinal);
+
     private sealed record Options(
         string Repository,
         string Workspace,
@@ -581,7 +605,8 @@ internal static partial class Program
             (Id: "image-to-blob-parameter-workflow", Rationale: "Preserve legacy blob helpers and complete Image2BlobParams layout, padding, border, and rectangle projection semantics.", Ordinals: new HashSet<int>(Enumerable.Range(85, 13))),
             (Id: "nms-postprocessing", Rationale: "Expose standard, class-aware, rotated, and score-decaying OpenCV NMS with owned result arrays and deterministic validation.", Ordinals: new HashSet<int>(new[] { 99, 100, 101, 102, 103 }))
         };
-        int memberAdditions = managed.Count(value => value.StartsWith("MEMBER|JYPPX.OpenCvSharp.Dnn.", StringComparison.Ordinal)) - 69;
+        int memberAdditions = managed.Count(value => value.StartsWith("MEMBER|", StringComparison.Ordinal)
+            && FamilyManagedTypes.Contains(value.Split('|')[1])) - 69;
         Require(memberAdditions >= 0, "DNN managed member baseline regressed below the pre-round 69-member surface.");
         var result = new FamilyDocument { ManagedPublicMemberAdditionCount = memberAdditions };
         foreach (var definition in definitions)
@@ -667,6 +692,15 @@ internal static partial class Program
         Reject("evidence order", "nondeterministically", () => { var value = CopyC(); var row = value.Declarations.First(item => item.NativeEntrypoints.Count > 1); row.NativeEntrypoints.Reverse(); Validate(raw, value, options, native, managed, false); });
         Reject("stale mapping hash", "stale", () => Require(summary.MappingSha256 == new string('0', 64), "DNN mapping SHA256 is stale."));
         Require(rejected == 15, "DNN negative fixture count drifted.");
+
+        int familyMembers = BuildFamilies(raw, classifications, managed).ManagedPublicMemberAdditionCount;
+        string[] withPreviewMember = managed.Append("MEMBER|JYPPX.OpenCvSharp.Dnn.NetPreview|method|public|System.Void ScopeProbe()").ToArray();
+        Require(BuildFamilies(raw, classifications, withPreviewMember).ManagedPublicMemberAdditionCount == familyMembers,
+            "Unrelated DNN preview members must not inflate the historical family inventory.");
+        string[] withNetMember = managed.Append("MEMBER|JYPPX.OpenCvSharp.Dnn.Net|method|public|System.Void ScopeProbe()").ToArray();
+        Require(BuildFamilies(raw, classifications, withNetMember).ManagedPublicMemberAdditionCount == familyMembers + 1,
+            "Historical DNN family additions must remain visible to the freshness check.");
+        Console.WriteLine("DNN_FAMILY_MEMBER_SCOPE_OK types=18 preview_addition_excluded=true historical_addition_counted=true");
     }
 
     private static string[] ReadNative(string path)
