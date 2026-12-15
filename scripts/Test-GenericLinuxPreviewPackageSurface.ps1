@@ -103,8 +103,8 @@ foreach ($forbidden in @('dotnet nuget push', 'gh release', 'publish_github_pack
     }
 }
 
-if ([regex]::Matches($packageText, '\$LASTEXITCODE\s+-ne\s+0').Count -ne 3) {
-    throw "$packageScriptRelativePath must inspect LASTEXITCODE after Git source resolution, dotnet packing and child-pwsh validation; in-process PowerShell staging propagates terminating errors directly."
+if ([regex]::Matches($packageText, '\$LASTEXITCODE\s+-ne\s+0').Count -ne 4) {
+    throw "$packageScriptRelativePath must inspect LASTEXITCODE after Git root resolution, Git source resolution, dotnet packing and child-pwsh validation; in-process PowerShell staging propagates terminating errors directly."
 }
 
 foreach ($token in @(
